@@ -14,10 +14,11 @@ Most games break immersion in small physical ways: a 1 cm gap you cannot walk th
 |---|---|---|
 | Interior doors | 32 × 80 in (standard US interior door) | 0.813 × 2.032 m leaf; frame opening 0.83 × 2.05 m |
 | Front and back doors | 36 × 80 in | 0.914 × 2.032 m |
-| Ceiling height | 9 ft (common in pre-war houses) | 2.74 m ground floor and upstairs; cellar 2.05 m to the joists |
+| Ceiling height | 8 ft 4 in clear | 2.54 m ground floor and upstairs. A 9 ft ceiling does not fit a 14-riser flight: 14 x 0.197 m = 2.758 m floor to floor, minus 0.218 m of floor structure (2x10 joists and boards) leaves 2.54 m (`tools/build_house.py`: CEIL, JOIST, STOREY) |
+| Cellar | 10 risers of 0.216 m | floor at -2.16 m, joists at -0.218 m: 1.94 m headroom, enough for Paul (1.80 m) with 14 cm to spare |
 | Stair riser | 7¾ in | 0.197 m. This is the maximum modern US code allows ([IRC R311.7.5, City of Boise](https://www.cityofboise.org/media/14405/437-treads-risers_march-2022.pdf)), and old houses are often at or past it. |
 | Stair tread | 10 in | 0.254 m ([IRC R311.7.5, City of Boise](https://www.cityofboise.org/media/14405/437-treads-risers_march-2022.pdf)) |
-| Stair flight | 14 risers | 14 × 0.197 = 2.76 m floor to floor |
+| Stair flight | 14 risers | 14 × 0.197 = 2.758 m floor to floor (upstairs floor at 2.758 m) |
 | Stair width | 36 in | 0.914 m, between the wall and the balustrade |
 | Hallway width | 36–42 in | 1.0 m |
 | Cellar stairs (1943) | Steeper, open risers, 8½ in | 0.216 m riser, 0.23 m tread, no nosing |
