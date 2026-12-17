@@ -460,6 +460,13 @@ audio("Monitor Receiver", "audio/amb/monitor_hiss.wav", 5.8, UP + 0.65, 0.5, 0.2
 # --- gameplay markers
 marker("Mary", 0.7, UP + 0.75, 1.6, ["mary", "interactable"], "scripts/mary.luau")
 marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")
+# The receiver: a 1986 Fisher-Price style unit on Paul's nightstand, five sound-level LEDs on its
+# face (baby_monitor.luau lights them from sound picked up at Mary's bedside; GAME_DESIGN.md s26).
+box("Monitor Receiver Body", 5.72, UP + 0.6, 0.46, 5.88, UP + 0.74, 0.54, [0.86, 0.84, 0.78, 1], solid=False, rough=0.6)
+for i in range(5):
+    x = 5.752 + i * 0.024
+    led = box(f"Monitor LED {i + 1}", x - 0.006, UP + 0.705, 0.540, x + 0.006, UP + 0.717, 0.546,
+              [0.05, 0.05, 0.04, 1], solid=False, rough=0.3, tags=["monitor_led"])
 marker("Comfort Kit", 4.75, 1.35, 9.6, ["comfort_kit", "interactable"])
 marker("Lorraine's Note", 1.7, UP + 1.2, 4.14, ["note", "interactable"], props=None)
 sweet = marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")

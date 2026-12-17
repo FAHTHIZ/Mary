@@ -17,6 +17,7 @@
 -- Paul turns to look at it, it is already somewhere else.
 local S = require("scripts/state")
 local Lost = require("scripts/lost")
+local Silence = require("scripts/silence")
 
 local Sweet = {}
 Sweet.min_distance = 0.9
@@ -189,6 +190,7 @@ function Sweet:update(dt)
     if not self.pos or vector.magnitude(a - self.pos) > 0.45 then
         if self.pos and S.stage >= 2 then
             audio.play(self.step_clip, { volume = 0.12 + 0.05 * S.stage, pitch = 0.9, bus = "Sfx", position = a })
+            events.emit("sound", { kind = "sweetheart_step", position = a, volume = 0.12 + 0.05 * S.stage, source = "sweetheart" })
             if self:frontstage() then self.close += Lost.STEP_CLOSE end
         end
         self.pos = a
@@ -198,7 +200,8 @@ function Sweet:update(dt)
     -- Bulbs within 3 m dim 10 % (AUDIO_DESIGN.md section 8).
     S.sweetheart_pos = self.pos
     -- Light and her hand push it back; in the dark it keeps what it gained.
-    if S.holding_hand or (S.room == "marys_room" and S.lux > 5) then self.close = 0 end
+    -- (Held breath can leave it further back than it was: keep that.)
+    if S.holding_hand or (S.room == "marys_room" and S.lux > 5) then self.close = math.min(self.close, 0) end
     if Sweet.distance(S.clock, S.tension or 0, S.nerve) - self.close <= Lost.TRIGGER_DISTANCE then
         self:take_time()
     end
@@ -216,16 +219,23 @@ end
 -- Section 22: the only hard cut in the game. Paul is standing in front of the glass he looked
 -- into longest in the last five minutes, and 90-240 s have gone.
 function Sweet:take_time()
-    self.close = 0
-    if not Lost.allowed(S.stage, S.lost_stages, S.paralysis, S.vigil) then return false end
+    -- If it cannot take the time (no glass to leave him at, or already taken this stage), it
+    -- keeps what it gained and waits just behind him: only light, her hand or held breath push
+    -- it back.
+    local function wait()
+        self.close = Sweet.distance(S.clock, S.tension or 0, S.nerve) - Lost.TRIGGER_DISTANCE - 0.05
+        return false
+    end
+    if not Lost.allowed(S.stage, S.lost_stages, S.paralysis, S.vigil) then return wait() end
     local id = Lost.pick(S.mirror_looks)
     local glass = id and S.mirror_entities[id]
     local paul = S.paul_script
-    if not glass or not glass.valid or not paul then return false end
+    if not glass or not glass.valid or not paul then return wait() end
     local spot, yaw = Lost.stand(glass.world_position, glass.world_forward * -1)
-    if not spot then return false end
+    if not spot then return wait() end
     local floor = physics.raycast(spot + vector.create(0, 0.5, 0), vector.create(0, -1, 0), 3.0, nil, S.paul)
-    if not floor then return false end
+    if not floor then return wait() end
+    self.close = 0
     local seconds = Lost.duration(math.random())
     local from = S.clock
     S.lost_stages[S.stage] = true
@@ -252,6 +262,10 @@ function Sweet:whisper()
 end
 
 function Sweet:on_event(name, p)
+    if name == "sound" and p and p.source == "paul" then
+        -- Section 26: in the dark after the fuse it comes to sound.
+        self.close = Silence.apply(self.close, Silence.gain(p.kind, Silence.active(S.power.upstairs)))
+    end
     if name == "ending" and p and p.ending == "SWEETHEART" then
         -- The one time the main camera is allowed to see it.
         self:set_edge(false)

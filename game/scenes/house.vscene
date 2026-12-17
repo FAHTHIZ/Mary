@@ -19071,6 +19071,255 @@
    }
   },
   {
+   "uuid": "bf2832f8-8685-5d01-9cf9-74010b0bdad7",
+   "name": "Monitor Receiver Body",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.8,
+      3.428,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.16000000000000014,
+      0.14000000000000012,
+      0.08000000000000002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2f93ca8f-28c7-56cf-9dbf-5e3eeda43c39",
+   "name": "Monitor LED 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.752,
+      3.4690000000000003,
+      0.543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012000000000000455,
+      0.01200000000000001,
+      0.006000000000000005
+     ]
+    },
+    "Tags": {
+     "tags": "monitor_led"
+    }
+   }
+  },
+  {
+   "uuid": "146b89f0-ec03-5a5d-a167-e308b6625f7e",
+   "name": "Monitor LED 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.776,
+      3.4690000000000003,
+      0.543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012000000000000455,
+      0.01200000000000001,
+      0.006000000000000005
+     ]
+    },
+    "Tags": {
+     "tags": "monitor_led"
+    }
+   }
+  },
+  {
+   "uuid": "771962ee-856e-5a7b-bd1b-634828bc86e9",
+   "name": "Monitor LED 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.8,
+      3.4690000000000003,
+      0.543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012000000000000455,
+      0.01200000000000001,
+      0.006000000000000005
+     ]
+    },
+    "Tags": {
+     "tags": "monitor_led"
+    }
+   }
+  },
+  {
+   "uuid": "5cd51c7d-3478-5a23-8f81-ac729cdfb192",
+   "name": "Monitor LED 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.824,
+      3.4690000000000003,
+      0.543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012000000000000455,
+      0.01200000000000001,
+      0.006000000000000005
+     ]
+    },
+    "Tags": {
+     "tags": "monitor_led"
+    }
+   }
+  },
+  {
+   "uuid": "d66f9a63-bcb0-591c-a03d-2e6d1a6ca262",
+   "name": "Monitor LED 5",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.848,
+      3.4690000000000003,
+      0.543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012000000000000455,
+      0.01200000000000001,
+      0.006000000000000005
+     ]
+    },
+    "Tags": {
+     "tags": "monitor_led"
+    }
+   }
+  },
+  {
    "uuid": "813a407d-1e17-5799-ae2d-4689fd85cc2a",
    "name": "Comfort Kit",
    "components": {

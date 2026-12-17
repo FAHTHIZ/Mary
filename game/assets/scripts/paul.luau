@@ -16,6 +16,7 @@ local S = require("scripts/state")
 local Nerve = require("scripts/nerve")
 local Voice = require("scripts/voice")
 local Paralysis = require("scripts/paralysis")
+local Silence = require("scripts/silence")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -56,6 +57,7 @@ function Paul:start()
     self.echoes = {}
     self.bedside_i = 1
     self.speak_held = 0
+    self.breath = { held = 0, rest = 0 }
     self.look_back = 0
     self.unexplained = 0
     self.target = nil
@@ -151,6 +153,9 @@ function Paul:footstep()
     local p = self.entity.position
     local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2)
     audio.play(clip, { volume = vol, pitch = 0.95 + math.random() * 0.1, bus = "Sfx", position = p })
+    local hurrying = not self.crouched and input.action("hurry")
+    events.emit("sound", { kind = if hurrying then "hurry_step" else "step", position = p,
+        volume = if hurrying then 1.0 else vol * 0.6, source = "paul" })
     -- The Blanke echo (AUDIO_DESIGN.md 4.1): every step is played again 1.2 m behind him,
     -- 450-600 ms later, from -26 dB in Stage I rising to -14 dB by Stage IV, +4 dB when Nerve
     -- is below 40. Same surface, same clip.
@@ -260,6 +265,17 @@ function Paul:interact(dt)
         S.holding_hand = false
         events.emit("hand", { held = false })
     end
+    -- After the fuse (section 26): Hold with nothing in hand is holding his breath.
+    local active = Silence.active(S.power.upstairs)
+    local holding, gasped, give = Silence.breath(self.breath, dt, hold and not S.holding_hand and not at_mary, active)
+    S.holding_breath = holding
+    if holding then
+        S.add_nerve(Silence.BREATH_NERVE * dt)
+        if S.sweetheart then S.sweetheart.close = Silence.apply(S.sweetheart.close, -give) end
+    elseif gasped then
+        audio.play("audio/sfx/breath_left_ear.wav", { volume = 0.5, pitch = 0.8, bus = "Sfx", position = self.entity.position })
+        events.emit("sound", { kind = "gasp", position = self.entity.position, volume = 0.7, source = "paul" })
+    end
     if S.holding_hand then
         local got = S.hand_bonus[S.stage] or 0
         if got < 12 then
@@ -306,6 +322,7 @@ function Paul:speak(dt)
     local hold = Voice.say(id, { position = self.entity.position })
     self.speak_cooldown = time.now() + hold
     events.emit("paul_spoke", { id = id })
+    events.emit("sound", { kind = "spoke", position = self.entity.position, volume = 0.8, source = "paul" })
 end
 
 -- ---------------------------------------------------------------- Nerve

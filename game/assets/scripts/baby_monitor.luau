@@ -4,6 +4,7 @@
 -- phone to his sister June. The crosstalk is scheduled by the clock, not by where Paul is.
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
+local Silence = require("scripts/silence")
 
 local Monitor = {}
 
@@ -15,11 +16,49 @@ local CROSSTALK = {
     { at = S.at(2, 41), id = "earl_5" },
 }
 
+-- Sound-level LEDs, left to right: green, green, yellow, amber, red.
+local LED_COLOURS = {
+    vector.create(0.1, 1.0, 0.15), vector.create(0.1, 1.0, 0.15), vector.create(1.0, 0.85, 0.1),
+    vector.create(1.0, 0.45, 0.05), vector.create(1.0, 0.08, 0.05),
+}
+
 function Monitor:start()
     self.done = {}
+    self.level = 0
+    self.lit = -1
+    self.leds = {}
+    for i = 1, Silence.LEDS do
+        local e = scene.find("Monitor LED " .. i)
+        if e then self.leds[i] = e end
+    end
+end
+
+-- The transmitter is at Mary's bedside; the receiver shows what it hears.
+function Monitor:hear(p)
+    local mary = S.mary_entity
+    if not (mary and mary.valid and p.position) then return end
+    local d = vector.magnitude(p.position - mary.world_position)
+    -- It picks up what Paul cannot: its steps register at full strength.
+    local v = if p.source == "sweetheart" then 1.0 else (p.volume or 0.5)
+    self.level = math.max(self.level, Silence.heard(v, d))
+end
+
+function Monitor:show_leds(dt)
+    -- Her breathing keeps the first LED flickering while she is alive.
+    local floor = if S.mary.alive then 0.1 + 0.05 * math.sin(S.clock * 1.7) else 0
+    self.level = math.max(floor, self.level - dt * 1.5)   -- about 0.4 s from loud to quiet
+    local n = Silence.leds(self.level)
+    if n == self.lit then return end
+    self.lit = n
+    for i, e in self.leds do
+        if e.valid then
+            if i <= n then e:set_emissive(LED_COLOURS[i], 4) else e:set_emissive(vector.create(0, 0, 0), 0) end
+        end
+    end
 end
 
 function Monitor:update(dt)
+    self:show_leds(dt)
     for _, c in CROSSTALK do
         if not self.done[c.id] and S.clock >= c.at then
             self.done[c.id] = true
@@ -29,7 +68,9 @@ function Monitor:update(dt)
 end
 
 function Monitor:on_event(name, p)
-    if name == "fuse_blown" then
+    if name == "sound" and p then
+        self:hear(p)
+    elseif name == "fuse_blown" then
         -- The receiver is on the upstairs circuit; it has a 9 V battery for about an hour.
         audio.play("audio/sfx/monitor_squeal.wav", { volume = 0.4, bus = "Sfx", position = self.entity.world_position })
     elseif name == "pause_bleed" then

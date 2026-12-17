@@ -371,6 +371,8 @@ C4. Linen closet (key on Mary's wrist ribbon, taken while holding her hand), cel
 
 C5. From the fuse blowout (about 2:47) to 3:10, reflections no longer open doors (there is no light), and the Sweetheart's anchor distance is driven by Paul's noise instead: `d -= 0.15` per footstep at hurry speed, `-0.4` per dropped object, `-0.2` per spoken line; holding breath (Hold with nothing in hand, up to 20 s, Nerve −0.5/s) adds `+0.05/s`. The rule is never announced. The baby monitor's LEDs, which respond to sound, become the radar.
 
+Implemented in `scripts/silence.luau`. Walking makes no difference; only hurrying does. When it reaches him and there is no glass to leave him at (lost minutes, §22, already used or impossible), it stays just behind him until her hand, light or held breath pushes it back. The receiver's five LEDs (green, green, yellow, amber, red) show what the transmitter at Mary's bedside hears; her breathing keeps the first one flickering, and the Sweetheart's steps register at full strength, so a step of its near her bed lights more than anything Paul does there (once backstage placement behind Mary exists, G-02, the LEDs show it from any room).
+
 ## 27. Vigil mode
 
 C7. Chosen before the night. Disables lost minutes and fourth-wall events and softens stingers by 6 dB. Story, metrics and endings are unchanged. The menu says exactly that.
