@@ -24,18 +24,20 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | D-03 | One real-time night, story bible, dialogue | Mary | `story/` |
 | D-04 | Game design, audio design, physical realism | Mary | `design/` |
 | D-05 | Kokoro voice pipeline with humaniser, 36 lines | Mary | `tools/voice/` |
-| D-06 | Generated house (251 entities), Luau gameplay systems, placeholder audio | Mary | `game/` |
+| D-06 | Generated house (251 entities; 271 after D-11), Luau gameplay systems, placeholder audio | Mary | `game/` |
 | D-07 | Genre study (immersive sims, deduction, database narrative, survival horror AI) and originality audit | Mary | `research/06_GENRE_STUDY.md` |
 | D-08 | Redesign: pillow removed (Silent Hill 2 overlap), ENOUGH ending through the comfort kit, light-makes-doors rule, frontstage/backstage Director, hand mirror, baseline anomalies, knowledge rules, replayability. Script canon fixed (Paul Orris 38, Mary Orris 67, stroke and pneumonia). | Mary | `story/STORY_BIBLE.md §6, §10`; `design/GAME_DESIGN.md §3.4, §17–21` |
 
 | D-09 | Weakness audit and second redesign: lost minutes, four-state Director, regard profile, locked spaces, silence after the fuse, Vigil mode, binaural model | Mary | `research/07_WEAKNESS_AUDIT.md`; `design/GAME_DESIGN.md §22–27` |
+| D-10 | R-01 + R-02 Mirrors and render layers: `Mirror` component on any plane, nearest mirror or water owns the planar view, `MeshRenderer.layer` (`reflection_only`, `main_only`), `entity:set_render_layer`, local lights in reflections; 64 mirrors submitted, nearest 16 drawn | VICTUS | ADR-0282; GPU tests `gpu mirror: *` (4 cases) |
+| D-11 | G-01 Mirrors in the house: 15 night window panes, hall mirror, medicine cabinet mirror, the Zenith's dead screen; the Sweetheart has a body on the `reflection_only` layer (shown in the ending). Also fixed: Paul's eyes were at 0.78 m (the controller origin is at the feet), now 1.68 m; crouch stand-up check, footstep surface ray and the Sweetheart's wall ray corrected for the same reason. | Mary | `tools/build_house.py`, `sweetheart.luau`, `paul.luau`; render `design/images/g01_medicine_cabinet_mirror.jpg` |
 
 ## Engine (VICTUS), in order
 
 | # | Capability | Why MARY needs it | Status |
 |---|---|---|---|
-| R-01 | **Mirror component**: planar reflection on any plane (walls, windows, hand mirror), oblique near-plane clipping, several mirrors per frame, `reflectance` weight | The Sweetheart is only ever seen in glass (§6, §17) | Next |
-| R-02 | **Render layers**: MeshRenderer `reflection_only` and `main_only` flags, honoured by every view | The Sweetheart is visible only in reflections | Planned |
+| R-01 | **Mirror component**: planar reflection on any plane (walls, windows, hand mirror), oblique near-plane clipping, several mirrors per frame, `reflectance` weight | The Sweetheart is only ever seen in glass (§6, §17) | Done (D-10) |
+| R-02 | **Render layers**: MeshRenderer `reflection_only` and `main_only` flags, honoured by every view | The Sweetheart is visible only in reflections | Done (D-10) |
 | R-03 | **Peripheral visibility**: per-material opacity from angle to view centre | Sleep-paralysis intruder (§6.3) | Planned |
 | R-04 | **Binaural voice**: near-field HRTF approximation (ITD and ILD with head shadow) per source | "Who's that, Daddy?" at the ear (AUDIO §4.4) | Planned |
 | R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Planned |
@@ -46,7 +48,7 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 
 | # | Item | Depends on | Status |
 |---|---|---|---|
-| G-01 | Mirrors and windows in the house builder, using R-01 | R-01 | Planned |
+| G-01 | Mirrors and windows in the house builder, using R-01 | R-01 | Done (D-11) |
 | G-02 | Sweetheart mesh (tall coat figure) on the reflection-only layer; anchor logic switches between frontstage and backstage | R-02 | Planned |
 | G-03 | `doors.luau`: reflectance from lighting (§17), towels as covers, open-door tracking | G-01 | Planned |
 | G-04 | Hand mirror (§18) | R-01 | Planned |

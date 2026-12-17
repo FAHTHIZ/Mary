@@ -5,9 +5,10 @@
 -- It never moves while it is seen (in a mirror he is looking at). When it moves it takes a
 -- step, with the same footstep library Paul uses.
 --
--- Rendering note: the main camera must never show it directly. Mirrors with reflection
--- cameras and the peripheral mask are engine features (docs/ROADMAP.md, R-01 and R-02);
--- until they land, it is invisible and exists only as sound and as its effect on the lights.
+-- Rendering: the main camera never shows it directly. Its body (child entities tagged
+-- sweetheart_body) is on the render layer "reflection_only" (VICTUS ADR-0282), so it appears
+-- only in the planar reflection of the mirror or night window nearest the camera. The
+-- SWEETHEART ending switches the layer to "all": the one time it is seen with your own eyes.
 local S = require("scripts/state")
 
 local Sweet = {}
@@ -17,8 +18,26 @@ Sweet.step_clip = "audio/sfx/step_wood_2.wav"
 function Sweet:start()
     self.pos = nil
     self.whispered = {}
-    if self.entity:has("MeshRenderer") then self.entity:set_visible(false) end
+    self.parts = {}
+    for _, name in { "Sweetheart Body", "Sweetheart Head" } do
+        local part = self.entity:find_descendant(name)
+        if part then
+            part:set_render_layer("reflection_only")
+            part:set_visible(false)
+            table.insert(self.parts, part)
+        end
+    end
+    self.shown = false
     S.sweetheart = self
+end
+
+-- Body on or off (off while it has no place to stand, so it never lingers in a stale spot).
+function Sweet:show(on)
+    if self.shown == on then return end
+    self.shown = on
+    for _, part in self.parts do
+        if part.valid then part:set_visible(on) end
+    end
 end
 
 function Sweet.distance(t, tension, nerve)
@@ -35,7 +54,8 @@ function Sweet:anchor()
     local base = paul.position
     local dir = vector.create(-math.sin(yaw), 0, -math.cos(yaw))
     -- Walls: stop short of anything solid between Paul and the anchor.
-    local hit = physics.raycast(base, dir, d, nil, paul)
+    -- (from waist height: the controller origin is at the feet, on the floor)
+    local hit = physics.raycast(base + vector.create(0, 0.9, 0), dir, d, nil, paul)
     if hit then
         d = hit.distance - 0.3
         if d < self.min_distance then return nil end
@@ -57,6 +77,7 @@ function Sweet:update(dt)
     local a = self:anchor()
     if not a then
         self.pos = nil
+        self:show(false)
         return
     end
     if self:seen() then
@@ -71,6 +92,7 @@ function Sweet:update(dt)
         self.pos = a
         self.entity.position = a
     end
+    self:show(true)
     -- Bulbs within 3 m dim 10 % (AUDIO_DESIGN.md section 8).
     S.sweetheart_pos = self.pos
 end
@@ -90,7 +112,13 @@ end
 function Sweet:on_event(name, p)
     if name == "ending" and p and p.ending == "SWEETHEART" then
         -- The one time the main camera is allowed to see it.
-        if self.entity:has("MeshRenderer") then self.entity:set_visible(true) end
+        for _, part in self.parts do
+            if part.valid then
+                part:set_render_layer("all")
+                part:set_visible(true)
+            end
+        end
+        self.shown = true
         local Voice = require("scripts/voice")
         Voice.say("sweetheart_3", { position = self.pos, volume = 0.6 })
     end

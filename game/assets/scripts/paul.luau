@@ -22,8 +22,8 @@ Paul.hurry_speed = 1.6
 Paul.crouch_speed = 0.5
 Paul.mouse_sensitivity = 0.09   -- degrees per pixel
 Paul.stick_look_speed = 110     -- degrees per second at full tilt
-Paul.eye_height = 0.78          -- camera above the capsule centre (eyes at 1.68 m standing)
-Paul.crouch_eye_height = 0.18
+Paul.eye_height = 1.68          -- camera above the feet (the controller origin is at the feet)
+Paul.crouch_eye_height = 1.08   -- crouched capsule 1.20 m, eyes 12 cm below its top
 Paul.reach = 1.05               -- eye to hand reach for interaction (shoulder 0.75 m + lean)
 Paul.stride = 0.7
 Paul.bob_up = 0.015
@@ -84,9 +84,9 @@ end
 function Paul:try_crouch(want)
     if want == self.crouched then return end
     if not want then
-        -- Only stand if there is 0.6 m of clear space above the crouched capsule.
+        -- Only stand if the 0.6 m above the crouched capsule (1.2 to 1.8 m over the feet) is clear.
         local p = self.entity.position
-        local hits = physics.overlap_box(p + vector.create(0, 0.6, 0), vector.create(0.2, 0.3, 0.2))
+        local hits = physics.overlap_box(p + vector.create(0, 1.5, 0), vector.create(0.2, 0.29, 0.2))
         for _, e in hits do
             if e ~= self.entity and not e:has_tag("room_zone") then return end
         end
@@ -132,7 +132,8 @@ end
 
 -- ---------------------------------------------------------------- body: bob, steps, echo
 function Paul:surface()
-    local hit = physics.raycast(self.entity.position, vector.create(0, -1, 0), 1.3, nil, self.entity)
+    -- From just above the feet (the controller origin), down past the floor surface.
+    local hit = physics.raycast(self.entity.position + vector.create(0, 0.3, 0), vector.create(0, -1, 0), 0.6, nil, self.entity)
     if hit and hit.entity and hit.entity:has_tag("stair") then return "stair" end
     if S.room == "cellar" then return "stone" end
     return "wood"

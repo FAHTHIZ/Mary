@@ -179,6 +179,22 @@ def marker(name, x, y, z, tags, script=None, props=None, rot_y=0):
     return ent(name, comps, (x, y, z), rot=quat_y(rot_y), tags=tags)
 
 
+def mirror(name, cx, cy, cz, facing, w, h, reflectance=0.9, tint=(0.95, 0.95, 0.93), haze=0.0,
+           fallback=(0.02, 0.02, 0.022), tags=None):
+    """A reflecting surface (VICTUS Mirror component, ADR-0282): a w x h rectangle centred at
+    (cx, cy, cz) whose reflecting side faces `facing` ("+x", "-x", "+z", "-z"). Place it about
+    5 mm in front of the glass or backing box so the backing never pokes through.
+    Only the nearest mirror in view gets the true planar reflection each frame; the others show
+    `fallback` (near black: a dark window, an unlit mirror), which is what a real dark pane does.
+    The Sweetheart is drawn only in reflections (render layer reflection_only), so a mirror is the
+    one place Paul can see it."""
+    yaw = {"+z": 0, "-z": 180, "+x": 90, "-x": -90}[facing]
+    comps = {"Mirror": {"size": [w, h], "tint": [tint[0], tint[1], tint[2], 1], "reflectance": reflectance,
+                        "haze": haze, "fallback_color": [fallback[0], fallback[1], fallback[2], 1],
+                        "planar_reflection": True, "visible": True}}
+    return ent(name, comps, (cx, cy, cz), rot=quat_y(yaw), tags=(tags or []) + ["mirror"])
+
+
 def trigger(name, x0, y0, z0, x1, y1, z1, room):
     comps = {"Collider": collider(trigger=True),
              "Script": {"script": "scripts/room_zone.luau", "enabled": True, "properties": {"room": room}}}
@@ -235,12 +251,25 @@ for (y0, tag) in ((0.0, "G"), (UP, "U")):
 GLASS = [0.05, 0.06, 0.07, 1]
 for (y0, tag) in ((0.0, "G"), (UP, "U")):
     for a in (1.1, 5.2) + ((3.1,) if tag == "U" else ()):
-        box(f"Window Front {tag} {a}", a, y0 + 0.76, -EXT / 2 - 0.003, a + 0.8, y0 + 2.08, -EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass", "mirror"])
+        box(f"Window Front {tag} {a}", a, y0 + 0.76, -EXT / 2 - 0.003, a + 0.8, y0 + 2.08, -EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass"])
     for a in ((1.0, 5.5) if tag == "G" else (1.0, 5.5)):
-        box(f"Window Back {tag} {a}", a, y0 + 0.76, D + EXT / 2 - 0.003, a + 0.8, y0 + 2.08, D + EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass", "mirror"])
+        box(f"Window Back {tag} {a}", a, y0 + 0.76, D + EXT / 2 - 0.003, a + 0.8, y0 + 2.08, D + EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass"])
     for a in (2.0, 7.0):
-        box(f"Window West {tag} {a}", -EXT / 2 - 0.003, y0 + 0.76, a, -EXT / 2 + 0.003, y0 + 2.08, a + 0.8, GLASS, rough=0.02, tags=["glass", "mirror"])
-    box(f"Window East {tag}", W + EXT / 2 - 0.003, y0 + 0.76, 2.0, W + EXT / 2 + 0.003, y0 + 2.08, 2.8, GLASS, rough=0.02, tags=["glass", "mirror"])
+        box(f"Window West {tag} {a}", -EXT / 2 - 0.003, y0 + 0.76, a, -EXT / 2 + 0.003, y0 + 2.08, a + 0.8, GLASS, rough=0.02, tags=["glass"])
+    box(f"Window East {tag}", W + EXT / 2 - 0.003, y0 + 0.76, 2.0, W + EXT / 2 + 0.003, y0 + 2.08, 2.8, GLASS, rough=0.02, tags=["glass"])
+# At night, with the lights on inside, each pane is a dark mirror: about 4 % from the glass at
+# normal incidence plus the black outside, so a faint, greenish reflection over near black.
+NIGHT_PANE = dict(reflectance=0.22, tint=(0.80, 0.86, 0.84), haze=0.08, fallback=(0.006, 0.007, 0.009))
+WIN_CY = 0.76 + (2.08 - 0.76) / 2
+for (y0, tag) in ((0.0, "G"), (UP, "U")):
+    gz = -EXT / 2 + 0.003 + 0.005
+    for a in (1.1, 5.2) + ((3.1,) if tag == "U" else ()):
+        mirror(f"Pane Front {tag} {a}", a + 0.4, y0 + WIN_CY, gz, "+z", 0.8, 1.32, **NIGHT_PANE, tags=["window"])
+    for a in (1.0, 5.5):
+        mirror(f"Pane Back {tag} {a}", a + 0.4, y0 + WIN_CY, D + EXT / 2 - 0.003 - 0.005, "-z", 0.8, 1.32, **NIGHT_PANE, tags=["window"])
+    for a in (2.0, 7.0):
+        mirror(f"Pane West {tag} {a}", -EXT / 2 + 0.003 + 0.005, y0 + WIN_CY, a + 0.4, "+x", 0.8, 1.32, **NIGHT_PANE, tags=["window"])
+    mirror(f"Pane East {tag}", W + EXT / 2 - 0.003 - 0.005, y0 + WIN_CY, 2.4, "-x", 0.8, 1.32, **NIGHT_PANE, tags=["window"])
 
 # --- ground-floor partitions
 wall_z("Front Room E Wall", 3.0, 0, 5.0, g0, CEIL, INT, [(0.15, DOOR_W, 0, DOOR_H)])        # front room <-> hall
@@ -326,14 +355,20 @@ box("Paul's Nightstand", 5.6, UP, 0.3, 6.05, UP + 0.6, 0.75, [0.35, 0.25, 0.15, 
 box("Claw-foot Tub", 0.1, UP, 8.2, 0.85, UP + 0.6, 9.9, [0.92, 0.92, 0.9, 1], rough=0.15, tags=["tub", "interactable"])
 box("Sink", 1.6, UP, 9.5, 2.2, UP + 0.84, 9.95, [0.92, 0.92, 0.9, 1], rough=0.15, tags=["sink", "interactable"])
 box("Medicine Cabinet", 1.6, UP + 1.35, 9.85, 2.2, UP + 2.0, 9.95, [0.5, 0.6, 0.55, 1], rough=0.05,
-    tags=["mirror", "interactable", "medicine_cabinet"])
+    tags=["interactable", "medicine_cabinet"])
+# Its door is a mirror (1960s chrome-framed cabinet): faces south into the bathroom.
+mirror("Medicine Cabinet Mirror", 1.9, UP + 1.675, 9.85 - 0.005, "-z", 0.54, 0.6, reflectance=0.88,
+       tint=(0.93, 0.93, 0.9), haze=0.04, tags=["medicine_cabinet"])
 # Linen closet shelves
 for i, h in enumerate((0.5, 1.0, 1.5, 1.9)):
     box(f"Linen Shelf {i + 1}", 2.48, UP + h, 5.4, 3.34, UP + h + 0.02, 6.25, [0.7, 0.68, 0.6, 1], "planks")
 box("Hat Boxes", 2.55, UP + 1.92, 5.5, 3.25, UP + 2.2, 6.1, [0.55, 0.3, 0.3, 1], tags=["interactable", "hat_boxes"])
 # Hall mirror (covered with a dish towel at the start)
-box("Hall Mirror", 3.3, UP + 1.2, 5.24, 4.0, UP + 1.9, 5.25 - 0.001, [0.6, 0.62, 0.62, 1], rough=0.02,
-    solid=False, tags=["mirror", "interactable", "hall_mirror"])
+box("Hall Mirror Frame", 3.3, UP + 1.2, 5.235, 4.0, UP + 1.9, 5.245, [0.30, 0.22, 0.14, 1], "planks", rough=0.6,
+    solid=False, tags=["interactable", "hall_mirror"])
+# Old silvering: slightly warm and hazed at the edges of age (haze is uniform for now).
+mirror("Hall Mirror", 3.65, UP + 1.55, 5.235 - 0.005, "-z", 0.64, 0.64, reflectance=0.85,
+       tint=(0.92, 0.90, 0.85), haze=0.12, tags=["interactable", "hall_mirror"])
 box("Radiator", 5.6, UP, 5.12, 6.6, UP + 0.65, 5.24, [0.55, 0.52, 0.48, 1], "metal", rough=0.6)
 # Kitchen
 box("Counter", 0.0, 0, 9.35, 2.6, 0.914, 10.0, [0.75, 0.72, 0.64, 1], rough=0.5)
@@ -344,7 +379,10 @@ box("Wall Phone", 3.0 + 0.0, 1.45, 5.06, 3.18, 1.7, 5.12, [0.85, 0.8, 0.6, 1], t
 box("Answering Machine", 2.2, 0.914, 9.5, 2.45, 0.97, 9.7, [0.15, 0.15, 0.15, 1], solid=False,
     tags=["answering_machine", "interactable"])
 # Front room
-box("Zenith TV", 0.2, 0, 4.2, 0.95, 0.85, 4.75, [0.25, 0.18, 0.12, 1], "planks", tags=["tv", "mirror"])
+box("Zenith TV", 0.2, 0, 4.2, 0.95, 0.85, 4.75, [0.25, 0.18, 0.12, 1], "planks", tags=["tv"])
+# The switched-off picture tube: a curved, dusty dark mirror facing the room (south).
+mirror("Zenith Screen", 0.575, 0.52, 4.2 - 0.005, "-z", 0.48, 0.36, reflectance=0.3,
+       tint=(0.75, 0.8, 0.78), haze=0.35, fallback=(0.01, 0.012, 0.012), tags=["tv"])
 box("Walter's Recliner", 1.6, 0, 1.0, 2.5, 1.0, 1.9, [0.36, 0.30, 0.20, 1], rough=0.9, tags=["seat"])
 # Cellar
 box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.3, 1], "metal", rough=0.7)
@@ -416,7 +454,18 @@ marker("Mary", 0.7, UP + 0.75, 1.6, ["mary", "interactable"], "scripts/mary.luau
 marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")
 marker("Comfort Kit", 4.75, 1.35, 9.6, ["comfort_kit", "interactable"])
 marker("Lorraine's Note", 1.7, UP + 1.2, 4.14, ["note", "interactable"], props=None)
-marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")
+sweet = marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")
+# Its body: drawn only in reflections (render layer reflection_only, ADR-0282). The main camera
+# never shows it until the SWEETHEART ending switches the layer to "all". A tall, narrow,
+# slightly stooped figure: no detail, the shape of someone standing too close behind you.
+SKIN = [0.30, 0.27, 0.25, 1]
+def figure_part(name, prim, pos, scale):
+    r = renderer(SKIN, None, 0.95, shadows=False, lightmapped=False)  # no shadow to give it away
+    r["primitive"] = prim
+    r["layer"] = "reflection_only"
+    return ent(name, {"MeshRenderer": r}, pos, scale=scale, parent=sweet, tags=["sweetheart_body"])
+figure_part("Sweetheart Body", "cylinder", (0, 0.80, 0), (0.36, 1.60, 0.26))
+figure_part("Sweetheart Head", "sphere", (0, 1.72, 0.05), (0.21, 0.26, 0.23))
 
 # --- director, player, camera
 ent("Night", {"Script": {"script": "scripts/night.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
@@ -431,11 +480,11 @@ ent("Paul's Eyes", {
     "Camera": {"projection": "perspective", "fov_y": 62, "ortho_height": 10, "near": 0.05, "far": 200, "primary": True},
     "AudioListener": {"enabled": True},
     "Script": {"script": "scripts/eyes.luau", "enabled": True, "properties": {}},
-}, (0, 1.68 - 0.90, 0), parent=player)
+}, (0, 1.68, 0), parent=player)  # controller origin is at the feet
 ent("Flashlight", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "intensity": 0, "range": 12,
                              "shadows": True, "radius": 0.01, "inner_angle_degrees": 8, "outer_angle_degrees": 22},
                    "Script": {"script": "scripts/flashlight.luau", "enabled": True, "properties": {}}},
-    (0.18, 1.68 - 0.90 - 0.25, -0.1), parent=player)
+    (0.18, 1.68 - 0.25, -0.1), parent=player)
 
 
 # --- HUD: no UI except a 2 px interaction dot and optional subtitles (GAME_DESIGN.md pillar 5)

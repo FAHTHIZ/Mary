@@ -4,7 +4,7 @@
  "name": "1418 Ondrej Street",
  "entities": [
   {
-   "uuid": "10ce1e82-14fb-4b64-8e1a-c7052cc01f26",
+   "uuid": "9d22db80-a09f-4da7-a463-de1797eec216",
    "name": "Kitchen Lino",
    "components": {
     "MeshRenderer": {
@@ -43,7 +43,7 @@
    }
   },
   {
-   "uuid": "66028af7-5b3c-4868-81f0-13a9bcfa0cf9",
+   "uuid": "bb352498-5e6a-4662-b1f6-9de3c54dde0e",
    "name": "Upstairs Floor W",
    "components": {
     "MeshRenderer": {
@@ -124,7 +124,7 @@
    }
   },
   {
-   "uuid": "e699a8d9-0c5d-4e39-acbe-f5f5f7cf80b6",
+   "uuid": "100700e3-64bd-4026-850f-b17a0fee6b2c",
    "name": "Upstairs Floor E",
    "components": {
     "MeshRenderer": {
@@ -205,7 +205,7 @@
    }
   },
   {
-   "uuid": "7358158c-a454-48b1-8420-62d8e77f308b",
+   "uuid": "b0dd409a-8569-4214-b082-411fee359395",
    "name": "Upstairs Floor Hall S",
    "components": {
     "MeshRenderer": {
@@ -286,7 +286,7 @@
    }
   },
   {
-   "uuid": "35138b70-fc90-46bf-94e3-6c3e193b5673",
+   "uuid": "b2f25ba2-d0ea-4aac-98b6-c0d3a9bb5a2e",
    "name": "Upstairs Floor Hall N",
    "components": {
     "MeshRenderer": {
@@ -367,7 +367,7 @@
    }
   },
   {
-   "uuid": "838b5f46-8f17-48ae-8e5e-4174dc3b68f5",
+   "uuid": "23022857-4a84-45ea-801f-95b9c111f996",
    "name": "Roof Ceiling",
    "components": {
     "MeshRenderer": {
@@ -448,7 +448,7 @@
    }
   },
   {
-   "uuid": "4a96bd86-2fb6-4dc0-902b-3b8788409432",
+   "uuid": "3697d65f-689a-4060-8404-7c8887c4bcba",
    "name": "Front Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -529,7 +529,7 @@
    }
   },
   {
-   "uuid": "8d6231a4-da51-4ef8-94cb-473b0069c36f",
+   "uuid": "b2faa96c-2aa4-490d-9738-1e5a3e052455",
    "name": "Front Wall G below",
    "components": {
     "MeshRenderer": {
@@ -610,7 +610,7 @@
    }
   },
   {
-   "uuid": "3b4e3721-ab78-4678-af79-ad59bd5f8fb4",
+   "uuid": "a18131ce-ccf8-4a56-9910-0a2e00ff07eb",
    "name": "Front Wall G above",
    "components": {
     "MeshRenderer": {
@@ -691,7 +691,7 @@
    }
   },
   {
-   "uuid": "334ca672-51d9-4106-ae3f-4cc5f550faa8",
+   "uuid": "8b806d4b-2071-453f-b401-97c5bda24d25",
    "name": "Front Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -772,7 +772,7 @@
    }
   },
   {
-   "uuid": "b1ada748-9403-4cb6-9b62-68d287920c8d",
+   "uuid": "895fcd45-5c30-497b-bc3a-c2de02e5a880",
    "name": "Front Wall G above",
    "components": {
     "MeshRenderer": {
@@ -853,7 +853,7 @@
    }
   },
   {
-   "uuid": "f7f02e2a-1dbe-4cfb-940e-6fcfa9d10163",
+   "uuid": "39c3bb0f-0961-4659-b850-b1c057f10131",
    "name": "Front Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -934,7 +934,7 @@
    }
   },
   {
-   "uuid": "2b60a3e3-4ea5-42cd-bbfa-b87344a561fd",
+   "uuid": "0066ab3d-8d12-4e73-88c0-2f37c899166d",
    "name": "Front Wall G below",
    "components": {
     "MeshRenderer": {
@@ -1015,7 +1015,7 @@
    }
   },
   {
-   "uuid": "ac0f9117-1f09-44d1-8df1-12a7b2dcf5e4",
+   "uuid": "aa2aa2bb-003e-4a9d-af06-d4eebc21eda3",
    "name": "Front Wall G above",
    "components": {
     "MeshRenderer": {
@@ -1096,7 +1096,7 @@
    }
   },
   {
-   "uuid": "1b867c17-43b6-4d0c-b3f3-94ecf8a9038b",
+   "uuid": "140acee0-6372-425f-892a-529dbaf74ad5",
    "name": "Front Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1177,7 +1177,7 @@
    }
   },
   {
-   "uuid": "35c35b6e-b8cd-4621-8ef6-c15936f98db3",
+   "uuid": "923e2cbb-7b94-4cef-8dbf-5ce4f9aac35d",
    "name": "Back Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1258,7 +1258,7 @@
    }
   },
   {
-   "uuid": "fed6bfc1-80b0-469b-a34b-8dfeb12772ff",
+   "uuid": "d73610de-b137-4e57-9a0a-afcd8242124c",
    "name": "Back Wall G below",
    "components": {
     "MeshRenderer": {
@@ -1339,7 +1339,7 @@
    }
   },
   {
-   "uuid": "899ddb31-49a4-495c-8491-f1d7fda67a81",
+   "uuid": "9102e7a8-5aac-4b49-bfe8-d223383f28dc",
    "name": "Back Wall G above",
    "components": {
     "MeshRenderer": {
@@ -1420,7 +1420,7 @@
    }
   },
   {
-   "uuid": "66463855-af9b-4caa-b06e-dea708378496",
+   "uuid": "50551f0a-99c3-46f5-b810-ffeafb295631",
    "name": "Back Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1501,7 +1501,7 @@
    }
   },
   {
-   "uuid": "875be0db-cc0e-4cec-82a3-48f3d60978e0",
+   "uuid": "ad42f183-5be7-4cfd-94e4-db51f9788b54",
    "name": "Back Wall G above",
    "components": {
     "MeshRenderer": {
@@ -1582,7 +1582,7 @@
    }
   },
   {
-   "uuid": "9de4a199-a558-44bc-9928-a5441cabaf3e",
+   "uuid": "045ea61e-2d60-4c54-ac30-8d62fb737e8e",
    "name": "Back Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1663,7 +1663,7 @@
    }
   },
   {
-   "uuid": "6f569890-8adb-449f-bc70-c2f7f5950c4a",
+   "uuid": "6ae24243-a51b-4f98-800d-f125bea491a5",
    "name": "Back Wall G below",
    "components": {
     "MeshRenderer": {
@@ -1744,7 +1744,7 @@
    }
   },
   {
-   "uuid": "028cd76b-5c73-48ce-b77a-552b5e7af0e0",
+   "uuid": "447bb11a-4ddf-4820-9e54-48a656fbb6cc",
    "name": "Back Wall G above",
    "components": {
     "MeshRenderer": {
@@ -1825,7 +1825,7 @@
    }
   },
   {
-   "uuid": "85d4b23d-8417-4196-84fe-8e2a29892571",
+   "uuid": "ce85a41e-5d39-4cca-af7f-a17d2d4ca6b6",
    "name": "Back Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1906,7 +1906,7 @@
    }
   },
   {
-   "uuid": "6b68bc20-71fc-4710-96a5-d9058d369be5",
+   "uuid": "9b1594df-5151-4974-8a09-d3f7c335fba0",
    "name": "West Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -1987,7 +1987,7 @@
    }
   },
   {
-   "uuid": "8e33921d-5d76-4406-b086-a998546e8ce7",
+   "uuid": "aaa822ea-844f-4b07-9c35-9469797d3e51",
    "name": "West Wall G below",
    "components": {
     "MeshRenderer": {
@@ -2068,7 +2068,7 @@
    }
   },
   {
-   "uuid": "3404deab-dddf-4934-866f-de1fe6effb45",
+   "uuid": "38122ba0-06e6-486c-9983-be9b604d0b1c",
    "name": "West Wall G above",
    "components": {
     "MeshRenderer": {
@@ -2149,7 +2149,7 @@
    }
   },
   {
-   "uuid": "e0dbfbf8-e6ba-45a9-8375-0fd4bf80a4ae",
+   "uuid": "9611eada-547b-4c79-a401-031bc4f03eb0",
    "name": "West Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -2230,7 +2230,7 @@
    }
   },
   {
-   "uuid": "d8b9ccd8-cce8-4c61-8f39-9486c5a8f962",
+   "uuid": "c46e2fef-016f-4db1-a227-e931951c7ecf",
    "name": "West Wall G below",
    "components": {
     "MeshRenderer": {
@@ -2311,7 +2311,7 @@
    }
   },
   {
-   "uuid": "dc1d59b8-4081-4b1a-95b7-2d1e721bd4fd",
+   "uuid": "9d859c34-37cc-449d-917d-ce8cb6c1b56d",
    "name": "West Wall G above",
    "components": {
     "MeshRenderer": {
@@ -2392,7 +2392,7 @@
    }
   },
   {
-   "uuid": "e45ff330-ef44-4f5c-a08f-e1bbb35a4a12",
+   "uuid": "9664a3b8-5147-458f-be16-92f8880f35dd",
    "name": "West Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -2473,7 +2473,7 @@
    }
   },
   {
-   "uuid": "de0f1997-404d-4698-a3f0-2131584dcf78",
+   "uuid": "59bf38d9-7ab8-44d1-b972-35e30fc7f03e",
    "name": "East Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -2554,7 +2554,7 @@
    }
   },
   {
-   "uuid": "5261c0c7-6f52-4aee-8358-92a5ce54cfae",
+   "uuid": "ee5cd35b-a0bf-4987-af77-3cac77aada42",
    "name": "East Wall G below",
    "components": {
     "MeshRenderer": {
@@ -2635,7 +2635,7 @@
    }
   },
   {
-   "uuid": "9467a04b-428d-4b81-9893-270c6f737c9e",
+   "uuid": "01c0f349-c2ac-4d92-a6e9-da882b8de396",
    "name": "East Wall G above",
    "components": {
     "MeshRenderer": {
@@ -2716,7 +2716,7 @@
    }
   },
   {
-   "uuid": "6b6ca4f9-ed42-4de4-ada5-af5b352627c8",
+   "uuid": "1fc57258-d53f-492a-945b-a9ce45242edf",
    "name": "East Wall G seg",
    "components": {
     "MeshRenderer": {
@@ -2797,7 +2797,7 @@
    }
   },
   {
-   "uuid": "dfce6e22-65f3-4d16-9d33-79b8fa120964",
+   "uuid": "9f56ee6a-e95b-4b21-a083-df0361779936",
    "name": "Rim S",
    "components": {
     "MeshRenderer": {
@@ -2878,7 +2878,7 @@
    }
   },
   {
-   "uuid": "b3e4feee-e5c9-4821-8cc0-682d8ef6b634",
+   "uuid": "43eca97b-826f-457a-adfe-5bdbcd52349d",
    "name": "Rim N",
    "components": {
     "MeshRenderer": {
@@ -2959,7 +2959,7 @@
    }
   },
   {
-   "uuid": "34b06089-7ccd-49f4-ae56-4dffc0c6afc6",
+   "uuid": "1168976f-7e4a-4bae-9e8e-61bedecd7e34",
    "name": "Rim W",
    "components": {
     "MeshRenderer": {
@@ -3040,7 +3040,7 @@
    }
   },
   {
-   "uuid": "2c6077bd-f0f2-44d0-b27b-fa22bfa6e5be",
+   "uuid": "a08e3ad3-ee06-428c-b0cc-7888f5c50968",
    "name": "Rim E",
    "components": {
     "MeshRenderer": {
@@ -3121,7 +3121,7 @@
    }
   },
   {
-   "uuid": "507cc65a-339b-4dac-8a66-e894cfe46641",
+   "uuid": "2b30aaf4-8ba6-421b-a39d-21872993428e",
    "name": "Front Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -3202,7 +3202,7 @@
    }
   },
   {
-   "uuid": "8ac913a0-6b1d-4d3c-9bbd-98f45cd3147d",
+   "uuid": "684f8179-afd2-45f9-8bb7-2846736c8a37",
    "name": "Front Wall U below",
    "components": {
     "MeshRenderer": {
@@ -3283,7 +3283,7 @@
    }
   },
   {
-   "uuid": "ab9f9ef1-3e64-407f-ab41-a61b0d49f5b0",
+   "uuid": "3ea064ef-4804-4475-983c-9439fbfb3c4f",
    "name": "Front Wall U above",
    "components": {
     "MeshRenderer": {
@@ -3364,7 +3364,7 @@
    }
   },
   {
-   "uuid": "0d106343-671f-40eb-af1a-a40887b9ab58",
+   "uuid": "912dc209-4247-49ca-bfef-5cd8f9b52e8f",
    "name": "Front Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -3445,7 +3445,7 @@
    }
   },
   {
-   "uuid": "5f76ecf6-9e99-4c1f-a5d2-b4acc8b1939a",
+   "uuid": "36dc296a-c5d4-42c7-b738-5b8f4939e622",
    "name": "Front Wall U below",
    "components": {
     "MeshRenderer": {
@@ -3526,7 +3526,7 @@
    }
   },
   {
-   "uuid": "45aa4efa-c2ea-4fa1-b285-011f38832d35",
+   "uuid": "542a0e86-6230-4647-b42d-d889b0abb151",
    "name": "Front Wall U above",
    "components": {
     "MeshRenderer": {
@@ -3607,7 +3607,7 @@
    }
   },
   {
-   "uuid": "f40b6597-636a-4dc3-b959-de8c0377fd8b",
+   "uuid": "defd9158-a1e1-4535-a5a3-b9aa51a116e6",
    "name": "Front Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -3688,7 +3688,7 @@
    }
   },
   {
-   "uuid": "4b3172d0-ef0d-4597-8881-1425bc692942",
+   "uuid": "fe6d54bc-c7eb-466d-847b-d3707ed7969d",
    "name": "Front Wall U below",
    "components": {
     "MeshRenderer": {
@@ -3769,7 +3769,7 @@
    }
   },
   {
-   "uuid": "1bf8ed45-a716-4471-a0b3-71cc42888747",
+   "uuid": "33bf1285-6be0-4077-a208-eda87c718799",
    "name": "Front Wall U above",
    "components": {
     "MeshRenderer": {
@@ -3850,7 +3850,7 @@
    }
   },
   {
-   "uuid": "3d7a2df5-486d-4386-ba75-961000874310",
+   "uuid": "7a532320-0787-4d22-9435-89e1d48dfcec",
    "name": "Front Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -3931,7 +3931,7 @@
    }
   },
   {
-   "uuid": "1112a0ea-805f-4750-bb66-acc5700975fb",
+   "uuid": "65ef952b-4ca5-4196-a641-e9b8add06f28",
    "name": "Back Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -4012,7 +4012,7 @@
    }
   },
   {
-   "uuid": "296aa03b-1780-430b-bdb9-e93a24714c8f",
+   "uuid": "a48c5aa1-d75f-4a38-9e69-0cfa2c22bf52",
    "name": "Back Wall U below",
    "components": {
     "MeshRenderer": {
@@ -4093,7 +4093,7 @@
    }
   },
   {
-   "uuid": "bd934903-4180-42c0-b675-c4193d1e3992",
+   "uuid": "74e79ed3-082d-4380-aa91-b27e65c31870",
    "name": "Back Wall U above",
    "components": {
     "MeshRenderer": {
@@ -4174,7 +4174,7 @@
    }
   },
   {
-   "uuid": "7f0db25f-d080-42a4-ac49-37f20bd878e5",
+   "uuid": "d9067edc-90a4-4248-8121-96d28e1f1fec",
    "name": "Back Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -4255,7 +4255,7 @@
    }
   },
   {
-   "uuid": "8abfe5c5-6f6d-4741-8ef4-7982a0698f27",
+   "uuid": "57286ed1-18a1-4307-8a01-08e487a4b97d",
    "name": "Back Wall U below",
    "components": {
     "MeshRenderer": {
@@ -4336,7 +4336,7 @@
    }
   },
   {
-   "uuid": "37a97974-77b3-4e52-8a4e-0b09a341c153",
+   "uuid": "9d0113d0-9bd3-45a0-b1a1-d5c76020deec",
    "name": "Back Wall U above",
    "components": {
     "MeshRenderer": {
@@ -4417,7 +4417,7 @@
    }
   },
   {
-   "uuid": "64b9b426-8323-43eb-aa01-a201e17b9699",
+   "uuid": "113a4748-eec2-4c36-a19e-f990d4074bbb",
    "name": "Back Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -4498,7 +4498,7 @@
    }
   },
   {
-   "uuid": "f1c54555-0294-45f1-8963-164691627e0b",
+   "uuid": "42b89aa1-610c-4e7b-ac51-23cb287c2c1d",
    "name": "West Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -4579,7 +4579,7 @@
    }
   },
   {
-   "uuid": "8c21b82b-a41e-442e-b764-ad0d43de2b13",
+   "uuid": "bbaeec18-befa-496a-bfdd-d4c6df68ccb6",
    "name": "West Wall U below",
    "components": {
     "MeshRenderer": {
@@ -4660,7 +4660,7 @@
    }
   },
   {
-   "uuid": "455cf344-d10d-47b0-89c3-8a650b1984b1",
+   "uuid": "fad28d6c-4ce4-49b1-b28b-29b641db3f1c",
    "name": "West Wall U above",
    "components": {
     "MeshRenderer": {
@@ -4741,7 +4741,7 @@
    }
   },
   {
-   "uuid": "541594fc-6ae0-44b2-b79c-08b691d6c1cc",
+   "uuid": "de00ae3a-13ab-4f0f-839c-ff3e47745877",
    "name": "West Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -4822,7 +4822,7 @@
    }
   },
   {
-   "uuid": "ac1a3eca-78e4-446a-ad3e-0709b832a5b3",
+   "uuid": "860309c4-070f-4465-b297-af3d9549323a",
    "name": "West Wall U below",
    "components": {
     "MeshRenderer": {
@@ -4903,7 +4903,7 @@
    }
   },
   {
-   "uuid": "31c78a41-55d5-4f5a-bc5c-aa669b7a122a",
+   "uuid": "432a557b-3664-4424-a474-f63c1dee0771",
    "name": "West Wall U above",
    "components": {
     "MeshRenderer": {
@@ -4984,7 +4984,7 @@
    }
   },
   {
-   "uuid": "b2082b3c-49fc-431c-897c-65d26e629a0c",
+   "uuid": "f3f36a5b-5736-4519-b5d3-8c9e318e821a",
    "name": "West Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -5065,7 +5065,7 @@
    }
   },
   {
-   "uuid": "218e216d-3ab3-4f2c-99ec-fc52657ac739",
+   "uuid": "fdefcefe-df53-4a52-b56c-d67b68a6f206",
    "name": "East Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -5146,7 +5146,7 @@
    }
   },
   {
-   "uuid": "341e3d73-f816-4263-96da-4d3225d1d061",
+   "uuid": "dc0c9809-faa6-4534-83b7-2260f49fbe4a",
    "name": "East Wall U below",
    "components": {
     "MeshRenderer": {
@@ -5227,7 +5227,7 @@
    }
   },
   {
-   "uuid": "553cd4ff-78f3-4186-a654-d4cf2370b0a4",
+   "uuid": "ee3ec942-2fa5-4872-9a67-d4967e3704fd",
    "name": "East Wall U above",
    "components": {
     "MeshRenderer": {
@@ -5308,7 +5308,7 @@
    }
   },
   {
-   "uuid": "ffb14412-b2f3-4b2d-928a-f5149dd5b3d8",
+   "uuid": "e36ade38-15de-48cf-8618-bc6a278d0f1b",
    "name": "East Wall U seg",
    "components": {
     "MeshRenderer": {
@@ -5389,7 +5389,7 @@
    }
   },
   {
-   "uuid": "9bec7823-4365-4fc3-bf39-7af4103577cc",
+   "uuid": "8296a4d9-015f-4585-a4a1-aafcdfdbcfc4",
    "name": "Window Front G 1.1",
    "components": {
     "MeshRenderer": {
@@ -5468,12 +5468,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "8397a1cd-fb35-40ec-9011-e262735cf8e2",
+   "uuid": "77283bb4-5220-487e-9ad7-a882f014d037",
    "name": "Window Front G 5.2",
    "components": {
     "MeshRenderer": {
@@ -5552,12 +5552,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "e95a40aa-5c35-45f2-91ad-e0b81166c6ec",
+   "uuid": "242a16d9-7d03-4d25-bf1a-4f0279557910",
    "name": "Window Back G 1.0",
    "components": {
     "MeshRenderer": {
@@ -5636,12 +5636,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "92e5ab01-0e43-43d7-88be-738656390be6",
+   "uuid": "c6ddeb00-8b8d-4a32-9e2c-f73afa3a8b65",
    "name": "Window Back G 5.5",
    "components": {
     "MeshRenderer": {
@@ -5720,12 +5720,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "7647bc5d-039a-4cb7-aa47-82dc66cac1aa",
+   "uuid": "38d73667-6e98-42b7-b8c8-a3d836ed66c6",
    "name": "Window West G 2.0",
    "components": {
     "MeshRenderer": {
@@ -5804,12 +5804,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "393d5296-6a97-4273-84c2-f00fb5de527e",
+   "uuid": "7311e9b0-a569-4a6e-9907-0a8ecabaf897",
    "name": "Window West G 7.0",
    "components": {
     "MeshRenderer": {
@@ -5888,12 +5888,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "23675b46-39b9-47e5-a085-bc983a51abde",
+   "uuid": "e2938942-1a58-451b-9c2c-dcececd6f407",
    "name": "Window East G",
    "components": {
     "MeshRenderer": {
@@ -5972,12 +5972,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "d2f58e86-1eeb-4e9d-9dc7-1ed5af44f78d",
+   "uuid": "ffd051a9-8955-4332-859e-e4b2bcfa3326",
    "name": "Window Front U 1.1",
    "components": {
     "MeshRenderer": {
@@ -6056,12 +6056,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "3e25b26a-2f7f-44d9-8088-4ff99895ad5d",
+   "uuid": "c1ed618d-22e1-4ed5-9e8e-f68b81f9c4ba",
    "name": "Window Front U 5.2",
    "components": {
     "MeshRenderer": {
@@ -6140,12 +6140,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "142a54d6-547c-4e37-8db6-9f9132af100a",
+   "uuid": "0b6362db-1a8d-4fe1-8cff-c35d45583a8c",
    "name": "Window Front U 3.1",
    "components": {
     "MeshRenderer": {
@@ -6224,12 +6224,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "1ee70943-0646-40e1-9c58-b8dfc4209438",
+   "uuid": "7c6f49f3-48aa-4ed2-b15f-db017eb529c9",
    "name": "Window Back U 1.0",
    "components": {
     "MeshRenderer": {
@@ -6308,12 +6308,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "dd6deb99-5d0a-41b4-a38c-df4d08a4b860",
+   "uuid": "78dec6ad-5dd8-44df-a851-3f1cb3510781",
    "name": "Window Back U 5.5",
    "components": {
     "MeshRenderer": {
@@ -6392,12 +6392,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "397e07d6-f6ce-42f5-9db0-5d3708d25f00",
+   "uuid": "8fa7fd79-f087-472a-88c1-afbcf8ac72b7",
    "name": "Window West U 2.0",
    "components": {
     "MeshRenderer": {
@@ -6476,12 +6476,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "7355d696-1414-4342-a222-c3dc47652052",
+   "uuid": "3aae6760-bbe0-483d-ad7a-a42b5bb869c1",
    "name": "Window West U 7.0",
    "components": {
     "MeshRenderer": {
@@ -6560,12 +6560,12 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "344414ff-f8bc-4913-af79-0de25a4f59d9",
+   "uuid": "422cc6fa-f2b0-43b5-8739-61519371e081",
    "name": "Window East U",
    "components": {
     "MeshRenderer": {
@@ -6644,12 +6644,747 @@
      ]
     },
     "Tags": {
-     "tags": "glass mirror"
+     "tags": "glass"
     }
    }
   },
   {
-   "uuid": "f8816d84-cf6f-4830-97df-39034f50a874",
+   "uuid": "b4a50944-6b36-47f7-b8f3-5a896b7a6e86",
+   "name": "Pane Front G 1.1",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      1.42,
+      -0.06699999999999999
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "52abc141-67b1-4af1-be37-52a02782293c",
+   "name": "Pane Front G 5.2",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      5.6000000000000005,
+      1.42,
+      -0.06699999999999999
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "351dc9f5-2324-4670-85bd-788c76335f8d",
+   "name": "Pane Back G 1.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      1.42,
+      10.066999999999998
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "2b683a81-c5f8-484e-ae23-fcf02788a3e1",
+   "name": "Pane Back G 5.5",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      1.42,
+      10.066999999999998
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "162c6d5c-4897-4802-b6fb-8d7a18d06090",
+   "name": "Pane West G 2.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      -0.06699999999999999,
+      1.42,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "32f35b64-42f8-485c-a017-a5c84d4f3360",
+   "name": "Pane West G 7.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      -0.06699999999999999,
+      1.42,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "b18e6a54-5b26-4fb0-a59e-43d6822356c7",
+   "name": "Pane East G",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      7.367,
+      1.42,
+      2.4
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "5977650a-85df-42dc-ac69-1c6425a40f2f",
+   "name": "Pane Front U 1.1",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.178,
+      -0.06699999999999999
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "afa1b7f8-46f9-41f1-87ba-358c18042415",
+   "name": "Pane Front U 5.2",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      5.6000000000000005,
+      4.178,
+      -0.06699999999999999
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "9b95adc7-fc2e-4254-a0d0-72af74800b49",
+   "name": "Pane Front U 3.1",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      4.178,
+      -0.06699999999999999
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "9767681f-c5fa-47c8-9398-6a2e13a0ba0c",
+   "name": "Pane Back U 1.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      4.178,
+      10.066999999999998
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "68d14751-ff8d-41cf-a1d3-28729c19a65d",
+   "name": "Pane Back U 5.5",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      4.178,
+      10.066999999999998
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "a409b980-1cae-4749-abed-7c2e73e65a8e",
+   "name": "Pane West U 2.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      -0.06699999999999999,
+      4.178,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "603d9afa-2066-4427-b013-b5185c9d7f39",
+   "name": "Pane West U 7.0",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      -0.06699999999999999,
+      4.178,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "f597434a-f759-4397-bf90-6ef1cc934a4a",
+   "name": "Pane East U",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.8,
+      1.32
+     ],
+     "tint": [
+      0.8,
+      0.86,
+      0.84,
+      1
+     ],
+     "reflectance": 0.22,
+     "haze": 0.08,
+     "fallback_color": [
+      0.006,
+      0.007,
+      0.009,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      7.367,
+      4.178,
+      2.4
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "window mirror"
+    }
+   }
+  },
+  {
+   "uuid": "2aa06138-f047-481d-85b1-66e04301ec7e",
    "name": "Front Room E Wall seg",
    "components": {
     "MeshRenderer": {
@@ -6730,7 +7465,7 @@
    }
   },
   {
-   "uuid": "e94913b6-7091-4109-b6c8-7fd251b77e6f",
+   "uuid": "56ad45bd-e508-4561-9b57-14257b466160",
    "name": "Front Room E Wall above",
    "components": {
     "MeshRenderer": {
@@ -6811,7 +7546,7 @@
    }
   },
   {
-   "uuid": "1674c65f-ef6c-413a-9835-ab99583acfd3",
+   "uuid": "0b63415c-9973-4cf1-b7f8-8b96f2109a89",
    "name": "Front Room E Wall seg",
    "components": {
     "MeshRenderer": {
@@ -6892,7 +7627,7 @@
    }
   },
   {
-   "uuid": "458de44f-030e-4b82-a9ed-636cb1b415e3",
+   "uuid": "80bbf07c-caa4-4cb3-bc8b-9bcacec8491c",
    "name": "Dining W Wall seg",
    "components": {
     "MeshRenderer": {
@@ -6973,7 +7708,7 @@
    }
   },
   {
-   "uuid": "40c57fb0-7d24-47c3-9573-6d9834ca5959",
+   "uuid": "929aa692-5015-4c55-9556-af64aa45a792",
    "name": "Dining W Wall above",
    "components": {
     "MeshRenderer": {
@@ -7054,7 +7789,7 @@
    }
   },
   {
-   "uuid": "d3324f87-a28a-43e0-8f6e-6646aa3d1b61",
+   "uuid": "0d890af0-0f4e-4faf-acb4-1715df094bd2",
    "name": "Dining W Wall seg",
    "components": {
     "MeshRenderer": {
@@ -7135,7 +7870,7 @@
    }
   },
   {
-   "uuid": "64f464c8-d3a9-4359-a413-0aca55b20aa5",
+   "uuid": "8fab7d25-5896-4d7d-9cd0-56b9b384a0b1",
    "name": "Kitchen S Wall W seg",
    "components": {
     "MeshRenderer": {
@@ -7216,7 +7951,7 @@
    }
   },
   {
-   "uuid": "a0a620fc-2ef9-4cd1-a59d-813eb720935a",
+   "uuid": "002d0875-ca18-49ae-8c9f-6228a552de16",
    "name": "Kitchen S Wall W above",
    "components": {
     "MeshRenderer": {
@@ -7297,7 +8032,7 @@
    }
   },
   {
-   "uuid": "7a64fdf6-ecbe-4a9c-b36f-767e46cf6c87",
+   "uuid": "96336f58-da72-45fd-bf13-8c1fc8341354",
    "name": "Kitchen S Wall W seg",
    "components": {
     "MeshRenderer": {
@@ -7378,7 +8113,7 @@
    }
   },
   {
-   "uuid": "b45cd889-677a-4d7d-89d4-9b724be8f9f4",
+   "uuid": "16cfa289-9341-41e9-8e1e-ef11333a84a3",
    "name": "Kitchen S Wall Hall seg",
    "components": {
     "MeshRenderer": {
@@ -7459,7 +8194,7 @@
    }
   },
   {
-   "uuid": "14074556-3095-4038-a2bf-cdf7f16a953d",
+   "uuid": "135716dc-d500-4136-9077-c1c352bf7dce",
    "name": "Kitchen S Wall Hall above",
    "components": {
     "MeshRenderer": {
@@ -7540,7 +8275,7 @@
    }
   },
   {
-   "uuid": "3a3cb532-f99c-41ee-a6b5-7f9433b53459",
+   "uuid": "a345ff90-a301-491b-b3c7-102152188fe0",
    "name": "Kitchen S Wall Hall seg",
    "components": {
     "MeshRenderer": {
@@ -7621,7 +8356,7 @@
    }
   },
   {
-   "uuid": "d776501d-5ad9-443f-8b42-911cbd09a5ca",
+   "uuid": "5ecb69a7-ad1e-4a14-82b3-37f8f022677f",
    "name": "Kitchen S Wall E seg",
    "components": {
     "MeshRenderer": {
@@ -7702,7 +8437,7 @@
    }
   },
   {
-   "uuid": "6cb1b694-b4f5-48d1-a52b-d22374e38e44",
+   "uuid": "448af956-1a2a-4a01-938f-f61cd34649db",
    "name": "Stair Tread 01",
    "components": {
     "MeshRenderer": {
@@ -7786,7 +8521,7 @@
    }
   },
   {
-   "uuid": "e036c112-1c45-4e64-a29c-f445b9d025b5",
+   "uuid": "1d150f3d-6765-45fe-8ed8-65500b3466cc",
    "name": "Stair Tread 02",
    "components": {
     "MeshRenderer": {
@@ -7870,7 +8605,7 @@
    }
   },
   {
-   "uuid": "6082c87b-1da1-4fb9-9316-cecd56c59c1a",
+   "uuid": "a8686209-dfeb-4030-b0f6-e43238523850",
    "name": "Stair Tread 03",
    "components": {
     "MeshRenderer": {
@@ -7954,7 +8689,7 @@
    }
   },
   {
-   "uuid": "c8d3bde6-0203-4da5-b2f6-24e6b0971007",
+   "uuid": "22aceb06-212d-4afa-8aba-b7befebae463",
    "name": "Stair Tread 04",
    "components": {
     "MeshRenderer": {
@@ -8038,7 +8773,7 @@
    }
   },
   {
-   "uuid": "4357b78e-6b35-456b-808b-eab4980980e3",
+   "uuid": "e6c21c77-dd06-4750-af1a-38fd0f4984df",
    "name": "Stair Tread 05",
    "components": {
     "MeshRenderer": {
@@ -8122,7 +8857,7 @@
    }
   },
   {
-   "uuid": "7cd0735f-0be6-42e7-aed5-a4e64519dc3f",
+   "uuid": "0e9d4797-3bbc-49d2-aaa8-a264d092325d",
    "name": "Stair Tread 06",
    "components": {
     "MeshRenderer": {
@@ -8206,7 +8941,7 @@
    }
   },
   {
-   "uuid": "237ad3c0-9bde-4cf3-b20c-495e87d9681a",
+   "uuid": "23ac6e90-e23f-4693-af92-7382d196a0cd",
    "name": "Stair Tread 07",
    "components": {
     "MeshRenderer": {
@@ -8290,7 +9025,7 @@
    }
   },
   {
-   "uuid": "d2f965a8-a5df-48f6-9b2c-a0c5a4d624f9",
+   "uuid": "e13cbaef-c997-4711-a6a2-13d75cce341b",
    "name": "Stair Tread 08",
    "components": {
     "MeshRenderer": {
@@ -8374,7 +9109,7 @@
    }
   },
   {
-   "uuid": "8ab03488-ccd1-4a53-adde-978b7f877c28",
+   "uuid": "d90ce2a2-ca24-4be6-add8-10e22c760d23",
    "name": "Stair Tread 09",
    "components": {
     "MeshRenderer": {
@@ -8458,7 +9193,7 @@
    }
   },
   {
-   "uuid": "f4b2be4b-62f0-4678-9d8e-1c853e6fe378",
+   "uuid": "2b512bc0-0615-4fde-b7b7-df37b0539ef9",
    "name": "Stair Tread 10",
    "components": {
     "MeshRenderer": {
@@ -8542,7 +9277,7 @@
    }
   },
   {
-   "uuid": "ae04c5c8-4ee0-4d3b-b0f3-f010efecb7d1",
+   "uuid": "e7b296c1-e8a9-4217-b1d1-1dee2d474f58",
    "name": "Stair Tread 11",
    "components": {
     "MeshRenderer": {
@@ -8626,7 +9361,7 @@
    }
   },
   {
-   "uuid": "91259196-4517-4475-b92e-afb871a5650c",
+   "uuid": "eacb5354-8ff8-4885-ae12-b7eb1e1edbff",
    "name": "Stair Tread 12",
    "components": {
     "MeshRenderer": {
@@ -8710,7 +9445,7 @@
    }
   },
   {
-   "uuid": "0f065340-913d-4410-aacf-29a3b003ddc9",
+   "uuid": "cfd64685-6a0f-4b3a-9f49-b06bd20933d3",
    "name": "Stair Tread 13",
    "components": {
     "MeshRenderer": {
@@ -8794,7 +9529,7 @@
    }
   },
   {
-   "uuid": "187bce85-ff4b-4c6c-9dc1-57344b662b1e",
+   "uuid": "000185fa-c779-4384-810e-2e347cbb3909",
    "name": "Stairwell W seg",
    "components": {
     "MeshRenderer": {
@@ -8875,7 +9610,7 @@
    }
   },
   {
-   "uuid": "276e080f-e9dd-4338-bebd-7976c45fdc8d",
+   "uuid": "916c7a70-51d6-4b24-ae7d-9268d3def9e3",
    "name": "Stairwell E seg",
    "components": {
     "MeshRenderer": {
@@ -8956,7 +9691,7 @@
    }
   },
   {
-   "uuid": "6650dc75-ba5b-4602-97dd-ad5b4e9f5c06",
+   "uuid": "9cd4757a-0335-4535-92ed-b7884a90c075",
    "name": "Upstairs Rail",
    "components": {
     "MeshRenderer": {
@@ -8995,7 +9730,7 @@
    }
   },
   {
-   "uuid": "fdc0556e-6c43-4a28-9bc0-be8ad11b8d56",
+   "uuid": "7c1b7609-80a2-4556-b2ff-dba6cd806b20",
    "name": "Hall S Wall W seg",
    "components": {
     "MeshRenderer": {
@@ -9076,7 +9811,7 @@
    }
   },
   {
-   "uuid": "57c95650-988f-4677-bec6-d1b5aaccb3ea",
+   "uuid": "7f30fa89-80ea-4f83-a44a-f89c2a86c78a",
    "name": "Hall S Wall W above",
    "components": {
     "MeshRenderer": {
@@ -9157,7 +9892,7 @@
    }
   },
   {
-   "uuid": "b09a8dcb-293b-4978-ab86-b7319400025e",
+   "uuid": "8784c642-94ae-43f5-adf2-00755bca99a2",
    "name": "Hall S Wall W seg",
    "components": {
     "MeshRenderer": {
@@ -9238,7 +9973,7 @@
    }
   },
   {
-   "uuid": "83a20de2-0327-4b70-a96d-8fe16e0d853b",
+   "uuid": "8ac666ff-589e-4477-a09d-dfce79632184",
    "name": "Hall S Wall E seg",
    "components": {
     "MeshRenderer": {
@@ -9319,7 +10054,7 @@
    }
   },
   {
-   "uuid": "96fa5625-6912-41b8-9cfa-b17ac49ae830",
+   "uuid": "6a5c23ab-c207-43b9-89a5-3481960fd8c1",
    "name": "Hall S Wall E above",
    "components": {
     "MeshRenderer": {
@@ -9400,7 +10135,7 @@
    }
   },
   {
-   "uuid": "7a37d3df-a060-413f-a17a-9cc8027054f5",
+   "uuid": "db9324a5-39e1-40b0-8c05-c42a987380ea",
    "name": "Hall S Wall E seg",
    "components": {
     "MeshRenderer": {
@@ -9481,7 +10216,7 @@
    }
   },
   {
-   "uuid": "2f9b1a61-42b0-46c3-b5c0-7ea521f89576",
+   "uuid": "a6f12f29-04e4-411f-882e-d85e66062239",
    "name": "Hall N Wall seg",
    "components": {
     "MeshRenderer": {
@@ -9562,7 +10297,7 @@
    }
   },
   {
-   "uuid": "7101b21b-e8b8-4f9a-aba4-ae7543e0c98e",
+   "uuid": "2daae9e4-ef7c-49bc-b405-76c181ae9222",
    "name": "Hall N Wall above",
    "components": {
     "MeshRenderer": {
@@ -9643,7 +10378,7 @@
    }
   },
   {
-   "uuid": "16a01d97-041c-4a56-88f7-ebc6d4b1eb0f",
+   "uuid": "ce5d2f01-6a34-4f6b-86c1-aae161b07418",
    "name": "Hall N Wall seg",
    "components": {
     "MeshRenderer": {
@@ -9724,7 +10459,7 @@
    }
   },
   {
-   "uuid": "d1d8153e-d193-4996-9c68-71b8cb536d22",
+   "uuid": "1c227c00-7a98-4169-b791-b1fbfaad04bd",
    "name": "Hall N Wall above",
    "components": {
     "MeshRenderer": {
@@ -9805,7 +10540,7 @@
    }
   },
   {
-   "uuid": "cd12723b-27c2-4fd8-8f25-57ce42444549",
+   "uuid": "f228fd03-dea0-43fe-b5e0-6bfa8db361a2",
    "name": "Hall N Wall seg",
    "components": {
     "MeshRenderer": {
@@ -9886,7 +10621,7 @@
    }
   },
   {
-   "uuid": "33a67925-3a23-4d53-98a9-3c2c96ee1a5c",
+   "uuid": "0616d98e-8707-44ca-a974-526404526e2d",
    "name": "Hall N Wall above",
    "components": {
     "MeshRenderer": {
@@ -9967,7 +10702,7 @@
    }
   },
   {
-   "uuid": "e2d96700-10f5-4d3f-8226-ad48173c4a4a",
+   "uuid": "f82444d6-c149-4a13-94ae-6edb2c4324be",
    "name": "Hall N Wall seg",
    "components": {
     "MeshRenderer": {
@@ -10048,7 +10783,7 @@
    }
   },
   {
-   "uuid": "8fdde76e-3f31-45eb-9f77-02e6efe892c1",
+   "uuid": "03a08e84-b2cd-477c-b6a3-59ed8b23521f",
    "name": "Bath E Wall seg",
    "components": {
     "MeshRenderer": {
@@ -10129,7 +10864,7 @@
    }
   },
   {
-   "uuid": "8667b575-f260-40a5-a3bf-3fca13f7a555",
+   "uuid": "8a72fff6-7de0-427d-be9a-436fd8208102",
    "name": "Linen E Wall seg",
    "components": {
     "MeshRenderer": {
@@ -10210,7 +10945,7 @@
    }
   },
   {
-   "uuid": "f00e6191-0767-4119-8d8e-eec05aa836d9",
+   "uuid": "aab33d3d-3fdf-46a3-893e-8c08819bfec8",
    "name": "Linen N Wall seg",
    "components": {
     "MeshRenderer": {
@@ -10291,7 +11026,7 @@
    }
   },
   {
-   "uuid": "cd14dabf-55a1-402f-af3a-1592cde0d5e5",
+   "uuid": "bfcdf603-7534-4658-b319-627abd27533f",
    "name": "Bathroom Tile",
    "components": {
     "MeshRenderer": {
@@ -10330,7 +11065,7 @@
    }
   },
   {
-   "uuid": "b55e6277-a96e-4dc1-a846-3171e05cd9bb",
+   "uuid": "f242faea-289b-4b86-8a67-1ab39a87ba1a",
    "name": "Front Door Hinge",
    "components": {
     "Transform": {
@@ -10354,7 +11089,7 @@
    }
   },
   {
-   "uuid": "3749ade8-57d1-4c37-ab85-6a92c3960c67",
+   "uuid": "51e2239e-72b8-41c5-a0ad-dc5a15b02ca7",
    "name": "Front Door",
    "components": {
     "MeshRenderer": {
@@ -10416,7 +11151,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "b55e6277-a96e-4dc1-a846-3171e05cd9bb",
+     "connected": "f242faea-289b-4b86-8a67-1ab39a87ba1a",
      "anchor": [
       -0.5,
       0,
@@ -10472,7 +11207,7 @@
    }
   },
   {
-   "uuid": "865ae00c-64ab-4051-96e3-9bed09c5b724",
+   "uuid": "4b8fc589-0387-4fda-a9af-af48bb7fc774",
    "name": "Back Door Hinge",
    "components": {
     "Transform": {
@@ -10496,7 +11231,7 @@
    }
   },
   {
-   "uuid": "398dede5-6163-452e-8e64-b17326b164c1",
+   "uuid": "32a767db-19f1-4b8b-b441-1920072548ed",
    "name": "Back Door",
    "components": {
     "MeshRenderer": {
@@ -10558,7 +11293,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "865ae00c-64ab-4051-96e3-9bed09c5b724",
+     "connected": "4b8fc589-0387-4fda-a9af-af48bb7fc774",
      "anchor": [
       -0.5,
       0,
@@ -10614,7 +11349,7 @@
    }
   },
   {
-   "uuid": "d107edba-bd21-4cae-b0e9-69db1bf50599",
+   "uuid": "9fa2e005-0af6-4af0-983d-be8a40638f2d",
    "name": "Front Room Door Hinge",
    "components": {
     "Transform": {
@@ -10638,7 +11373,7 @@
    }
   },
   {
-   "uuid": "9e635fe4-e65a-40db-8ca8-88f9c35132e3",
+   "uuid": "3ab0c432-58cc-4dc7-ae47-1e4909192179",
    "name": "Front Room Door",
    "components": {
     "MeshRenderer": {
@@ -10700,7 +11435,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "d107edba-bd21-4cae-b0e9-69db1bf50599",
+     "connected": "9fa2e005-0af6-4af0-983d-be8a40638f2d",
      "anchor": [
       0,
       0,
@@ -10756,7 +11491,7 @@
    }
   },
   {
-   "uuid": "b0aefd31-6bb7-4ace-84e7-be49486557b9",
+   "uuid": "7077bcb1-279c-486b-8ca0-88be5d0518ba",
    "name": "Kitchen Door W Hinge",
    "components": {
     "Transform": {
@@ -10780,7 +11515,7 @@
    }
   },
   {
-   "uuid": "2b581508-be14-4c5b-86fa-775ac704909d",
+   "uuid": "1d85cce6-ce31-4e1e-a0b5-016a3d8bed26",
    "name": "Kitchen Door W",
    "components": {
     "MeshRenderer": {
@@ -10842,7 +11577,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "b0aefd31-6bb7-4ace-84e7-be49486557b9",
+     "connected": "7077bcb1-279c-486b-8ca0-88be5d0518ba",
      "anchor": [
       -0.5,
       0,
@@ -10898,7 +11633,7 @@
    }
   },
   {
-   "uuid": "e7c7d3ef-0d7b-437d-888b-ca5c5534d8a3",
+   "uuid": "069579f6-72bd-43f3-b6ac-952642e8d10e",
    "name": "Kitchen Door Hall Hinge",
    "components": {
     "Transform": {
@@ -10922,7 +11657,7 @@
    }
   },
   {
-   "uuid": "7e441c8d-001d-4ddd-a70b-8b98dd992177",
+   "uuid": "2a70d2b2-2583-4a62-bb55-a953311a9b37",
    "name": "Kitchen Door Hall",
    "components": {
     "MeshRenderer": {
@@ -10984,7 +11719,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "e7c7d3ef-0d7b-437d-888b-ca5c5534d8a3",
+     "connected": "069579f6-72bd-43f3-b6ac-952642e8d10e",
      "anchor": [
       -0.5,
       0,
@@ -11040,7 +11775,7 @@
    }
   },
   {
-   "uuid": "52b6bf89-d63c-489a-adf5-6b1402ff48a0",
+   "uuid": "dbe4a0b2-d2ce-4732-941d-8745aa859167",
    "name": "Mary's Door Hinge",
    "components": {
     "Transform": {
@@ -11064,7 +11799,7 @@
    }
   },
   {
-   "uuid": "17c7f8f8-b252-4360-8104-d025652995c7",
+   "uuid": "602434b0-7b3f-41a8-bf25-8945c3ede534",
    "name": "Mary's Door",
    "components": {
     "MeshRenderer": {
@@ -11126,7 +11861,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "52b6bf89-d63c-489a-adf5-6b1402ff48a0",
+     "connected": "dbe4a0b2-d2ce-4732-941d-8745aa859167",
      "anchor": [
       -0.5,
       0,
@@ -11182,7 +11917,7 @@
    }
   },
   {
-   "uuid": "7dc7e6c1-330e-446c-a6f0-c128fed535f6",
+   "uuid": "5df08512-97dc-4dfc-ad32-d96f0405613b",
    "name": "Paul's Door Hinge",
    "components": {
     "Transform": {
@@ -11206,7 +11941,7 @@
    }
   },
   {
-   "uuid": "8f0170ce-b55d-47ad-b34f-7660998ccc87",
+   "uuid": "b2a70848-7ca5-4bf5-9783-b07f564d2a6a",
    "name": "Paul's Door",
    "components": {
     "MeshRenderer": {
@@ -11268,7 +12003,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "7dc7e6c1-330e-446c-a6f0-c128fed535f6",
+     "connected": "5df08512-97dc-4dfc-ad32-d96f0405613b",
      "anchor": [
       -0.5,
       0,
@@ -11324,7 +12059,7 @@
    }
   },
   {
-   "uuid": "09b006a0-d85b-49bb-9b79-635a1c3fb78f",
+   "uuid": "0061be42-1602-4d85-8241-7d1880869442",
    "name": "Bathroom Door Hinge",
    "components": {
     "Transform": {
@@ -11348,7 +12083,7 @@
    }
   },
   {
-   "uuid": "d2063224-ffc1-49a1-b31d-ea995f65bd6f",
+   "uuid": "1ac81dea-b782-4689-8624-dd0d6c223b48",
    "name": "Bathroom Door",
    "components": {
     "MeshRenderer": {
@@ -11410,7 +12145,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "09b006a0-d85b-49bb-9b79-635a1c3fb78f",
+     "connected": "0061be42-1602-4d85-8241-7d1880869442",
      "anchor": [
       -0.5,
       0,
@@ -11466,7 +12201,7 @@
    }
   },
   {
-   "uuid": "45ddc885-0693-47f5-bebd-9faaecb3fd84",
+   "uuid": "0805cfc5-9047-4fb0-a99f-c2d4b3afde01",
    "name": "Back Bedroom Door Hinge",
    "components": {
     "Transform": {
@@ -11490,7 +12225,7 @@
    }
   },
   {
-   "uuid": "f269e2cb-41cb-4878-a0e2-4b4c1eaf94eb",
+   "uuid": "67a7ce1c-77d9-48c5-bd16-74904ba703d9",
    "name": "Back Bedroom Door",
    "components": {
     "MeshRenderer": {
@@ -11552,7 +12287,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "45ddc885-0693-47f5-bebd-9faaecb3fd84",
+     "connected": "0805cfc5-9047-4fb0-a99f-c2d4b3afde01",
      "anchor": [
       -0.5,
       0,
@@ -11608,7 +12343,7 @@
    }
   },
   {
-   "uuid": "68ae9bde-5010-4d85-8af1-84f977747169",
+   "uuid": "518c6acb-7c78-4b37-98bf-e2a1443197e8",
    "name": "Cellar Floor",
    "components": {
     "MeshRenderer": {
@@ -11689,7 +12424,7 @@
    }
   },
   {
-   "uuid": "e396f386-89c2-403b-8549-55c0dff1bb12",
+   "uuid": "bdcd3fee-5d69-4bbf-ae2f-dec6bbc27eff",
    "name": "Cellar Wall S",
    "components": {
     "MeshRenderer": {
@@ -11770,7 +12505,7 @@
    }
   },
   {
-   "uuid": "b662aa65-432c-4686-ae65-b7a13977d05d",
+   "uuid": "a8bb66d0-b818-478c-869d-8ad36cd3c83e",
    "name": "Cellar Wall N",
    "components": {
     "MeshRenderer": {
@@ -11851,7 +12586,7 @@
    }
   },
   {
-   "uuid": "4771c184-5443-4ad2-8a09-1125a3641be8",
+   "uuid": "806f13ac-23af-4814-838f-f95b59c505d0",
    "name": "Cellar Wall W",
    "components": {
     "MeshRenderer": {
@@ -11932,7 +12667,7 @@
    }
   },
   {
-   "uuid": "83628be4-fc30-4110-87fc-87f0af10edac",
+   "uuid": "4ecdbee1-e461-4f6d-9c12-62e4e47375fa",
    "name": "Cellar Wall E",
    "components": {
     "MeshRenderer": {
@@ -12013,7 +12748,7 @@
    }
   },
   {
-   "uuid": "573298dd-be3d-4528-989b-8e576f03d3fe",
+   "uuid": "f03fb30f-1b4c-46cd-953d-02148c5a4802",
    "name": "Cellar Tread 01",
    "components": {
     "MeshRenderer": {
@@ -12097,7 +12832,7 @@
    }
   },
   {
-   "uuid": "a798c819-ade1-46b9-807f-1fb4291c0f87",
+   "uuid": "5909ef5b-1787-4203-8aa1-b9e008beccfe",
    "name": "Cellar Tread 02",
    "components": {
     "MeshRenderer": {
@@ -12181,7 +12916,7 @@
    }
   },
   {
-   "uuid": "f6f99e4e-9924-4ca1-9dd7-558c9adcbd80",
+   "uuid": "20ff319c-5c3a-4522-bc0f-d10114d024ff",
    "name": "Cellar Tread 03",
    "components": {
     "MeshRenderer": {
@@ -12265,7 +13000,7 @@
    }
   },
   {
-   "uuid": "06ac1bc2-2733-4583-a65e-259c719bc3eb",
+   "uuid": "200e3e7e-382a-418b-8ce2-9f20b8fb955e",
    "name": "Cellar Tread 04",
    "components": {
     "MeshRenderer": {
@@ -12349,7 +13084,7 @@
    }
   },
   {
-   "uuid": "dfba2797-228f-471d-a98f-e27424c8cea9",
+   "uuid": "21b4fbfd-f596-4d75-9bfc-ec0774e9221d",
    "name": "Cellar Tread 05",
    "components": {
     "MeshRenderer": {
@@ -12433,7 +13168,7 @@
    }
   },
   {
-   "uuid": "db0e6c59-0e56-4546-8a61-50c2ab26944d",
+   "uuid": "826b0b07-5fa5-401d-840a-53fb48f085bb",
    "name": "Cellar Tread 06",
    "components": {
     "MeshRenderer": {
@@ -12517,7 +13252,7 @@
    }
   },
   {
-   "uuid": "c2648b0b-63ac-4d94-ac07-7c003ed25111",
+   "uuid": "de1230cc-16f1-480a-9007-cf6946fd5260",
    "name": "Cellar Tread 07",
    "components": {
     "MeshRenderer": {
@@ -12601,7 +13336,7 @@
    }
   },
   {
-   "uuid": "f31ff694-b9b6-46dd-9c2e-3ee819d15ec7",
+   "uuid": "30c6ca18-74ee-436a-ac78-f8edc5bd3e65",
    "name": "Cellar Tread 08",
    "components": {
     "MeshRenderer": {
@@ -12685,7 +13420,7 @@
    }
   },
   {
-   "uuid": "2587458c-0746-4720-8519-9a86517d09a9",
+   "uuid": "2a1be2f2-d0be-44c1-965e-b6cd769dc9e0",
    "name": "Cellar Tread 09",
    "components": {
     "MeshRenderer": {
@@ -12769,7 +13504,7 @@
    }
   },
   {
-   "uuid": "b74dcc33-5d3e-4ea0-a117-dc38f0573171",
+   "uuid": "3b2fedd9-f040-4066-ad40-373919a6a151",
    "name": "Cellar Stair Wall",
    "components": {
     "MeshRenderer": {
@@ -12850,7 +13585,7 @@
    }
   },
   {
-   "uuid": "bbe5dc35-dc89-4947-b500-3bc790538d21",
+   "uuid": "3bc84525-fe52-4d53-875d-02ac57c47048",
    "name": "Cellar Door Wall seg",
    "components": {
     "MeshRenderer": {
@@ -12931,7 +13666,7 @@
    }
   },
   {
-   "uuid": "0eb9b7d6-6075-4967-92aa-8a8efdaa8306",
+   "uuid": "9ff03626-dee8-44a2-8772-eee6e12ecd11",
    "name": "Cellar Door Wall above",
    "components": {
     "MeshRenderer": {
@@ -13012,7 +13747,7 @@
    }
   },
   {
-   "uuid": "dd329990-2d94-4100-9ebd-00fe9519aa50",
+   "uuid": "2f7d74cf-f937-4797-961f-971c892751c6",
    "name": "Cellar Door Wall seg",
    "components": {
     "MeshRenderer": {
@@ -13093,7 +13828,7 @@
    }
   },
   {
-   "uuid": "b891278b-d3de-41a7-aeb3-bbbaa47faa34",
+   "uuid": "505e52ab-82de-41e2-ab41-da48d1773ab7",
    "name": "Cellar Door Hinge",
    "components": {
     "Transform": {
@@ -13117,7 +13852,7 @@
    }
   },
   {
-   "uuid": "4e355bca-772b-4fa8-8971-9a467ab6a5cf",
+   "uuid": "a914acc7-b913-417c-ad0b-38456fa9980c",
    "name": "Cellar Door",
    "components": {
     "MeshRenderer": {
@@ -13179,7 +13914,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "b891278b-d3de-41a7-aeb3-bbbaa47faa34",
+     "connected": "505e52ab-82de-41e2-ab41-da48d1773ab7",
      "anchor": [
       -0.5,
       0,
@@ -13235,7 +13970,7 @@
    }
   },
   {
-   "uuid": "d5bc6adf-92a4-4f5c-a115-40931e4b324e",
+   "uuid": "4fb0adc8-cd13-4af9-aa51-eec977d250ff",
    "name": "Ground Floor A",
    "components": {
     "MeshRenderer": {
@@ -13316,7 +14051,7 @@
    }
   },
   {
-   "uuid": "168fe441-fbe2-4c81-bcab-2453a610896b",
+   "uuid": "e494dfea-4c1a-4180-973e-a1efebe184af",
    "name": "Ground Floor B",
    "components": {
     "MeshRenderer": {
@@ -13397,7 +14132,7 @@
    }
   },
   {
-   "uuid": "57a659d1-8eba-4195-bf26-756d401fa62a",
+   "uuid": "f37bbca9-ff34-4021-92be-bf0d1e43ecd6",
    "name": "Ground Floor C",
    "components": {
     "MeshRenderer": {
@@ -13478,7 +14213,7 @@
    }
   },
   {
-   "uuid": "c58ef59c-5302-418a-88ab-610df2b3da29",
+   "uuid": "9df64a5a-9472-404b-a5e6-06467023002b",
    "name": "Ground Floor D",
    "components": {
     "MeshRenderer": {
@@ -13559,7 +14294,7 @@
    }
   },
   {
-   "uuid": "da2fa273-6630-446c-9dfe-c6a3429ce28b",
+   "uuid": "b351deac-3f75-4d45-ac5d-f7a0ee5e4220",
    "name": "Hospital Bed",
    "components": {
     "MeshRenderer": {
@@ -13643,7 +14378,7 @@
    }
   },
   {
-   "uuid": "62736b4c-4c8a-4084-bc7e-574b36139433",
+   "uuid": "2671965d-17c8-45f0-9b9c-693d9c113cd9",
    "name": "Nightstand",
    "components": {
     "MeshRenderer": {
@@ -13727,7 +14462,7 @@
    }
   },
   {
-   "uuid": "d4ec60e7-f708-41f6-8451-e7bad814b06f",
+   "uuid": "a14a0591-0b47-4464-9c6a-37cda753cf74",
    "name": "Oxygen Concentrator",
    "components": {
     "MeshRenderer": {
@@ -13808,7 +14543,7 @@
    }
   },
   {
-   "uuid": "746b0228-3ba1-4e90-9de1-f770c48a56cd",
+   "uuid": "fdce6785-fd9f-4d05-a306-04134b8322be",
    "name": "Oxygen Cylinder Cart",
    "components": {
     "MeshRenderer": {
@@ -13892,7 +14627,7 @@
    }
   },
   {
-   "uuid": "30289aa1-c4f5-485d-8745-e296b564dd2b",
+   "uuid": "faa579cc-2b9b-4232-876d-48779f1b28a6",
    "name": "Recliner",
    "components": {
     "MeshRenderer": {
@@ -13976,7 +14711,7 @@
    }
   },
   {
-   "uuid": "88d29614-4bfe-4165-879a-ba5448c6fbc1",
+   "uuid": "9ee02cda-2e2c-48e0-80a4-cabc3e712c98",
    "name": "Paul's Bed",
    "components": {
     "MeshRenderer": {
@@ -14060,7 +14795,7 @@
    }
   },
   {
-   "uuid": "249c9324-cd0a-4ad0-80c7-38933e8c97b1",
+   "uuid": "b7d1a637-f5ca-451f-9a11-f113bd85128f",
    "name": "Paul's Nightstand",
    "components": {
     "MeshRenderer": {
@@ -14141,7 +14876,7 @@
    }
   },
   {
-   "uuid": "b513ea96-e0c1-4e1f-8f84-93ec4b2df930",
+   "uuid": "1c7b7055-136e-4361-a0ba-88928db48f4b",
    "name": "Claw-foot Tub",
    "components": {
     "MeshRenderer": {
@@ -14225,7 +14960,7 @@
    }
   },
   {
-   "uuid": "e96a9b61-3ece-4e52-bed5-ece5f90a5608",
+   "uuid": "6e3cbd64-74c6-496f-8134-d78672f86338",
    "name": "Sink",
    "components": {
     "MeshRenderer": {
@@ -14309,7 +15044,7 @@
    }
   },
   {
-   "uuid": "18d0333c-75ae-4259-841f-4ecea03fa9ed",
+   "uuid": "0c59b099-9b1c-4ce8-b113-6134189d5297",
    "name": "Medicine Cabinet",
    "components": {
     "MeshRenderer": {
@@ -14388,12 +15123,61 @@
      ]
     },
     "Tags": {
-     "tags": "mirror interactable medicine_cabinet"
+     "tags": "interactable medicine_cabinet"
     }
    }
   },
   {
-   "uuid": "74ec3af1-e248-4944-8557-f2007189012f",
+   "uuid": "592f86f5-9b6c-4bc1-b0d6-53c332de2dec",
+   "name": "Medicine Cabinet Mirror",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.54,
+      0.6
+     ],
+     "tint": [
+      0.93,
+      0.93,
+      0.9,
+      1
+     ],
+     "reflectance": 0.88,
+     "haze": 0.04,
+     "fallback_color": [
+      0.02,
+      0.02,
+      0.022,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.9,
+      4.433,
+      9.844999999999999
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "medicine_cabinet mirror"
+    }
+   }
+  },
+  {
+   "uuid": "b0c56932-dc7c-45cd-9134-f25c782fe1a8",
    "name": "Linen Shelf 1",
    "components": {
     "MeshRenderer": {
@@ -14474,7 +15258,7 @@
    }
   },
   {
-   "uuid": "1850d2eb-95c2-4fc7-9264-74b784345909",
+   "uuid": "9ae769ad-a454-40bf-a684-560e94af4fe7",
    "name": "Linen Shelf 2",
    "components": {
     "MeshRenderer": {
@@ -14555,7 +15339,7 @@
    }
   },
   {
-   "uuid": "221d5f5c-c860-4148-ae37-b2e507db52d1",
+   "uuid": "f591ca23-f8d7-49c7-bd73-156a862aa9ab",
    "name": "Linen Shelf 3",
    "components": {
     "MeshRenderer": {
@@ -14636,7 +15420,7 @@
    }
   },
   {
-   "uuid": "fe2f9968-ba96-4799-909d-6e889299bac1",
+   "uuid": "8aba9fa6-7179-40ad-8084-f0c44bc686b3",
    "name": "Linen Shelf 4",
    "components": {
     "MeshRenderer": {
@@ -14717,7 +15501,7 @@
    }
   },
   {
-   "uuid": "7194727a-b36c-4373-990c-6a1caef8579c",
+   "uuid": "040c99fe-4486-4b5d-8b8c-7d13c4d8a264",
    "name": "Hat Boxes",
    "components": {
     "MeshRenderer": {
@@ -14801,20 +15585,20 @@
    }
   },
   {
-   "uuid": "02926654-e4c5-4c0e-81c3-fe6120e38c87",
-   "name": "Hall Mirror",
+   "uuid": "fe80e289-f158-4a10-96d2-fbbf3fefef35",
+   "name": "Hall Mirror Frame",
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
      "base_color": [
-      0.6,
-      0.62,
-      0.62,
+      0.3,
+      0.22,
+      0.14,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.02,
+     "roughness": 0.6,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -14823,7 +15607,7 @@
      "position": [
       3.65,
       4.308,
-      5.2445
+      5.24
      ],
      "rotation": [
       0,
@@ -14834,16 +15618,65 @@
      "scale": [
       0.7000000000000002,
       0.6999999999999993,
-      0.008999999999999453
+      0.009999999999999787
      ]
     },
     "Tags": {
-     "tags": "mirror interactable hall_mirror"
+     "tags": "interactable hall_mirror"
     }
    }
   },
   {
-   "uuid": "f60c10ff-3f4d-496a-b7f9-b6d905c09b1e",
+   "uuid": "6ed69605-8499-4c2a-af30-baf2767ba3ed",
+   "name": "Hall Mirror",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.64,
+      0.64
+     ],
+     "tint": [
+      0.92,
+      0.9,
+      0.85,
+      1
+     ],
+     "reflectance": 0.85,
+     "haze": 0.12,
+     "fallback_color": [
+      0.02,
+      0.02,
+      0.022,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      4.308,
+      5.23
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_mirror mirror"
+    }
+   }
+  },
+  {
+   "uuid": "e2e2cf7c-5d4c-4f94-b3da-a0d39fa11b7f",
    "name": "Radiator",
    "components": {
     "MeshRenderer": {
@@ -14924,7 +15757,7 @@
    }
   },
   {
-   "uuid": "48162172-e9f1-4d64-b955-5d464abf5aaa",
+   "uuid": "bd525e84-3e74-4314-8954-3430b111dbcf",
    "name": "Counter",
    "components": {
     "MeshRenderer": {
@@ -15005,7 +15838,7 @@
    }
   },
   {
-   "uuid": "976b0c26-08b9-4d5a-b64f-7d30ff521e35",
+   "uuid": "702ad781-d2fd-47da-ad23-9cdc76b3efc4",
    "name": "Kitchen Sink",
    "components": {
     "MeshRenderer": {
@@ -15047,7 +15880,7 @@
    }
   },
   {
-   "uuid": "afb2cea8-16de-4de0-89b6-d4f0d973b6c5",
+   "uuid": "b86db4f6-1c35-4b48-94c0-295f6717a5a9",
    "name": "Kelvinator Fridge",
    "components": {
     "MeshRenderer": {
@@ -15131,7 +15964,7 @@
    }
   },
   {
-   "uuid": "df1079c5-f177-4f4b-b026-51d322014cac",
+   "uuid": "9c1a8a46-35dd-4650-8b85-6413a31fc169",
    "name": "Kitchen Table",
    "components": {
     "MeshRenderer": {
@@ -15212,7 +16045,7 @@
    }
   },
   {
-   "uuid": "3e82b16c-34de-41ba-afc3-74650a975171",
+   "uuid": "73d91fa9-9a42-4d2c-b113-71d5d6ab01c0",
    "name": "Wall Phone",
    "components": {
     "MeshRenderer": {
@@ -15296,7 +16129,7 @@
    }
   },
   {
-   "uuid": "da1e9843-d12b-4d47-9c3c-648b77e3e67d",
+   "uuid": "1facccd7-f4ce-4e42-b3ae-999793ce1e2b",
    "name": "Answering Machine",
    "components": {
     "MeshRenderer": {
@@ -15338,7 +16171,7 @@
    }
   },
   {
-   "uuid": "4cb1f64b-a8cd-4c2d-aee8-db3e197de6d5",
+   "uuid": "7b0f0564-39b8-47b2-8c01-7e03f27b19a0",
    "name": "Zenith TV",
    "components": {
     "MeshRenderer": {
@@ -15417,12 +16250,61 @@
      ]
     },
     "Tags": {
+     "tags": "tv"
+    }
+   }
+  },
+  {
+   "uuid": "13d5e82e-8972-45df-986b-e93d72097e05",
+   "name": "Zenith Screen",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.48,
+      0.36
+     ],
+     "tint": [
+      0.75,
+      0.8,
+      0.78,
+      1
+     ],
+     "reflectance": 0.3,
+     "haze": 0.35,
+     "fallback_color": [
+      0.01,
+      0.012,
+      0.012,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      0.575,
+      0.52,
+      4.195
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
      "tags": "tv mirror"
     }
    }
   },
   {
-   "uuid": "d444a5f3-140e-4edc-95ba-f14b25a11da9",
+   "uuid": "ffae5205-04f5-4b3e-87eb-f7df6f7cee47",
    "name": "Walter's Recliner",
    "components": {
     "MeshRenderer": {
@@ -15506,7 +16388,7 @@
    }
   },
   {
-   "uuid": "46e7394f-2c6a-49cc-a401-d3b78753a8f7",
+   "uuid": "55e9b74f-ceb9-41f2-bb66-d6b067240aa4",
    "name": "Gravity Furnace",
    "components": {
     "MeshRenderer": {
@@ -15587,7 +16469,7 @@
    }
   },
   {
-   "uuid": "ceabc2e5-8114-4e8b-a58c-9f88d256825a",
+   "uuid": "74e96cfb-a1fb-48c7-8125-4473eafc6fb0",
    "name": "Fuse Box",
    "components": {
     "MeshRenderer": {
@@ -15671,7 +16553,7 @@
    }
   },
   {
-   "uuid": "e2ac9ad1-d653-4d66-8768-93934746a8f7",
+   "uuid": "52223db7-e1db-4be6-8d08-977570123eed",
    "name": "Canning Shelves",
    "components": {
     "MeshRenderer": {
@@ -15752,7 +16634,7 @@
    }
   },
   {
-   "uuid": "00b2237b-dbc0-420c-9883-fbd3fb18adc1",
+   "uuid": "2be3d53c-b0d0-49d6-8ff8-671eaf2db1f0",
    "name": "Mary's Room Lamp",
    "components": {
     "Light": {
@@ -15802,7 +16684,7 @@
    }
   },
   {
-   "uuid": "394e9222-acc7-44d0-bb45-4c3aa92889f7",
+   "uuid": "d43107eb-f9e2-4ad5-b870-bdb685d5afbd",
    "name": "Hall Bulb (dead)",
    "components": {
     "Light": {
@@ -15852,7 +16734,7 @@
    }
   },
   {
-   "uuid": "50f28153-a8b1-4b8e-bce6-586132f22fd6",
+   "uuid": "e9283f45-16ce-4090-9611-15705ea6468e",
    "name": "Bathroom Bulb",
    "components": {
     "Light": {
@@ -15902,7 +16784,7 @@
    }
   },
   {
-   "uuid": "e70b064b-f96e-41eb-8fe8-fcab4d0a42e9",
+   "uuid": "83de6f7c-3e0b-45fa-ac34-fdf152c989b5",
    "name": "Paul's Room Bulb",
    "components": {
     "Light": {
@@ -15952,7 +16834,7 @@
    }
   },
   {
-   "uuid": "4f361c22-1f51-441d-a15c-05de96fbec5a",
+   "uuid": "5b9e2cbf-beb8-4014-b361-138c9528bfbd",
    "name": "Kitchen Bulb",
    "components": {
     "Light": {
@@ -16002,7 +16884,7 @@
    }
   },
   {
-   "uuid": "802fdbf7-c1a3-45ee-bf86-96ccf60efd44",
+   "uuid": "6fdf10e1-91ee-4a79-9823-1a6226d1e17d",
    "name": "Front Room Lamp",
    "components": {
     "Light": {
@@ -16052,7 +16934,7 @@
    }
   },
   {
-   "uuid": "e88f480d-aa4d-4920-a8bc-c6576c052ca7",
+   "uuid": "86c6faff-e455-44fa-8740-b979b0452196",
    "name": "Cellar Bulb",
    "components": {
     "Light": {
@@ -16102,7 +16984,7 @@
    }
   },
   {
-   "uuid": "48117754-688f-4d51-ba49-a05e1f117054",
+   "uuid": "7ce2ab2f-4ec4-4d70-b632-f43682c7cab1",
    "name": "Stair Light",
    "components": {
     "Light": {
@@ -16152,7 +17034,7 @@
    }
   },
   {
-   "uuid": "542bcbfe-df6f-421c-8e12-2b143d7c3c86",
+   "uuid": "52b2d06b-b116-4b8b-bb4e-f1d4cf7e5a0a",
    "name": "Mill Floodlight",
    "components": {
     "Light": {
@@ -16191,7 +17073,7 @@
    }
   },
   {
-   "uuid": "29b2c113-a69e-4178-a42f-e2abf00b2016",
+   "uuid": "ba356c0f-664e-45a4-86bc-8fbbcadc8d0f",
    "name": "Ice Storm Night",
    "components": {
     "Light": {
@@ -16227,7 +17109,7 @@
    }
   },
   {
-   "uuid": "d39a72a0-1e9b-4486-83b7-93c8dc868fb2",
+   "uuid": "2277e64f-4333-4b2f-ba16-ad476087daa2",
    "name": "Porch",
    "components": {
     "MeshRenderer": {
@@ -16308,7 +17190,7 @@
    }
   },
   {
-   "uuid": "22741307-5bef-4642-978e-d0d5c5acd1ef",
+   "uuid": "35378b5f-f7b4-4087-ada0-569060c5a632",
    "name": "Porch Step 2",
    "components": {
     "MeshRenderer": {
@@ -16389,7 +17271,7 @@
    }
   },
   {
-   "uuid": "00768406-2f36-478c-890e-724bbb45d09b",
+   "uuid": "dbee3f1e-e44c-4de4-aea2-cb5a0e4509c9",
    "name": "Yard",
    "components": {
     "MeshRenderer": {
@@ -16470,7 +17352,7 @@
    }
   },
   {
-   "uuid": "f12267c4-9a20-4c0b-891f-352b32f67ee0",
+   "uuid": "03b2da2e-ee68-4322-9409-a88939a8412f",
    "name": "Sidewalk",
    "components": {
     "MeshRenderer": {
@@ -16551,7 +17433,7 @@
    }
   },
   {
-   "uuid": "ded6fa6c-1dc7-45ee-bfc0-36cc64bd4d65",
+   "uuid": "ea30483b-030b-4f88-a0db-047605f4c0e5",
    "name": "Ondrej Street",
    "components": {
     "MeshRenderer": {
@@ -16632,7 +17514,7 @@
    }
   },
   {
-   "uuid": "88e7dc2a-2364-45af-9dfe-c84cd1f3b4a0",
+   "uuid": "01f35561-2b65-4b6d-aa6e-2ec319a3d9da",
    "name": "Buick LeSabre (iced)",
    "components": {
     "MeshRenderer": {
@@ -16716,7 +17598,7 @@
    }
   },
   {
-   "uuid": "b4eb26df-ce5a-4b54-8f17-dba653264b7e",
+   "uuid": "adc438ca-2b2e-499b-90c0-1450ffc855e3",
    "name": "Fallen Elm",
    "components": {
     "MeshRenderer": {
@@ -16800,7 +17682,7 @@
    }
   },
   {
-   "uuid": "9a9940f5-32d7-4554-9308-dfe601d75dad",
+   "uuid": "f0fde867-048e-4710-beed-7a49383b8edb",
    "name": "Downed Line",
    "components": {
     "Script": {
@@ -16832,7 +17714,7 @@
    }
   },
   {
-   "uuid": "d90a697c-507f-4dfd-bdc5-ebdbc56df6cb",
+   "uuid": "cf33de02-065a-4519-b5dc-c6bca77b1c78",
    "name": "Freight Train",
    "components": {
     "MeshRenderer": {
@@ -16916,7 +17798,7 @@
    }
   },
   {
-   "uuid": "329b43ae-a878-4f79-8a09-dd714ad0c17f",
+   "uuid": "3a0102d6-f633-47ea-81dc-74c768ff630f",
    "name": "Fence W",
    "components": {
     "MeshRenderer": {
@@ -16997,7 +17879,7 @@
    }
   },
   {
-   "uuid": "0d68a4b2-cd93-4251-a350-5b468a84416b",
+   "uuid": "4ea74b5c-0436-4946-8996-15a2e89b72c1",
    "name": "Fence N",
    "components": {
     "MeshRenderer": {
@@ -17078,7 +17960,7 @@
    }
   },
   {
-   "uuid": "a57e4973-129a-46d5-aff2-e8ef77f376d2",
+   "uuid": "007ae6a9-9731-46a8-ae6b-97a5d9ee8c68",
    "name": "Neighbour House 1416",
    "components": {
     "MeshRenderer": {
@@ -17162,7 +18044,7 @@
    }
   },
   {
-   "uuid": "82673068-e924-49b8-9c20-0e65c900ff8f",
+   "uuid": "1a42e767-88ba-4191-9a69-d3f508bb3369",
    "name": "Neighbour House 1420",
    "components": {
     "MeshRenderer": {
@@ -17246,7 +18128,7 @@
    }
   },
   {
-   "uuid": "394d7297-f564-4589-98fc-e0e2e3b96aeb",
+   "uuid": "28888a66-a62a-4c33-aedd-3295ce9c8cef",
    "name": "Pruitt House 1422",
    "components": {
     "MeshRenderer": {
@@ -17330,7 +18212,7 @@
    }
   },
   {
-   "uuid": "25e5e600-8bad-401f-a999-fbc41c45dba5",
+   "uuid": "418debfd-2998-4615-951c-9c93ef82a9e8",
    "name": "Zone Mary's Room",
    "components": {
     "Collider": {
@@ -17386,7 +18268,7 @@
    }
   },
   {
-   "uuid": "3488dd95-8d4d-4073-bc8c-71f41cb5191d",
+   "uuid": "63a26714-99d5-41c5-8471-a05010b06433",
    "name": "Zone Paul's Room",
    "components": {
     "Collider": {
@@ -17442,7 +18324,7 @@
    }
   },
   {
-   "uuid": "42f1d988-7ed1-43e2-a455-9dfa7947396f",
+   "uuid": "2f2fa0cb-836f-4988-bda0-dc2a9cb4f65c",
    "name": "Zone Upstairs Hall",
    "components": {
     "Collider": {
@@ -17498,7 +18380,7 @@
    }
   },
   {
-   "uuid": "ff881f4f-86fb-49de-9fd9-68fbffc68861",
+   "uuid": "6494671c-7214-4202-9c3a-7f773e05639d",
    "name": "Zone Bathroom",
    "components": {
     "Collider": {
@@ -17554,7 +18436,7 @@
    }
   },
   {
-   "uuid": "556d7f86-0054-46e9-8722-1baa066547de",
+   "uuid": "bd2de072-7760-47de-844e-05d395ce0fe5",
    "name": "Zone Linen",
    "components": {
     "Collider": {
@@ -17610,7 +18492,7 @@
    }
   },
   {
-   "uuid": "ab79bf46-131a-441d-8bc2-d7664a7ee846",
+   "uuid": "0973e7ff-1bf7-451f-98c6-967f65a5d23b",
    "name": "Zone Back Bedroom",
    "components": {
     "Collider": {
@@ -17666,7 +18548,7 @@
    }
   },
   {
-   "uuid": "0432d244-208c-4f0b-9c30-16898c996112",
+   "uuid": "2bccb2f7-afd4-4889-95c9-e0ebe9bd8055",
    "name": "Zone Stairs",
    "components": {
     "Collider": {
@@ -17722,7 +18604,7 @@
    }
   },
   {
-   "uuid": "ed239631-fc7f-405d-a95f-df59585c6624",
+   "uuid": "356bf366-d581-448b-83be-38d00cf25aea",
    "name": "Zone Front Room",
    "components": {
     "Collider": {
@@ -17778,7 +18660,7 @@
    }
   },
   {
-   "uuid": "00d441e2-486f-4362-bb3b-839e88ceef49",
+   "uuid": "1c6fa184-86ff-4c55-bbb0-b815b250c33f",
    "name": "Zone Dining",
    "components": {
     "Collider": {
@@ -17834,7 +18716,7 @@
    }
   },
   {
-   "uuid": "ad2a2f13-95ea-4a8a-a221-d3aafafc5b25",
+   "uuid": "aa031503-5820-4112-bf07-4dd377800f59",
    "name": "Zone Kitchen",
    "components": {
     "Collider": {
@@ -17890,7 +18772,7 @@
    }
   },
   {
-   "uuid": "0d15e913-c2c5-4181-99fd-bc568912e37b",
+   "uuid": "830a7b3a-f89f-4831-853b-56c4a9c55d5f",
    "name": "Zone Cellar",
    "components": {
     "Collider": {
@@ -17946,7 +18828,7 @@
    }
   },
   {
-   "uuid": "4bbad081-5b4f-4b6c-a8c3-b4361ca1d92c",
+   "uuid": "1214cc75-6cb0-490c-b352-d78d03c4f8b5",
    "name": "Zone Outside",
    "components": {
     "Collider": {
@@ -18002,7 +18884,7 @@
    }
   },
   {
-   "uuid": "6d3fbaf8-0f28-421a-bdb9-9d87c78c5a50",
+   "uuid": "dc37f9ba-ee4c-40e6-abea-ecaf11206eee",
    "name": "Concentrator Hum",
    "components": {
     "AudioSource": {
@@ -18043,7 +18925,7 @@
    }
   },
   {
-   "uuid": "1278dcd0-66c1-44a5-9b02-c3f88160300f",
+   "uuid": "da792dca-c3f9-494a-8e49-4489b30402e6",
    "name": "Mary Breathing",
    "components": {
     "AudioSource": {
@@ -18084,7 +18966,7 @@
    }
   },
   {
-   "uuid": "67ab236d-82bb-4121-9529-b15db5ce6ab2",
+   "uuid": "b9bc2d5a-f379-4cbf-a84d-b0ef05d75bf6",
    "name": "Monitor Receiver",
    "components": {
     "AudioSource": {
@@ -18125,7 +19007,7 @@
    }
   },
   {
-   "uuid": "2f87da39-5611-43a0-a0ec-d80435c5c7c3",
+   "uuid": "f28eafa5-399c-437c-baca-bafdb96beb7d",
    "name": "Mary",
    "components": {
     "Script": {
@@ -18157,7 +19039,7 @@
    }
   },
   {
-   "uuid": "4b4e9739-f0eb-4e29-946b-963e61ca6f0d",
+   "uuid": "041ddb65-2bec-4e29-a229-cbcf04749eda",
    "name": "Baby Monitor",
    "components": {
     "Script": {
@@ -18189,7 +19071,7 @@
    }
   },
   {
-   "uuid": "e7378998-27ce-469d-a328-8df39e842546",
+   "uuid": "9a97ba45-70b9-4363-8cf8-20784de35280",
    "name": "Comfort Kit",
    "components": {
     "Transform": {
@@ -18216,7 +19098,7 @@
    }
   },
   {
-   "uuid": "6ad65efa-473d-452c-a150-dbfa04986647",
+   "uuid": "6cbdf23d-18a2-492f-93ba-cdb7833378c5",
    "name": "Lorraine's Note",
    "components": {
     "Transform": {
@@ -18243,7 +19125,7 @@
    }
   },
   {
-   "uuid": "43903704-a280-409c-a03d-9d097660c619",
+   "uuid": "b52bfc8b-d52f-403e-b8f0-59f93ecbc216",
    "name": "Sweetheart",
    "components": {
     "Script": {
@@ -18275,7 +19157,95 @@
    }
   },
   {
-   "uuid": "59c371e8-43c6-4620-84fc-dec95e680b97",
+   "uuid": "4302a260-167e-44f3-8d87-4d00f9f19108",
+   "name": "Sweetheart Body",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.27,
+      0.25,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false,
+     "layer": "reflection_only"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.36,
+      1.6,
+      0.26
+     ]
+    },
+    "Tags": {
+     "tags": "sweetheart_body"
+    }
+   },
+   "parent": "b52bfc8b-d52f-403e-b8f0-59f93ecbc216"
+  },
+  {
+   "uuid": "b6b881e7-b919-42f8-891a-8842fdf6bdf0",
+   "name": "Sweetheart Head",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.27,
+      0.25,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false,
+     "layer": "reflection_only"
+    },
+    "Transform": {
+     "position": [
+      0,
+      1.72,
+      0.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.21,
+      0.26,
+      0.23
+     ]
+    },
+    "Tags": {
+     "tags": "sweetheart_body"
+    }
+   },
+   "parent": "b52bfc8b-d52f-403e-b8f0-59f93ecbc216"
+  },
+  {
+   "uuid": "12c3ad90-cbee-40ab-bf88-deba8311fc8e",
    "name": "Night",
    "components": {
     "Script": {
@@ -18304,7 +19274,7 @@
    }
   },
   {
-   "uuid": "cbfd03ca-b044-48d9-9b77-b88139e2c153",
+   "uuid": "f0c2b097-fa01-4219-a801-19b8250664af",
    "name": "Director",
    "components": {
     "Script": {
@@ -18333,7 +19303,7 @@
    }
   },
   {
-   "uuid": "d0f9321e-d4a8-4382-b373-94405f4358fe",
+   "uuid": "3baa3a78-3dc6-43ba-8f93-39066861b433",
    "name": "Paul",
    "components": {
     "CharacterController": {
@@ -18377,7 +19347,7 @@
    }
   },
   {
-   "uuid": "872fd177-4e55-4357-a2a2-3bc352424dc9",
+   "uuid": "34679c7e-ee5e-4dc3-ae4a-e5f3c10a2ef0",
    "name": "Paul's Eyes",
    "components": {
     "Camera": {
@@ -18399,7 +19369,7 @@
     "Transform": {
      "position": [
       0,
-      0.7799999999999999,
+      1.68,
       0
      ],
      "rotation": [
@@ -18415,10 +19385,10 @@
      ]
     }
    },
-   "parent": "d0f9321e-d4a8-4382-b373-94405f4358fe"
+   "parent": "3baa3a78-3dc6-43ba-8f93-39066861b433"
   },
   {
-   "uuid": "9386380c-09af-4d46-bdf6-f49b93fed55e",
+   "uuid": "e859f9bb-ea39-4893-b8c4-cba371cfbe4c",
    "name": "Flashlight",
    "components": {
     "Light": {
@@ -18444,7 +19414,7 @@
     "Transform": {
      "position": [
       0.18,
-      0.5299999999999999,
+      1.43,
       -0.1
      ],
      "rotation": [
@@ -18460,10 +19430,10 @@
      ]
     }
    },
-   "parent": "d0f9321e-d4a8-4382-b373-94405f4358fe"
+   "parent": "3baa3a78-3dc6-43ba-8f93-39066861b433"
   },
   {
-   "uuid": "80b72099-bffa-440b-a65b-17166b1f987b",
+   "uuid": "23d80eec-295e-47fc-b210-624e224b4bfb",
    "name": "HUD",
    "components": {
     "Script": {
@@ -18504,7 +19474,7 @@
    }
   },
   {
-   "uuid": "5be21553-1b91-4d19-a6b7-1354b0494189",
+   "uuid": "1d4a1661-aaba-431f-871e-3115aa2b2d37",
    "name": "Dot",
    "components": {
     "UiPanel": {
@@ -18567,10 +19537,10 @@
      ]
     }
    },
-   "parent": "80b72099-bffa-440b-a65b-17166b1f987b"
+   "parent": "23d80eec-295e-47fc-b210-624e224b4bfb"
   },
   {
-   "uuid": "c0868f00-e29e-4485-8a60-4041e5a5ab37",
+   "uuid": "055f9dfd-a76c-4bc6-939b-36722264d382",
    "name": "Subtitle",
    "components": {
     "UiRect": {
@@ -18645,10 +19615,10 @@
      ]
     }
    },
-   "parent": "80b72099-bffa-440b-a65b-17166b1f987b"
+   "parent": "23d80eec-295e-47fc-b210-624e224b4bfb"
   },
   {
-   "uuid": "65e1b6bc-aba7-4ace-a1bc-c237d63548fa",
+   "uuid": "7c11e056-8087-485e-b73c-824e7f433f12",
    "name": "Environment",
    "components": {
     "Environment": {
