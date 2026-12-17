@@ -459,6 +459,29 @@ audio("Monitor Receiver", "audio/amb/monitor_hiss.wav", 5.8, UP + 0.65, 0.5, 0.2
 
 # --- gameplay markers
 marker("Mary", 0.7, UP + 0.75, 1.6, ["mary", "interactable"], "scripts/mary.luau")
+# Mary herself, lying on her back in the hospital bed (top at UP + 0.66), head at the wall end.
+# Placeholder primitives until the sculpted figure exists; the eyes are real: two whites and two
+# irises that mary.luau aims (her eyes are where it is, GAME_DESIGN.md section 3.4).
+BED_TOP = UP + 0.66
+MARY_SKIN = [0.80, 0.68, 0.60, 1]
+def soft(name, prim, pos, scale, color, rough=0.9, tags=None):
+    r = renderer(color, None, rough, shadows=True, lightmapped=False)
+    r["primitive"] = prim
+    return ent(name, {"MeshRenderer": r}, pos, scale=scale, tags=tags)
+soft("Mary Pillow", "cube", (0.70, BED_TOP + 0.06, 0.80), (0.62, 0.12, 0.38), [0.90, 0.89, 0.85, 1])
+soft("Mary Blanket", "cube", (0.70, BED_TOP + 0.05, 1.80), (0.78, 0.10, 1.46), [0.62, 0.66, 0.72, 1])
+soft("Mary Shoulders", "capsule", (0.70, BED_TOP + 0.07, 1.12), (0.14, 0.40, 0.14), [0.84, 0.82, 0.78, 1])
+ent_head = (0.70, BED_TOP + 0.20, 0.86)
+soft("Mary Hair", "sphere", (0.70, BED_TOP + 0.18, 0.83), (0.19, 0.17, 0.22), [0.62, 0.60, 0.58, 1])
+soft("Mary Head", "sphere", ent_head, (0.155, 0.17, 0.205), MARY_SKIN, tags=["mary_face"])
+soft("Mary Hand", "capsule", (1.02, BED_TOP + 0.17, 1.55), (0.05, 0.09, 0.05), MARY_SKIN, tags=["mary_hand"])
+for side, dx in (("L", -0.033), ("R", 0.033)):
+    eye = (ent_head[0] + dx, ent_head[1] + 0.078, ent_head[2] + 0.035)
+    soft(f"Mary Eye {side}", "sphere", eye, (0.026, 0.026, 0.026), [0.86, 0.84, 0.80, 1], rough=0.2)
+    soft(f"Mary Iris {side}", "sphere", (eye[0], eye[1] + 0.009, eye[2]), (0.013, 0.013, 0.013),
+         [0.10, 0.08, 0.06, 1], rough=0.15, tags=["mary_iris"])
+# Backstage (section 3.4): the head of her bed, against the front wall, facing into the room.
+marker("Backstage", 0.95, UP, 0.30, ["backstage"])  # beside the front window: seen in it when her lamp is on
 marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")
 # The receiver: a 1986 Fisher-Price style unit on Paul's nightstand, five sound-level LEDs on its
 # face (baby_monitor.luau lights them from sound picked up at Mary's bedside; GAME_DESIGN.md s26).

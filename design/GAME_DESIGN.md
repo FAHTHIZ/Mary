@@ -62,6 +62,7 @@ Following Alien: Isolation's split between a director that always knows where th
 
 - **Backstage** is behind Mary. The Sweetheart stands at the head of her bed, against the wall, where only her eyes can see it. While it is backstage, Mary looks up and to the side of Paul, not past him.
 - **Frontstage** is behind Paul (§7). Mary, if he is with her, looks past his shoulder and whispers.
+- Implemented (`scripts/mary_eyes.luau`, `sweetheart.luau`): the backstage spot is the floor at the head of her bed beside the front window, so with her lamp on it can be seen in that window. Frontstage needs Stage II or later, a BUILD/PEAK Director, the dark (under 5 lux) and an open glass door (§17); after the fuse, ground gained by sound (§26). Her eyes: backstage, at it; frontstage with Paul in her room, at it behind him; otherwise at Paul; alone, the ceiling; closed when agonal.
 - **Menace gauge.** While frontstage, `menace` fills at 1/45 per second, faster when Paul is in a lit room with uncovered glass (§17). When it reaches 1, the Director sends it backstage and starts a cooldown (`120 s - 60 s × stage/5`). It may go frontstage at most `2 + stage` times per Stage (`max_menaces`).
 - **No cheating.** The Sweetheart can only go frontstage through a door: a reflective surface Paul has looked at in the last 20 s (§17). Players who learn this can keep it backstage by keeping the house dark and the glass covered, at the cost of the care they cannot do in the dark.
 

@@ -96,7 +96,8 @@ function Eyes:sample()
     self.face_t = 0
     local mary = S.mary_entity
     if mary and mary.valid then
-        local face = mary.world_position + vector.create(0, 0.25, 0)
+        local face = if S.mary_face and S.mary_face.valid then S.mary_face.world_position
+            else mary.world_position + vector.create(0, 0.25, 0)
         local to = face - eye
         local d = vector.magnitude(to)
         if d < 3 and vector.dot(to / d, fwd) > 0.95 then

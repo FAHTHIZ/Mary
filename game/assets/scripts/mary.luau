@@ -15,6 +15,7 @@
 --   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the ENOUGH ending happens first
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
+local MaryEyes = require("scripts/mary_eyes")
 
 local Mary = {}
 Mary.morphine_dose_ml = 0.25   -- 5 mg in 0.25 ml of 20 mg/ml concentrate, under the tongue
@@ -35,6 +36,53 @@ function Mary:start()
     self.last_vocal = 0
     S.mary.breathing = "restless"
     S.mary_entity = self.entity
+    S.mary_face = scene.find("Mary Head")
+    self.eyes = {}
+    for _, side in { "L", "R" } do
+        local white, iris = scene.find("Mary Eye " .. side), scene.find("Mary Iris " .. side)
+        if white and iris then
+            table.insert(self.eyes, { white = white, iris = iris, centre = white.world_position, dir = vector.create(0, 1, 0) })
+        end
+    end
+    self.look_t = 0
+    self.closed = false
+end
+
+-- Her eyes (mary_eyes.luau): where they point is where it is.
+function Mary:look(dt)
+    if #self.eyes == 0 then return end
+    self.look_t += dt
+    local what = MaryEyes.target({
+        alive = S.mary.alive, breathing = S.mary.breathing, where = S.sweetheart_where,
+        paul_in_room = S.room == "marys_room", paralysis = S.paralysis == true, t = self.look_t,
+    })
+    S.mary_looking_at = what
+    local closed = what == "closed"
+    if closed ~= self.closed then
+        self.closed = closed
+        for _, e in self.eyes do
+            -- Lids: the white takes her skin colour and the iris goes.
+            if closed then e.white:set_color(vector.create(0.72, 0.6, 0.53)) else e.white:set_color(vector.create(0.86, 0.84, 0.8)) end
+            e.iris:set_visible(not closed)
+        end
+    end
+    if closed then return end
+    local up = vector.create(0, 1, 0)
+    for i, e in self.eyes do
+        local point
+        if what == "sweetheart" and S.sweetheart_pos then
+            point = S.sweetheart_pos + vector.create(0, 1.72, 0)
+        elseif what == "paul" and S.paul and S.paul.valid then
+            local pe = S.paul:find_child("Paul's Eyes")
+            point = if pe then pe.world_position else S.paul.position + vector.create(0, 1.68, 0)
+        end
+        if not point then
+            -- The ceiling, drifting a little (she is not looking at anything).
+            point = e.centre + vector.create(0.3 * math.sin(self.look_t * 0.13), 2, 0.4 * math.sin(self.look_t * 0.09 + 1))
+        end
+        e.dir = MaryEyes.ease(e.dir, MaryEyes.aim(e.centre, up, point), dt)
+        e.iris.position = e.centre + e.dir * 0.009
+    end
 end
 
 function Mary:breathing_for_stage()
@@ -170,6 +218,7 @@ function Mary:on_event(name, p)
 end
 
 function Mary:update(dt)
+    self:look(dt)
     if not S.mary.alive then return end
     if S.mary.enough and S.clock - S.mary.enough_t >= 240 then
         -- Respiratory depression. The room goes quiet. The concentrator keeps sighing.

@@ -5,6 +5,9 @@
 -- It never moves while it is seen (in a mirror he is looking at). When it moves it takes a
 -- step, with the same footstep library Paul uses.
 --
+-- Backstage (section 3.4): when it is not frontstage it stands at the head of Mary's bed, against
+-- the wall, where only her eyes can see it (mary_eyes.luau). S.sweetheart_where says which.
+--
 -- Rendering: the main camera never shows it directly. Its body (child entities tagged
 -- sweetheart_body) is on the render layer "reflection_only" (VICTUS ADR-0282), so it appears
 -- only in the planar reflection of the mirror or night window nearest the camera. The
@@ -175,8 +178,14 @@ end
 function Sweet:update(dt)
     if not S.mary.alive and S.ending ~= "SWEETHEART" then return end
     self:set_edge(Sweet.edge_mode())
-    if self.edge then return self:update_edge(dt) end
-    local a = self:anchor()
+    if self.edge then
+        S.sweetheart_where = "front"
+        return self:update_edge(dt)
+    end
+    -- Two places (section 3.4): behind Paul (frontstage) or at the head of her bed (backstage).
+    local front = self:goes_front()
+    S.sweetheart_where = if front then "front" else "back"
+    local a = if front then self:anchor() else self:backstage()
     if not a then
         self.pos = nil
         self:show(false)
@@ -202,7 +211,7 @@ function Sweet:update(dt)
     -- Light and her hand push it back; in the dark it keeps what it gained.
     -- (Held breath can leave it further back than it was: keep that.)
     if S.holding_hand or (S.room == "marys_room" and S.lux > 5) then self.close = math.min(self.close, 0) end
-    if Sweet.distance(S.clock, S.tension or 0, S.nerve) - self.close <= Lost.TRIGGER_DISTANCE then
+    if front and Sweet.distance(S.clock, S.tension or 0, S.nerve) - self.close <= Lost.TRIGGER_DISTANCE then
         self:take_time()
     end
 end
@@ -214,6 +223,22 @@ function Sweet:frontstage()
     -- It comes in through reflections: with no glass door open in the house it stays back.
     return (st == nil or st == "BUILD" or st == "PEAK") and S.stage >= 2 and S.lux < 5
         and (S.doors_open or 0) > 0
+end
+
+-- Where it goes this frame: frontstage needs the Director, the dark and an open door; after the
+-- fuse, sound (any gained ground) brings it to him instead, and held breath sends it back.
+function Sweet:goes_front()
+    if S.ending == "SWEETHEART" then return true end
+    if Silence.active(S.power.upstairs) then return (self.close or 0) > 0 end
+    return self:frontstage()
+end
+
+-- Backstage: the head of her bed, against the wall, where only her eyes can see it.
+function Sweet:backstage()
+    self.backstage_marker = self.backstage_marker or scene.find("Backstage")
+    local m = self.backstage_marker
+    if not m or not m.valid then return nil end
+    return m.world_position
 end
 
 -- Section 22: the only hard cut in the game. Paul is standing in front of the glass he looked

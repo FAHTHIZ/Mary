@@ -19039,6 +19039,435 @@
    }
   },
   {
+   "uuid": "2f090c63-c8c7-5b80-af9a-7b672295d5bc",
+   "name": "Mary Pillow",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.9,
+      0.89,
+      0.85,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7,
+      3.478,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.62,
+      0.12,
+      0.38
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71a7d48c-5905-501b-a854-c729c925b4b4",
+   "name": "Mary Blanket",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.66,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7,
+      3.468,
+      1.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.78,
+      0.1,
+      1.46
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15e290c8-0568-5e39-ac02-5a4f9adc80fc",
+   "name": "Mary Shoulders",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "capsule",
+     "material": null,
+     "base_color": [
+      0.84,
+      0.82,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7,
+      3.488,
+      1.12
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.14,
+      0.4,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ef155947-4e5e-5937-9fcd-ca5e559c8a11",
+   "name": "Mary Hair",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.6,
+      0.58,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7,
+      3.5980000000000003,
+      0.83
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.19,
+      0.17,
+      0.22
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1367cec6-27b5-51ed-be47-dffc7be1ab42",
+   "name": "Mary Head",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.68,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7,
+      3.6180000000000003,
+      0.86
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.155,
+      0.17,
+      0.205
+     ]
+    },
+    "Tags": {
+     "tags": "mary_face"
+    }
+   }
+  },
+  {
+   "uuid": "da817655-e751-59ec-b92a-4362a08eafda",
+   "name": "Mary Hand",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "capsule",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.68,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.02,
+      3.588,
+      1.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05,
+      0.09,
+      0.05
+     ]
+    },
+    "Tags": {
+     "tags": "mary_hand"
+    }
+   }
+  },
+  {
+   "uuid": "77f74e0c-9c6a-50a0-98a3-e206007bb5e3",
+   "name": "Mary Eye L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.6669999999999999,
+      3.696,
+      0.895
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.026,
+      0.026,
+      0.026
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d0e2f45d-4f6a-5c01-9bb4-ae1c0f8aaa06",
+   "name": "Mary Iris L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.08,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.6669999999999999,
+      3.705,
+      0.895
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.013,
+      0.013,
+      0.013
+     ]
+    },
+    "Tags": {
+     "tags": "mary_iris"
+    }
+   }
+  },
+  {
+   "uuid": "5c48e649-fab6-59cc-ac40-23fe04f57559",
+   "name": "Mary Eye R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.733,
+      3.696,
+      0.895
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.026,
+      0.026,
+      0.026
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b8b1bf26-0152-5fbd-a67f-49ab925f2ef9",
+   "name": "Mary Iris R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.08,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.733,
+      3.705,
+      0.895
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.013,
+      0.013,
+      0.013
+     ]
+    },
+    "Tags": {
+     "tags": "mary_iris"
+    }
+   }
+  },
+  {
+   "uuid": "f7a6e945-7071-593e-9c9d-b74bd58f32fc",
+   "name": "Backstage",
+   "components": {
+    "Transform": {
+     "position": [
+      0.95,
+      2.758,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "backstage"
+    }
+   }
+  },
+  {
    "uuid": "b49a0f2f-0cb5-50bb-a25d-d8f2e3746b04",
    "name": "Baby Monitor",
    "components": {
