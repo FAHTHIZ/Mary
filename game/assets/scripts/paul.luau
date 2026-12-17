@@ -267,7 +267,11 @@ function Paul:interact(dt)
         S.holding_hand = false
         events.emit("hand", { held = false })
     end
-    -- After the fuse (section 26): Hold with nothing in hand is holding his breath.
+    -- The hand mirror (section 18): Hold away from her raises it over his shoulder.
+    S.hand_mirror_wanted = require("scripts/hand_mirror").wanted(S.has_hand_mirror, hold, S.holding_hand,
+        at_mary, S.carrying, S.body_control)
+    -- After the fuse (section 26): Hold with nothing in hand is holding his breath (with the
+    -- mirror raised too: he can hold his breath and look).
     local active = Silence.active(S.power.upstairs)
     local holding, gasped, give = Silence.breath(self.breath, dt, hold and not S.holding_hand and not at_mary, active)
     S.holding_breath = holding

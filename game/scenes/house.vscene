@@ -15581,6 +15581,11 @@
     },
     "Tags": {
      "tags": "interactable hat_boxes"
+    },
+    "Script": {
+     "script": "scripts/hat_boxes.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },
@@ -20530,6 +20535,101 @@
     }
    },
    "parent": "f7fda299-6f95-596f-8555-4677b937b2ac"
+  },
+  {
+   "uuid": "886163f9-70bd-5393-a179-20360fb4d4f7",
+   "name": "Hand Mirror",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.1,
+      0.13
+     ],
+     "tint": [
+      0.9,
+      0.88,
+      0.84,
+      1
+     ],
+     "reflectance": 0.8,
+     "haze": 0.1,
+     "fallback_color": [
+      0.02,
+      0.02,
+      0.022,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": false
+    },
+    "Script": {
+     "script": "scripts/hand_mirror.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      -0.2,
+      -0.48,
+      -0.24
+     ],
+     "rotation": [
+      -0.06282314351504853,
+      0.02526788373979479,
+      0.0015910617747828461,
+      0.9977034906286681
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "mirror hand_mirror covered"
+    }
+   },
+   "parent": "604bf95b-b9be-5bdf-a923-24d112f5f7bc"
+  },
+  {
+   "uuid": "45a29fc3-1ecc-5de4-839b-e29f5e4dedc8",
+   "name": "Hand Mirror Back",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.32,
+      0.2,
+      0.1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      -0.006
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.12,
+      0.15,
+      0.008
+     ]
+    }
+   },
+   "parent": "886163f9-70bd-5393-a179-20360fb4d4f7"
   },
   {
    "uuid": "6cd43ffd-a147-5954-b448-52cf8d3e4756",

@@ -54,6 +54,7 @@ function Eyes:doors(eye, fwd)
             door.seen_at = S.clock
         end
         door.open = Glass.is_open(door.refl, door.covered, door.seen_at, S.clock, powered)
+        if m:has_tag("hand_mirror") then door.open = not door.covered end   -- raised: always open
         if door.open then open += 1 end
         local w = Glass.render_weight(door.kind, door.refl, door.covered)
         if math.abs(w - door.weight) > 0.03 then
@@ -74,7 +75,16 @@ function Eyes:sample()
     if not S.looking_at_mirror then S.mirror_time = (S.mirror_time or 0) * 0.5 end
     S.looking_at_mirror = false
     S.mirror_seen = nil
+    -- Raised, the hand mirror is what he is looking into (section 18).
+    local hand = S.hand_mirror
+    if S.hand_mirror_raised and hand and hand.valid then
+        S.looking_at_mirror = true
+        S.mirror_seen = hand
+        S.mirror_time = (S.mirror_time or 0) + self.interval
+        S.mirror_entities[hand.id] = hand
+    end
     for _, m in scene.tagged("mirror") do
+        if S.looking_at_mirror then break end
         local door = S.doors[m.id]
         if door and door.covered then continue end   -- a towel over it: nothing to look into
         local to = m.world_position - eye
@@ -90,7 +100,10 @@ function Eyes:sample()
         end
     end
     -- Remember which glass he looks into (lost minutes return him to it).
-    Lost.remember(S.mirror_looks, if S.mirror_seen then S.mirror_seen.id else nil, self.interval)
+    -- (Not the hand mirror: it goes where he goes, there is nowhere in front of it to leave him.)
+    local glass = S.mirror_seen
+    if glass and glass:has_tag("hand_mirror") then glass = nil end
+    Lost.remember(S.mirror_looks, if glass then glass.id else nil, self.interval)
     S.looking_at_face = false
     local was_face = self.face_t
     self.face_t = 0

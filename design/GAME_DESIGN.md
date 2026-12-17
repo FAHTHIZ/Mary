@@ -332,6 +332,8 @@ The physical rule: window glass reflects about 4% per surface; at night the refl
 
 Zuzana Kostelnik's hand mirror, third hat box in the linen closet. Hold (RMB) raises it to the left of the view, angled back over the shoulder; it shows a true reflection of what is behind Paul. It is the only way to look back without turning. It is glass: while raised it is always an open door, and Gaze rises at 1 per second.
 
+Implementation (`scripts/hand_mirror.luau`, `hat_boxes.luau`): the three hat boxes open one per interact (a pillbox hat; gloves, a rosary and a 1953 bulletin; the mirror in a pillowcase). The mirror is a 10 x 13 cm Mirror child of Paul's eyes. Hold raises it in 0.3 s from below the view to 0.44 m out and 0.21 m left, its glass tilted so the normal bisects the line to his eye and the line back over his left shoulder; it reflects a narrow slice, so he aims it by turning. It needs free hands: not at her bedside (Hold is her hand there), not holding a towel, not asleep. Raised, it is what he is looking into (`S.mirror_seen`), so the Sweetheart freezes in it like in any glass; lost minutes never leave him "in front of" it. Holding breath and raising it work together.
+
 ## 19. Baseline and anomalies
 
 Stage I is the baseline. The house has 40 **baseline facts** recorded at 1:58 (door states, towel positions, the order of the five hallway photos, the TV angle, the dropper's position, the bathroom tap). The Sweetheart can change one fact per menace, and only where Paul cannot see (outside the view frustum and not in any open door's reflection). Restoring a fact costs time; ignoring one raises `menace` by 0.1. Anomalies are evidence of where it has stood: players who learn the house can follow it.

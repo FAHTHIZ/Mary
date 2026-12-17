@@ -394,7 +394,9 @@ mirror("Medicine Cabinet Mirror", 1.9, UP + 1.675, 9.85 - 0.005, "-z", 0.54, 0.6
 # Linen closet shelves
 for i, h in enumerate((0.5, 1.0, 1.5, 1.9)):
     box(f"Linen Shelf {i + 1}", 2.48, UP + h, 5.4, 3.34, UP + h + 0.02, 6.25, [0.7, 0.68, 0.6, 1], "planks")
-box("Hat Boxes", 2.55, UP + 1.92, 5.5, 3.25, UP + 2.2, 6.1, [0.55, 0.3, 0.3, 1], tags=["interactable", "hat_boxes"])
+hb = box("Hat Boxes", 2.55, UP + 1.92, 5.5, 3.25, UP + 2.2, 6.1, [0.55, 0.3, 0.3, 1], tags=["interactable", "hat_boxes"])
+next(e for e in entities if e["uuid"] == hb)["components"]["Script"] = {
+    "script": "scripts/hat_boxes.luau", "enabled": True, "properties": {}}
 # Hall mirror (covered with a dish towel at the start)
 box("Hall Mirror Frame", 3.3, UP + 1.2, 5.235, 4.0, UP + 1.9, 5.245, [0.30, 0.22, 0.14, 1], "planks", rough=0.6,
     solid=False, tags=["interactable", "hall_mirror"])
@@ -566,11 +568,38 @@ player = ent("Paul", {
                             "layer": 0, "mask": 65535},
     "Script": {"script": "scripts/paul.luau", "enabled": True, "properties": {}},
 }, (6.0, UP + 0.02, 2.6), rot=quat_y(180), tags=["player"])
-ent("Paul's Eyes", {
+eyes = ent("Paul's Eyes", {
     "Camera": {"projection": "perspective", "fov_y": 62, "ortho_height": 10, "near": 0.05, "far": 200, "primary": True},
     "AudioListener": {"enabled": True},
     "Script": {"script": "scripts/eyes.luau", "enabled": True, "properties": {}},
 }, (0, 1.68, 0), parent=player)  # controller origin is at the feet
+# Zuzana's hand mirror (scripts/hand_mirror.luau, GAME_DESIGN.md section 18): a child of the eyes,
+# below the view until raised. Its glass faces back at the eye, tilted so the reflection is the
+# room behind his left shoulder: the normal bisects the line to the eye and the line over the
+# shoulder (about (-0.33, 0.05, 0.94) in eye space; +Z is behind him).
+def quat_mul(a, b):
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz]
+def quat_x(deg):
+    r = math.radians(deg) / 2
+    return [math.sin(r), 0, 0, math.cos(r)]
+_m = (-0.21, -0.09, -0.44)
+_e = [-c for c in _m]; _el = math.sqrt(sum(c * c for c in _e)); _e = [c / _el for c in _e]
+_b = (-0.33, 0.05, 0.94); _bl = math.sqrt(sum(c * c for c in _b)); _b = [c / _bl for c in _b]
+_n = [a + b for a, b in zip(_e, _b)]; _nl = math.sqrt(sum(c * c for c in _n)); _n = [c / _nl for c in _n]
+_yaw = math.degrees(math.atan2(_n[0], _n[2]))
+_pitch = -math.degrees(math.asin(_n[1]))      # Rx(t) takes +Z to (0, -sin t, cos t)
+hand_mirror = ent("Hand Mirror", {
+    "Mirror": {"size": [0.10, 0.13], "tint": [0.90, 0.88, 0.84, 1], "reflectance": 0.8, "haze": 0.1,
+               "fallback_color": [0.02, 0.02, 0.022, 1], "planar_reflection": True, "visible": False},
+    "Script": {"script": "scripts/hand_mirror.luau", "enabled": True, "properties": {}},
+}, (-0.20, -0.48, -0.24), rot=quat_mul(quat_y(_yaw), quat_x(_pitch)), parent=eyes,
+    tags=["mirror", "hand_mirror", "covered"])
+_hb = renderer([0.32, 0.20, 0.10, 1], None, 0.35, shadows=False, lightmapped=False)   # tortoiseshell
+_hb["visible"] = False
+ent("Hand Mirror Back", {"MeshRenderer": _hb}, (0, 0, -0.006), scale=(0.12, 0.15, 0.008), parent=hand_mirror)
 ent("Flashlight", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "intensity": 0, "range": 12,
                              "shadows": True, "radius": 0.01, "inner_angle_degrees": 8, "outer_angle_degrees": 22},
                    "Script": {"script": "scripts/flashlight.luau", "enabled": True, "properties": {}}},
