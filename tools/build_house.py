@@ -419,7 +419,7 @@ for i, (rule, pic) in enumerate(((2, "a face"), (3, "a window"), (4, "a mouth"))
 box("Radiator", 5.6, UP, 5.12, 6.6, UP + 0.65, 5.24, [0.55, 0.52, 0.48, 1], "metal", rough=0.6)
 # Kitchen
 box("Counter", 0.0, 0, 9.35, 2.6, 0.914, 10.0, [0.75, 0.72, 0.64, 1], rough=0.5)
-box("Kitchen Sink", 0.9, 0.86, 9.45, 1.6, 0.914, 9.95, [0.8, 0.8, 0.8, 1], "metal", solid=False, tags=["sink", "interactable"])
+box("Kitchen Sink", 0.9, 0.914, 9.45, 1.6, 0.93, 9.95, [0.8, 0.8, 0.8, 1], "metal", solid=False, tags=["sink", "interactable"])
 box("Kelvinator Fridge", 4.4, 0, 9.25, 5.15, 1.62, 9.95, [0.86, 0.84, 0.74, 1], rough=0.3, tags=["fridge", "interactable"])
 box("Kitchen Table", 1.6, 0, 6.6, 2.8, 0.76, 7.5, [0.5, 0.36, 0.22, 1], "planks")
 box("Wall Phone", 3.0 + 0.0, 1.45, 5.06, 3.18, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
@@ -465,7 +465,14 @@ box("Porch", 1.8, -0.4, -2.4, 5.2, 0.0, -EXT, [0.4, 0.38, 0.36, 1], "planks")
 for i in range(2):
     box(f"Porch Step {i + 1}", 2.6, -0.4, -2.4 - 0.254 * (i + 1), 4.4, -0.4 + 0.197 * (1 - i) - 0.197, -2.4 - 0.254 * i,
         [0.4, 0.38, 0.36, 1], "paving")
-box("Yard", -15, -0.62, -8, 22, -0.6, D + 8, [0.25, 0.27, 0.22, 1], "grass")
+# The yard is cut around the foundation walls' outer faces (0.4 m beyond the house): a single
+# slab ran through the cellar at -0.6 m and left 1.54 m of headroom (tools/validate_scene.py).
+FOUND = 0.4
+YARD_C = [0.25, 0.27, 0.22, 1]
+box("Yard", -15, -0.62, -8, 22, -0.6, -FOUND, YARD_C, "grass")
+box("Yard N", -15, -0.62, D + FOUND, 22, -0.6, D + 8, YARD_C, "grass")
+box("Yard W", -15, -0.62, -FOUND, -FOUND, -0.6, D + FOUND, YARD_C, "grass")
+box("Yard E", W + FOUND, -0.62, -FOUND, 22, -0.6, D + FOUND, YARD_C, "grass")
 box("Sidewalk", -15, -0.6, -9.5, 22, -0.55, -8, ICE, "paving", rough=0.1)
 box("Ondrej Street", -15, -0.75, -17, 22, -0.6, -9.5, [0.12, 0.12, 0.13, 1], "paving", rough=0.08)
 box("Buick LeSabre (iced)", -4.5, -0.6, -12.0, -2.6, 0.82, -7.0 + -2.0, [0.42, 0.10, 0.10, 1], "metal", rough=0.05,
@@ -534,7 +541,7 @@ for i in range(5):
     x = 5.752 + i * 0.024
     led = box(f"Monitor LED {i + 1}", x - 0.006, UP + 0.705, 0.540, x + 0.006, UP + 0.717, 0.546,
               [0.05, 0.05, 0.04, 1], solid=False, rough=0.3, tags=["monitor_led"])
-marker("Comfort Kit", 4.75, 1.35, 9.6, ["comfort_kit", "interactable"])
+marker("Comfort Kit", 4.75, 1.35, 9.22, ["comfort_kit", "interactable"])   # on the fridge door shelf
 marker("Lorraine's Note", 1.7, UP + 1.2, 4.14, ["note", "interactable"], props=None)
 sweet = marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")
 # Its body: drawn only in reflections (render layer reflection_only, ADR-0282). The main camera

@@ -25,7 +25,7 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 | `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
 | `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
 | `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
-| `tools/` | `build_house.py` (generates the house scene to real dimensions, stable uuids), `make_sweetheart.py` (the Sweetheart's mesh), `synth_sfx.py` (synthesised placeholder effects), `test_luau.py` (Luau unit tests), `voice/` (Kokoro TTS pipeline) |
+| `tools/` | `build_house.py` (generates the house scene to real dimensions, stable uuids), `make_sweetheart.py` (the Sweetheart's mesh), `synth_sfx.py` (synthesised placeholder effects), `test_luau.py` (Luau unit tests), `validate_scene.py` (physical checks: buried or unreachable interactables, stairs, doors, overlaps), `voice/` (Kokoro TTS pipeline) |
 | `ROADMAP.md` | Record of completed work and the ordered list of what is next, for Mary and VICTUS |
 
 ## Pillars (short form)

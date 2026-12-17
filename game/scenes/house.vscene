@@ -16114,7 +16114,7 @@
     "Transform": {
      "position": [
       1.25,
-      0.887,
+      0.922,
       9.7
      ],
      "rotation": [
@@ -16125,7 +16125,7 @@
      ],
      "scale": [
       0.7000000000000001,
-      0.05400000000000005,
+      0.016000000000000014,
       0.5
      ]
     },
@@ -17849,7 +17849,7 @@
      "position": [
       3.5,
       -0.61,
-      5.0
+      -4.2
      ],
      "rotation": [
       0,
@@ -17860,7 +17860,250 @@
      "scale": [
       37,
       0.020000000000000018,
-      26.0
+      7.6
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "188f2c40-514a-59e5-9257-4a1961d8744b",
+   "name": "Yard N",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "0ff34adc-f86d-4dbb-b002-8fca7737a368",
+     "base_color": [
+      0.25,
+      0.27,
+      0.22,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.61,
+      14.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      37,
+      0.020000000000000018,
+      7.6
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f847de3a-13c6-5dd6-aa1c-542a45665775",
+   "name": "Yard W",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "0ff34adc-f86d-4dbb-b002-8fca7737a368",
+     "base_color": [
+      0.25,
+      0.27,
+      0.22,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      -7.7,
+      -0.61,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      14.6,
+      0.020000000000000018,
+      10.8
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9253559f-973a-5119-8472-5bd5a6bf0fc8",
+   "name": "Yard E",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "0ff34adc-f86d-4dbb-b002-8fca7737a368",
+     "base_color": [
+      0.25,
+      0.27,
+      0.22,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      14.85,
+      -0.61,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      14.3,
+      0.020000000000000018,
+      10.8
      ]
     }
    }
@@ -20270,7 +20513,7 @@
      "position": [
       4.75,
       1.35,
-      9.6
+      9.22
      ],
      "rotation": [
       0,
