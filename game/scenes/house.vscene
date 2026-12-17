@@ -16638,6 +16638,134 @@
    }
   },
   {
+   "uuid": "efea3b64-9d87-5a8d-ba62-91748ab03934",
+   "name": "Side Table",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.35,
+      0.25,
+      0.15,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.7750000000000004,
+      0.275,
+      1.425
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3500000000000001,
+      0.55,
+      0.3500000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f20e563f-07bd-5a42-b8cb-af64428930fc",
+   "name": "Walter's Notebook",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.1,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      0.5575,
+      1.435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.09999999999999964,
+      0.014999999999999902,
+      0.1499999999999999
+     ]
+    },
+    "Tags": {
+     "tags": "interactable notebook"
+    },
+    "Script": {
+     "script": "scripts/notebook.luau",
+     "enabled": true,
+     "properties": {}
+    }
+   }
+  },
+  {
    "uuid": "953df151-1278-5f82-990c-4c82caf5ab4c",
    "name": "Gravity Furnace",
    "components": {

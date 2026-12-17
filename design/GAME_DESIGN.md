@@ -342,6 +342,8 @@ The Sweetheart's five rules (`story/STORY_BIBLE.md §3`) are learned from object
 
 **The towels** (`scripts/towels.luau`, `towel.luau`). At 1:58 two still hang: over the hall mirror (rule 1, a back) and over the bathroom medicine cabinet (rule 5, a cellar stair). The other three are folded on the linen-closet shelves. Taking one (interact) unfolds it: the picture and the Slovak words are shown, untranslated, and the glass it covered is a door again. Paul carries one at a time; interact on nothing sets it down. Hanging one over a mirror or the dead TV means standing within 1.4 m of the glass, looking into it, for 3 s: looking away or stepping back starts it again. While a towel hangs and nobody has looked at it for 12 s from at least 3 m away, it can slip to the floor while the Director builds (about once per 150 s); the hall towel always slips once in Stage II as soon as he is not looking (§6, the towel). A fallen towel is evidence: it was there.
 
+**Walter's notebook** (`scripts/notebook.luau`) is on the side table by his recliner in the front room: a crane operator's pocket book, October 1984. Each interact reads the next of five pages: overtime and a bet, then rules 1-3 translated with a joke each, then his plan to take every towel down on Halloween "and show her nothing happens". The player reads the rules in the voice of the man who broke them, and the hallway photo says how that ended.
+
 ## 21. Replayability
 
 1. **Director seed.** Ambient events, anomaly choices and the Sweetheart's frontstage timing differ every night.

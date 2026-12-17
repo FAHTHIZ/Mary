@@ -429,6 +429,11 @@ box("Zenith TV", 0.2, 0, 4.2, 0.95, 0.85, 4.75, [0.25, 0.18, 0.12, 1], "planks",
 mirror("Zenith Screen", 0.575, 0.52, 4.2 - 0.005, "-z", 0.48, 0.36, reflectance=0.3,
        tint=(0.75, 0.8, 0.78), haze=0.35, fallback=(0.01, 0.012, 0.012), tags=["tv", "interactable", "coverable"])
 box("Walter's Recliner", 1.6, 0, 1.0, 2.5, 1.0, 1.9, [0.36, 0.30, 0.20, 1], rough=0.9, tags=["seat"])
+box("Side Table", 2.6, 0, 1.25, 2.95, 0.55, 1.6, [0.35, 0.25, 0.15, 1], "planks")
+nb = box("Walter's Notebook", 2.70, 0.55, 1.36, 2.80, 0.565, 1.51, [0.30, 0.10, 0.08, 1], solid=False,
+         tags=["interactable", "notebook"])
+next(e for e in entities if e["uuid"] == nb)["components"]["Script"] = {
+    "script": "scripts/notebook.luau", "enabled": True, "properties": {}}
 # Cellar
 box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.3, 1], "metal", rough=0.7)
 box("Fuse Box", 7.24, CELLAR + 1.4, 7.0, 7.3, CELLAR + 1.8, 7.35, [0.3, 0.3, 0.3, 1], "metal",
