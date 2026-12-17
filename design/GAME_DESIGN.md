@@ -22,7 +22,7 @@ This document defines the systems. The story lives in `story/STORY_BIBLE.md`, so
 | Move | WASD | L-stick | Walk 1.1 m/s. There is no run. Hold Shift for a "hurry" at 1.6 m/s that doubles footstep volume. |
 | Look | Mouse | R-stick | Head-bob 1.5 cm. |
 | Interact | E / LMB | A | Context: pick up, open, give, turn, swab |
-| Hold | RMB (hold) | LT (hold) | Hold Mary's hand, hold the pillow, hold breath |
+| Hold | RMB (hold) | LT (hold) | Hold Mary's hand, hold the dropper to draw, hold breath, raise the hand mirror |
 | Speak | V (hold) | RB (hold) | Paul says "It's me, Mom" (or, with the mic enabled, the player's voice) |
 | Flashlight | F | Y | 1998 Eveready, 3 lux at 1 m, flickers on low battery. **It cannot be used in mirrors** (see §6). |
 | Look back | Q (tap) | L-stick click | A fast 180° turn over 0.35 s |
@@ -56,7 +56,16 @@ An adaptive tension controller, in the line of Left 4 Dead's AI Director and Ali
 4. **Ratio rule:** the game aims for 3 fake-outs per real scare across the run. "Fake out more than you scare" ([A+ Games](https://dev.to/aplusgamesstudio/how-to-make-a-horror-game-design-techniques-that-work-25jd)); dummy scares let the real one land ([PC Gamer](https://www.pcgamer.com/what-horror-game-creators-think-about-jump-scares/)).
 5. **Uncertainty steering:** if the player has seen the same type of event (for example, a mirror event) twice in a row, `uncertainty` drops and the Director biases toward a different channel next time.
 
-### 3.4 Scripted beats override the Director
+### 3.4 Two brains: frontstage and backstage
+
+Following Alien: Isolation's split between a director that always knows where the player is and a creature that must sense legitimately ([AI and Games](https://www.aiandgames.com/p/revisiting-alien-isolation)):
+
+- **Backstage** is behind Mary. The Sweetheart stands at the head of her bed, against the wall, where only her eyes can see it. While it is backstage, Mary looks up and to the side of Paul, not past him.
+- **Frontstage** is behind Paul (§7). Mary, if he is with her, looks past his shoulder and whispers.
+- **Menace gauge.** While frontstage, `menace` fills at 1/45 per second, faster when Paul is in a lit room with uncovered glass (§17). When it reaches 1, the Director sends it backstage and starts a cooldown (`120 s - 60 s × stage/5`). It may go frontstage at most `2 + stage` times per Stage (`max_menaces`).
+- **No cheating.** The Sweetheart can only go frontstage through a door: a reflective surface Paul has looked at in the last 20 s (§17). Players who learn this can keep it backstage by keeping the house dark and the glass covered, at the cost of the care they cannot do in the dark.
+
+### 3.5 Scripted beats override the Director
 
 Story beats (Stage-defining events, marked **S** in the catalogue) always fire inside their time window; if the player is somewhere else, the beat finds them through the nearest reflective surface or the monitor. The Director governs only the **ambient pool** (marked **A**).
 
@@ -121,7 +130,8 @@ The player learns Nerve the way people learn their own fear: by noticing that th
 - The bottle is oral morphine concentrate, 20 mg/mL. The dropper has marks at 0.25 and 0.5 mL. Hospice notes specify the dose.
 - **Interaction:** pick up the dropper, hold Interact to draw (the fill rises in real time, 0.05 mL per 0.4 s), then give under the tongue.
 - **Correct:** 0.25 mL when the pain intonation is heard. Mary's breath slows over 40 s.
-- **Overdose (≥ 0.75 mL within 60 minutes):** her breathing slows to Cheyne-Stokes early. Neglect +10. **This is not the pillow, but the game treats it with the same quiet weight.** Lorraine's next note: "Paul, did you give her extra?"
+- **Overdose (≥ 0.75 mL within 60 minutes):** her breathing slows to Cheyne-Stokes early. Neglect +10. Lorraine's next note: "Paul, did you give her extra?"
+- **ENOUGH (2.0 mL or more in total):** nothing stops the player and nothing is offered. Her breathing slows over about four minutes and stops. The night continues to 3:10 in real time. This is the only way Paul can end her life, and it uses the verb the player has practised all night (`research/06_GENRE_STUDY.md §7`). It replaces the pillow of earlier drafts.
 - **Refusal:** if pain goes unanswered, the "Who's that?" repeats get faster.
 
 ### 5.2 Turning
@@ -208,7 +218,7 @@ Every player footstep is re-emitted from behind, 450–600 ms later. This rebuil
 | about 2:01 | "...no, she doesn't know me, June. She called me Daddy tonight." | First 60 s the player is within 3 m of a receiver |
 | 2:12–2:20 | "...she keeps looking over my shoulder..." | While the tub is running |
 | 2:15–2:23 | "...forty-one years, June. Forty-one." | While the answering machine plays (overlapping, deliberately) |
-| about 2:40 | "I did it, June." / "She stopped asking who's there." | Unlocks the [Hold] prompt on the pillow |
+| about 2:40 | "I gave her the whole little bottle, June." / "She stopped asking who's there." | Nothing is unlocked. The dropper has always worked. |
 | about 2:47 | Dial tone, then breathing | Under the mill horn, after the fuse blows |
 | about 2:52 | The shotgun, then dial tone | Always. Heard unfiltered from the street if the player is outside. |
 
@@ -227,7 +237,7 @@ NightState {
   events: map<EventId, {window, place, condition, fired_at}>
   phone_alive: clock < 25 min (2:23)
   power: { upstairs, downstairs, cellar } -- fuse state
-  carried: { pillow_used, morphine_ml[], turns[], answer, called_tess, fourth_wall_count }
+  carried: { enough, morphine_ml[], turns[], answer, called_tess, fourth_wall_count }
 }
 ```
 
@@ -272,7 +282,7 @@ Off by default. Consent is requested on first boot, in plain words: "The game ca
 Evaluated at 3:10 AM on the real-time clock, in this priority order:
 
 ```
-if pillow_used:                              -> PILLOW
+if morphine_total_ml >= 2.0:                 -> ENOUGH
 elif looking_at_mirror and Gaze >= 40:       -> SWEETHEART
 elif holding_hand and looking_at_face
      and Tenderness >= 55 and Gaze < 60:
@@ -301,3 +311,32 @@ Logged locally to `user://telemetry.jsonl`, never sent. Fields per 1 s tick: clo
 - Content warning on boot: terminal illness, death of a parent, implied suicide (audio only), domestic violence, child endangerment (implied, never shown), gore (pressure wounds, crush injury).
 - Toggles: subtitles (with speaker and intonation tags, for example "[Mary, pain] Who's that?"), photosensitivity mode (no flicker during the fuse blowout), pause-menu bleed off, mic off (default), gore reduction (the wound is covered by a dressing at all times).
 - A "Hospice and grief resources" link in the credits.
+
+## 17. Light makes doors (redesign, December 2026)
+
+The physical rule: window glass reflects about 4% per surface; at night the reflection of a lit room outshines the dark outside ([Arizona optics](https://wp.optics.arizona.edu/visualopticslab/wp-content/uploads/sites/52/2018/09/201HW2_2018Solutions.pdf)). The Sweetheart comes in through reflections.
+
+- Every glass surface is a `door` with a **reflectance** computed every 0.25 s: mirrors are always 1.0; windows and the dead TV are `clamp((L_in - L_out) / (L_in + 0.1), 0, 1)`, where `L_in` is the illuminance on the room side and `L_out` outside (the sodium floodlights give about 2 lux). The engine renders the window's reflection with this weight (VICTUS Mirror component, `reflectance`).
+- A door is **open** when its reflectance is above 0.35, it is not covered, and Paul has looked at it (within 35° of view centre) in the last 20 s.
+- Covering: the five embroidered dish towels. Each covers one mirror or window. They are physical objects and can fall (anomaly A-towel), be moved, or be used as a dressing pad.
+- Turning a light off closes every window in that room. Turning it on opens them, which is why Mary kept the house dark for thirty years.
+
+## 18. The hand mirror
+
+Zuzana Kostelnik's hand mirror, third hat box in the linen closet. Hold (RMB) raises it to the left of the view, angled back over the shoulder; it shows a true reflection of what is behind Paul. It is the only way to look back without turning. It is glass: while raised it is always an open door, and Gaze rises at 1 per second.
+
+## 19. Baseline and anomalies
+
+Stage I is the baseline. The house has 40 **baseline facts** recorded at 1:58 (door states, towel positions, the order of the five hallway photos, the TV angle, the dropper's position, the bathroom tap). The Sweetheart can change one fact per menace, and only where Paul cannot see (outside the view frustum and not in any open door's reflection). Restoring a fact costs time; ignoring one raises `menace` by 0.1. Anomalies are evidence of where it has stood: players who learn the house can follow it.
+
+## 20. Knowledge, not keys
+
+The Sweetheart's five rules (`story/STORY_BIBLE.md §3`) are learned from objects in the house, never told: the five towels (one rule each, in Slovak with a picture), Walter's 1984 notebook (translates three, mockingly), Tess's third message, Lorraine's notes and the Strange Face sequence. Each source sets `knows[rule]` for telemetry only; the game never shows a checklist. What changes is what an informed player chooses to do at 3:10 (§14). Knowledge carries across replays in the player's head, as in Outer Wilds.
+
+## 21. Replayability
+
+1. **Director seed.** Ambient events, anomaly choices and the Sweetheart's frontstage timing differ every night.
+2. **Omission.** More than 72 minutes of things are worth doing (Pathologic 2). No two runs see the same set.
+3. **Knowledge.** The second run is played by someone who knows the rules.
+4. **Six verdicts.** PALKO, VIGIL, ENOUGH, ALONE, SWEETHEART, and the silent variant of PALKO.
+5. **No checkpoints inside a run.** The autosave exists only to survive a crash or a quit; it is deleted when the night ends.

@@ -1,4 +1,5 @@
--- Mary Hruska, 51. Dying of metastatic ovarian cancer at home, under hospice care.
+-- Mary Orris, nee Kostelnik, 67. Global aphasia after a left-hemisphere stroke (March 1998),
+-- aspiration pneumonia since October. Dying at home under hospice care. Her only phrase is "Who's that?".
 -- design/GAME_DESIGN.md section 5 (care verbs), story/STORY_BIBLE.md section 4.
 --
 -- She is not a monster and never becomes one. Every change in her is something that really
@@ -11,7 +12,7 @@
 --   II normal-shallow: 14-18/min; mottling starts at the feet (2:12)
 --   III irregular: Cheyne-Stokes-like cycles, apnoea 10-25 s (2:28)
 --   IV rattle: secretions in the throat ("death rattle"), median onset about 16 h before death
---   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the PILLOW ending happens first
+--   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the ENOUGH ending happens first
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
 
@@ -117,6 +118,15 @@ function Mary:care(what)
         local recent = 0
         for _, d in S.mary.morphine_ml do if S.clock - d.t < 3600 then recent += d.ml end end
         if recent >= 0.75 then S.add("neglect", 10) S.mary.overdosed = true end
+        -- ENOUGH (STORY_BIBLE.md section 6). Nothing is offered or named; the dropper simply keeps
+        -- working. At 2.0 ml in total her breathing slows over about four minutes and stops.
+        local total = 0
+        for _, d in S.mary.morphine_ml do total += d.ml end
+        if total >= 2.0 and not S.mary.enough then
+            S.mary.enough = true
+            S.mary.enough_t = S.clock
+            S.mary.breathing = "agonal"
+        end
         if S.mary.pain > 0.5 then S.add("tenderness", 6) end
         Voice.say("paul_morphine")
     elseif what == "turn" then
@@ -146,16 +156,18 @@ function Mary:on_event(name, p)
     elseif name == "night_end" or name == "mary_died" then
         S.mary.alive = false
         S.mary.breathing = "none"
-    elseif name == "pillow" then
-        -- The PILLOW ending. Not shown; the breathing stops and the room is quiet.
-        S.mary.smothered = true
-        S.mary.alive = false
-        events.emit("mary_died", { how = "pillow", clock = S.clock })
     end
 end
 
 function Mary:update(dt)
     if not S.mary.alive then return end
+    if S.mary.enough and S.clock - S.mary.enough_t >= 240 then
+        -- Respiratory depression. The room goes quiet. The concentrator keeps sighing.
+        S.mary.alive = false
+        S.mary.breathing = "none"
+        events.emit("mary_died", { how = "enough", clock = S.clock })
+        return
+    end
     self:breathe(dt)
     self:pain(dt)
 end

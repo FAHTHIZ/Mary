@@ -114,7 +114,7 @@ There are 13 stingers in the game. Each is used once. None is a generic "orchest
 | ST04 | Stage II | Wound reveal: none. Diegetic only (Mary's breath, tape peeling, cloth). The score drops out. | n/a | n/a |
 | ST05 | Stage II | Answering-machine beep, then the window reflection. Beep at 1 kHz, from the machine, real level. | 300 ms | 0 dB |
 | ST06 | Stage III | Mirror face swap: quarter-tone cluster sforzando, col legno, 8 strings | 700 ms | +16 dB |
-| ST07 | about 2:40 | Pillow prompt appears: nothing. Earl's voice stops mid-word. | n/a | n/a |
+| ST07 | about 2:40 | After Earl's bottle line: nothing. Earl's voice stops mid-word. | n/a | n/a |
 | ST08 | Stage III | Paralysis onset: low-pass sweep from 20 kHz to 300 Hz over 2 s, plus tinnitus at 6.3 kHz | 2 s | n/a |
 | ST09 | about 2:47 | The fuse: a pop from the cellar through the floor, every hum in the house stops, then the mill horn, tuned to F#2, 3 s | 3 s | +10 dB |
 | ST10 | about 2:52 | Shotgun via the monitor: bandlimited, distant, real 12-gauge at 40 m (unfiltered if the player is outside) | 1.1 s | +8 dB |

@@ -1,4 +1,4 @@
--- Paul Hruska, 54. The player. design/GAME_DESIGN.md sections 3-4, design/PHYSICAL_REALISM.md.
+-- Paul Orris, 38. The player. design/GAME_DESIGN.md sections 3-4, design/PHYSICAL_REALISM.md.
 --
 -- Body rules (no "game" movement):
 --   walk 1.1 m/s, hurry 1.6 m/s, crouch 0.5 m/s, backwards 70 %. No jump, no run.

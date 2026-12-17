@@ -26,8 +26,8 @@ function Nerve.stress()
     return 1 - math.clamp(S.nerve / 100, 0, 1)
 end
 
--- Walking speed multiplier. Low nerve makes him hesitate, not run faster: he is 54, sober
--- 432 days, awake 41 hours. Running in a dark house is how you fall down stairs.
+-- Walking speed multiplier. Low nerve makes him hesitate, not run faster: he is 38, sober
+-- 14 months, awake 41 hours. Running in a dark house is how you fall down stairs.
 function Nerve.speed_scale()
     return 1 - 0.25 * Nerve.stress() ^ 2
 end

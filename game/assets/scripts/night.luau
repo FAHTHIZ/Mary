@@ -65,7 +65,7 @@ end
 
 function Night:on_event(name, payload)
     if name == "mary_died" and not self.finished then
-        -- If she dies before 3:10 (the pillow), the night still ends at the moment it happens.
+        -- If she dies before 3:10 (ENOUGH), the night still ends at the moment it happens.
         S.mary.alive = false
     elseif name == "phone_dead" then
         S.phone_alive = false
@@ -75,7 +75,7 @@ end
 -- Ending logic. design/GAME_DESIGN.md section 14. Nothing is shown to the player except
 -- what happens; the name of the ending is only written to the telemetry file.
 function Night.resolve_ending()
-    if S.mary.smothered then return "PILLOW" end
+    if S.mary.enough then return "ENOUGH" end
     if S.looking_at_mirror and S.gaze >= 40 then return "SWEETHEART" end
     if S.holding_hand and S.looking_at_face and S.tenderness >= 55 and S.gaze < 60 then
         if S.mic and S.answer == "SPOKE_NAME" and S.hummed_stage5 >= 20 then return "VIGIL" end

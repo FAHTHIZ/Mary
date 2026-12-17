@@ -111,7 +111,7 @@ As the night goes on, notes in her handwriting appear that answer things the pla
 
 They live two doors down at 1422 Ondrej. Earl, 71, is caring for his wife Bev, who has advanced Alzheimer's. He calls his sister June in Kokomo every night on a cordless phone, and the call bleeds into Paul's baby monitor.
 
-The player hears only Earl's side, in fragments, across the night: exhaustion, then tenderness, then a terrible calm. Around 2:40 he says: *"I did it, June. I put the pillow... she didn't even... she looked at me like she knew me, June. First time in a year."* At about 2:52 the monitor picks up a shotgun blast from two doors down, then dial tone. If the player is outside, they hear it for real, unfiltered, from the Pruitt house.
+The player hears only Earl's side, in fragments, across the night: exhaustion, then tenderness, then a terrible calm. Around 2:40 he says: *"I gave her the whole little bottle, June. All of it... she didn't even... she looked at me like she knew me, June. First time in a year."* At about 2:52 the monitor picks up a shotgun blast from two doors down, then dial tone. If the player is outside, they hear it for real, unfiltered, from the Pruitt house.
 
 Earl is the road the player might take. He is never judged, and the game never shows him.
 
@@ -198,8 +198,8 @@ These are real hospice instructions. Morphine concentrate at 20 mg/mL is given u
 **Events:**
 
 - **Strange Face.** The mouth swabs have run out on the nightstand. The spares are in the bathroom's medicine cabinet, which means facing the mirror. If the player stays in front of the mirror under 1 lux, Caputo's strange-face sequence plays at its real pace: Paul's face deforms after about 60 s, then Walter's features drift over his, then an old woman, then something with no eyes ([Caputo 2010](https://ora.uniurb.it/handle/11576/2502312)). The player can leave at any time. Those who stay learn the Sweetheart's rule 2, and pay for it in Nerve.
-- **Earl, 2:40:** *"I did it, June. I put the pillow... she didn't even... she looked at me like she knew me, June. First time in a year."*
-- **The pillow.** After Earl's line, the spare pillow in the recliner gets a **[Hold]** prompt. Nothing tells the player what it is for. They can carry it, put it down, or put it over her face. The game allows the act from this moment on. It does not end the game; it changes it (see section 6).
+- **Earl, 2:40:** *"I gave her the whole little bottle, June. All of it... she didn't even... she looked at me like she knew me, June. First time in a year."*
+- **The dropper.** Nothing changes on screen after Earl's line. Nothing is offered. But the morphine dropper has always worked past Lorraine's dose: each further 0.25 mL is another held input, and her breathing answers every one. The player has been using this verb since 1:58. Whether they hear Earl's line as permission is theirs. The game never names the act. It does not end the game; it changes it (see section 6). This replaces the pillow of earlier drafts, which echoed *Silent Hill 2* too closely (`research/06_GENRE_STUDY.md §1`).
 - **Hag (sleep paralysis).** Paul has been awake for 41 hours. If he sits anywhere (the recliner, the bed edge, the stairs) for more than 20 s, or if his fatigue passes its limit, **he falls asleep wherever he is,** sliding down the wall if he is standing. He wakes paralysed: only look input works. In the top right of his field of view, something stands and stares. It is rendered only in peripheral vision and fades when centred. This is the sleep-paralysis intruder: about 80% of episodes include a felt presence ([arXiv review](https://arxiv.org/pdf/1704.02342)), and one Irish respondent described "an old woman in the top right corner of my room" ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)). If it happens at Mary's bedside, the figure stands behind her bed and looks at Paul. Mary's eyes go to the figure and back to Paul, back and forth, comparing.
 
 ### Stage IV: "Rattle" (2:46–3:02)
@@ -231,7 +231,7 @@ The player has eight real minutes. They may go anywhere. **The ending depends on
 | Ending | Trigger | What happens |
 |---|---|---|
 | **PALKO** (true) | At 3:10 Paul is at the bedside, holding her hand (hold input), looking at her face, not a mirror. Tenderness is high and Gaze is low. | Mary's eyes find Paul. Her recurring utterance breaks, for the first and only time: *"Palko."* She dies. In the uncovered hall mirror, the hallway behind Paul is empty. Lorraine arrives at 9:04 AM; the last note, in her hand: *"She waited for you. They do that."* Credits roll over Mary singing the Slovak lullaby on a 1962 reel-to-reel. |
-| **PILLOW** | The player smothered Mary at any point from Stage III onward. The night continues in real time regardless. Mary is dead, but **her breathing still plays on the monitor,** and the oxygen concentrator keeps sighing. | At 3:10 Paul is at the pillow, not her face. Epilogue: 2006, Paul's Chicago apartment, Kayla, 15, brushing her teeth. Paul passes the bathroom door. In the mirror, over Kayla's shoulder, the hallway shows Paul and something taller behind him. Kayla, not turning: *"Who's that, Dad?"* Cut to black. |
+| **ENOUGH** | The player gave her 2.0 mL or more of morphine in total, in any number of doses, at any point in the night. The night continues in real time regardless. Mary is dead, but **her breathing still plays on the monitor,** and the oxygen concentrator keeps sighing. | At 3:10 the dropper is in Paul's hand or pocket. Epilogue: 2006, Paul's Chicago apartment, Kayla, 15, brushing her teeth. Paul passes the bathroom door. In the mirror, over Kayla's shoulder, the hallway shows Paul and something taller behind him. Kayla, not turning: *"Who's that, Dad?"* Cut to black. |
 | **ALONE** | At 3:10 Paul is not in Mary's room: the street, the cellar, the kitchen, anywhere. | The rattle stops over the monitor, or does not reach him at all. He walks back up. She has died alone. Lorraine's last note: *"They do that too, sometimes. They wait till you step out."* This is true of real deaths, and it is not a punishment. |
 | **SWEETHEART** | At 3:10 Paul is looking into any mirror. Gaze is high. | In the reflection, Mary dies behind him. The Sweetheart, behind Paul, leans forward until its face (Paul's face) fills the glass, and it steps past him: for the first time it stands in front. Paul's reflection is gone. Epilogue: Halloween 2019, a 12-year-old girl in a different town walks backwards down cellar stairs holding a phone flashlight and a hand mirror, doing it for a dare. Over her shoulder: Paul's face at 38. She asks, *"Who's that?"* |
 | **VIGIL** (secret) | The microphone is enabled. On the cellar stairs, the player answered young Mary by saying the name "Paul" or "Palko" aloud. In Stage V, the player sings or hums for at least 20 s at the bedside (any pitch; voice activity detection only). | The PALKO ending, plus a final scene: 1943, the cellar, young Mary not screaming. She looks at the face over her shoulder and says it herself: *"Palko."* It is the first time anyone in the game names it without fear. |
@@ -246,9 +246,9 @@ The endings are verdicts, not choices on a menu, in the tradition of Silent Hill
 | The tub (Stage II) | A child's hand in pink water; the 1966 bracelet | Mary | The founding wound |
 | Tess's palm (the Polaroid in her letter) | A Polaroid of an 11-year-old's hand opened by mirror glass, stitched badly | Tess, saving Paul | The cost of remembering |
 | Walter's photo (Stage IV, sodium light) | A crush injury under a steel slab, chain taut | The mill, and Walter's dare | The Sweetheart's price |
-| Earl (2:40, 2:52) | Audio only: the pillow, the shotgun | Earl | The road not taken, never shown |
+| Earl (2:40, 2:52) | Audio only: the bottle, the shotgun | Earl | The road not taken, never shown |
 | Mary's mouth (all night, worst in Stage V) | Dried mucosa, cracked lips, pooled secretions. The player swabs them. | Death | The abject that you choose to touch |
-| PILLOW act | First-person, 38 s of held input; her good hand grips your wrist, then releases | The player | The only on-screen killing in the game, and you do it |
+| ENOUGH | First-person, one held input per 0.25 mL under her tongue; her good hand finds your wrist after the fourth, then lets go | The player | The only killing in the game, made of the care verb you practised all night |
 
 ## 8. Lullaby text (public domain)
 
@@ -277,3 +277,19 @@ A second fragment, used in the 1943 cellar (traditional, [Zoznam](https://hudba.
 - No line exists that could appear in another horror game. Test: replace "Sweetheart" with "demon." If the line still works, cut it.
 - Every document in the house is in the handwriting of a specific person, and the player learns to tell those hands apart.
 - Specificity over atmosphere: 1418 Ondrej, 0.25 mL, 46.61 MHz, 3:10.
+
+## 10. The rules of the night (redesign, December 2026)
+
+These systems came out of `research/06_GENRE_STUDY.md`. They are story and mechanics at once.
+
+**Light makes doors.** Window glass reflects about 4% of light at each surface; at night, when a room is brighter than outside, the reflection wins and the window becomes a mirror. The Sweetheart comes in through reflections, so every lamp Paul switches on to care for his mother turns that room's windows into a way in. Mary covered the mirrors at night for thirty years. She never could cover the windows; she kept the house dark instead. Paul, who grew up in that dark, has turned the lights back on.
+
+**Her eyes are where it is.** When the Sweetheart is "backstage" it stands behind Mary, where only she can see it, and she looks at it. When it comes "frontstage" it stands behind Paul, and she looks past his shoulder. The whisper intonation of "Who's that?" means it is near. Players learn to read her face and her one phrase as the only reliable sense in the house.
+
+**The house remembers what moved.** It can only act where Paul is not looking. Towels slip off glass, doors behind him stand open, the hallway photos change order. Each change is evidence of where it stood. A player who knows the house as it was at 1:58 can follow it.
+
+**The five rules are found, not told.** Mary embroidered a rule on each of the five dish towels in 1968, in Slovak, with a picture: a cellar stair, a face, a window, a mouth, a back. Walter's 1984 notebook translates three of them, mocking each. Tess's third message gives the fourth. The fifth ("when the one it stands behind dies, it needs a new back") is stitched on the towel over the bathroom mirror, which the player must uncover to read. Knowing the rules changes what the player does at 3:10.
+
+**The hand mirror.** Zuzana Kostelnik's hand mirror, in the third hat box, is the one Mary held in 1943. Raised, it shows what is behind Paul. It is the only safe way to look back, and it is still glass: whatever Paul sees in it can see him.
+
+**Not enough time.** The night holds more than 72 minutes of things worth doing. The game never lists what was missed.

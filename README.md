@@ -25,15 +25,18 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 | `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
 | `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
 | `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
+| `tools/` | `build_house.py` (generates the house scene to real dimensions), `voice/` (Kokoro TTS pipeline) |
+| `ROADMAP.md` | Record of completed work and the ordered list of what is next, for Mary and VICTUS |
 
 ## Pillars (short form)
 
 1. **It is always behind you.** The threat's home is the space you cannot see. This is borrowed from P.T.'s Lisa, and grounded in the neuroscience of "felt presence," which is felt behind the body.
 2. **Care is the gameplay.** You turn her, medicate her, clean her and answer her. Every minute spent caring is a minute spent exposed. Neglect has visible, physical consequences on her body.
-3. **The house remembers.** Hidden metrics track how you treat Mary, how long you look into mirrors, and whether you answer the thing. The ending is a verdict, not a choice.
-4. **Uncertainty, not shock.** Scares are scheduled so the player's estimate of "something will happen" sits near 50%, the point where measured stress peaks.
-5. **Gore with a reason.** Every wound in this game was caused by someone, often the player. Nothing is there for decoration.
-6. **Silence is a weapon.** Long quiet passages, a hard dynamic range, and stingers placed against expectation.
+3. **Light makes doors.** It comes in through glass, and at night every lit window is glass that reflects. Caring for her needs light.
+4. **The house remembers.** Hidden metrics track how you treat Mary, how long you look into mirrors, and whether you answer the thing. The ending is a verdict, not a choice.
+5. **Uncertainty, not shock.** Scares are scheduled so the player's estimate of "something will happen" sits near 50%, the point where measured stress peaks.
+6. **Gore with a reason.** Every wound in this game was caused by someone, often the player. Nothing is there for decoration.
+7. **Silence is a weapon.** Long quiet passages, a hard dynamic range, and stingers placed against expectation.
 
 ## Engine
 

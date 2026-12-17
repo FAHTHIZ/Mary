@@ -137,7 +137,7 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 - **`earl_1`**, about 2:01: "...no, she doesn't know me, June. [pause 300] She called me Daddy tonight."
 - **`earl_2`**, 2:12-2:20: "...she keeps looking over my shoulder..."
 - **`earl_3`**, 2:15-2:23: "...forty-one years, June. [pause 400] Forty-one."
-- **`earl_4`**, about 2:40: "I did it, June. [pause 500] I put the pillow-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year."
+- **`earl_4`**, about 2:40: "I gave her the whole little bottle, June. [pause 500] All of it-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year."
 - **`earl_5`**, about 2:41: "She stopped asking who's there."
 
 ## The Sweetheart

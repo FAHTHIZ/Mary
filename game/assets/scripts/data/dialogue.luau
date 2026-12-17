@@ -28,7 +28,7 @@ L["tess_call_end"] = { speaker = "tess", text = "Stay with her. [pause 300] Don'
 L["earl_1"] = { speaker = "earl", text = "...no, she doesn't know me, June. [pause 300] She called me Daddy tonight.", clip = "audio/vo/earl_1.wav" }
 L["earl_2"] = { speaker = "earl", text = "...she keeps looking over my shoulder...", clip = "audio/vo/earl_2.wav" }
 L["earl_3"] = { speaker = "earl", text = "...forty-one years, June. [pause 400] Forty-one.", clip = "audio/vo/earl_3.wav" }
-L["earl_4"] = { speaker = "earl", text = "I did it, June. [pause 500] I put the pillow-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year.", clip = "audio/vo/earl_4.wav" }
+L["earl_4"] = { speaker = "earl", text = "I gave her the whole little bottle, June. [pause 500] All of it-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year.", clip = "audio/vo/earl_4.wav" }
 L["earl_5"] = { speaker = "earl", text = "She stopped asking who's there.", clip = "audio/vo/earl_5.wav" }
 L["sweetheart_1"] = { speaker = "sweetheart", text = "[whisper]Don't turn around, Palko.[/whisper]", clip = "audio/vo/sweetheart_1.wav" }
 L["sweetheart_2"] = { speaker = "sweetheart", text = "[whisper]She's not looking at you.[/whisper]", clip = "audio/vo/sweetheart_2.wav" }

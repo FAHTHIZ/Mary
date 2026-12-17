@@ -81,7 +81,8 @@ State.mary = {
     dressing = "clean",        -- clean | strike_through | soaked
     dressing_changed = false,
     breathing = "restless",    -- restless | normal | irregular | apnoea | rattle | agonal | none
-    smothered = false,
+    enough = false,            -- 2.0 ml or more in total (the ENOUGH ending)
+    enough_t = 0,
 }
 
 -- ------------------------------------------------------------------ the world

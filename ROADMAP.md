@@ -1,0 +1,67 @@
+# MARY: Roadmap and Work Record
+
+Evil Banana. This file is the single record of what is done and what is next, across both repositories:
+
+- **Mary** (this repository): research, story, design, the VICTUS game project in `game/`, tools.
+- **VICTUS** ([FAHTHIZ/VICTUS](https://github.com/FAHTHIZ/VICTUS)): engine capabilities the game needs. Engine work is committed there, never copied here.
+
+Every item is done only when it is implemented, tested, validated (`victus check game` reports 0 problems and `victus simulate game` reports 0 script errors), and pushed to `main`.
+
+## How to verify the main branch
+
+```
+victus import game
+victus check game
+victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
+```
+
+## Done
+
+| # | Item | Repo | Notes |
+|---|---|---|---|
+| D-01 | Research dossier, fear science, games teardown | Mary | `research/00`–`02` |
+| D-02 | Top scariest games, sanity meters, realism | Mary | `research/05` |
+| D-03 | One real-time night, story bible, dialogue | Mary | `story/` |
+| D-04 | Game design, audio design, physical realism | Mary | `design/` |
+| D-05 | Kokoro voice pipeline with humaniser, 36 lines | Mary | `tools/voice/` |
+| D-06 | Generated house (251 entities), Luau gameplay systems, placeholder audio | Mary | `game/` |
+| D-07 | Genre study (immersive sims, deduction, database narrative, survival horror AI) and originality audit | Mary | `research/06_GENRE_STUDY.md` |
+| D-08 | Redesign: pillow removed (Silent Hill 2 overlap), ENOUGH ending through the comfort kit, light-makes-doors rule, frontstage/backstage Director, hand mirror, baseline anomalies, knowledge rules, replayability. Script canon fixed (Paul Orris 38, Mary Orris 67, stroke and pneumonia). | Mary | `story/STORY_BIBLE.md §6, §10`; `design/GAME_DESIGN.md §3.4, §17–21` |
+
+## Engine (VICTUS), in order
+
+| # | Capability | Why MARY needs it | Status |
+|---|---|---|---|
+| R-01 | **Mirror component**: planar reflection on any plane (walls, windows, hand mirror), oblique near-plane clipping, several mirrors per frame, `reflectance` weight | The Sweetheart is only ever seen in glass (§6, §17) | Next |
+| R-02 | **Render layers**: MeshRenderer `reflection_only` and `main_only` flags, honoured by every view | The Sweetheart is visible only in reflections | Planned |
+| R-03 | **Peripheral visibility**: per-material opacity from angle to view centre | Sleep-paralysis intruder (§6.3) | Planned |
+| R-04 | **Binaural voice**: near-field HRTF approximation (ITD and ILD with head shadow) per source | "Who's that, Daddy?" at the ear (AUDIO §4.4) | Planned |
+| R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Planned |
+| R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Planned |
+| R-07 | Script API for all of the above, with docs | Game scripts | With each item |
+
+## Game (Mary), in order
+
+| # | Item | Depends on | Status |
+|---|---|---|---|
+| G-01 | Mirrors and windows in the house builder, using R-01 | R-01 | Planned |
+| G-02 | Sweetheart mesh (tall coat figure) on the reflection-only layer; anchor logic switches between frontstage and backstage | R-02 | Planned |
+| G-03 | `doors.luau`: reflectance from lighting (§17), towels as covers, open-door tracking | G-01 | Planned |
+| G-04 | Hand mirror (§18) | R-01 | Planned |
+| G-05 | Baseline facts and anomalies (§19) | G-03 | Planned |
+| G-06 | Embroidered towels, Walter's notebook, rule knowledge (§20) | G-03 | Planned |
+| G-07 | Dropper draw interaction (0.05 mL per 0.4 s) replacing the one-press dose | none | Planned |
+| G-08 | `design/JUMPSCARE_CATALOGUE.md` with every S and A event | none | Planned |
+| G-09 | `tools/validate_scene.py`: gaps, door clearances, stair rise, unreachable interactables | none | Planned |
+| G-10 | Fix `design/PHYSICAL_REALISM.md` to the builder's real numbers (2.54 m ceilings, 0.218 m floor structure, 2.758 m storey, cellar −2.16 m with 1.94 m headroom) | none | Planned |
+| G-11 | `game/README.md`: how to run, controls | none | Planned |
+| G-12 | Binaural Sweetheart voice and live monitor filter | R-04, R-05 | Planned |
+| G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Planned |
+
+## Known gaps (honest list)
+
+- Mary, Paul and the Sweetheart have no character models yet; the house is boxes with real dimensions and PBR colours.
+- All audio except VO is synthesised placeholder. Key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors.
+- Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.
+- Mirrors, markers and small props lack colliders; interaction uses view-cone proximity.
+- The ENOUGH theme (double effect in hospice care) needs review by a palliative-care clinician before release.
