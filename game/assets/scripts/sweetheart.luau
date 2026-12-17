@@ -92,7 +92,12 @@ end
 -- True while it should stand at the edge of Paul's vision instead of behind him.
 function Sweet.edge_mode()
     if S.ending == "SWEETHEART" then return false end
-    return S.paralysis == true or (S.stage >= 4 and S.room == "hall")
+    if S.paralysis == true then return true end   -- an S beat: ignores the Director
+    if not (S.stage >= 4 and S.room == "hall") then return false end
+    -- Frontstage only while the Director builds or peaks (section 23); once there, it stays
+    -- until the Director fades.
+    local st = S.director_state
+    return st == nil or st == "BUILD" or st == "PEAK"
 end
 
 function Sweet:set_edge(on)

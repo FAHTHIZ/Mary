@@ -13,6 +13,7 @@ Every item is done only when it is implemented, tested, validated (`victus check
 victus import game
 victus check game
 victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
+python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not on PATH)
 ```
 
 ## Done
@@ -32,6 +33,7 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | D-10 | R-01 + R-02 Mirrors and render layers: `Mirror` component on any plane, nearest mirror or water owns the planar view, `MeshRenderer.layer` (`reflection_only`, `main_only`), `entity:set_render_layer`, local lights in reflections; 64 mirrors submitted, nearest 16 drawn | VICTUS | ADR-0282; GPU tests `gpu mirror: *` (4 cases) |
 | D-11 | G-01 Mirrors in the house: 15 night window panes, hall mirror, medicine cabinet mirror, the Zenith's dead screen; the Sweetheart has a body on the `reflection_only` layer (shown in the ending). Also fixed: Paul's eyes were at 0.78 m (the controller origin is at the feet), now 1.68 m; crouch stand-up check, footstep surface ray and the Sweetheart's wall ray corrected for the same reason. | Mary | `tools/build_house.py`, `sweetheart.luau`, `paul.luau`; render `design/images/g01_medicine_cabinet_mirror.jpg` |
 | D-12 | R-03 Peripheral visibility: `Material`/`MeshRenderer` `peripheral_inner`/`peripheral_outer` (hidden near the view centre, dithered in towards the edge), Studio "Peripheral Only", `entity:set_peripheral`; and world-space axes `entity.world_forward/right/up` for child cameras | VICTUS | ADR-0284 (GPU test `gpu peripheral visibility`: 0 at 0 deg, 61 % at 20 deg, 100 % at 35 deg), ADR-0285 |
+| D-14 | G-14 Director as a four-state pacing machine (`scripts/pacing.luau`, pure): BUILD → PEAK (3–5 s) → FADE (tension < 0.55 and 6 s without an event) → RELAX (45 s / 30 s) → BUILD; witnessed events +0.1..+0.4, look-backs (view swings > 120° in 0.5 s) +0.05, decay 0.02/s only while nothing engages Paul; only BUILD starts ambient sounds, a 90 s quiet ends in one fake-out, the hall Sweetheart comes frontstage only in BUILD/PEAK; state saved. G-20 Luau test runner `tools/test_luau.py` (tests in `tests/luau/`, 14 tests) | Mary | `pacing.luau`, `director.luau`, `sweetheart.luau` |
 | D-13 | G-21 Edge of vision: from Stage IV in the upstairs hall and during sleep paralysis (`S.paralysis`), the Sweetheart stands 32 deg off Paul's line of sight in the main view, invisible within 10 deg, solid beyond 25 deg, and moves only while unseen (when he turns to it, it is on the other side). Also fixed: `eyes.luau` (mirror gaze) and `paul.luau` (interaction target) read the camera's parent-relative `forward`, so both ignored Paul's turning; they now use `world_forward`. | Mary | `sweetheart.luau`, `eyes.luau`, `paul.luau`; render `design/images/g21_edge_of_vision.jpg` |
 
 ## Engine (VICTUS), in order
@@ -63,7 +65,7 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | G-11 | `game/README.md`: how to run, controls | none | Planned |
 | G-12 | Binaural Sweetheart voice and live monitor filter | R-04, R-05 | Planned |
 | G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Planned |
-| G-14 | Director as a four-state pacing machine (§23) | none | Planned |
+| G-14 | Director as a four-state pacing machine (§23) | none | Done (D-14) |
 | G-15 | Lost minutes (§22) | G-14 | Planned |
 | G-16 | Regard profile (§24) | none | Planned |
 | G-17 | Silence after the fuse (§26) | G-14 | Planned |
@@ -71,7 +73,7 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
 | G-21 | Edge-of-vision Sweetheart (§6.3) with R-03 | R-03 | Done (D-13) |
 | G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III, Paul's bed) | G-21 | Planned |
-| G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Planned |
+| G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Done (D-14); add tests with each new pure system |
 
 ## Known gaps (honest list)
 

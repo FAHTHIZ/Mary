@@ -1,9 +1,12 @@
--- The Director (design/GAME_DESIGN.md section 10). Controls pacing, not monsters.
--- tension (0-1) rises with time since relief, darkness, low Nerve and the stage; it falls
--- after a scare and while Paul is with Mary in the light. Ambient "house" sounds are drawn
+-- The Director (design/GAME_DESIGN.md sections 10 and 23). Controls pacing, not monsters.
+-- A four-state machine (scripts/pacing.luau): BUILD -> PEAK -> FADE -> RELAX -> BUILD.
+-- tension jumps on witnessed events and look-backs; in BUILD it drifts toward the ambient
+-- drive (stage, darkness, low Nerve, time since relief, less with Mary in the light). Only
+-- BUILD starts ambient sounds or lets the Sweetheart come frontstage (S.director_state). Ambient "house" sounds are drawn
 -- from a pool: most are real (ice, the furnace, the house settling, the train), and the
 -- fake-out ratio is 3 explainable sounds for every 1 that has no explanation.
 local S = require("scripts/state")
+local Pacing = require("scripts/pacing")
 
 local Director = {}
 
@@ -25,26 +28,77 @@ function Director:start()
     self.since_relief = 0
     self.next_sound = 20
     self.count = 0
-    S.tension = 0
+    self.pacing = self.pacing or Pacing.new(7)
+    self.turn = 0               -- degrees Paul's view turned in the last half second
+    self.last_fwd = nil
+    self.turn_cooldown = 0
+    S.tension = self.pacing.tension
+    S.director_state = self.pacing.state
+end
+
+-- Something holds Paul's attention: the Sweetheart in the glass he is looking into, or Mary
+-- in distress. Tension does not decay while this is true.
+function Director.engaged()
+    if S.looking_at_mirror and S.sweetheart and S.sweetheart.shown then return true end
+    return (S.distress_until or 0) > (S.clock or 0)
+end
+
+-- A look-back: Paul's view swings more than 120 degrees within half a second.
+function Director:watch_turns(dt)
+    local paul = S.paul
+    if not paul or not paul.valid then return end
+    local f = paul.world_forward
+    if self.last_fwd then
+        local c = math.clamp(vector.dot(f, self.last_fwd), -1, 1)
+        self.turn = self.turn * math.exp(-dt / 0.5) + math.deg(math.acos(c))
+    end
+    self.last_fwd = f
+    self.turn_cooldown = math.max(0, self.turn_cooldown - dt)
+    if self.turn > 120 and self.turn_cooldown <= 0 then
+        Pacing.look_back(self.pacing)
+        self.turn = 0
+        self.turn_cooldown = 2
+        events.emit("look_back", {})
+    end
+end
+
+function Director:play_wrong()
+    local paul = S.paul
+    if not paul then return end
+    local clip = WRONG[math.random(1, #WRONG)]
+    local behind = paul.position + paul.world_forward * -(2 + math.random() * 2)
+    audio.play(clip, { volume = 0.35, bus = "Sfx", position = behind })
+    events.emit("unexplained", { clip = clip })
 end
 
 function Director:update(dt)
     if S.paused then return end
     self.since_relief += dt
-    local dark = if S.lux < 1 then 0.25 elseif S.lux < 5 then 0.1 else 0
-    local base = 0.08 * S.stage + dark + 0.3 * (1 - S.nerve / 100) + math.min(0.25, self.since_relief / 600)
-    if S.room == "marys_room" and S.lux > 5 then base -= 0.15 end
-    S.tension += (math.clamp(base, 0, 1) - S.tension) * (1 - math.exp(-dt / 8))
+    self:watch_turns(dt)
+    local p = self.pacing
+    local drive = Pacing.drive(S.stage, S.lux, S.nerve, self.since_relief, S.room == "marys_room" and S.lux > 5)
+    local before = p.state
+    Pacing.step(p, dt, { stage = S.stage, drive = drive, engaged = Director.engaged() })
+    if p.state ~= before then
+        if p.state == "RELAX" then self.since_relief = 0 end
+        events.emit("pacing", { state = p.state, from = before })
+    end
+    S.tension = p.tension
+    S.director_state = p.state
 
+    if not Pacing.may_start(p) then return end
+    -- Section 3.3 rule 2: a long quiet ends in something that turns out to be nothing.
+    if S.stage >= 2 and Pacing.take_quiet_fakeout(p) then
+        self:play_wrong()
+        self.next_sound = math.max(self.next_sound, 20)
+        return
+    end
     self.next_sound -= dt
     if self.next_sound <= 0 then
         self.count += 1
         local paul = S.paul
         if self.count % 4 == 0 and S.stage >= 2 and paul then
-            local clip = WRONG[math.random(1, #WRONG)]
-            local behind = paul.position + paul.forward * -(2 + math.random() * 2)
-            audio.play(clip, { volume = 0.35, bus = "Sfx", position = behind })
-            events.emit("unexplained", { clip = clip })
+            self:play_wrong()
         else
             local r = REAL[math.random(1, #REAL)]
             local where = r.where or (if paul then paul.position + vector.create(math.random() * 6 - 3, 2.5, math.random() * 6 - 3) else nil)
@@ -55,13 +109,29 @@ function Director:update(dt)
     end
 end
 
-function Director:on_event(name)
+function Director:on_event(name, payload)
+    local p = self.pacing
+    if not p then return end
     if name == "scare" then
-        self.since_relief = 0
-        S.tension = math.max(0, S.tension - 0.3)
+        -- Witnessed: +0.1 for a small event up to +0.4 for a large one (Nerve cost as the size).
+        local nerve = (payload and payload.nerve) or 5
+        Pacing.bump(p, math.clamp(0.1 + 0.015 * nerve, 0.1, 0.4))
+    elseif name == "unexplained" then
+        Pacing.bump(p, "small")
+    elseif name == "mary_apnoea" then
+        S.distress_until = (S.clock or 0) + 20
     elseif name == "hand" then
         self.since_relief = 0
     end
+end
+
+function Director:save_state() return { pacing = Pacing.save(self.pacing), since_relief = self.since_relief } end
+function Director:load_state(d)
+    if not d then return end
+    self.pacing = Pacing.load(d.pacing)
+    self.since_relief = d.since_relief or 0
+    S.tension = self.pacing.tension
+    S.director_state = self.pacing.state
 end
 
 return Director
