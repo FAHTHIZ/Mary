@@ -46,7 +46,7 @@ A director AI paces the threat with a menace gauge ([Game Developer](https://www
 
 The voices in Senua's head were recorded binaurally with actors moving around a Neumann KU 100 dummy head, "treating the mic as if it were Senua" ([Game Developer](https://www.gamedeveloper.com/audio/how-ninja-theory-created-hellblade-ii-s-unsettling-soundscape)). The team worked with voice hearers and a psychiatrist, and played the results back to voice hearers for feedback ([Wikipedia](https://en.wikipedia.org/wiki/Hellblade:_Senua's_Sacrifice), [Cambridge](https://www.cam.ac.uk/stories/hellblade-inner-demons)). Antoniades disliked "clean recording" and had actors running and tumbling for breath realism ([VICE](https://www.vice.com/en/article/playing-hellblade-senuas-sacrifice-with-newly-restored-hearing/)).
 
-**We take:** binaural capture for every voice that lives "inside" Danny (the Sweetheart's whispers, the remembered voices), with performers circling the dummy head; dirty, physical takes; consultation.
+**We take:** binaural capture for every voice that lives "inside" Paul (the Sweetheart's whispers, the remembered voices), with performers circling the dummy head; dirty, physical takes; consultation.
 
 **Ethical note:** Mary's aphasia and post-stroke condition, and Mary's possible lifelong psychosis, must be handled with the same seriousness. We will consult a speech-language pathologist on aphasia and hospice nurses on end-of-life care.
 

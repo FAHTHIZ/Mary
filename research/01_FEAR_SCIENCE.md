@@ -32,7 +32,7 @@ This is the peer-reviewed and journalistic evidence base for each system in the 
 - About 30% of people worldwide experience sleep paralysis ([PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12349844/)). Felt presence occurs in **about 80% of episodes** and causes the most fear. It is typically "shadowy," with unclear features ([arXiv review, Cheyne 1999](https://arxiv.org/pdf/1704.02342)).
 - In Newfoundland the experience is called the Old Hag: a figure that sits on the chest ([Wikipedia](https://en.wikipedia.org/wiki/Sleep_paralysis)). Irish respondents describe faceless intruders and "an old woman in the top right corner of my room" who "just stared at me for what seemed like ages" ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
 
-**RULE: one loop inverts the roles.** Danny falls asleep in the chair by Mary's bed, and the player wakes paralysed: camera locked, input dead except for looking. A figure stands in the top right corner of the room. It is shown only in peripheral vision and moves only when it leaves the centre of the screen.
+**RULE: one loop inverts the roles.** Paul falls asleep in the chair by Mary's bed, and the player wakes paralysed: camera locked, input dead except for looking. A figure stands in the top right corner of the room. It is shown only in peripheral vision and moves only when it leaves the centre of the screen.
 
 ## 5. Uncanny faces: the upper face is where it breaks
 
