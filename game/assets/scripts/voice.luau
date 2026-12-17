@@ -1,0 +1,43 @@
+-- Plays dialogue lines from data/dialogue.luau (generated from game/data/dialogue.json) and
+-- shows the subtitle if subtitles are on. Lines with NERVE variants pick steady/shaken/breaking
+-- from Paul's current Nerve. Positional lines play at the speaker's position.
+local D = require("scripts/data/dialogue")
+local Nerve = require("scripts/nerve")
+
+local Voice = {}
+Voice.subtitles = true
+Voice.queue = {}
+
+local function pick(line, variant)
+    if line.variants then
+        local v = line.variants[variant or Nerve.variant()] or line.variants.steady
+        if not v then for _, any in line.variants do v = any break end end
+        return v.text, v.clip
+    end
+    return line.text, line.clip
+end
+
+-- say(id, {position=vector, volume=, variant=, bus=}) -> seconds the subtitle stays up
+function Voice.say(id, opts)
+    opts = opts or {}
+    local line = D[id]
+    if not line then
+        log.warn("voice: no line '" .. tostring(id) .. "'")
+        return 0
+    end
+    local text, clip = pick(line, opts.variant)
+    audio.play(clip, { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position })
+    local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
+    if Voice.subtitles then
+        local sub = scene.find("Subtitle")
+        if sub then
+            local who = if line.speaker == "paul" then "" else (string.upper(string.sub(line.speaker, 1, 1)) .. string.sub(line.speaker, 2) .. ": ")
+            sub:set_text(who .. text)
+            sub:set_visible(true)
+            Voice.hide_at = time.now() + hold
+        end
+    end
+    return hold
+end
+
+return Voice

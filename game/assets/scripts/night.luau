@@ -1,0 +1,107 @@
+-- The night manager (design/GAME_DESIGN.md section 11). One real-time night, 1:58 to 3:10 AM.
+-- No loops, no chapters, no time skips: one second of play is one second of the night.
+-- It advances the clock, changes stage, fires the scheduled events once each, autosaves every
+-- 60 seconds so a crash costs at most a minute, and resolves the ending at 3:10.
+local S = require("scripts/state")
+
+local Night = {}
+Night.autosave_every = 60
+Night.time_scale = 1          -- 1 = real time. Change only for testing; never ship anything else.
+Night.start_at = 0            -- seconds after 1:58 to begin (testing only)
+
+-- Scheduled world events: {id, clock time, event name}. Each fires once. Scripts that care
+-- listen with on_event(name, payload). Times come from story/STORY_BIBLE.md section 5.
+Night.SCHEDULE = {
+    { "monitor_crosstalk_1",   S.at(2, 4),      "monitor_crosstalk" },
+    { "mottling_feet",         S.at(2, 12),     "mary_mottling" },
+    { "tess_voicemail",        S.at(2, 16),     "answering_machine" },
+    { "phone_dies",            S.at(2, 23),     "phone_dead" },
+    { "breathing_irregular",   S.at(2, 28),     "mary_breathing" },
+    { "earl_porch",            S.at(2, 40),     "earl_line" },
+    { "rattle_begins",         S.at(2, 46),     "mary_breathing" },
+    { "fuse_blows",            S.at(2, 47, 20), "fuse_blown" },
+    { "shotgun",               S.at(2, 52),     "shotgun" },
+    { "mirror_fallback",       S.at(2, 58),     "mirror_fallback" },
+    { "agonal",                S.at(3, 2),      "mary_breathing" },
+    { "end",                   S.at(3, 10),     "night_end" },
+}
+
+function Night:start()
+    S.clock = self.start_at
+    S.stage = S.stage_for(S.clock)
+    self.since_save = 0
+    self.finished = false
+    -- Resume an autosave if one exists (crash recovery, not a checkpoint system).
+    if save.available() and save.exists("night") then
+        local d = save.read("night")
+        if d then S.restore(d) end
+    end
+    log.info("Night begins at " .. S.clock_text() .. ", stage " .. S.stage)
+end
+
+function Night:update(dt)
+    if self.finished or S.paused then return end
+    S.clock += dt * self.time_scale
+    local stage = S.stage_for(S.clock)
+    if stage ~= S.stage then
+        S.stage = stage
+        events.emit("stage", { stage = stage, clock = S.clock })
+    end
+    for _, e in self.SCHEDULE do
+        if S.clock >= e[2] and S.fire(e[1]) then
+            events.emit(e[3], { id = e[1], clock = S.clock })
+        end
+    end
+    -- Fatigue: 41 hours awake. Nerve's ceiling falls from 100 to 70 across the night.
+    S.fatigue_ceiling = 100 - 30 * math.clamp(S.clock / (S.END - S.START), 0, 1)
+
+    self.since_save += dt
+    if self.since_save >= self.autosave_every then
+        self.since_save = 0
+        if save.available() then save.write("night", S.snapshot(), "Mary - " .. S.clock_text()) end
+    end
+    if S.fired["end"] and not self.finished then self:finish() end
+end
+
+function Night:on_event(name, payload)
+    if name == "mary_died" and not self.finished then
+        -- If she dies before 3:10 (the pillow), the night still ends at the moment it happens.
+        S.mary.alive = false
+    elseif name == "phone_dead" then
+        S.phone_alive = false
+    end
+end
+
+-- Ending logic. design/GAME_DESIGN.md section 14. Nothing is shown to the player except
+-- what happens; the name of the ending is only written to the telemetry file.
+function Night.resolve_ending()
+    if S.mary.smothered then return "PILLOW" end
+    if S.looking_at_mirror and S.gaze >= 40 then return "SWEETHEART" end
+    if S.holding_hand and S.looking_at_face and S.tenderness >= 55 and S.gaze < 60 then
+        if S.mic and S.answer == "SPOKE_NAME" and S.hummed_stage5 >= 20 then return "VIGIL" end
+        return "PALKO"
+    end
+    if S.room ~= "marys_room" then return "ALONE" end
+    if S.gaze >= 40 then return "SWEETHEART" end
+    return "PALKO"
+end
+
+function Night:finish()
+    self.finished = true
+    local ending = Night.resolve_ending()
+    S.ending = ending
+    events.emit("ending", { ending = ending, clock = S.clock })
+    if save.available() then
+        save.write("telemetry", {
+            ending = ending, nerve = S.nerve, tenderness = S.tenderness, neglect = S.neglect,
+            gaze = S.gaze, answer = S.answer, events = S.events_log, fourth_wall = S.fourth_wall,
+        }, "Mary telemetry")
+        save.delete("night") -- the night is over; there is no second attempt at it
+    end
+    log.info("Night ends: " .. ending)
+end
+
+function Night:save_state() return S.snapshot() end
+function Night:load_state(d) S.restore(d) end
+
+return Night

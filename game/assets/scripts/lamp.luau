@@ -1,0 +1,71 @@
+-- A light bulb on a household circuit. Properties: lumens (450 = 40 W incandescent, 800 = 60 W),
+-- on. Engine intensity is derived from lumens with the same uncalibrated factor the house
+-- builder uses (LUMEN_TO_INTENSITY in tools/build_house.py). When the fuse for its floor blows,
+-- it goes out with a short filament glow, the way a tungsten bulb really dies.
+-- Lamps register themselves so eyes.luau can estimate the lux at Paul's eyes (used by Nerve).
+local S = require("scripts/state")
+
+local Lamp = {}
+Lamp.lumens = 800
+Lamp.on = true
+Lamp.LUMEN_TO_INTENSITY = 0.015
+
+S.lamps = S.lamps or {}
+
+local function circuit_for(y)
+    if y < -0.5 then return "cellar" end
+    if y > 2.6 then return "upstairs" end
+    return "downstairs"
+end
+
+function Lamp:start()
+    self.circuit = circuit_for(self.entity.world_position.y)
+    self.level = if self.on then 1 else 0
+    self.flicker = 0
+    S.lamps[self.entity.name] = self
+    self:apply()
+end
+
+function Lamp:lit()
+    return self.on and S.power[self.circuit] ~= false
+end
+
+function Lamp:apply()
+    local l = self.level
+    self.entity:set("Light", { intensity = self.lumens * self.LUMEN_TO_INTENSITY * l })
+end
+
+function Lamp:update(dt)
+    local target = if self:lit() then 1 else 0
+    if self.flicker > 0 then
+        self.flicker -= dt
+        target *= if math.random() < 0.4 then 0.2 else 1
+    end
+    -- Tungsten has thermal lag: about 0.1 s up, 0.25 s down.
+    local rate = if target > self.level then 10 else 4
+    local nl = self.level + (target - self.level) * (1 - math.exp(-rate * dt))
+    if math.abs(nl - self.level) > 0.002 then
+        self.level = nl
+        self:apply()
+    end
+end
+
+function Lamp:on_event(name, p)
+    if name == "fuse_blown" then
+        -- The 2:47 fuse takes the upstairs circuit (the oxygen concentrator was on it).
+        if self.circuit == "upstairs" then
+            self.flicker = 0.3
+            S.power.upstairs = false
+        end
+    elseif name == "fuse_replaced" then
+        if p and p.circuit == self.circuit then S.power[self.circuit] = true end
+    elseif name == "interact" and p and p.name == self.entity.name then
+        self.on = not self.on
+        audio.play("audio/sfx/switch.wav", { volume = 0.5, bus = "Sfx", position = self.entity.world_position })
+    end
+end
+
+function Lamp:save_state() return { on = self.on } end
+function Lamp:load_state(d) self.on = d.on ~= false end
+
+return Lamp

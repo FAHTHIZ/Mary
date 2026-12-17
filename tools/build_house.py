@@ -1,0 +1,472 @@
+"""Generate game/scenes/house.vscene: 1418 Ondrej Street, built to real dimensions.
+
+Run:  python tools/build_house.py
+Then: victus import game && victus check game
+
+Why generated instead of hand-placed: every wall, floor, tread and piece of furniture is a box
+whose collider is the same box as its mesh (Collider size [1,1,1] scaled by the Transform, a unit
+cube mesh with the same scale), so collision matches what you see exactly (design/PHYSICAL_REALISM.md
+rule 3.1). Dimensions come from that document. Units are metres; x is east, y is up, z is north
+(towards the back of the house). The front door faces south onto Ondrej Street.
+
+This is the greybox: correct sizes, correct collision, correct light values, placeholder materials.
+Art replaces the meshes later without moving the colliders.
+"""
+import json
+import math
+import os
+import uuid
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "game", "scenes", "house.vscene")
+
+# ---------------------------------------------------------------- real dimensions (PHYSICAL_REALISM.md)
+RISER = 0.197            # 7 3/4 in
+TREAD = 0.254            # 10 in
+N_RISERS = 14
+STOREY = RISER * N_RISERS            # 2.758 m floor to floor
+CEIL = 2.54                          # 8 ft 4 in clear ceiling
+JOIST = STOREY - CEIL                # 0.218 m floor structure (2x10 joists + boards)
+UP = STOREY                          # upstairs floor level
+CELLAR_RISER = 0.216
+N_CELLAR = 10
+CELLAR = -CELLAR_RISER * N_CELLAR    # -2.16 m
+EXT = 0.15                           # exterior wall
+INT = 0.11                           # interior partition
+DOOR_W, DOOR_H = 0.83, 2.05          # 32 x 80 in leaf in its frame opening
+FRONT_W = 0.93                       # 36 in exterior door
+W, D = 7.3, 10.0                     # house footprint (24 x 33 ft)
+
+MAT = {
+    "planks": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+    "rock": "41d1b30b-56c2-4579-aa04-8db688955042",
+    "paving": "126386bf-b6d7-49b8-a925-f68faa031016",
+    "metal": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+    "grass": "0ff34adc-f86d-4dbb-b002-8fca7737a368",
+    "bark": "a3e1f0c2-6b7d-4e58-9c14-2f8b5d7e0a33",
+}
+PLASTER = [0.62, 0.58, 0.50, 1]        # 1960s cream wallpaper gone yellow
+PINK_TILE = [0.78, 0.55, 0.56, 1]
+LINO = [0.42, 0.40, 0.33, 1]
+ICE = [0.70, 0.74, 0.78, 1]
+
+entities = []
+
+
+def uid():
+    return str(uuid.uuid4())
+
+
+def quat_y(deg):
+    r = math.radians(deg) / 2
+    return [0, math.sin(r), 0, math.cos(r)]
+
+
+def ent(name, comps, pos=(0, 0, 0), rot=(0, 0, 0, 1), scale=(1, 1, 1), parent=None, tags=None):
+    e = {"uuid": uid(), "name": name, "components": dict(comps)}
+    e["components"]["Transform"] = {"position": list(pos), "rotation": list(rot), "scale": list(scale)}
+    if parent:
+        e["parent"] = parent
+    if tags:
+        e["components"]["Tags"] = {"tags": " ".join(tags)}
+    entities.append(e)
+    return e["uuid"]
+
+
+def collider(trigger=False, friction=0.6):
+    return {"shape": "box", "size": [1, 1, 1], "radius": 0.5, "height": 1, "offset": [0, 0, 0],
+            "friction": friction, "restitution": 0, "is_trigger": trigger, "layer": 0,
+            "mask": 65535, "mesh_asset": None, "mesh_index": 0}
+
+
+def renderer(color=PLASTER, mat=None, rough=0.85, metal=0.0, shadows=True, lightmapped=True):
+    return {"primitive": "cube", "material": MAT.get(mat), "base_color": color, "metallic": metal,
+            "roughness": rough, "cast_shadows": shadows, "visible": True, "lightmapped": lightmapped}
+
+
+def box(name, x0, y0, z0, x1, y1, z1, color=PLASTER, mat=None, solid=True, rough=0.85, tags=None):
+    """An axis-aligned box from corner to corner. Mesh and collider are the same box."""
+    sx, sy, sz = abs(x1 - x0), abs(y1 - y0), abs(z1 - z0)
+    if min(sx, sy, sz) <= 1e-4:
+        return None
+    comps = {"MeshRenderer": renderer(color, mat, rough)}
+    if solid:
+        comps["Collider"] = collider()
+        comps["RigidBody"] = {"type": "static", "mass": 0, "linear_damping": 0, "angular_damping": 0,
+                              "gravity_scale": 1, "continuous": False, "lock_rotation": False,
+                              "start_awake": False, "linear_velocity": [0, 0, 0], "angular_velocity": [0, 0, 0]}
+    return ent(name, comps, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), scale=(sx, sy, sz), tags=tags)
+
+
+def wall_x(name, z, x0, x1, y0, h, t, openings=(), color=PLASTER):
+    """A wall along x at depth z (thickness t). openings: list of (x_start, width, sill, top)."""
+    xs = x0
+    for (ox, ow, sill, top) in sorted(openings):
+        box(f"{name} seg", xs, y0, z - t / 2, ox, y0 + h, z + t / 2, color)
+        box(f"{name} below", ox, y0, z - t / 2, ox + ow, y0 + sill, z + t / 2, color)
+        box(f"{name} above", ox, y0 + top, z - t / 2, ox + ow, y0 + h, z + t / 2, color)
+        xs = ox + ow
+    box(f"{name} seg", xs, y0, z - t / 2, x1, y0 + h, z + t / 2, color)
+
+
+def wall_z(name, x, z0, z1, y0, h, t, openings=(), color=PLASTER):
+    zs = z0
+    for (oz, ow, sill, top) in sorted(openings):
+        box(f"{name} seg", x - t / 2, y0, zs, x + t / 2, y0 + h, oz, color)
+        box(f"{name} below", x - t / 2, y0, oz, x + t / 2, y0 + sill, oz + ow, color)
+        box(f"{name} above", x - t / 2, y0 + top, oz, x + t / 2, y0 + h, oz + ow, color)
+        zs = oz + ow
+    box(f"{name} seg", x - t / 2, y0, zs, x + t / 2, y0 + h, z1, color)
+
+
+def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
+    """A real door: 20 kg slab on a hinge joint (PHYSICAL_REALISM.md section 4).
+    hinge = (x, z) of the hinge edge; along = 'x' or 'z' for the wall direction."""
+    post = ent(f"{name} Hinge", {}, (hinge[0], y0 + DOOR_H / 2, hinge[1]))
+    leaf_t = 0.044  # 1 3/4 in solid door
+    if along == "x":
+        pos = (hinge[0] + swing * width / 2, y0 + DOOR_H / 2 - 0.005, hinge[1])
+        scale = (width - 0.006, DOOR_H - 0.012, leaf_t)
+        anchor = [-swing * 0.5, 0, 0]
+    else:
+        pos = (hinge[0], y0 + DOOR_H / 2 - 0.005, hinge[1] + swing * width / 2)
+        scale = (leaf_t, DOOR_H - 0.012, width - 0.006)
+        anchor = [0, 0, -swing * 0.5]
+    comps = {
+        "MeshRenderer": renderer([0.36, 0.25, 0.16, 1], "planks", 0.6),
+        "Collider": collider(friction=0.4),
+        "RigidBody": {"type": "dynamic", "mass": 20, "linear_damping": 0.6, "angular_damping": 2.5,
+                      "gravity_scale": 1, "continuous": True, "lock_rotation": False, "start_awake": False,
+                      "linear_velocity": [0, 0, 0], "angular_velocity": [0, 0, 0]},
+        "Joint": {"type": "hinge", "connected": post, "anchor": anchor, "axis": [0, 1, 0],
+                  "connected_anchor": [0, 0, 0], "limits": True, "min_limit": -100, "max_limit": 100,
+                  "motor": False, "motor_speed": 0, "motor_force": 40, "break_force": 0,
+                  "collide_connected": False},
+        "Script": {"script": "scripts/door.luau", "enabled": True, "properties": {"open_deg": open_deg}},
+    }
+    return ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
+
+
+def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True):
+    """A 60 W incandescent bulb: about 800 lm at about 2700 K (PHYSICAL_REALISM.md section 6).
+    VICTUS point-light intensity is in engine units; LUMEN_TO_INTENSITY is calibrated so that
+    800 lm gives about 150 lux at 1 m (800 / 4 pi sr = 64 cd plus inter-reflection in a small room
+    is handled by the bake). Recalibrate once against the light meter in tools/ (planned)."""
+    LUMEN_TO_INTENSITY = 0.015
+    r, g, b = kelvin_rgb(kelvin)
+    return ent(name, {"Light": {"type": "point", "color": [r, g, b, 1], "intensity": lumens * LUMEN_TO_INTENSITY if on else 0,
+                                "range": 9, "shadows": shadows, "radius": 0.03,
+                                "inner_angle_degrees": 20, "outer_angle_degrees": 30},
+                      "Script": {"script": "scripts/lamp.luau", "enabled": True,
+                                 "properties": {"lumens": lumens, "on": on}}},
+               (x, y, z), tags=["lamp"])
+
+
+def kelvin_rgb(k):
+    """Approximate blackbody colour (Tanner Helland's fit), linearised."""
+    t = k / 100
+    r = 255 if t <= 66 else 329.7 * (t - 60) ** -0.1332
+    g = 99.47 * math.log(t) - 161.12 if t <= 66 else 288.1 * (t - 60) ** -0.0755
+    b = 255 if t >= 66 else (0 if t <= 19 else 138.5 * math.log(t - 10) - 305.04)
+    c = [max(0, min(255, v)) / 255 for v in (r, g, b)]
+    return [round(v ** 2.2, 4) for v in c]
+
+
+def marker(name, x, y, z, tags, script=None, props=None, rot_y=0):
+    comps = {}
+    if script:
+        comps["Script"] = {"script": script, "enabled": True, "properties": props or {}}
+    return ent(name, comps, (x, y, z), rot=quat_y(rot_y), tags=tags)
+
+
+def trigger(name, x0, y0, z0, x1, y1, z1, room):
+    comps = {"Collider": collider(trigger=True),
+             "Script": {"script": "scripts/room_zone.luau", "enabled": True, "properties": {"room": room}}}
+    return ent(name, comps, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2),
+               scale=(x1 - x0, y1 - y0, z1 - z0), tags=["room_zone"])
+
+
+def audio(name, clip, x, y, z, volume=1.0, loop=True, bus="ambient", min_d=0.5, max_d=12, start=True):
+    return ent(name, {"AudioSource": {"clip": clip, "bus": bus, "volume": volume, "pitch": 1, "loop": loop,
+                                      "play_on_start": start, "stream": False, "spatial": True,
+                                      "attenuation": "inverse", "min_distance": min_d, "max_distance": max_d,
+                                      "rolloff": 1, "priority": 160, "occlusion": True, "occlusion_radius": 0.2}},
+               (x, y, z))
+
+
+# ================================================================ the house
+# Ground floor plan (z = 0 is the front wall):
+#   Front room  x 0.0-3.0, z 0-5      Hall + stairs x 3.0-4.0, z 0-5      Dining x 4.0-7.3, z 0-5
+#   Kitchen     x 0.0-7.3, z 5-10 (cellar stairs along the east wall)
+# Upstairs:
+#   Mary's room x 0.0-3.0, z 0-4.2    Stairwell x 3.0-4.0, z 0.9-4.2     Paul's room x 4.0-7.3, z 0-4.2
+#   Hallway     x 0.0-7.3, z 4.2-5.3
+#   Bathroom    x 0.0-2.4, z 5.3-10   Linen closet x 2.4-3.4, z 5.3-6.3  Back bedroom x 3.4-7.3, z 5.3-10
+
+g0, g1 = 0.0, CEIL
+# --- floors and ceilings
+box("Ground Floor", 0, -JOIST, 0, W, 0, D, [0.45, 0.33, 0.22, 1], "planks", rough=0.7)
+box("Kitchen Lino", 0, 0, 5, W, 0.004, D, LINO, solid=False, rough=0.5)
+# Upstairs floor with the stairwell (x 3-4, z 0.9-4.2) and the cellar-stair well left open.
+box("Upstairs Floor W", 0, CEIL, 0, 3.0, UP, D, [0.45, 0.33, 0.22, 1], "planks", rough=0.7)
+box("Upstairs Floor E", 4.0, CEIL, 0, W, UP, D, [0.45, 0.33, 0.22, 1], "planks", rough=0.7)
+box("Upstairs Floor Hall S", 3.0, CEIL, 0, 4.0, UP, 0.9, [0.45, 0.33, 0.22, 1], "planks")
+box("Upstairs Floor Hall N", 3.0, CEIL, 4.2, 4.0, UP, D, [0.45, 0.33, 0.22, 1], "planks")
+box("Roof Ceiling", 0, UP + CEIL, 0, W, UP + CEIL + 0.2, D, PLASTER)
+
+# --- exterior walls, both storeys (windows: 0.76 m sill, 2.08 m head, 0.8 m wide)
+for (y0, tag) in ((0.0, "G"), (UP, "U")):
+    win = lambda a: (a, 0.8, 0.76, 2.08)
+    front = [win(1.1), win(5.2)] + ([(3.5 - FRONT_W / 2, FRONT_W, 0.0, DOOR_H)] if tag == "G" else [win(3.1)])
+    wall_x(f"Front Wall {tag}", 0 - EXT / 2, 0, W, y0, CEIL, EXT, front)
+    back = [win(1.0), win(5.5)] + ([(3.2, FRONT_W, 0.0, DOOR_H)] if tag == "G" else [])
+    wall_x(f"Back Wall {tag}", D + EXT / 2, 0, W, y0, CEIL, EXT, back)
+    wall_z(f"West Wall {tag}", 0 - EXT / 2, -EXT, D + EXT, y0, CEIL, EXT, [win(2.0), win(7.0)])
+    wall_z(f"East Wall {tag}", W + EXT / 2, -EXT, D + EXT, y0, CEIL, EXT, [win(2.0)])
+    # The rim joists between storeys, so the outside of the house is closed.
+    if tag == "G":
+        box("Rim S", -EXT, CEIL, -EXT, W + EXT, UP, 0, PLASTER)
+        box("Rim N", -EXT, CEIL, D, W + EXT, UP, D + EXT, PLASTER)
+        box("Rim W", -EXT, CEIL, 0, 0, UP, D, PLASTER)
+        box("Rim E", W, CEIL, 0, W + EXT, UP, D, PLASTER)
+
+# Window glass: solid (you cannot walk through a window), and tagged as a reflective surface,
+# because at night a window is a mirror (the kitchen-window reflection in Stage II).
+GLASS = [0.05, 0.06, 0.07, 1]
+for (y0, tag) in ((0.0, "G"), (UP, "U")):
+    for a in (1.1, 5.2) + ((3.1,) if tag == "U" else ()):
+        box(f"Window Front {tag} {a}", a, y0 + 0.76, -EXT / 2 - 0.003, a + 0.8, y0 + 2.08, -EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass", "mirror"])
+    for a in ((1.0, 5.5) if tag == "G" else (1.0, 5.5)):
+        box(f"Window Back {tag} {a}", a, y0 + 0.76, D + EXT / 2 - 0.003, a + 0.8, y0 + 2.08, D + EXT / 2 + 0.003, GLASS, rough=0.02, tags=["glass", "mirror"])
+    for a in (2.0, 7.0):
+        box(f"Window West {tag} {a}", -EXT / 2 - 0.003, y0 + 0.76, a, -EXT / 2 + 0.003, y0 + 2.08, a + 0.8, GLASS, rough=0.02, tags=["glass", "mirror"])
+    box(f"Window East {tag}", W + EXT / 2 - 0.003, y0 + 0.76, 2.0, W + EXT / 2 + 0.003, y0 + 2.08, 2.8, GLASS, rough=0.02, tags=["glass", "mirror"])
+
+# --- ground-floor partitions
+wall_z("Front Room E Wall", 3.0, 0, 5.0, g0, CEIL, INT, [(0.15, DOOR_W, 0, DOOR_H)])        # front room <-> hall
+wall_z("Dining W Wall", 4.0, 0, 5.0, g0, CEIL, INT, [(3.9, DOOR_W, 0, DOOR_H)])             # dining <-> hall
+wall_x("Kitchen S Wall W", 5.0, 0, 3.0, g0, CEIL, INT, [(1.0, DOOR_W, 0, DOOR_H)])          # kitchen <-> front room
+wall_x("Kitchen S Wall Hall", 5.0, 3.0, 4.0, g0, CEIL, INT, [(3.085, DOOR_W, 0, DOOR_H)])   # hall <-> kitchen
+wall_x("Kitchen S Wall E", 5.0, 4.0, W, g0, CEIL, INT)
+
+# --- the stairs: 14 risers of 0.197 m, treads of 0.254 m, rising north from z 0.9 in the hall
+for i in range(N_RISERS - 1):
+    z0 = 0.9 + i * TREAD
+    box(f"Stair Tread {i + 1:02d}", 3.0 + INT / 2, 0, z0, 4.0 - INT / 2, RISER * (i + 1), z0 + TREAD,
+        [0.40, 0.28, 0.18, 1], "planks", rough=0.6, tags=["stair"])
+# Top landing is the upstairs hall floor at z 4.2 (0.9 + 13 * 0.254 = 4.20).
+# Stairwell side walls run full height on both storeys (Mary's room / Paul's room walls).
+wall_z("Stairwell W", 3.0, 0, 4.2, UP, CEIL, INT, [])
+wall_z("Stairwell E", 4.0, 0, 4.2, UP, CEIL, INT, [])
+# Handrail on the open side (36 in), and headroom: the stairwell is open to the upstairs ceiling.
+box("Upstairs Rail", 3.0, UP, 0.9, 3.06, UP + 0.91, 4.2, [0.30, 0.2, 0.12, 1], "planks", solid=False)
+
+# --- upstairs partitions
+wall_x("Hall S Wall W", 4.2, 0, 3.0, UP, CEIL, INT, [(1.6, DOOR_W, 0, DOOR_H)])     # Mary's door
+wall_x("Hall S Wall E", 4.2, 4.0, W, UP, CEIL, INT, [(5.0, DOOR_W, 0, DOOR_H)])     # Paul's door
+wall_x("Hall N Wall", 5.3, 0, W, UP, CEIL, INT,
+       [(1.3, DOOR_W, 0, DOOR_H), (2.55, 0.7, 0, DOOR_H), (4.6, DOOR_W, 0, DOOR_H)])  # bath, linen, back
+wall_z("Bath E Wall", 2.4, 5.3, D, UP, CEIL, INT)
+wall_z("Linen E Wall", 3.4, 5.3, D, UP, CEIL, INT)
+wall_x("Linen N Wall", 6.3, 2.4, 3.4, UP, CEIL, INT)
+box("Bathroom Tile", 0, UP, 5.3, 2.4, UP + 0.004, D, PINK_TILE, solid=False, rough=0.3)
+
+# --- doors (every door opens; nothing is locked: PHYSICAL_REALISM.md rule 3.2)
+door("Front Door", (3.5 - FRONT_W / 2, 0), "x", 0, FRONT_W)
+door("Back Door", (3.2, D), "x", 0, FRONT_W)
+door("Front Room Door", (3.0, 0.15), "z", 0)
+door("Kitchen Door W", (1.0, 5.0), "x", 0)
+door("Kitchen Door Hall", (3.085, 5.0), "x", 0, open_deg=80)
+door("Mary's Door", (1.6, 4.2), "x", UP, open_deg=0)
+door("Paul's Door", (5.0, 4.2), "x", UP, open_deg=70)
+door("Bathroom Door", (1.3, 5.3), "x", UP, open_deg=25)
+door("Back Bedroom Door", (4.6, 5.3), "x", UP)
+
+# --- cellar: fieldstone, 1.94 m clear under the joists (Paul is 1.80 m: he does not stoop, barely)
+box("Cellar Floor", 0, CELLAR - 0.1, 0, W, CELLAR, D, [0.35, 0.34, 0.32, 1], "rock")
+for (n, a) in (("S", (-0.4, CELLAR, -0.4, W + 0.4, -JOIST, 0)), ("N", (-0.4, CELLAR, D, W + 0.4, -JOIST, D + 0.4)),
+               ("W", (-0.4, CELLAR, 0, 0, -JOIST, D)), ("E", (W, CELLAR, 0, W + 0.4, -JOIST, D))):
+    box(f"Cellar Wall {n}", *a, color=[0.40, 0.38, 0.34, 1], mat="rock", rough=0.95)
+# Cellar stairs (1943): 10 risers of 0.216, open, steep, along the kitchen's east wall going down north.
+# The kitchen floor has a 0.9 x 2.6 m opening for them.
+for i in range(N_CELLAR - 1):
+    z0 = 6.0 + i * 0.23
+    y = -CELLAR_RISER * (i + 1)
+    box(f"Cellar Tread {i + 1:02d}", 6.25, y - 0.04, z0, 7.15, y, z0 + 0.23, [0.33, 0.25, 0.17, 1], "planks",
+        tags=["stair", "cellar_stair"])
+box("Cellar Stair Wall", 6.15, CELLAR, 6.0, 6.25, 1.0, 8.6, PLASTER)       # wall + kitchen guard
+wall_x("Cellar Door Wall", 6.0, 6.25, W, 0, CEIL, INT, [(6.27, 0.80, 0, DOOR_H)])
+door("Cellar Door", (6.27, 6.0), "x", 0, 0.80, open_deg=0)
+# Kitchen floor around the cellar opening: replace the ground floor slab locally.
+# (The Ground Floor box above is cut by re-adding it in pieces.)
+entities[:] = [e for e in entities if e["name"] != "Ground Floor"]
+P = [0.45, 0.33, 0.22, 1]
+box("Ground Floor A", 0, -JOIST, 0, W, 0, 6.0, P, "planks", rough=0.7)
+box("Ground Floor B", 0, -JOIST, 6.0, 6.25, 0, D, P, "planks", rough=0.7)
+box("Ground Floor C", 6.25, -JOIST, 8.6, W, 0, D, P, "planks", rough=0.7)
+box("Ground Floor D", 7.15, -JOIST, 6.0, W, 0, 8.6, P, "planks", rough=0.7)
+
+# --- furniture (real sizes; colliders match)
+# Mary's room
+box("Hospital Bed", 0.25, 0, 0.6, 1.16, 0.66, 2.63, [0.85, 0.85, 0.82, 1], "metal", rough=0.5, tags=["bed"])
+box("Nightstand", 1.25, 0, 0.6, 1.70, 0.70, 1.05, [0.35, 0.25, 0.15, 1], "planks", tags=["nightstand"])
+box("Oxygen Concentrator", 1.3, 0, 2.7, 1.68, 0.68, 3.0, [0.88, 0.88, 0.86, 1], rough=0.4)
+box("Oxygen Cylinder Cart", 0.3, 0, 3.0, 0.55, 1.0, 3.25, [0.25, 0.55, 0.30, 1], "metal", rough=0.4,
+    tags=["interactable", "oxygen_cylinder"])
+box("Recliner", 2.0, 0, 2.6, 2.85, 1.0, 3.5, [0.42, 0.30, 0.24, 1], rough=0.9, tags=["interactable", "seat", "pillow_spot"])
+# Move them up a storey (Mary's room is upstairs).
+for e in entities[-5:]:
+    p = e["components"]["Transform"]["position"]
+    p[1] += UP
+
+# Paul's room
+box("Paul's Bed", 6.2, UP, 0.3, 7.2, UP + 0.55, 2.3, [0.3, 0.35, 0.5, 1], rough=0.9, tags=["seat", "bed"])
+box("Paul's Nightstand", 5.6, UP, 0.3, 6.05, UP + 0.6, 0.75, [0.35, 0.25, 0.15, 1], "planks")
+# Bathroom
+box("Claw-foot Tub", 0.1, UP, 8.2, 0.85, UP + 0.6, 9.9, [0.92, 0.92, 0.9, 1], rough=0.15, tags=["tub", "interactable"])
+box("Sink", 1.6, UP, 9.5, 2.2, UP + 0.84, 9.95, [0.92, 0.92, 0.9, 1], rough=0.15, tags=["sink", "interactable"])
+box("Medicine Cabinet", 1.6, UP + 1.35, 9.85, 2.2, UP + 2.0, 9.95, [0.5, 0.6, 0.55, 1], rough=0.05,
+    tags=["mirror", "interactable", "medicine_cabinet"])
+# Linen closet shelves
+for i, h in enumerate((0.5, 1.0, 1.5, 1.9)):
+    box(f"Linen Shelf {i + 1}", 2.48, UP + h, 5.4, 3.34, UP + h + 0.02, 6.25, [0.7, 0.68, 0.6, 1], "planks")
+box("Hat Boxes", 2.55, UP + 1.92, 5.5, 3.25, UP + 2.2, 6.1, [0.55, 0.3, 0.3, 1], tags=["interactable", "hat_boxes"])
+# Hall mirror (covered with a dish towel at the start)
+box("Hall Mirror", 3.3, UP + 1.2, 5.24, 4.0, UP + 1.9, 5.25 - 0.001, [0.6, 0.62, 0.62, 1], rough=0.02,
+    solid=False, tags=["mirror", "interactable", "hall_mirror"])
+box("Radiator", 5.6, UP, 5.12, 6.6, UP + 0.65, 5.24, [0.55, 0.52, 0.48, 1], "metal", rough=0.6)
+# Kitchen
+box("Counter", 0.0, 0, 9.35, 2.6, 0.914, 10.0, [0.75, 0.72, 0.64, 1], rough=0.5)
+box("Kitchen Sink", 0.9, 0.86, 9.45, 1.6, 0.914, 9.95, [0.8, 0.8, 0.8, 1], "metal", solid=False, tags=["sink", "interactable"])
+box("Kelvinator Fridge", 4.4, 0, 9.25, 5.15, 1.62, 9.95, [0.86, 0.84, 0.74, 1], rough=0.3, tags=["fridge", "interactable"])
+box("Kitchen Table", 1.6, 0, 6.6, 2.8, 0.76, 7.5, [0.5, 0.36, 0.22, 1], "planks")
+box("Wall Phone", 3.0 + 0.0, 1.45, 5.06, 3.18, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
+box("Answering Machine", 2.2, 0.914, 9.5, 2.45, 0.97, 9.7, [0.15, 0.15, 0.15, 1], solid=False,
+    tags=["answering_machine", "interactable"])
+# Front room
+box("Zenith TV", 0.2, 0, 4.2, 0.95, 0.85, 4.75, [0.25, 0.18, 0.12, 1], "planks", tags=["tv", "mirror"])
+box("Walter's Recliner", 1.6, 0, 1.0, 2.5, 1.0, 1.9, [0.36, 0.30, 0.20, 1], rough=0.9, tags=["seat"])
+# Cellar
+box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.3, 1], "metal", rough=0.7)
+box("Fuse Box", 7.24, CELLAR + 1.4, 7.0, 7.3, CELLAR + 1.8, 7.35, [0.3, 0.3, 0.3, 1], "metal",
+    tags=["fuse_box", "interactable"])
+box("Canning Shelves", 0.0, CELLAR, 7.5, 0.4, CELLAR + 1.8, 9.8, [0.4, 0.3, 0.2, 1], "planks")
+
+# --- lights (60 W bulbs; the upstairs hall bulb is dead, as written in the story)
+bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450)       # 40 W bedside lamp, shaded
+bulb("Hall Bulb (dead)", 3.6, UP + CEIL - 0.25, 4.75, on=False)
+bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False)
+bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False)
+bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True)
+bulb("Front Room Lamp", 2.6, 1.2, 0.5, lumens=800, on=False)
+bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True)
+bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False)
+# Calder Works floodlights: low-pressure sodium through the back windows (589 nm, orange).
+ent("Mill Floodlight", {"Light": {"type": "spot", "color": [1.0, 0.42, 0.04, 1], "intensity": 6, "range": 60,
+                                  "shadows": True, "radius": 0.5, "inner_angle_degrees": 25,
+                                  "outer_angle_degrees": 40}},
+    (3.5, 9, D + 40), rot=[0.0, 0.0, 0.0, 1.0])
+ent("Ice Storm Night", {"Light": {"type": "directional", "color": [0.5, 0.55, 0.7, 1], "intensity": 0.02,
+                                  "range": 10, "shadows": False}}, (0, 20, 0),
+    rot=[-0.5, 0.0, 0.0, 0.866])
+
+# --- outside: porch, Ondrej Street, the boundaries (PHYSICAL_REALISM.md rule 3.2)
+box("Porch", 1.8, -0.4, -2.4, 5.2, 0.0, -EXT, [0.4, 0.38, 0.36, 1], "planks")
+for i in range(2):
+    box(f"Porch Step {i + 1}", 2.6, -0.4, -2.4 - 0.254 * (i + 1), 4.4, -0.4 + 0.197 * (1 - i) - 0.197, -2.4 - 0.254 * i,
+        [0.4, 0.38, 0.36, 1], "paving")
+box("Yard", -15, -0.62, -8, 22, -0.6, D + 8, [0.25, 0.27, 0.22, 1], "grass")
+box("Sidewalk", -15, -0.6, -9.5, 22, -0.55, -8, ICE, "paving", rough=0.1)
+box("Ondrej Street", -15, -0.75, -17, 22, -0.6, -9.5, [0.12, 0.12, 0.13, 1], "paving", rough=0.08)
+box("Buick LeSabre (iced)", -4.5, -0.6, -12.0, -2.6, 0.82, -7.0 + -2.0, [0.42, 0.10, 0.10, 1], "metal", rough=0.05,
+    tags=["car", "interactable"])
+# East: the fallen elm across the street, and the downed line arcing on the ice.
+box("Fallen Elm", 17.0, -0.6, -18.0, 18.2, 0.8, D + 6, [0.25, 0.2, 0.15, 1], "bark", tags=["boundary"])
+marker("Downed Line", 16.4, -0.5, -13.0, ["boundary", "hazard_arc"], "scripts/arcing_line.luau")
+# West: the stalled Calder Works freight on the crossing.
+box("Freight Train", -16.5, -0.6, -40.0, -13.5, 3.9, 40.0, [0.20, 0.16, 0.13, 1], "metal", rough=0.8, tags=["boundary"])
+# Fences between yards; the Pruitt house two doors down.
+box("Fence W", -13.4, -0.6, -8.0, -13.35, 0.62, D + 8, [0.6, 0.6, 0.62, 1], "metal")
+box("Fence N", -13.4, -0.6, D + 8, 17.0, 0.62, D + 8.05, [0.6, 0.6, 0.62, 1], "metal")
+box("Neighbour House 1416", -10.5, -0.6, 0, -3.0, 5.5, 10, [0.5, 0.5, 0.48, 1], tags=["boundary"])
+box("Neighbour House 1420", 9.5, -0.6, 0, 13.0, 5.5, 10, [0.45, 0.46, 0.5, 1], tags=["boundary"])
+box("Pruitt House 1422", 13.6, -0.6, 0, 16.8, 5.5, 10, [0.52, 0.48, 0.42, 1], tags=["boundary", "pruitt"])
+
+# --- room zones (for Nerve, the Director, audio and endings)
+trigger("Zone Mary's Room", 0, UP, 0, 3.0, UP + CEIL, 4.2, "marys_room")
+trigger("Zone Paul's Room", 4.0, UP, 0, W, UP + CEIL, 4.2, "pauls_room")
+trigger("Zone Upstairs Hall", 0, UP, 4.2, W, UP + CEIL, 5.3, "hall")
+trigger("Zone Bathroom", 0, UP, 5.3, 2.4, UP + CEIL, D, "bathroom")
+trigger("Zone Linen", 2.4, UP, 5.3, 3.4, UP + CEIL, 6.3, "linen")
+trigger("Zone Back Bedroom", 3.4, UP, 5.3, W, UP + CEIL, D, "back_bedroom")
+trigger("Zone Stairs", 3.0, 0, 0.9, 4.0, UP, 4.2, "stairs")
+trigger("Zone Front Room", 0, 0, 0, 3.0, CEIL, 5.0, "front_room")
+trigger("Zone Dining", 4.0, 0, 0, W, CEIL, 5.0, "dining")
+trigger("Zone Kitchen", 0, 0, 5.0, W, CEIL, D, "kitchen")
+trigger("Zone Cellar", 0, CELLAR, 0, W, -JOIST, D, "cellar")
+trigger("Zone Outside", -15, -1, -17, 22, 6, -EXT - 0.01, "outside")
+
+# --- ambience emitters (placeholders until the field recordings exist: AUDIO_DESIGN.md)
+audio("Concentrator Hum", "audio/amb/concentrator.wav", 1.5, UP + 0.4, 2.85, 0.6)
+audio("Mary Breathing", "audio/amb/mary_breath_normal.wav", 0.7, UP + 0.8, 1.0, 0.5, min_d=0.3, max_d=6)
+audio("Monitor Receiver", "audio/amb/monitor_hiss.wav", 5.8, UP + 0.65, 0.5, 0.25, bus="voice", min_d=0.2, max_d=4)
+
+# --- gameplay markers
+marker("Mary", 0.7, UP + 0.75, 1.6, ["mary", "interactable"], "scripts/mary.luau")
+marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")
+marker("Comfort Kit", 4.75, 1.35, 9.6, ["comfort_kit", "interactable"])
+marker("Lorraine's Note", 1.7, UP + 1.2, 4.14, ["note", "interactable"], props=None)
+marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")
+
+# --- director, player, camera
+ent("Night", {"Script": {"script": "scripts/night.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+ent("Director", {"Script": {"script": "scripts/director.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+player = ent("Paul", {
+    "CharacterController": {"radius": 0.23, "height": 1.80, "max_slope": 40, "step_height": 0.22,
+                            "gravity_scale": 1, "mass": 82, "push_force": 60, "air_control": 0.0,
+                            "layer": 0, "mask": 65535},
+    "Script": {"script": "scripts/paul.luau", "enabled": True, "properties": {}},
+}, (6.0, UP + 0.02, 2.6), rot=quat_y(180), tags=["player"])
+ent("Paul's Eyes", {
+    "Camera": {"projection": "perspective", "fov_y": 62, "ortho_height": 10, "near": 0.05, "far": 200, "primary": True},
+    "AudioListener": {"enabled": True},
+    "Script": {"script": "scripts/eyes.luau", "enabled": True, "properties": {}},
+}, (0, 1.68 - 0.90, 0), parent=player)
+ent("Flashlight", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "intensity": 0, "range": 12,
+                             "shadows": True, "radius": 0.01, "inner_angle_degrees": 8, "outer_angle_degrees": 22},
+                   "Script": {"script": "scripts/flashlight.luau", "enabled": True, "properties": {}}},
+    (0.18, 1.68 - 0.90 - 0.25, -0.1), parent=player)
+
+
+# --- HUD: no UI except a 2 px interaction dot and optional subtitles (GAME_DESIGN.md pillar 5)
+hud = ent("HUD", {"Script": {"script": "scripts/hud.luau", "enabled": True, "properties": {}},
+                  "UiCanvas": {"visible": True, "scale_mode": "scale_with_screen", "reference_size": [1280, 720],
+                               "match": 1, "sort_order": 0, "keyboard_navigation": False, "blocks_input": False}})
+ent("Dot", {"UiPanel": {"color": [0.9, 0.88, 0.82, 0.55], "corner_radius": 2, "border_color": [0, 0, 0, 0], "border_width": 0},
+            "UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, 0],
+                       "size": [4, 4], "visible": False, "opacity": 1, "clip_children": False}}, parent=hud)
+ent("Subtitle", {"UiRect": {"anchor_min": [0.5, 0], "anchor_max": [0.5, 0], "pivot": [0.5, 0], "position": [0, 48],
+                            "size": [1000, 80], "visible": False, "opacity": 1, "clip_children": False},
+                 "UiText": {"text": "", "key": "", "font_size": 26, "color": [0.92, 0.9, 0.85, 1], "align": "center",
+                            "vertical_align": "bottom", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0.8],
+                            "shadow_offset": [0, 2], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
+
+# --- environment: a night in an ice storm
+env = {
+    "sky_zenith": [0.004, 0.005, 0.008, 1], "sky_horizon": [0.03, 0.02, 0.012, 1],
+    "ground": [0.01, 0.01, 0.01, 1], "ambient_intensity": 0.015, "draw_sky": True,
+    "clear_color": [0.005, 0.005, 0.007, 1], "tonemapper": "aces", "exposure": 1.6,
+    "exposure_compensation": 0, "auto_exposure": True, "auto_exposure_min_ev": -6, "auto_exposure_max_ev": 2,
+    "saturation": 0.85, "contrast": 1.05, "vignette": 0.35, "lens_distortion": 0, "chromatic_aberration": 0.002,
+    "film_grain": 0.06, "bloom_intensity": 0.05, "bloom_threshold": 1, "ao_intensity": 1.2, "ao_radius": 0.5,
+    "contact_shadow_length": 0.3, "contact_shadow_thickness": 0.25, "shadow_distance": 25,
+    "fog": "exponential_squared", "fog_color": [0.04, 0.03, 0.02, 1], "fog_start": 2, "fog_end": 80,
+    "fog_density": 0.03, "fog_max_opacity": 0.9, "fog_from_sky": False,
+}
+ent("Environment", {"Environment": env}, (0, 0, 0))
+
+scene = {"format": "victus.scene", "version": 1, "name": "1418 Ondrej Street", "entities": entities}
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, "w") as f:
+    json.dump(scene, f, indent=1)
+print(f"wrote {OUT}: {len(entities)} entities")

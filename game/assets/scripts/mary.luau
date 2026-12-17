@@ -1,0 +1,166 @@
+-- Mary Hruska, 51. Dying of metastatic ovarian cancer at home, under hospice care.
+-- design/GAME_DESIGN.md section 5 (care verbs), story/STORY_BIBLE.md section 4.
+--
+-- She is not a monster and never becomes one. Every change in her is something that really
+-- happens in the last hours of life (healthdirect, Hospice Foundation of America, Palliative
+-- Care Network of Wisconsin Fast Fact 109). The horror is that the player has to watch it and
+-- keep caring for her while something else is in the house.
+--
+-- Breathing by stage:
+--   I  restless: shallow, 18-22/min, frequent sighs, picks at the sheet
+--   II normal-shallow: 14-18/min; mottling starts at the feet (2:12)
+--   III irregular: Cheyne-Stokes-like cycles, apnoea 10-25 s (2:28)
+--   IV rattle: secretions in the throat ("death rattle"), median onset about 16 h before death
+--   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the PILLOW ending happens first
+local S = require("scripts/state")
+local Voice = require("scripts/voice")
+
+local Mary = {}
+Mary.morphine_dose_ml = 0.25   -- 5 mg in 0.25 ml of 20 mg/ml concentrate, under the tongue
+Mary.morphine_min_gap = 60 * 60
+
+local BREATH = {
+    restless  = { clip = "audio/amb/mary_breath_normal.wav", rate = 1.20, vol = 0.55 },
+    normal    = { clip = "audio/amb/mary_breath_normal.wav", rate = 1.00, vol = 0.50 },
+    irregular = { clip = "audio/amb/mary_breath_normal.wav", rate = 0.85, vol = 0.50 },
+    rattle    = { clip = "audio/amb/mary_breath_rattle.wav", rate = 1.00, vol = 0.65 },
+    agonal    = { clip = "audio/amb/mary_breath_agonal.wav", rate = 1.00, vol = 0.60 },
+}
+
+function Mary:start()
+    self.breath_t = 0
+    self.apnoea = 0
+    self.cycle = 0
+    self.last_vocal = 0
+    S.mary.breathing = "restless"
+    S.mary_entity = self.entity
+end
+
+function Mary:breathing_for_stage()
+    if not S.mary.alive then return "none" end
+    if S.stage == 1 then return "restless" end
+    if S.stage == 2 then return "normal" end
+    if S.stage == 3 then return "irregular" end
+    if S.stage == 4 then return "rattle" end
+    return "agonal"
+end
+
+-- One breath every (60 / rate) seconds. Irregular and agonal breathing have pauses.
+function Mary:breathe(dt)
+    local mode = self:breathing_for_stage()
+    S.mary.breathing = mode
+    if mode == "none" then return end
+    if self.apnoea > 0 then
+        self.apnoea -= dt
+        return
+    end
+    self.breath_t -= dt
+    if self.breath_t > 0 then return end
+    local b = BREATH[mode]
+    local per_min = ({ restless = 20, normal = 16, irregular = 14, rattle = 12, agonal = 5 })[mode]
+    -- Turned onto her side, secretions drain: the rattle is quieter (a real comfort measure).
+    local vol = b.vol * (if mode == "rattle" and S.mary.side ~= "back" then 0.55 else 1)
+    audio.play(b.clip, { volume = vol, pitch = b.rate * (0.97 + math.random() * 0.06), bus = "Sfx", position = self.entity.world_position })
+    self.breath_t = 60 / per_min * (0.85 + math.random() * 0.3)
+    self.cycle += 1
+    if mode == "irregular" and self.cycle % 9 == 0 then
+        self.apnoea = 10 + math.random() * 15
+        events.emit("mary_apnoea", { seconds = self.apnoea })
+    elseif mode == "agonal" and math.random() < 0.3 then
+        self.apnoea = 15 + math.random() * 20
+    end
+end
+
+-- Pain rises without morphine. Unrelieved pain makes her vocalise (moans, a word).
+function Mary:pain(dt)
+    local since = math.huge
+    for _, d in S.mary.morphine_ml do since = math.min(since, S.clock - d.t) end
+    local covered = since < 4 * 3600
+    S.mary.pain = math.clamp(S.mary.pain + dt * (if covered then -1 / 600 else 1 / 900), 0, 1)
+    -- Pressure: on her back since 11:50 PM. Turning every 2 hours is standard care.
+    local on_back = S.clock - S.mary.last_turn_t
+    if on_back > 2 * 3600 then S.mary.pain = math.clamp(S.mary.pain + dt / 3000, 0, 1) end
+    S.mary.mouth_dry = math.clamp(S.mary.mouth_dry + dt / 1800, 0, 1)
+    if S.mary.alive and S.stage <= 3 and S.clock - self.last_vocal > 90 and S.mary.pain > 0.7 then
+        self.last_vocal = S.clock
+        Voice.say(if math.random() < 0.6 then "mary_pain" else "mary_fear", { position = self.entity.world_position })
+        self.pain_ignored_since = self.pain_ignored_since or S.clock
+    end
+    if S.mary.pain < 0.5 then self.pain_ignored_since = nil end
+    if self.pain_ignored_since and S.clock - self.pain_ignored_since > 60 then
+        self.pain_ignored_since = S.clock
+        S.add("tenderness", -4)
+    end
+    -- Neglect never decreases (GAME_DESIGN.md 4.2).
+    if not self.turn_overdue and S.clock - S.mary.last_turn_t > 2.5 * 3600 then
+        self.turn_overdue = true
+        S.add("neglect", 15)
+    end
+    if S.mary.mouth_dry >= 1 then
+        self.dry_t = (self.dry_t or 0) + dt
+        if self.dry_t > 1800 and not self.dry_flag then self.dry_flag = true S.add("neglect", 5) end
+    else
+        self.dry_t = 0
+    end
+end
+
+-- Care verbs. Each one has a real reason and a real cost (time away from the rest of the house).
+function Mary:care(what)
+    if not S.mary.alive then return end
+    if what == "comfort_kit" then
+        local since = math.huge
+        for _, d in S.mary.morphine_ml do since = math.min(since, S.clock - d.t) end
+        -- The chart says every hour as needed. He can give it sooner; the game lets him.
+        table.insert(S.mary.morphine_ml, { t = S.clock, ml = self.morphine_dose_ml })
+        S.mary.pain = math.max(0, S.mary.pain - 0.4)
+        -- Overdose check: 0.75 ml or more within 60 minutes (GAME_DESIGN.md 5.1).
+        local recent = 0
+        for _, d in S.mary.morphine_ml do if S.clock - d.t < 3600 then recent += d.ml end end
+        if recent >= 0.75 then S.add("neglect", 10) S.mary.overdosed = true end
+        if S.mary.pain > 0.5 then S.add("tenderness", 6) end
+        Voice.say("paul_morphine")
+    elseif what == "turn" then
+        S.mary.side = if S.mary.side == "left" then "right" else "left"
+        S.mary.last_turn_t = S.clock
+        S.add("tenderness", 5)
+        Voice.say("paul_turn")
+    elseif what == "swab" then
+        S.mary.mouth_dry = 0
+        S.add("tenderness", 3)
+    end
+end
+
+function Mary:on_event(name, p)
+    if name == "interact" and p then
+        if p.name == "Mary" then
+            -- At the bed: turn her if she has been on one side 2 h, else wet her mouth.
+            if S.clock - S.mary.last_turn_t > 2 * 3600 then self:care("turn") else self:care("swab") end
+        elseif p.name == "Comfort Kit" then
+            self:care("comfort_kit")
+        end
+    elseif name == "hand" and p and p.held and S.mary.alive and S.stage <= 2 and math.random() < 0.35 then
+        Voice.say("mary_recognition", { position = self.entity.world_position })
+    elseif name == "hum" and p and p.on and S.stage >= 4 and not self.palko_said then
+        self.palko_said = true
+        Voice.say("mary_palko", { position = self.entity.world_position, volume = 0.6 })
+    elseif name == "night_end" or name == "mary_died" then
+        S.mary.alive = false
+        S.mary.breathing = "none"
+    elseif name == "pillow" then
+        -- The PILLOW ending. Not shown; the breathing stops and the room is quiet.
+        S.mary.smothered = true
+        S.mary.alive = false
+        events.emit("mary_died", { how = "pillow", clock = S.clock })
+    end
+end
+
+function Mary:update(dt)
+    if not S.mary.alive then return end
+    self:breathe(dt)
+    self:pain(dt)
+end
+
+function Mary:save_state() return { breath_t = self.breath_t, apnoea = self.apnoea } end
+function Mary:load_state(d) self.breath_t = d.breath_t or 0; self.apnoea = d.apnoea or 0 end
+
+return Mary

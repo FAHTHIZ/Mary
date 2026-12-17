@@ -1,0 +1,128 @@
+-- Shared state for the night. Every script `require`s this module and gets the same table
+-- (VICTUS caches modules by path in one VM), so it works as the game's blackboard.
+-- Nothing here touches the scene; it is plain data plus pure helpers, so it is easy to test.
+local State = {}
+
+-- ------------------------------------------------------------------ the clock (real time, 1:1)
+State.START = 1 * 3600 + 58 * 60      -- 1:58:00 AM, in seconds after midnight
+State.END = 3 * 3600 + 10 * 60        -- 3:10:00 AM
+State.clock = 0                        -- seconds since 1:58:00
+State.paused = false
+
+-- Stage boundaries in seconds since 1:58 (story/STORY_BIBLE.md section 5).
+State.STAGES = {
+    { id = 1, name = "Restless",  from = 0,    to = 14 * 60 },   -- 1:58-2:12
+    { id = 2, name = "Mottled",   from = 14 * 60, to = 30 * 60 }, -- 2:12-2:28
+    { id = 3, name = "Breathing", from = 30 * 60, to = 48 * 60 }, -- 2:28-2:46
+    { id = 4, name = "Rattle",    from = 48 * 60, to = 64 * 60 }, -- 2:46-3:02
+    { id = 5, name = "3:10",      from = 64 * 60, to = 72 * 60 }, -- 3:02-3:10
+}
+State.stage = 1
+
+function State.at(h, m, s)
+    -- Seconds since 1:58 for a clock time, e.g. State.at(2, 23) for 2:23 AM.
+    return h * 3600 + m * 60 + (s or 0) - State.START
+end
+
+function State.clock_text(t)
+    local abs = State.START + math.floor(t or State.clock)
+    local h = math.floor(abs / 3600)
+    local m = math.floor((abs % 3600) / 60)
+    return string.format("%d:%02d", h, m)
+end
+
+function State.stage_for(t)
+    for _, s in State.STAGES do
+        if t < s.to then return s.id end
+    end
+    return 5
+end
+
+-- ------------------------------------------------------------------ Paul
+State.room = "pauls_room"
+State.nerve = 72              -- 0-100, never shown (design/GAME_DESIGN.md section 4.1)
+State.fatigue_ceiling = 100   -- falls to 70 by 3:10 (41 hours awake)
+State.lux = 0                 -- measured illuminance at Paul's eyes
+State.holding_hand = false
+State.looking_at = nil        -- tag of what the eye ray hits ("mirror", "mary", ...)
+State.looking_at_face = false
+State.looking_at_mirror = false
+State.sitting = 0             -- seconds sat still
+State.cigarette_used = false
+State.water_cooldown = 0
+State.sober_spoken_stage = 0
+
+function State.nerve_band(n)
+    n = n or State.nerve
+    if n >= 70 then return "steady" end
+    if n >= 40 then return "shaken" end
+    return "breaking"
+end
+
+function State.add_nerve(delta)
+    State.nerve = math.clamp(State.nerve + delta, 0, State.fatigue_ceiling)
+end
+
+-- ------------------------------------------------------------------ hidden metrics
+State.tenderness = 0
+State.neglect = 0
+State.gaze = 0
+State.answer = "NONE"          -- NONE | SILENT | FLED | SPOKE_NAME
+State.hummed_stage5 = 0
+
+-- ------------------------------------------------------------------ Mary
+State.mary = {
+    alive = true,
+    pain = 0.6,                -- 0-1; rises without morphine
+    morphine_ml = {},          -- list of {t, ml}
+    last_turn_t = State.at(23 - 24, 50) , -- 11:50 PM the evening before (negative)
+    side = "back",
+    mouth_dry = 0.3,           -- 0-1
+    dressing = "clean",        -- clean | strike_through | soaked
+    dressing_changed = false,
+    breathing = "restless",    -- restless | normal | irregular | apnoea | rattle | agonal | none
+    smothered = false,
+}
+
+-- ------------------------------------------------------------------ the world
+State.phone_alive = true
+State.power = { upstairs = true, downstairs = true, cellar = true }
+State.called_tess = false
+State.fired = {}               -- event id -> clock time it fired
+State.fourth_wall = 0
+State.events_log = {}
+
+-- Tenderness / Neglect / Gaze are 0-100 (GAME_DESIGN.md section 4.2).
+function State.add(metric, delta)
+    State[metric] = math.clamp(State[metric] + delta, 0, 100)
+end
+
+State.hand_bonus = {}   -- stage -> Tenderness earned from hand-holding (max 12 per stage)
+State.speak_bonus = {}  -- stage -> times Speak earned Tenderness (max 3 per stage)
+
+function State.fire(id)
+    if State.fired[id] then return false end
+    State.fired[id] = State.clock
+    table.insert(State.events_log, { id = id, t = State.clock })
+    return true
+end
+
+-- Serialise the parts of the night that must survive a crash (autosave every 60 s).
+function State.snapshot()
+    return {
+        clock = State.clock, nerve = State.nerve, room = State.room,
+        tenderness = State.tenderness, neglect = State.neglect, gaze = State.gaze,
+        answer = State.answer, mary = State.mary, phone_alive = State.phone_alive,
+        power = State.power, called_tess = State.called_tess, fired = State.fired,
+        fourth_wall = State.fourth_wall, cigarette_used = State.cigarette_used,
+        hand_bonus = State.hand_bonus, speak_bonus = State.speak_bonus, hummed_stage5 = State.hummed_stage5,
+    }
+end
+
+function State.restore(d)
+    if type(d) ~= "table" then return end
+    for k, v in d do State[k] = v end
+    State.stage = State.stage_for(State.clock)
+end
+
+return State

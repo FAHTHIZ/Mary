@@ -1,0 +1,347 @@
+-- Paul Hruska, 54. The player. design/GAME_DESIGN.md sections 3-4, design/PHYSICAL_REALISM.md.
+--
+-- Body rules (no "game" movement):
+--   walk 1.1 m/s, hurry 1.6 m/s, crouch 0.5 m/s, backwards 70 %. No jump, no run.
+--   He has mass: speed eases in and out over about 0.3 s instead of snapping.
+--   The capsule is the body: radius 0.23 m, 1.80 m tall, steps up to 0.22 m (a 7 3/4 in riser
+--   is 0.197 m). Crouching really shrinks the capsule to 1.20 m, and he will not stand up if
+--   there is no room above him.
+--   Head bob is 1.5 cm vertical, 0.8 cm sideways, one cycle every two steps (0.7 m stride).
+--   Footsteps are played from the stride, not a timer, so speed and sound always agree.
+--
+-- Controls (game/victus.project): WASD / left stick move, mouse / right stick look,
+-- E interact, right mouse hold (hand), V speak (hold to hum), F flashlight, Q look back,
+-- C crouch, Shift hurry.
+local S = require("scripts/state")
+local Nerve = require("scripts/nerve")
+local Voice = require("scripts/voice")
+
+local Paul = {}
+Paul.walk_speed = 1.1
+Paul.hurry_speed = 1.6
+Paul.crouch_speed = 0.5
+Paul.mouse_sensitivity = 0.09   -- degrees per pixel
+Paul.stick_look_speed = 110     -- degrees per second at full tilt
+Paul.eye_height = 0.78          -- camera above the capsule centre (eyes at 1.68 m standing)
+Paul.crouch_eye_height = 0.18
+Paul.reach = 1.05               -- eye to hand reach for interaction (shoulder 0.75 m + lean)
+Paul.stride = 0.7
+Paul.bob_up = 0.015
+Paul.bob_side = 0.008
+
+local STEP_CLIPS = {
+    wood  = { "audio/sfx/step_wood_1.wav", "audio/sfx/step_wood_2.wav", "audio/sfx/step_wood_3.wav", "audio/sfx/step_wood_4.wav" },
+    stair = { "audio/sfx/step_creak_1.wav", "audio/sfx/step_creak_2.wav", "audio/sfx/step_creak_3.wav" },
+    stone = { "audio/sfx/step_stone_1.wav", "audio/sfx/step_stone_2.wav", "audio/sfx/step_stone_3.wav" },
+}
+local BEDSIDE = { "paul_its_me", "paul_palko", "paul_here", "paul_okay", "paul_tess_coming", "paul_sorry" }
+
+local function deg_wrap(a)
+    a = a % 360
+    if a > 180 then a -= 360 end
+    return a
+end
+
+function Paul:start()
+    self.eyes = self.entity:find_child("Paul's Eyes")
+    local r = self.entity.rotation
+    self.yaw = if typeof(r) == "vector" then r.y else 180
+    self.pitch = 0
+    self.vel = vector.create(0, 0, 0)
+    self.crouched = false
+    self.eye_y = self.eye_height
+    self.stride_t = 0
+    self.side = 1
+    self.echoes = {}
+    self.bedside_i = 1
+    self.speak_held = 0
+    self.look_back = 0
+    self.unexplained = 0
+    self.target = nil
+    self.dot = scene.find("Dot")
+    S.paul = self.entity
+    -- He wakes on his bed at 1:58. The line plays once the night starts.
+    self.woke = false
+end
+
+-- ---------------------------------------------------------------- looking
+function Paul:look(dt)
+    if S.holding_hand then
+        -- Holding her hand pins the body. He can still turn his head a little.
+        local m = input.mouse_delta()
+        self.pitch = math.clamp(self.pitch - m.y * self.mouse_sensitivity * 0.5, -40, 30)
+        return
+    end
+    local m = input.mouse_delta()
+    local stick = input.vector("look_x", "look_y")
+    self.yaw -= m.x * self.mouse_sensitivity + stick.x * self.stick_look_speed * dt
+    self.pitch -= m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt
+    self.pitch = math.clamp(self.pitch, -80, 75)
+    self.entity.rotation = vector.create(0, self.yaw, 0)
+end
+
+-- ---------------------------------------------------------------- moving
+function Paul:try_crouch(want)
+    if want == self.crouched then return end
+    if not want then
+        -- Only stand if there is 0.6 m of clear space above the crouched capsule.
+        local p = self.entity.position
+        local hits = physics.overlap_box(p + vector.create(0, 0.6, 0), vector.create(0.2, 0.3, 0.2))
+        for _, e in hits do
+            if e ~= self.entity and not e:has_tag("room_zone") then return end
+        end
+    end
+    self.crouched = want
+    self.entity:set("CharacterController", { height = if want then 1.2 else 1.8 })
+end
+
+function Paul:move(dt)
+    if input.action_pressed("crouch") then self:try_crouch(not self.crouched) end
+    local stick = input.vector("move_x", "move_y")
+    if S.holding_hand then stick = vector.create(0, 0, 0) end
+    local speed = if self.crouched then self.crouch_speed
+        elseif input.action("hurry") then self.hurry_speed else self.walk_speed
+    speed *= Nerve.speed_scale()
+    if stick.y < 0 then speed *= 0.7 end
+    local fwd = self.entity.forward
+    local right = self.entity.right
+    local wish = (vector.create(fwd.x, 0, fwd.z) * stick.y + vector.create(right.x, 0, right.z) * stick.x)
+    local len = vector.magnitude(wish)
+    if len > 1 then wish /= len end
+    -- Mass: ease toward the wished velocity (about 0.3 s to full speed, 0.2 s to stop).
+    local rate = if len > 0.05 then 7 else 10
+    local k = 1 - math.exp(-rate * dt)
+    self.vel = self.vel + (wish * speed - self.vel) * k
+    -- Places he refuses to go (the arcing line): remove the inward part of his motion.
+    for _, z in S.no_go or {} do
+        local to = vector.create(z.pos.x - self.entity.position.x, 0, z.pos.z - self.entity.position.z)
+        local d = vector.magnitude(to)
+        if d < z.r and d > 0.01 then
+            local n = to / d
+            local inward = vector.dot(self.vel, n)
+            if inward > 0 then self.vel -= n * inward end
+            if not self.refused then
+                self.refused = true
+                S.add_nerve(-5)
+                Voice.say("paul_dark")
+            end
+        end
+    end
+    self.entity:move_character(self.vel)
+end
+
+-- ---------------------------------------------------------------- body: bob, steps, echo
+function Paul:surface()
+    local hit = physics.raycast(self.entity.position, vector.create(0, -1, 0), 1.3, nil, self.entity)
+    if hit and hit.entity and hit.entity:has_tag("stair") then return "stair" end
+    if S.room == "cellar" then return "stone" end
+    return "wood"
+end
+
+function Paul:footstep()
+    local set = STEP_CLIPS[self:surface()]
+    local clip = set[math.random(1, #set)]
+    local p = self.entity.position
+    local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2)
+    audio.play(clip, { volume = vol, pitch = 0.95 + math.random() * 0.1, bus = "Sfx", position = p })
+    -- The Blanke echo (AUDIO_DESIGN.md 4.1): every step is played again 1.2 m behind him,
+    -- 450-600 ms later, from -26 dB in Stage I rising to -14 dB by Stage IV, +4 dB when Nerve
+    -- is below 40. Same surface, same clip.
+    local db = ({ -26, -22, -18, -14, -14 })[S.stage] or -26
+    if S.nerve < 40 then db += 4 end
+    local back = self.entity.forward * -1.2
+    table.insert(self.echoes, { t = 0.45 + math.random() * 0.15, clip = clip, pos = p + back,
+        vol = vol * 10 ^ (db / 20), yaw = self.yaw })
+end
+
+function Paul:body(dt)
+    local v = self.vel
+    local speed = vector.magnitude(vector.create(v.x, 0, v.z))
+    if speed > 0.15 and self.entity.grounded then
+        local before = self.stride_t
+        self.stride_t += speed * dt / self.stride
+        if math.floor(self.stride_t) > math.floor(before) then
+            self.side = -self.side
+            self:footstep()
+        end
+    end
+    for i = #self.echoes, 1, -1 do
+        local e = self.echoes[i]
+        e.t -= dt
+        -- Turning more than 120 degrees kills the echo, every time. Once in Stage IV, it does not.
+        local turned = math.abs(((self.yaw - e.yaw + 180) % 360) - 180) > 120 or S.looking_back
+        if turned and not e.immune and S.stage == 4 and S.fire("echo_ignores_turn") then
+            e.immune = true
+            events.emit("unexplained", { what = "echo_after_turn" })
+        end
+        if turned and not e.immune then
+            table.remove(self.echoes, i)
+        elseif e.t <= 0 then
+            audio.play(e.clip, { volume = e.vol, pitch = 0.98, bus = "Sfx", position = e.pos })
+            table.remove(self.echoes, i)
+        end
+    end
+    -- Camera: eye height, bob, and the slow sway of a frightened, exhausted man.
+    local target_y = if self.crouched then self.crouch_eye_height else self.eye_height
+    self.eye_y += (target_y - self.eye_y) * (1 - math.exp(-8 * dt))
+    local phase = self.stride_t * math.pi
+    local amp = math.clamp(speed / self.walk_speed, 0, 1.3)
+    local bob_y = math.abs(math.sin(phase)) * self.bob_up * amp
+    local bob_x = math.sin(phase) * self.bob_side * amp
+    local stress = Nerve.stress()
+    local t = time.now()
+    local sway_p = math.sin(t * 0.7) * 0.4 * stress + math.sin(t * 1.9) * 0.15 * stress
+    local sway_r = math.sin(t * 0.5 + 1.3) * 0.6 * stress
+    local back = 0
+    if input.action("look_back") and not S.holding_hand then
+        self.look_back = math.min(1, self.look_back + dt * 3.5)
+    else
+        self.look_back = math.max(0, self.look_back - dt * 4)
+    end
+    back = 150 * (self.look_back * self.look_back * (3 - 2 * self.look_back))
+    S.looking_back = self.look_back > 0.6
+    if self.eyes then
+        self.eyes.position = vector.create(bob_x, self.eye_y + bob_y - 0.015, 0)
+        self.eyes.rotation = vector.create(self.pitch + sway_p, back, sway_r)
+    end
+end
+
+-- ---------------------------------------------------------------- interaction
+-- Picks the interactable nearest the centre of view within reach, with nothing solid in the
+-- way. No glow, no outline, no prompt text: a 4 px dot appears, nothing more.
+function Paul:find_target()
+    if not self.eyes then return nil end
+    local eye = self.eyes.world_position
+    local fwd = self.eyes.forward
+    local best, best_score = nil, 0
+    for _, e in scene.tagged("interactable") do
+        local to = e.world_position - eye
+        local d = vector.magnitude(to)
+        if d < self.reach + 0.6 and d > 0.01 then
+            local dir = to / d
+            local facing = vector.dot(dir, fwd)
+            local reach_ok = d <= self.reach or (e:has_tag("mary") and d <= self.reach + 0.6)
+            if facing > 0.9 and reach_ok then
+                local hit = physics.raycast(eye, dir, d, nil, self.entity)
+                local clear = (not hit) or hit.entity == e or hit.distance > d - 0.35
+                    or hit.entity:has_tag("bed") or hit.entity:has_tag("door")
+                local score = facing - d * 0.1
+                if clear and score > best_score then best, best_score = e, score end
+            end
+        end
+    end
+    return best
+end
+
+function Paul:interact(dt)
+    self.target = self:find_target()
+    if self.dot then self.dot:set_visible(self.target ~= nil) end
+    if self.target and input.action_pressed("interact") then
+        events.emit("interact", { name = self.target.name, tags = self.target:tags(), clock = S.clock })
+        -- Doors and Mary also get it directly (their scripts check the name either way).
+    end
+    -- Hold Mary's hand: right mouse / LT, only at her bedside.
+    local at_mary = self.target and self.target:has_tag("mary")
+    local hold = input.action("hold")
+    if hold and (at_mary or S.holding_hand) and S.room == "marys_room" then
+        if not S.holding_hand then
+            S.holding_hand = true
+            events.emit("hand", { held = true })
+        end
+    elseif S.holding_hand then
+        S.holding_hand = false
+        events.emit("hand", { held = false })
+    end
+    if S.holding_hand then
+        local got = S.hand_bonus[S.stage] or 0
+        if got < 12 then
+            S.hand_bonus[S.stage] = got + dt / 5
+            S.add("tenderness", dt / 5)
+        end
+    end
+end
+
+-- ---------------------------------------------------------------- speech
+function Paul:speak(dt)
+    if input.action("speak") then self.speak_held += dt else self.speak_held = 0 end
+    -- Holding Speak for more than a second while holding her hand is humming (PALKO ending).
+    if S.holding_hand and self.speak_held > 1 then
+        if S.stage == 5 then S.hummed_stage5 += dt end
+        if not self.humming then
+            self.humming = true
+            events.emit("hum", { on = true })
+        end
+        return
+    elseif self.humming then
+        self.humming = false
+        events.emit("hum", { on = false })
+    end
+    if not input.action_released("speak") or (self.speak_cooldown or 0) > time.now() then return end
+    local id
+    if S.room == "marys_room" then
+        local n = if S.stage >= 4 then 6 else 5
+        id = BEDSIDE[math.min(self.bedside_i, n)]
+        self.bedside_i = (self.bedside_i % n) + 1
+        local n_spoke = S.speak_bonus[S.stage] or 0
+        if n_spoke < 3 then
+            S.speak_bonus[S.stage] = n_spoke + 1
+            S.add("tenderness", 2)
+        end
+    elseif S.nerve < 40 and S.sober_spoken_stage < S.stage then
+        S.sober_spoken_stage = S.stage
+        id = "paul_sober"
+    elseif S.lux < 1 then
+        id = "paul_dark"
+    else
+        id = "paul_who_there"
+    end
+    local hold = Voice.say(id, { position = self.entity.position })
+    self.speak_cooldown = time.now() + hold
+    events.emit("paul_spoke", { id = id })
+end
+
+-- ---------------------------------------------------------------- Nerve
+function Paul:nerve(dt)
+    local moving = vector.magnitude(self.vel) > 0.1
+    local d = Nerve.drift(S.lux, S.room, S.holding_hand, self.unexplained, moving)
+    self.unexplained = 0
+    S.add_nerve(d * dt * (if d < 0 then 1 else 1))
+    if moving then S.sitting = 0 else S.sitting += dt end
+end
+
+function Paul:on_event(name, payload)
+    if name == "scare" then
+        S.add_nerve(-(payload and payload.nerve or 8))
+    elseif name == "relief" then
+        S.add_nerve(payload and payload.nerve or 4)
+    elseif name == "unexplained" then
+        self.unexplained += 1
+    end
+end
+
+function Paul:update(dt)
+    if S.paused then return end
+    if not self.woke and S.clock > 3 then
+        self.woke = true
+        Voice.say("paul_wake")
+    end
+    self:look(dt)
+    self:move(dt)
+    self:body(dt)
+    self:interact(dt)
+    self:speak(dt)
+    self:nerve(dt)
+end
+
+function Paul:save_state()
+    return { yaw = self.yaw, pitch = self.pitch, crouched = self.crouched, bedside_i = self.bedside_i }
+end
+
+function Paul:load_state(d)
+    self.yaw = d.yaw or self.yaw
+    self.pitch = d.pitch or 0
+    self.bedside_i = d.bedside_i or 1
+    if d.crouched then self:try_crouch(true) end
+end
+
+return Paul
