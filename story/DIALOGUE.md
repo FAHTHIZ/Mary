@@ -1,0 +1,156 @@
+# MARY: Dialogue Script
+
+Generated from `game/data/dialogue.json` by `tools/voice/dialogue_md.py`. Edit the JSON, not this file.
+
+Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [pause N] silence of N ms, [whisper]...[/whisper] whispered span. A word followed by '--' is cut off and restarted. 'uh' and 'um' are spoken filled pauses. Paul's lines have three variants chosen by Nerve: steady (70-100), shaken (40-70), breaking (0-40).
+
+## Speakers
+
+- **Paul:** Paul Orris, 38. Former union electrician, steelworker's son, 41 hours awake, sober since September 15, 1997 (432 days). Chicago-Calder accent, low, quiet. Never performs.
+- **Mary:** Mary Orris, 67. Global aphasia after a stroke. Can say only 'Who's that?'. Slovak heritage. Voice thin, dry mouth.
+- **Tess:** Tess Orris-Vance, 43. ICU nurse in Phoenix. Precise, warm, angry when frightened.
+- **Earl (crosstalk):** Earl Pruitt, 71. Two doors down, on a cordless phone to his sister June in Kokomo. Caring for his wife Bev, who has advanced Alzheimer's. Heard only through the baby monitor.
+- **The Sweetheart:** Paul's own voice, whispered, close, behind the left ear.
+- **Kayla (borrowed):** Kayla Orris, 7. Heard only as the Sweetheart's borrowed voice.
+- **Young Mary, 1943:** Mary Kostelnik, 12, in 1943.
+
+## Paul
+
+**`paul_wake`**: 1:58, waking on his bed
+
+| Nerve | Line |
+|---|---|
+| steady | [exhale] Okay. [pause 300] Okay. I'm up. |
+| shaken | [shaky] Okay. Okay, I'm-- I'm up. |
+| breaking | [shaky] No, no, no. [pause 400] I'm up. I'm up, Mom. |
+
+**`paul_its_me`**: Speak at bedside, line 1
+
+| Nerve | Line |
+|---|---|
+| steady | It's me, Mom. |
+| shaken | [breath] It's-- it's me, Mom. |
+| breaking | [shaky] It's me. [pause 300] Mom, it's me. |
+
+**`paul_palko`**: Speak at bedside, line 2
+
+| Nerve | Line |
+|---|---|
+| steady | It's Palko. |
+| shaken | It's, uh-- it's Palko. |
+| breaking | [whisper]It's Palko.[/whisper] [pause 300] It's Palko, Mama. |
+
+**`paul_here`**: Speak at bedside, line 3
+
+| Nerve | Line |
+|---|---|
+| steady | I'm here. |
+| shaken | I'm here. [breath] I'm right here. |
+| breaking | [shaky] I'm here. I'm-- I'm not going anywhere. |
+
+**`paul_okay`**: Speak at bedside, line 4
+
+| Nerve | Line |
+|---|---|
+| steady | You're okay. You're okay. |
+| shaken | You're okay. [pause 300] You're okay, you're okay. |
+| breaking | [shaky] You're o-- [pause 400] you're okay. |
+
+**`paul_tess_coming`**: Speak at bedside, line 5
+
+| Nerve | Line |
+|---|---|
+| steady | Tess is coming. The twenty-eighth. |
+| shaken | Tess is, um, she's coming. The twenty-eighth. |
+| breaking | [breath] Tess is coming. [pause 500] She's coming, Mom. |
+
+**`paul_sorry`**: Speak at bedside, line 6, unlocked after 2:40
+
+| Nerve | Line |
+|---|---|
+| steady | I'm sorry. |
+| shaken | I'm sorry. [pause 400] I'm sorry I wasn't-- I'm sorry. |
+| breaking | [shaky] I'm so-- [pause 600] [whisper]I'm sorry.[/whisper] |
+
+**`paul_morphine`**: Giving morphine
+
+| Nerve | Line |
+|---|---|
+| steady | Little bit under your tongue. There. |
+| shaken | Under your tongue. [breath] There. There we go. |
+| breaking | Hold-- hold still. [shaky] Please hold still. |
+
+**`paul_turn`**: Turning her
+
+| Nerve | Line |
+|---|---|
+| steady | [breath] On three. One, two. [exhale] There. |
+| shaken | On three, okay? One, two-- [exhale] sorry. Sorry. |
+| breaking | [shaky] Okay. [pause 300] Okay, I got you. I got-- [exhale] I got you. |
+
+**`paul_sober`**: Alone, Nerve below 40, Speak
+
+| Nerve | Line |
+|---|---|
+| steady | Four hundred thirty-two days. |
+| shaken | Four hundred and thirty-two. [breath] Four thirty-two. |
+| breaking | [shaky] Four hundred-- [pause 400] four hundred thirty-two days. Four hundred thirty-two days. |
+
+**`paul_dark`**: Fuse blows, Stage IV
+
+| Nerve | Line |
+|---|---|
+| steady | [exhale] Fuse. It's just the fuse. |
+| shaken | No-- [breath] okay. Fuse. It's the fuse. |
+| breaking | [shaky] No. No no no. [pause 500] Mom? [pause 300] Okay. Okay. |
+
+**`paul_who_there`**: Hears a step that is not his
+
+| Nerve | Line |
+|---|---|
+| steady | [pause 400] Hello? |
+| shaken | [breath] Earl? [pause 600] Is somebody-- |
+| breaking | [whisper]Don't.[/whisper] [pause 500] [whisper]Don't, don't, don't.[/whisper] |
+
+
+## Mary
+
+- **`mary_recognition`** (recognition), She knows him: "Who's that?"
+- **`mary_pain`** (pain), Pain: "Who's that. Who's that. Who's that."
+- **`mary_fear`** (fear), Eyes past his shoulder: "[whisper]Who's that?[/whisper]"
+- **`mary_question`** (question), The real question, Hag and Stage V only: "[pause 600] Who's... that?"
+- **`mary_palko`** (recognition), PALKO ending only: "[breath] Palko."
+
+## Tess
+
+- **`tess_msg_1`**, Answering machine, message 1: "Hey. It's me. [pause 300] Lorraine called. I-- I can't get off till the twenty-eighth. [pause 400] Kiss her for me."
+- **`tess_msg_2`**, Answering machine, message 2: "Paulie, you sounded weird last night. [pause 300] Are you drinking? [pause 600] Call me back."
+- **`tess_msg_3`**, Answering machine, message 3: "You asked me about the scar. [pause 400] Don't ask me that on the phone. You don't remember the tub, and that's-- [exhale] Mom made sure of that. I remember it for both of us. [pause 500] Don't look in the bathroom mirror, okay? [pause 300] I know how that sounds. Just don't."
+- **`tess_call_open`**, Live call, she picks up: "[breath] Hello? [pause 300] Paul? What-- is she okay?"
+- **`tess_call_mottling`**, Live call, clinical: "Okay. Okay. Listen to me. Is she mottling? [pause 300] Lift the blanket. Her knees. Are her knees purple, like lace?"
+- **`tess_call_ear`**, Live call, asks to talk to Mary: "Put the phone by her ear. [pause 500] Mama? [pause 400] Mama, it's Tessie. [shaky] It's Tessie."
+- **`tess_call_break`**, Live call, after Mary's recognition: "[shaky] She knows me. [pause 600] Oh God. Paulie, she knows me."
+- **`tess_call_end`**, Live call, end: "Stay with her. [pause 300] Don't leave the room. They go when you leave the room. [pause 400] I love you. Stay with her."
+
+## Earl (crosstalk)
+
+- **`earl_1`**, about 2:01: "...no, she doesn't know me, June. [pause 300] She called me Daddy tonight."
+- **`earl_2`**, 2:12-2:20: "...she keeps looking over my shoulder..."
+- **`earl_3`**, 2:15-2:23: "...forty-one years, June. [pause 400] Forty-one."
+- **`earl_4`**, about 2:40: "I did it, June. [pause 500] I put the pillow-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year."
+- **`earl_5`**, about 2:41: "She stopped asking who's there."
+
+## The Sweetheart
+
+- **`sweetheart_1`**, Stage III, Strange Face 90 s: "[whisper]Don't turn around, Palko.[/whisper]"
+- **`sweetheart_2`**, Stage IV, holding her hand: "[whisper]She's not looking at you.[/whisper]"
+- **`sweetheart_3`**, SWEETHEART ending: "[whisper]Who's that?[/whisper]"
+
+## Kayla (borrowed)
+
+- **`kayla_daddy`**, Stage IV, the Sweetheart in glass: "Who's that, Daddy?"
+
+## Young Mary, 1943
+
+- **`young_mary_q`**, 1943, the cellar stairs: "[shaky] Who's that?"
+- **`young_mary_palko`**, VIGIL ending only: "[breath] Palko."
