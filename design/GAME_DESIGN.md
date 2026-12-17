@@ -1,6 +1,6 @@
 # MARY: Game Design Document
 
-Evil Banana. Engine: VICTUS. Target: PC, first-person, 90–150 minutes, single sitting.
+Evil Banana. Engine: VICTUS. Target: PC, first-person. **One 72-minute night played in real time, in one sitting, with no cuts, no loading and no loops.**
 
 This document defines the systems. The story lives in `story/STORY_BIBLE.md`, sound in `design/AUDIO_DESIGN.md`, and every individual scare in `design/JUMPSCARE_CATALOGUE.md`.
 
@@ -11,8 +11,9 @@ This document defines the systems. The story lives in `story/STORY_BIBLE.md`, so
 1. **The threat is always behind you.** The Sweetheart only ever stands behind the person who is looking. The camera is the player's eyes, so "behind" is the one place the player cannot see. Every system serves that rule.
 2. **Care is the gameplay.** Morphine, turning, mouth swabs, holding a hand. Neglect is allowed, and it is punished in flesh (the wound), not in score.
 3. **Uncertainty over shock.** Stress peaks when the player cannot predict an outcome, not when the outcome is bad ([de Berker et al., Nature Communications 2016](https://www.nature.com/articles/ncomms10996)). The Director's job is to hold the player at maximum uncertainty.
-4. **Every loop changes one or two things.** This is P.T.'s grammar ([speedrun.com loop list](https://www.speedrun.com/de-DE/shpt/forums/5uuvc)), with one addition: every loop carries a care task.
+4. **The world is real; only what is behind you is not.** Nothing teleports, no corridor repeats, no door opens onto the wrong room. The house is built to 1922 dimensions, and every collision matches what you see (`design/PHYSICAL_REALISM.md`). This is the deliberate opposite of P.T.'s looping hallway ([speedrun.com loop list](https://www.speedrun.com/de-DE/shpt/forums/5uuvc)): our horror is that the world is completely normal, and something stands in the one part of it you cannot see.
 5. **No UI.** No health bar, no objective marker, no crosshair except a 2 px dot that appears only near interactables. Notes are physical paper.
+6. **The body is the clock.** Mary's dying body sets the Stages (`story/STORY_BIBLE.md §5`), and Paul's body shows his fear (Nerve, §4.1).
 
 ## 2. Controls
 
@@ -57,18 +58,61 @@ An adaptive tension controller, in the line of Left 4 Dead's AI Director and Ali
 
 ### 3.4 Scripted beats override the Director
 
-Story beats (loop-defining events, marked **S** in the catalogue) always fire. The Director governs only the **ambient pool** (marked **A**).
+Story beats (Stage-defining events, marked **S** in the catalogue) always fire inside their time window; if the player is somewhere else, the beat finds them through the nearest reflective surface or the monitor. The Director governs only the **ambient pool** (marked **A**).
 
-## 4. Hidden metrics
+## 4. Nerve and the hidden metrics
 
-There are no numbers on screen. All four metrics are saved per loop and drive endings, wound staging and dialogue variation.
+There are no numbers on screen. The metrics drive endings, the wound, dialogue variants and the Sweetheart's distance.
+
+### 4.1 Nerve (the sanity meter, read through the body)
+
+Sanity meters are a known weak point of the genre. Visage's was criticised for draining at arbitrary times and being hard to read ([TheXboxHub](https://www.thexboxhub.com/visage-review/), [WayTooManyGames](https://waytoomany.games/2020/12/04/review-visage/)). Frictional, who popularised the modern version in Amnesia, has written about the lessons of its horror design and reworked sanity for Amnesia: Rebirth ([Frictional Games](https://frictionalgames.com/2019-10-9-years-9-lessons-on-horror/), [PlayStation Blog](https://blog.playstation.com/2020/10/02/updating-a-horror-classic-in-amnesia-rebirth/)).
+
+So **Nerve has no icon, no bar and no number.** It is vague in amount and obvious in cause. The player reads it in Paul's body, the way you read fear in yourself:
+
+| Nerve | Breath | Heart (audio) | Hands | Voice | Camera |
+|---|---|---|---|---|---|
+| 70–100 Steady | Slow, through the nose | Inaudible | Still | Steady variant | Normal |
+| 40–70 Shaken | Faster, mouth breathing, audible | Audible at 90–110 BPM in the low mix | Fine tremor: the dropper fill line wobbles, the flashlight beam shakes about 0.3° | Shaken variant: restarts and stutters | Slight micro-sway |
+| 15–40 Breaking | Ragged, catching, shaky inhales | 120–140 BPM, loud | Coarse tremor: 30% chance per morphine dose to spill a drop (0.05 mL lost); keys fumble the first try | Breaking variant: words lost, whispering | Peripheral vignette from vasoconstriction, never a red screen |
+| 0–15 Gone | Hyperventilation, then breath-holding | Pounding | He cannot pick up small objects until he steadies | He mutters his sober-day count | Tunnel vision; he will not walk into darkness until he has light |
+
+At 0–15, Paul is not "insane" and nothing supernatural is unlocked. He is a frightened man. He refuses (with a breath, not a message) to walk into an unlit room, and the player has to steady him first.
+
+**What lowers Nerve** (all physical, all visible to the player):
+
+| Cause | Rate |
+|---|---|
+| Standing in darkness (< 1 lux at Paul's eyes) | −0.5/s |
+| Fatigue: 41 hours awake at game start, rising all night | Lowers the ceiling: max Nerve falls from 100 to 70 by 3:10 |
+| Witnessing an event (a scare, by size) | −5 to −25, once |
+| Mary in audible distress (pain intonation) and he is not with her | −0.3/s |
+| The Strange Face sequence after 40 s | −1/s |
+| Cold: outside without a coat | −0.2/s |
+| The silence in an apnoea longer than 20 s | −2 per apnoea |
+
+**What raises Nerve** (all human):
+
+| Remedy | Effect |
+|---|---|
+| Light: standing under a working lamp | +0.3/s, up to the fatigue ceiling |
+| Being at Mary's bedside while she is calm | +0.2/s |
+| Holding her hand | +0.5/s, but the camera is soft-locked and the hallway is behind you |
+| Cold water on his face at the kitchen or bathroom sink | +15, once every 10 min |
+| A cigarette on the back porch (Marlboro, 3 minutes of real time) | +25, once. It costs 3 minutes away from her. |
+| Talking to Tess on the phone (before 2:23) | +2/s while the call lasts |
+| Counting sober days out loud (Speak while alone, Nerve < 40) | +5, once per Stage |
+
+The player learns Nerve the way people learn their own fear: by noticing that their hands are shaking.
+
+### 4.2 Hidden metrics
 
 | Metric | Range | Up when | Down when |
 |---|---|---|---|
-| **Tenderness** | 0–100 | Give morphine when she is in pain (+6). Turn her on schedule (+5). Swab her mouth (+3). Hold her hand (+1 per 5 s, max +12 per loop). Speak to her (+2, max 3 per loop). Hum or sing with the mic (+1 per 5 s). | Ignore pain intonation for over 60 s (-4). Leave the room while she says "Who's that?" (-2). |
-| **Neglect** | 0–100 | Missed turn window (+15). Morphine refused or overdosed (+10). Leaving her mouth dry for 2 loops (+5). | Never decreases. The body remembers. |
-| **Gaze** | 0–100 | Each second spent looking at a mirror or a reflective surface under 3 lux (+0.5). Staying for the full Strange Face sequence (+25). Looking at the Sweetheart in any reflection (+10). | Looking at Mary's face for more than 3 s (-1 per second, minimum 0). |
-| **Answer** | enum | Set in Loop 11: `NONE`, `SILENT`, `FLED`, `SPOKE_NAME` | |
+| **Tenderness** | 0–100 | Give morphine when she is in pain (+6). Turn her (+5). Swab her mouth (+3). Hold her hand (+1 per 5 s, max +12 per Stage). Speak to her (+2, max 3 per Stage). Hum or sing with the mic (+1 per 5 s). | Ignore pain intonation for over 60 s (−4). Leave the room while she says "Who's that?" (−2). |
+| **Neglect** | 0–100 | Turn overdue by more than 30 min (+15). Morphine refused or overdosed (+10). Mouth dry for more than 30 min (+5). | Never decreases. The body remembers. |
+| **Gaze** | 0–100 | Each second spent looking at a mirror or a reflective surface under 3 lux (+0.5). Staying for the full Strange Face sequence (+25). Looking at the Sweetheart in any reflection (+10). | Looking at Mary's face for more than 3 s (−1 per second, minimum 0). |
+| **Answer** | enum | Set on the cellar stairs in 1943: `NONE`, `SILENT`, `FLED`, `SPOKE_NAME` | |
 
 ## 5. Care verbs
 
@@ -77,38 +121,36 @@ There are no numbers on screen. All four metrics are saved per loop and drive en
 - The bottle is oral morphine concentrate, 20 mg/mL. The dropper has marks at 0.25 and 0.5 mL. Hospice notes specify the dose.
 - **Interaction:** pick up the dropper, hold Interact to draw (the fill rises in real time, 0.05 mL per 0.4 s), then give under the tongue.
 - **Correct:** 0.25 mL when the pain intonation is heard. Mary's breath slows over 40 s.
-- **Overdose (≥ 0.75 mL in one loop):** her breathing slows to Cheyne-Stokes early. Neglect +10. **This is not the pillow, but the game treats it with the same quiet weight.** Lorraine's next note: "Paul, did you give her extra?"
+- **Overdose (≥ 0.75 mL within 60 minutes):** her breathing slows to Cheyne-Stokes early. Neglect +10. **This is not the pillow, but the game treats it with the same quiet weight.** Lorraine's next note: "Paul, did you give her extra?"
 - **Refusal:** if pain goes unanswered, the "Who's that?" repeats get faster.
 
 ### 5.2 Turning
 
-- Schedule: every 2 hours of story time, in the order left, back, right, with a pillow wedged behind her. One story hour equals about 18 real minutes (72 story minutes over about 90 real minutes, compressed further in loops), so turns fall due **once every two loops.**
-- **Interaction:** a two-step hold. Roll her toward you (hold for 2.5 s), then place the wedge pillow.
-- **Turning record** is a list of `{loop, side, on_time}` used for wound staging (§5.4). Bedbound patients must be repositioned at least every 2 hours ([MedlinePlus](https://medlineplus.gov/ency/patientinstructions/000740.htm)).
+- Lorraine turned her at 11:50 PM, so the next turn was due at 1:50 AM: **the player is already late when the game starts.** The next turn after that falls due at about 3:00 AM, in real time.
+- **Interaction:** a two-step hold. Roll her toward you (hold for 2.5 s, a real weight: Paul grunts, and at low Nerve his hands slip), then place the wedge pillow.
+- **Turning record:** `{clock_time, side, minutes_late}`. Pressure sores form where bone presses on skin in people who stay in bed, and changing position often is the first line of care ([MedlinePlus](https://medlineplus.gov/ency/patientinstructions/000740.htm)).
 
 ### 5.3 Mouth care
 
-- A foam swab dipped in water, run along the gums and tongue. Required in Loops 0, 4, 6, 9 and 12.
-- If it is neglected, her lips crack and bleed (a texture blend) and her breath on the monitor becomes drier.
+- A foam swab dipped in water, run along the gums and tongue. She can no longer swallow, so it is needed about every 20 minutes of real time.
+- If it is neglected, her lips crack and bleed (a texture blend), and her breath on the monitor becomes drier and clicks.
 
-### 5.4 Wound staging (Loop 4 reveal, re-seen in Loops 9 and 12)
+### 5.4 The wound (first seen at the Stage II dressing change)
 
-`wound_score = (missed_turns × 2) + (Neglect / 20)`
+The wound starts as a real **Stage 3 pressure ulcer** under Lorraine's foam dressing: a crater showing yellow fat ([MedlinePlus](https://medlineplus.gov/ency/patientinstructions/000740.htm), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553107/)). It cannot heal in 72 minutes and it cannot rot in 72 minutes, so what changes is **the dressing,** which is honest:
 
-| wound_score | Stage | Visual | Smell cue (audio) |
+| State | Cause | Visual | Audio |
 |---|---|---|---|
-| 0 | 1 | Non-blanching red patch, 6 cm ([MSD Manuals](https://www.msdmanuals.com/home/quick-facts-skin-disorders/pressure-sores/pressure-sores)) | None |
-| 1–2 | 2 | Open, shallow, pink-red bed ([StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK553107/)) | None |
-| 3–4 | 3 | Crater showing yellow fat, slough ([Verywell Health](https://www.verywellhealth.com/pressure-ulcer-7549469)) | Paul's breath catches (foley). |
-| 5+ | 4 | Bone visible, black necrotic edge, tunnelling | Paul gags. Flies on the window. |
-| 7+ and Loop ≥ 9 | 4+ | As above, with maggots | Wet clicking, close-mic |
+| Clean | Dressing changed and her weight off it | Fresh white foam pad | None |
+| Strike-through | Not changed by Stage III | Exudate soaks through the pad as a yellow-pink stain that grows over 15 min | Paul's breath catches |
+| Soaked | Not changed and she is still on her back by Stage IV | The pad sags and the sheet under her is stained | Paul gags when he lifts the sheet |
 
-There is no fail state. The player sees what they did.
+There are no maggots. This is an indoor house in an Indiana November, and the wound is weeks old, not untreated. There is no fail state. The player sees what they did.
 
 ### 5.5 Hold and Speak
 
 - **Hold:** hold Mary's hand. The camera eases to her face. Her fingers close slowly over 3 s (animation). This is the only interaction in the game where the player cannot look behind them easily: the camera is soft-locked within ±40°. **Choosing to hold her hand is choosing to turn your back to the hallway.** This is the central mechanic of the game.
-- **Speak:** Paul says one of six lines ("It's me, Mom." / "It's Palko." / "I'm here." / "You're okay." / "Tess is coming." / "I'm sorry."). The order is fixed; the sixth unlocks only after Loop 7.
+- **Speak:** Paul says one of six lines ("It's me, Mom." / "It's Palko." / "I'm here." / "You're okay." / "Tess is coming." / "I'm sorry."). The order is fixed; the sixth unlocks only after Earl's 2:40 call. Every line is delivered in one of three Nerve variants (steady, shaken, breaking), see `story/DIALOGUE.md`.
 
 ## 6. The mirror system
 
@@ -130,20 +172,21 @@ The Strange-Face-in-the-Mirror illusion: in dim light (about 0.4 lux), most obse
 | 90 s+ | No eyes. Smooth skin where the eyes were. Then the reflection's head **turns to look behind itself**, while Paul's does not. |
 
 - **Breaking the gaze:** looking away resets the timer to 50% of its value. Turning on the flashlight resets it to 0, but the flashlight beam blooms in the glass and the player loses the image.
-- **In Loop 6 only,** the sequence runs at full speed. In other loops it is capped at the 40–60 s stage unless Gaze exceeds 50.
+- **Before Stage III** the sequence is capped at the 40–60 s stage unless Gaze exceeds 50. From Stage III on (the medicine-cabinet swabs), it runs to the end for anyone who stays.
+- **It costs Nerve:** −1 per second after 40 s.
 
 ### 6.3 Peripheral rendering
 
-The Sweetheart in peripheral vision (Loop 8 and the hallway from Loop 9 on) uses a screen-space mask: its opacity is `smoothstep(10°, 25°, angle_from_view_centre)`. It is fully visible at the edge of the screen and invisible at the centre. This mirrors how sleep-paralysis intruders are reported: seen, but not looked at ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
+The Sweetheart in peripheral vision (the Hag sequence in Stage III, and the hallway from Stage IV on) uses a screen-space mask: its opacity is `smoothstep(10°, 25°, angle_from_view_centre)`. It is fully visible at the edge of the screen and invisible at the centre. This mirrors how sleep-paralysis intruders are reported: seen, but not looked at ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
 
 ## 7. The Sweetheart (presence AI)
 
 It is not a chaser. It has no pathfinding to the player, no kill animation and no death state. It is a **positional rule.**
 
 - **Anchor:** a point 1.2–3.0 m behind the camera, on the floor plane, offset 15° toward the left shoulder (the "over the shoulder" of the divination).
-- **Distance** is a function of the loop and the Director: `d = lerp(3.0, 1.2, loop/12) - 0.4 × tension`.
-- **It never moves while it is seen.** If any reflection camera that the player is looking at contains it, it freezes. When unseen, it steps to the anchor with a step sound (board 17's creak, the delayed-footstep library).
-- **Turning:** when the player turns more than 120°, the anchor rotates with them, so it is still behind. This is why turning never shows it. In Loop 10 the rotation lags by 300 ms. For one frame, the player sees the edge of a coat.
+- **Distance** is a function of the clock and the Director: `d = lerp(3.0, 1.2, (t - 1:58)/72 min) - 0.4 × tension - 0.3 × (1 - nerve/100)`. It is clamped to at least 0.9 m, and it is always placed where the floor and walls allow: if the anchor is inside a wall, it is placed at the nearest valid floor point behind the player, or it is not placed at all.
+- **It never moves while it is seen.** If any reflection camera that the player is looking at contains it, it freezes. When unseen, it steps to the anchor with a step sound from the delayed-footstep library, on the floor material under it.
+- **Turning:** when the player turns more than 120°, the anchor rotates with them, so it is still behind. This is why turning never shows it. In Stage IV the rotation lags by 300 ms, once. For one frame, the player sees the edge of a coat.
 - **Light:** the ceiling bulb dims 10% within 3 m (see `AUDIO_DESIGN.md §8`).
 
 ## 8. Delayed self-footsteps
@@ -156,17 +199,18 @@ Every player footstep is re-emitted from behind, 450–600 ms later. This rebuil
 
 - **The receiver** sits on Paul's nightstand and can be picked up and carried (it clips to his belt; the speaker is then at hip level, as the audio is positioned).
 - **The LED bar** (5 LEDs) visualises the level from Mary's room. It is the game's only tracker. LEDs that light up when Mary is silent mean something else is making sound in her room.
-- **Channels A and B.** A carries Mary. B carries static until Loop 6, then Paul's own breathing from his empty bedroom.
+- **Channels A and B.** A carries Mary. B carries static until Stage III, then Paul's own breathing from his empty bedroom.
+- **It keeps working in the blackout** on its 9 V battery. When the fuse blows in Stage IV, it is the only electrical thing upstairs still alive.
 - **The crosstalk schedule** is the Pruitt story, delivered in fragments:
 
-| Loop | Earl line (fragment) | Window |
+| Clock time | Earl line (fragment) | Condition |
 |---|---|---|
-| 1 | "...no, she doesn't know me, June. She called me Daddy tonight." | First 60 s near the receiver |
-| 3 | "...she keeps looking over my shoulder..." | During tub-fill |
-| 5 | "...forty-one years, June. Forty-one." | While the answering machine plays (overlapping, deliberately) |
-| 7 | "I did it, June." / "She stopped asking who's there." | After the pillow appears |
-| 9 | Dial tone, then breathing | Under the mill horn |
-| 10 | The shotgun, then dial tone | Hallway start |
+| about 2:01 | "...no, she doesn't know me, June. She called me Daddy tonight." | First 60 s the player is within 3 m of a receiver |
+| 2:12–2:20 | "...she keeps looking over my shoulder..." | While the tub is running |
+| 2:15–2:23 | "...forty-one years, June. Forty-one." | While the answering machine plays (overlapping, deliberately) |
+| about 2:40 | "I did it, June." / "She stopped asking who's there." | Unlocks the [Hold] prompt on the pillow |
+| about 2:47 | Dial tone, then breathing | Under the mill horn, after the fuse blows |
+| about 2:52 | The shotgun, then dial tone | Always. Heard unfiltered from the street if the player is outside. |
 
 ## 10. Notes and documents
 
@@ -174,35 +218,44 @@ All notes are diegetic paper, readable in-world with a close-up. There is no jou
 
 Note-writing rules are in `story/STORY_BIBLE.md §9`. In short: every note must be a real object somebody had a reason to write. There are no "if you're reading this" notes.
 
-## 11. Loop manager
+## 11. Night manager (real-time clock)
 
 ```
-LoopState {
-  index: 0..12
-  entered_at: real time
-  story_clock: 01:58 → 03:10 (non-linear)
-  changes: list<ChangeId>       -- the 1–2 world changes for this loop
-  care_task: TaskId | none
-  exit_condition: ConditionId   -- what lets the stairs advance the loop
-  carried: { pillow_used, morphine_ml, turns[], answer, fourth_wall_count }
+NightState {
+  clock: seconds since 01:58:00          -- real time, 1:1, never skipped
+  stage: I..V                            -- set by Mary's body, see table
+  events: map<EventId, {window, place, condition, fired_at}>
+  phone_alive: clock < 25 min (2:23)
+  power: { upstairs, downstairs, cellar } -- fuse state
+  carried: { pillow_used, morphine_ml[], turns[], answer, called_tess, fourth_wall_count }
 }
 ```
 
-- **Exit conditions:** each loop advances when its **story beat has fired** and the player walks the stairs. In P.T. tradition, some loops require a hidden condition. Ours are always tied to looking or not looking: Loop 2 requires re-covering the mirror (3 s of gaze); Loop 6 requires the swabs (open the cabinet, so you face the mirror); Loop 8 requires surviving paralysis (only time); Loop 9 requires looking where Mary looks (stand at the bedside, follow her eyeline for 4 s, which means looking **at the space behind you in the window reflection**).
-- **The stair seam:** the stairs use a portal-style seamless teleport at tread 7, invisible when moving, with matching lighting on both sides.
-- **The clock:** the story time per loop is fixed by the script, not by real time. Clocks in the house disagree by up to 4 minutes from Loop 5 on.
+| Stage | Clock | Mary's body | Gate |
+|---|---|---|---|
+| I Restless | 1:58–2:12 | Picking at sheets, trying to sit up, pain intonation | Time |
+| II Mottled | 2:12–2:28 | Mottled knees and feet, cool hands | Time |
+| III Breathing | 2:28–2:46 | Irregular breathing with apnoeas | Time |
+| IV Rattle | 2:46–3:02 | Terminal secretions | Time; the fuse blows at about 2:47 |
+| V 3:10 | 3:02–3:10 | Long pauses, jaw open, eyes half-open | Ends at 3:10:00 |
+
+These signs and their order follow hospice guidance ([healthdirect](https://www.healthdirect.gov.au/healthcare-and-services/end-of-life-care/the-physical-process-of-dying), [Hospice Foundation of America](https://hospicefoundation.org/when-death-is-near-signs-and-symptoms/)).
+
+- **Time never stops.** No cutscene pauses the clock; even the 1943 scene runs in real time (90 s). The clocks in the house agree (Paul's Timex, the kitchen clock, the monitor's LED), and they stop agreeing only when the power goes and the kitchen clock stops at the minute the fuse blew.
+- **Events are windows, not triggers on rails.** Each event has a time window, a place and a condition. If the player is in the wrong place when a story beat's window closes, the beat is delivered another way (through the monitor, a reflection, or a sound through the wall), so no beat is missable and no player is ever waiting for a trigger.
+- **No exit conditions.** Nothing has to be "solved" to proceed. The night ends at 3:10 whatever the player has done, and the ending reflects it.
+- **Save system:** an autosave every 60 s and on quit, so a crash never costs the player more than a minute. Loading resumes at the saved clock time. There is no manual save: one night, one take.
 
 ## 12. Fourth-wall events
 
-There is a **hard cap of 3 per playthrough.** Overuse reads as a gimmick. P.T.'s single fake crash is the reference ([Reddit breakdown](https://www.reddit.com/r/silenthill/comments/2dqsnf/pt_ripping_this_teaser_apart_spoilers/)).
+There is a **hard cap of 2 per playthrough.** We do not use a fake crash; that belongs to P.T. Ours come from one original idea: **the pause menu is not safe.**
 
-| ID | Loop | Event | Notes |
+| ID | When | Event | Notes |
 |---|---|---|---|
-| FW1 | 5 | The pause menu's "Resume" reads "Return to her" for one frame when the player pauses during the answering machine. | Subliminal |
-| FW2 | 10 | Fake crash: `MARY.exe has stopped responding. Who's that?` [OK] | Rendered in-engine, not a real OS dialog. It respects fullscreen. |
-| FW3 | Post-credits (SWEETHEART only) | The main menu's background, the hallway, now has the Sweetheart standing in the mirror. It stays there on future boots until the player completes PALKO. | Persisted in the save file |
+| FW1 | First pause after 2:28 (Stage III) | The game pauses, the image freezes, and the menu appears, **but the baby monitor's audio keeps playing.** You hear her breathing, and one apnoea, while the menu is open. The clock is truly paused; only the monitor continues. | Teaches that she is alive outside your control |
+| FW2 | Any pause in Stage IV or V, once | While paused, a slow breath plays in the left ear, close, as if someone is leaning over the player's shoulder to read the menu. When the player resumes, nothing has changed. | Binaural, −30 dBFS |
 
-**Rules:** no real file system access, no reading the player's username, no fake BSOD. Platform guidelines aside, it breaks trust in the wrong way.
+**Rules:** no real file system access, no reading the player's username, no fake BSOD, no fake crash. The player can still always pause and quit instantly. The menu's Quit works on the first press, every time. Toggle: "Pause-menu bleed" in accessibility.
 
 ## 13. Optional microphone
 
@@ -211,12 +264,12 @@ Off by default. Consent is requested on first boot, in plain words: "The game ca
 - **Processing:** local voice-activity detection only, plus a tiny keyword model with two keywords, "Paul" and "Palko." No cloud.
 - **Uses:**
   1. Speak to Mary (replaces the V-key lines; Tenderness +2).
-  2. Humming at the bedside for 20 s in Loop 12 (VIGIL).
-  3. **Loud noise anywhere** (above -20 dBFS for 300 ms) makes Mary's next utterance the fear intonation, and the Sweetheart takes one step closer. This is the Phasmophobia lesson, used once per loop at most.
+  2. Humming at the bedside for 20 s in Stage V (VIGIL).
+  3. **Loud noise anywhere** (above -20 dBFS for 300 ms) makes Mary's next utterance the fear intonation, and the Sweetheart takes one step closer. This is the Phasmophobia lesson, used at most once per Stage.
 
 ## 14. Endings logic
 
-Evaluated at 3:10 story time in Loop 12, in this priority order:
+Evaluated at 3:10 AM on the real-time clock, in this priority order:
 
 ```
 if pillow_used:                              -> PILLOW
@@ -224,26 +277,27 @@ elif looking_at_mirror and Gaze >= 40:       -> SWEETHEART
 elif holding_hand and looking_at_face
      and Tenderness >= 55 and Gaze < 60:
         if mic and Answer == SPOKE_NAME
-           and hummed_seconds_L12 >= 20:     -> VIGIL
+           and hummed_seconds_stage5 >= 20:  -> VIGIL
         else:                                -> PALKO
+elif not in_marys_room:                      -> ALONE
 elif Gaze >= 40:                             -> SWEETHEART
-else:                                        -> ALONE (fallback)
+else:                                        -> PALKO (she finds him anyway, quieter epilogue)
 ```
 
-**ALONE** (fallback, not marketed): Paul is elsewhere in the house at 3:10. The rattle stops over the monitor. He walks back. She has died alone. Lorraine's last note: "They do that too, sometimes. They wait till you step out." This is true of real deaths, and it is not a punishment.
+**ALONE:** Paul is elsewhere in the house at 3:10. The rattle stops over the monitor. He walks back. She has died alone. Lorraine's last note: "They do that too, sometimes. They wait till you step out." This is true of real deaths, and it is not a punishment.
 
 ## 15. Telemetry (playtests only)
 
-Logged locally to `user://telemetry.jsonl`, never sent. Fields per 1 s tick: loop, position, yaw, tension, uncertainty, metric values, active scare ID. Per event: scare fired, player look-back latency (ms), pause-presses within 5 s (a "quit flinch"), headphones detected.
+Logged locally to `user://telemetry.jsonl`, never sent. Fields per 1 s tick: clock time, stage, room, position, yaw, tension, uncertainty, metric values (including Nerve), active scare ID. Per event: scare fired, player look-back latency (ms), pause-presses within 5 s (a "quit flinch"), headphones detected.
 
 **Playtest KPIs:**
-1. Look-back rate in Loops 9–11 should be at least 3× the rate in Loop 0.
-2. Under 15% of testers should quit permanently before Loop 6.
+1. Look-back rate in Stage IV should be at least 3× the rate in the first 5 minutes.
+2. Under 15% of testers should quit permanently before 2:28 (Stage III).
 3. At least 40% of testers should get PALKO on their first run. The good ending must be reachable by people who simply care.
-4. At least 60% should report that they "felt someone behind" them during Loops 1–3, before any visual cue.
+4. At least 60% should report that they "felt someone behind" them during Stage I, before any visual cue.
 
 ## 16. Accessibility and safety
 
 - Content warning on boot: terminal illness, death of a parent, implied suicide (audio only), domestic violence, child endangerment (implied, never shown), gore (pressure wounds, crush injury).
-- Toggles: subtitles (with speaker and intonation tags, for example "[Mary, pain] Who's that?"), photosensitivity mode (no flicker in Loop 10's screen tear), fake-crash off, mic off (default), gore reduction (the wound renders at Stage 2 at most), maggot toggle.
+- Toggles: subtitles (with speaker and intonation tags, for example "[Mary, pain] Who's that?"), photosensitivity mode (no flicker during the fuse blowout), pause-menu bleed off, mic off (default), gore reduction (the wound is covered by a dressing at all times).
 - A "Hospice and grief resources" link in the credits.

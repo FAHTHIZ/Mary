@@ -20,7 +20,7 @@ Our principles come from the people who did it best. Yamaoka: "during a big scar
 | `foley` | Player footsteps, hands, cloth, objects | -18 LUFS | |
 | `ui` | Almost nothing | -30 LUFS | The game has no UI music. |
 
-**Loudness target:** -23 LUFS integrated, with a **dynamic range of at least 30 LU** between the quietest loop (Loop 2) and the stinger peaks. Horror is contrast. The startle comes from the volume differential with what came before ([Game_Dev research notes](https://github.com/parthalon025/Game_Dev/blob/main/2026-03-21-gamedev-72-horror-game-design.md)).
+**Loudness target:** -23 LUFS integrated, with a **dynamic range of at least 30 LU** between the quietest stretch (early Stage II) and the stinger peaks. Horror is contrast. The startle comes from the volume differential with what came before ([Game_Dev research notes](https://github.com/parthalon025/Game_Dev/blob/main/2026-03-21-gamedev-72-horror-game-design.md)).
 
 ## 2. The four score stems
 
@@ -28,7 +28,7 @@ Dead Space drove a four-layer aleatoric score from fear emitters ([OSV](https://
 
 | Stem | Name | Material | Driven by |
 |---|---|---|---|
-| S1 | **Hum** | The oxygen concentrator's 60 Hz mains hum and its 120/180 Hz harmonics, pitched down a quarter-tone over the night. This sits under all other music. | Always on; pitch follows the loop index |
+| S1 | **Hum** | The oxygen concentrator's 60 Hz mains hum and its 120/180 Hz harmonics, pitched down a quarter-tone over the night. This sits under all other music. | Always on until the fuse blows at about 2:47; pitch follows the clock. When it stops, its absence is the loudest thing in the game. |
 | S2 | **Choir** | One alto (Mary's parish choir part), singing the *Hajaj, búvaj* melody fragments a cappella, recorded dry, slowed 0.5×, and reversed in places | Tenderness metric (louder when the player cares) |
 | S3 | **Strings** | A string quartet on extended techniques: sul ponticello tremolo, col legno battuto, behind-the-bridge, harmonics, quarter-tone clusters | Director tension |
 | S4 | **Mill** | Recordings from a working slab yard: chain, horn, crane motor, water spray on hot steel. Sampled, granulated and tuned. | The Sweetheart's proximity |
@@ -37,15 +37,15 @@ Dead Space drove a four-layer aleatoric score from fear emitters ([OSV](https://
 
 - **Home key: E minor (Aeolian),** the key of the lullaby as sung by Mary. The melody's natural range is B3 to E5.
 - **The Sweetheart cluster: F#–G–G#**, three semitones, voiced in the viola and cello at F#3–G3–G#3. This is the classic horror semitone-cluster device. G against the home key's E minor makes the cluster sit over the third, so it is the lullaby's own chord rotting.
-- **Penderecki voicing** for the climaxes in Loops 10 to 12: quarter-tone bands spread over a minor third, with entries staggered aleatorically over 4–8 s, in the manner of Penderecki's *Threnody for the Victims of Hiroshima*.
+- **Penderecki voicing** for the climaxes in Stages IV and V: quarter-tone bands spread over a minor third, with entries staggered aleatorically over 4–8 s, in the manner of Penderecki's *Threnody for the Victims of Hiroshima*.
 - **Mary's interval: the descending minor third** (G4→E4), the "Who's that?" contour. Any instrument that plays a falling minor third is quoting her. The score uses it as a leitmotif that the player hears without noticing it, and it is the same contour as her recurring utterance.
-- **The Paul interval: the tritone** (E→A#). It is used exactly once before Loop 11, at the end of Loop 10's "Who's that, Daddy?" After the reveal it is everywhere.
+- **The Paul interval: the tritone** (E→A#). It is used exactly once before the 1943 reveal, at the end of Kayla's "Who's that, Daddy?" in Stage IV. After the reveal it is everywhere.
 
 ### 2.2 Tempo and pulse
 
 - The score has no tempo. Stems are aleatoric beds.
 - The **heartbeat** is diegetic and belongs to Paul, played on the `presence` bus at -30 dB at rest. Its BPM is the Director's tension mapped to 62–128 BPM. A rising heartbeat with rising pitch is the Alien: Isolation motion-tracker logic moved into the body.
-- During Mary's Cheyne-Stokes apneas (Loop 7 onward) **the heartbeat stops too.** The player's own heartbeat audio follows her breathing. They will not consciously notice. They will feel it.
+- During Mary's apnoeas (Stage III onward) **the heartbeat stops too.** The player's own heartbeat audio follows her breathing. They will not consciously notice. They will feel it.
 
 ## 3. Fear emitters
 
@@ -65,11 +65,11 @@ The **bedside is the only space that soothes**, so caring for Mary is also relie
 
 ### 4.1 Delayed self-footsteps (the Blanke echo)
 
-Every player footstep is played a second time from **behind the listener, 1.2 m away, 450–600 ms later** (randomised per step). It starts at -26 dB relative to the real step and rises to -14 dB by Loop 10. The surface match is exact: rug steps echo as rug, and wood as wood.
+Every player footstep is played a second time from **behind the listener, 1.2 m away, 450–600 ms later** (randomised per step). It starts at -26 dB relative to the real step and rises to -14 dB by Stage IV, and rises a further 4 dB when Nerve is below 40. The surface match is exact: rug steps echo as rug, and wood as wood.
 
 The source is a robot experiment. Touching participants' backs with a 500 ms delay relative to their own movement induced a "presence" behind them in about a third of healthy people ([Current Biology](https://www.cell.com/current-biology/fulltext/S0960-9822(14)01212-3), [New Scientist](https://www.newscientist.com/article/2011935-ever-felt-a-ghostly-presence-now-we-know-why/)).
 
-**Rule:** the echo stops dead the instant the player turns more than 120°. Every time, and from the very first loop. The player is being taught, below awareness, that turning makes it stop. In Loop 10 it does not stop.
+**Rule:** the echo stops dead the instant the player turns more than 120°. Every time, from the first minute. The player is being taught, below awareness, that turning makes it stop. Once, in Stage IV, it does not stop.
 
 ### 4.2 Pressure (infrasound and its stand-ins)
 
@@ -84,7 +84,7 @@ All Sweetheart vocals get amplitude modulation at 70 Hz (inside the 30–150 Hz 
 
 ### 4.4 Binaural voices
 
-Every voice that lives "inside" Paul's night (the Sweetheart, remembered Walter, Kayla-as-Sweetheart, young Mary in Loop 11) is captured on a **Neumann KU 100 dummy head**, with the performer moving around it. This is the Hellblade method, which treated the microphone "as if it were Senua" ([Game Developer](https://www.gamedeveloper.com/audio/how-ninja-theory-created-hellblade-ii-s-unsettling-soundscape)). Takes are deliberately unclean: performers move, breathe and kneel ([VICE](https://www.vice.com/en/article/playing-hellblade-senuas-sacrifice-with-newly-restored-hearing/)).
+Every voice that lives "inside" Paul's night (the Sweetheart, remembered Walter, Kayla-as-Sweetheart, young Mary in 1943) is captured on a **Neumann KU 100 dummy head**, with the performer moving around it. This is the Hellblade method, which treated the microphone "as if it were Senua" ([Game Developer](https://www.gamedeveloper.com/audio/how-ninja-theory-created-hellblade-ii-s-unsettling-soundscape)). Takes are deliberately unclean: performers move, breathe and kneel ([VICE](https://www.vice.com/en/article/playing-hellblade-senuas-sacrifice-with-newly-restored-hearing/)).
 
 For "Who's that, Daddy?" the performer starts 3 m behind the head and ends **with her mouth 4 cm from the left ear.**
 
@@ -100,28 +100,27 @@ This is our version of the P.T. radio, and the device that carries most of the n
 - **Signal path:** `mary` bus, then a 300–3400 Hz bandpass, then a soft clip, then an 11 kHz / 8-bit crush, then FM noise at -38 dBFS, then a "squelch" gate that cuts the hiss when the input is below -50 dB. Each cut is accompanied by a 12 ms click. Real squelch behaviour is the most frightening part: the hiss stops when the room goes silent, which means the player hears silence as an event.
 - The **LED bar** (5 red LEDs) shows the level. It lights up for Mary's breath, and also for sounds in her room that Mary is not making.
 - **Crosstalk:** Earl Pruitt's cordless calls on the same band, mixed through a different, harsher filter (500–3000 Hz with a heterodyne whistle at 1.2 kHz, slow-drifting). The crosstalk duplication is historically accurate ([New York Times, 1998](https://robwolf.net/wp-content/uploads/2020/12/op-ed_rwolf.pdf), [Washington Post](https://www.washingtonpost.com/archive/business/technology/1998/05/29/expand-your-chat-room/e1e87da9-ad4a-4860-b924-32d45fef3237/)).
-- The **channel switch (A/B)** is player-operable. Channel B carries no Mary, only static, until Loop 6, when it carries **Paul's own breathing**, from his room, which the player is not in.
+- The **channel switch (A/B)** is player-operable. Channel B carries no Mary, only static, until Stage III, when it carries **Paul's own breathing**, from his room, which the player is not in.
 
 ## 6. Stingers
 
-There are 14 stingers in the game. Each is used once. None is a generic "orchestral hit."
+There are 13 stingers in the game. Each is used once. None is a generic "orchestral hit."
 
-| ID | Loop | Content | Duration | Level |
+| ID | When | Content | Duration | Level |
 |---|---|---|---|---|
-| ST01 | 1 | Radiator bang (real cast-iron radiator, struck with a hammer wrapped in leather) | 180 ms | +12 dB |
-| ST02 | 2 | Silence. All buses cut to -inf for 1.4 s when Mary's door is seen open in the mirror. | 1.4 s | -inf |
-| ST03 | 3 | Child's hand grip: wet skin squeak + wrist creak + porcelain thump | 400 ms | +14 dB |
-| ST04 | 4 | Wound reveal: none. Diegetic only (Mary's breath, cloth). The score drops out. | n/a | n/a |
-| ST05 | 5 | Answering-machine beep, then the window reflection. Beep at 1 kHz, from the machine, real level. | 300 ms | 0 dB |
-| ST06 | 6 | Mirror face swap: quarter-tone cluster sforzando, col legno, 8 strings | 700 ms | +16 dB |
-| ST07 | 7 | Pillow prompt appears: nothing. Earl's voice stops mid-word. | n/a | n/a |
-| ST08 | 8 | Paralysis onset: low-pass sweep from 20 kHz to 300 Hz over 2 s, plus tinnitus at 6.3 kHz | 2 s | n/a |
-| ST09 | 9 | Sodium switch: mill horn, tuned to F#2, 3 s | 3 s | +10 dB |
-| ST10 | 10 | Shotgun via the monitor: bandlimited, distant, real 12-gauge at 40 m | 1.1 s | +8 dB |
-| ST11 | 10 | "Who's that, Daddy?" binaural, ear-close | 1.8 s | +18 dB |
-| ST12 | 10 | Fake crash: Windows 98 "critical stop" chord, then dead silence | 0.8 s | system |
-| ST13 | 11 | Young Mary's scream: an untreated 12-year-old performer, recorded in a real fieldstone cellar | 2.5 s | +18 dB |
-| ST14 | 12 | Last breath: the rattle stops. Nothing replaces it. | n/a | n/a |
+| ST01 | Stage I | Radiator bang (real cast-iron radiator, struck with a hammer wrapped in leather) | 180 ms | +12 dB |
+| ST02 | Stage II | Silence. All buses cut to -inf for 1.4 s when Mary's door is seen open in the mirror. | 1.4 s | -inf |
+| ST03 | Stage II | Child's hand grip in the tub: wet skin squeak + wrist creak + porcelain thump | 400 ms | +14 dB |
+| ST04 | Stage II | Wound reveal: none. Diegetic only (Mary's breath, tape peeling, cloth). The score drops out. | n/a | n/a |
+| ST05 | Stage II | Answering-machine beep, then the window reflection. Beep at 1 kHz, from the machine, real level. | 300 ms | 0 dB |
+| ST06 | Stage III | Mirror face swap: quarter-tone cluster sforzando, col legno, 8 strings | 700 ms | +16 dB |
+| ST07 | about 2:40 | Pillow prompt appears: nothing. Earl's voice stops mid-word. | n/a | n/a |
+| ST08 | Stage III | Paralysis onset: low-pass sweep from 20 kHz to 300 Hz over 2 s, plus tinnitus at 6.3 kHz | 2 s | n/a |
+| ST09 | about 2:47 | The fuse: a pop from the cellar through the floor, every hum in the house stops, then the mill horn, tuned to F#2, 3 s | 3 s | +10 dB |
+| ST10 | about 2:52 | Shotgun via the monitor: bandlimited, distant, real 12-gauge at 40 m (unfiltered if the player is outside) | 1.1 s | +8 dB |
+| ST11 | Stage IV | "Who's that, Daddy?" binaural, ear-close | 1.8 s | +18 dB |
+| ST12 | Stage IV | Young Mary's scream: an untreated 12-year-old performer, recorded in a real fieldstone cellar | 2.5 s | +18 dB |
+| ST13 | Stage V | Last breath: the rattle stops. Nothing replaces it. | n/a | n/a |
 
 **Sync rule:** the visual and audio onset must land within 1 frame at 60 fps (16.7 ms). Even 100 ms of desync weakens the startle ([Game_Dev notes](https://github.com/parthalon025/Game_Dev/blob/main/2026-03-21-gamedev-72-horror-game-design.md)).
 
@@ -134,19 +133,19 @@ There are 14 stingers in the game. Each is used once. None is a generic "orchest
   - **Recognition:** bright, rising, ending on a smile.
   - **Pain:** flat, clipped, repeated two to four times.
   - **Fear:** whispered, breath-forward, eyes off-axis.
-  - **Question:** the real question, used only in Loops 8 and 12.
-- **Breathing library:** normal; laboured; Cheyne-Stokes (crescendo and decrescendo with apnea ([ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0885392424011151))); terminal secretions ("death rattle," a wet gurgle ([Palliative Care Network of Wisconsin](https://www.mypcnow.org/fast-fact/death-rattle-and-oral-secretions/))); final breath. We record with hospice nurse consultation; the sounds must be accurate enough that bereaved players recognise them. Content advisory required.
+  - **Question:** the real question, used only during the Hag sequence and in Stage V.
+- **Breathing library:** normal; laboured; irregular breathing that slows, quickens and stops ([healthdirect](https://www.healthdirect.gov.au/healthcare-and-services/end-of-life-care/the-physical-process-of-dying)); terminal secretions ("death rattle," a wet gurgle ([Palliative Care Network of Wisconsin](https://www.mypcnow.org/fast-fact/death-rattle-and-oral-secretions/))); final breath. We record with hospice nurse consultation; the sounds must be accurate enough that bereaved players recognise them. Content advisory required.
 - **The word "Palko"**: one take is used in the game. It is recorded last, after the performer has played through the whole story.
 
 ## 8. The house as instrument
 
 | Object | Source recording | Behaviour |
 |---|---|---|
-| Oxygen concentrator | Real Invacare-style concentrator | 60 Hz hum + 3.0 s exhale sigh. Never stops until ST14. |
-| Furnace | 1950s gravity furnace in a real cellar | Kicks on in Loop 3 and never again. Its silence is noticed. |
+| Oxygen concentrator | Real Invacare-style concentrator | 60 Hz hum + 3.0 s exhale sigh. Stops dead when the fuse blows (ST09). The backup cylinder has no hum, only a faint hiss at the cannula. |
+| Furnace | 1950s gravity furnace in a real cellar | Kicks on about every 12 minutes (a real thermostat cycle), with a low whump and the ductwork ticking as it expands. It dies with the power at 2:47, and the house starts to cool audibly: ticks in the walls. |
 | Radiator | Cast iron | Knocks on a Poisson process (λ = 1 per 90 s), and once on purpose (ST01). |
-| Floorboards | Fir boards over joists | Each of the 23 hallway boards has its own creak pitch. Board 17 sounds the same as the Sweetheart's step. |
-| Stairs | 14 oak treads | In Loops 5–11 there are 15 tread sounds. |
+| Floorboards | Fir boards over joists | Each of the 23 hallway boards has its own creak pitch. Board 17 is the one Paul learned to skip as a boy. The Sweetheart always steps on it. |
+| Stairs | 14 oak treads | Always 14 tread sounds when Paul climbs. The delayed echo, from Stage II on, has 14 too, so when it lands on the landing a beat after he does, it is exactly where something following him would be. |
 | Fridge | 1979 Kelvinator | Compressor at 120 Hz with a 2 Hz beat against the concentrator |
 | Ceiling light | Glass dome, one dead bulb | The live bulb's filament sings at 120 Hz. It dims 10% when the Sweetheart is within 3 m. |
 
@@ -154,9 +153,9 @@ There are 14 stingers in the game. Each is used once. None is a generic "orchest
 
 Silence is designed, never empty.
 
-- **True silence** (all buses at -inf) is used exactly three times: ST02, the 1.4 s after ST12, and after ST14.
-- **Near silence** means only the concentrator and room tone at -40 LUFS. It is used for whole stretches of Loops 2, 4 and 12.
-- **Reverse silence**, per Yamaoka: loud music in an empty hallway. Loop 9's hallway plays the Mill stem at full level with nothing in it ([FACT](https://www.factmag.com/2015/10/29/akira-yamaoka-silent-hill-soundtrack-interview/)).
+- **True silence** (all buses at -inf) is used exactly three times: ST02, the 1.4 s after ST12 (the scream), and after ST13.
+- **Near silence** means only the concentrator and room tone at -40 LUFS. It is used for whole stretches of early Stage II, the dressing change, and Stage V.
+- **Reverse silence**, per Yamaoka: loud music in an empty hallway. After the fuse blows in Stage IV, the hallway plays the Mill stem at full level with nothing in it ([FACT](https://www.factmag.com/2015/10/29/akira-yamaoka-silent-hill-soundtrack-interview/)).
 
 ## 10. Mix states (driven by the Director)
 
