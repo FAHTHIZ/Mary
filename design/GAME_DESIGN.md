@@ -340,6 +340,8 @@ Stage I is the baseline. The house has 40 **baseline facts** recorded at 1:58 (d
 
 The Sweetheart's five rules (`story/STORY_BIBLE.md §3`) are learned from objects in the house, never told: the five towels (one rule each, in Slovak with a picture), Walter's 1984 notebook (translates three, mockingly), Tess's third message, Lorraine's notes and the Strange Face sequence. Each source sets `knows[rule]` for telemetry only; the game never shows a checklist. What changes is what an informed player chooses to do at 3:10 (§14). Knowledge carries across replays in the player's head, as in Outer Wilds.
 
+**The towels** (`scripts/towels.luau`, `towel.luau`). At 1:58 two still hang: over the hall mirror (rule 1, a back) and over the bathroom medicine cabinet (rule 5, a cellar stair). The other three are folded on the linen-closet shelves. Taking one (interact) unfolds it: the picture and the Slovak words are shown, untranslated, and the glass it covered is a door again. Paul carries one at a time; interact on nothing sets it down. Hanging one over a mirror or the dead TV means standing within 1.4 m of the glass, looking into it, for 3 s: looking away or stepping back starts it again. While a towel hangs and nobody has looked at it for 12 s from at least 3 m away, it can slip to the floor while the Director builds (about once per 150 s); the hall towel always slips once in Stage II as soon as he is not looking (§6, the towel). A fallen towel is evidence: it was there.
+
 ## 21. Replayability
 
 1. **Director seed.** Ambient events, anomaly choices and the Sweetheart's frontstage timing differ every night.

@@ -6,6 +6,7 @@
 paralysis_onset.wav: AUDIO_DESIGN.md ST08. Room tone low-passed from 20 kHz down to 300 Hz
 over 2 s (the world going away), then tinnitus at 6.3 kHz that swells and holds, under a slow
 pulse at 52 bpm (his heart, heard from inside). 8 s; the sequence fades it with the volume.
+cloth_take.wav, cloth_drop.wav: a dish towel lifted, and set or fallen down (towel.luau).
 """
 import os, wave
 import numpy as np
@@ -61,5 +62,29 @@ def paralysis_onset():
     return out / max(1e-9, np.max(np.abs(out))) * 0.8
 
 
+def cloth(seed, seconds, peak_hz, thump):
+    """Cotton moving: band-limited noise in two or three soft rustles, with an optional low
+    thump of it landing (cloth_drop). Placeholders until the Foley session (AUDIO_DESIGN.md)."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = rng.standard_normal(n)
+    hp = x - one_pole_sweep(x, 400, 400, 0.01)            # remove the low end
+    band = one_pole_sweep(hp, peak_hz, peak_hz * 0.6, seconds)
+    env = np.zeros(n)
+    for c, w, a in ((0.08, 0.06, 1.0), (0.22, 0.09, 0.7), (0.40, 0.07, 0.4)):
+        env += a * np.exp(-((t - c) / w) ** 2)
+    out = band * env
+    if thump:
+        i0 = int(0.38 * SR)
+        m = int(0.12 * SR)
+        tt = np.arange(m) / SR
+        out[i0:i0 + m] += 0.5 * np.sin(2 * np.pi * 70 * tt) * np.exp(-tt / 0.03)
+    out[-int(0.02 * SR):] *= np.linspace(1, 0, int(0.02 * SR))
+    return out / max(1e-9, np.max(np.abs(out))) * 0.6
+
+
 if __name__ == "__main__":
     write("paralysis_onset.wav", paralysis_onset())
+    write("cloth_take.wav", cloth(5, 0.6, 3500, False))
+    write("cloth_drop.wav", cloth(6, 0.6, 2500, True))

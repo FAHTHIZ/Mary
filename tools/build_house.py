@@ -390,7 +390,7 @@ box("Medicine Cabinet", 1.6, UP + 1.35, 9.85, 2.2, UP + 2.0, 9.95, [0.5, 0.6, 0.
     tags=["interactable", "medicine_cabinet"])
 # Its door is a mirror (1960s chrome-framed cabinet): faces south into the bathroom.
 mirror("Medicine Cabinet Mirror", 1.9, UP + 1.675, 9.85 - 0.005, "-z", 0.54, 0.6, reflectance=0.88,
-       tint=(0.93, 0.93, 0.9), haze=0.04, tags=["medicine_cabinet"])
+       tint=(0.93, 0.93, 0.9), haze=0.04, tags=["medicine_cabinet", "interactable", "coverable"])
 # Linen closet shelves
 for i, h in enumerate((0.5, 1.0, 1.5, 1.9)):
     box(f"Linen Shelf {i + 1}", 2.48, UP + h, 5.4, 3.34, UP + h + 0.02, 6.25, [0.7, 0.68, 0.6, 1], "planks")
@@ -400,7 +400,20 @@ box("Hall Mirror Frame", 3.3, UP + 1.2, 5.235, 4.0, UP + 1.9, 5.245, [0.30, 0.22
     solid=False, tags=["interactable", "hall_mirror"])
 # Old silvering: slightly warm and hazed at the edges of age (haze is uniform for now).
 mirror("Hall Mirror", 3.65, UP + 1.55, 5.235 - 0.005, "-z", 0.64, 0.64, reflectance=0.85,
-       tint=(0.92, 0.90, 0.85), haze=0.12, tags=["interactable", "hall_mirror"])
+       tint=(0.92, 0.90, 0.85), haze=0.12, tags=["interactable", "hall_mirror", "coverable"])
+# Mary's five dish towels (scripts/towel.luau, towels.luau): one rule each, embroidered in 1968.
+# Two still cover glass at 1:58; the hall one slips off in Stage II (GAME_DESIGN.md section 6, the
+# towel). The other three are folded on the linen-closet shelves.
+def towel(name, rule, pos, glass="", forced_stage=0):
+    r = renderer([0.74, 0.70, 0.62], None, 0.95, shadows=True, lightmapped=False)   # old linen
+    return ent(name, {"MeshRenderer": r,
+                      "Script": {"script": "scripts/towel.luau", "enabled": True,
+                                 "properties": {"rule": rule, "glass": glass, "forced_stage": forced_stage}}},
+               pos, scale=(0.30, 0.03, 0.22), tags=["interactable", "towel"])
+towel("Towel (a back)", 1, (3.65, UP + 1.55, 5.2), glass="Hall Mirror", forced_stage=2)
+towel("Towel (a cellar stair)", 5, (1.9, UP + 1.675, 9.8), glass="Medicine Cabinet Mirror")
+for i, (rule, pic) in enumerate(((2, "a face"), (3, "a window"), (4, "a mouth"))):
+    towel(f"Towel ({pic})", rule, (2.75 + 0.02 * i, UP + 0.52 + 0.5 * i + 0.015, 5.8 - 0.05 * i))
 box("Radiator", 5.6, UP, 5.12, 6.6, UP + 0.65, 5.24, [0.55, 0.52, 0.48, 1], "metal", rough=0.6)
 # Kitchen
 box("Counter", 0.0, 0, 9.35, 2.6, 0.914, 10.0, [0.75, 0.72, 0.64, 1], rough=0.5)
@@ -414,7 +427,7 @@ box("Answering Machine", 2.2, 0.914, 9.5, 2.45, 0.97, 9.7, [0.15, 0.15, 0.15, 1]
 box("Zenith TV", 0.2, 0, 4.2, 0.95, 0.85, 4.75, [0.25, 0.18, 0.12, 1], "planks", tags=["tv"])
 # The switched-off picture tube: a curved, dusty dark mirror facing the room (south).
 mirror("Zenith Screen", 0.575, 0.52, 4.2 - 0.005, "-z", 0.48, 0.36, reflectance=0.3,
-       tint=(0.75, 0.8, 0.78), haze=0.35, fallback=(0.01, 0.012, 0.012), tags=["tv"])
+       tint=(0.75, 0.8, 0.78), haze=0.35, fallback=(0.01, 0.012, 0.012), tags=["tv", "interactable", "coverable"])
 box("Walter's Recliner", 1.6, 0, 1.0, 2.5, 1.0, 1.9, [0.36, 0.30, 0.20, 1], rough=0.9, tags=["seat"])
 # Cellar
 box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.3, 1], "metal", rough=0.7)

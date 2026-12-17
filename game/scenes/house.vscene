@@ -15172,7 +15172,7 @@
      ]
     },
     "Tags": {
-     "tags": "medicine_cabinet mirror"
+     "tags": "medicine_cabinet interactable coverable mirror"
     }
    }
   },
@@ -15671,7 +15671,257 @@
      ]
     },
     "Tags": {
-     "tags": "interactable hall_mirror mirror"
+     "tags": "interactable hall_mirror coverable mirror"
+    }
+   }
+  },
+  {
+   "uuid": "23c283b2-176e-55a9-a6b0-5a339171fed9",
+   "name": "Towel (a back)",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/towel.luau",
+     "enabled": true,
+     "properties": {
+      "rule": 1,
+      "glass": "Hall Mirror",
+      "forced_stage": 2
+     }
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      4.308,
+      5.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.03,
+      0.22
+     ]
+    },
+    "Tags": {
+     "tags": "interactable towel"
+    }
+   }
+  },
+  {
+   "uuid": "54ae0697-fe18-5003-a244-04bd8d7369c7",
+   "name": "Towel (a cellar stair)",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/towel.luau",
+     "enabled": true,
+     "properties": {
+      "rule": 5,
+      "glass": "Medicine Cabinet Mirror",
+      "forced_stage": 0
+     }
+    },
+    "Transform": {
+     "position": [
+      1.9,
+      4.433,
+      9.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.03,
+      0.22
+     ]
+    },
+    "Tags": {
+     "tags": "interactable towel"
+    }
+   }
+  },
+  {
+   "uuid": "0f83ad9d-20fc-5733-ba70-d5d42572eaf5",
+   "name": "Towel (a face)",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/towel.luau",
+     "enabled": true,
+     "properties": {
+      "rule": 2,
+      "glass": "",
+      "forced_stage": 0
+     }
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.293,
+      5.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.03,
+      0.22
+     ]
+    },
+    "Tags": {
+     "tags": "interactable towel"
+    }
+   }
+  },
+  {
+   "uuid": "20503918-8002-5b97-8f9e-6c6d77f84ef4",
+   "name": "Towel (a window)",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/towel.luau",
+     "enabled": true,
+     "properties": {
+      "rule": 3,
+      "glass": "",
+      "forced_stage": 0
+     }
+    },
+    "Transform": {
+     "position": [
+      2.77,
+      3.793,
+      5.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.03,
+      0.22
+     ]
+    },
+    "Tags": {
+     "tags": "interactable towel"
+    }
+   }
+  },
+  {
+   "uuid": "281e8603-561a-5b3b-ad0f-22a60f7e7437",
+   "name": "Towel (a mouth)",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/towel.luau",
+     "enabled": true,
+     "properties": {
+      "rule": 4,
+      "glass": "",
+      "forced_stage": 0
+     }
+    },
+    "Transform": {
+     "position": [
+      2.79,
+      4.293,
+      5.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.03,
+      0.22
+     ]
+    },
+    "Tags": {
+     "tags": "interactable towel"
     }
    }
   },
@@ -16299,7 +16549,7 @@
      ]
     },
     "Tags": {
-     "tags": "tv mirror"
+     "tags": "tv interactable coverable mirror"
     }
    }
   },

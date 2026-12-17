@@ -53,6 +53,8 @@ State.doors_open = 0          -- how many glass doors are open right now
 State.paralysis = false       -- the Hag: the figure stands at the edge of his view (paralysis.luau)
 State.body_control = "free"   -- "free", "look" (paralysed: eyes only) or "none" (asleep)
 State.cigarette_used = false
+State.carrying = nil          -- name of the towel in Paul's hand (towel.luau), at most one
+State.knows = {}              -- rule index -> clock time he first read it (telemetry only; section 20)
 State.water_cooldown = 0
 State.sober_spoken_stage = 0
 
@@ -126,6 +128,7 @@ function State.snapshot()
         fourth_wall = State.fourth_wall, cigarette_used = State.cigarette_used,
         hand_bonus = State.hand_bonus, speak_bonus = State.speak_bonus, hummed_stage5 = State.hummed_stage5,
         lost_seconds = State.lost_seconds, lost_stages = State.lost_stages,
+        knows = State.knows, carrying = State.carrying,
     }
 end
 

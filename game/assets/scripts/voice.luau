@@ -52,4 +52,17 @@ function Voice.say(id, opts)
     return hold
 end
 
+-- Text with no voice (what Paul reads: a towel's stitching, a note). Shown even with
+-- subtitles off, because it is the thing in front of him, not a caption.
+function Voice.show(text, hold)
+    hold = hold or math.max(2.5, #text / 14)
+    local sub = scene.find("Subtitle")
+    if sub then
+        sub:set_text(text)
+        sub:set_visible(true)
+        Voice.hide_at = time.now() + hold
+    end
+    return hold
+end
+
 return Voice

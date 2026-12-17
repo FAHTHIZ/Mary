@@ -252,6 +252,8 @@ function Paul:interact(dt)
     if self.target and input.action_pressed("interact") then
         events.emit("interact", { name = self.target.name, tags = self.target:tags(), clock = S.clock })
         -- Doors and Mary also get it directly (their scripts check the name either way).
+    elseif input.action_pressed("interact") and S.carrying then
+        events.emit("drop_carried", { name = S.carrying })   -- towel.luau: set it down
     end
     -- Hold Mary's hand: right mouse / LT, only at her bedside.
     local at_mary = self.target and self.target:has_tag("mary")
