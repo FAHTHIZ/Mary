@@ -130,15 +130,20 @@ def wall_z(name, x, z0, z1, y0, h, t, openings=(), color=PLASTER):
 def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
     """A real door: 20 kg slab on a hinge joint (PHYSICAL_REALISM.md section 4).
     hinge = (x, z) of the hinge edge; along = 'x' or 'z' for the wall direction."""
-    post = ent(f"{name} Hinge", {}, (hinge[0], y0 + DOOR_H / 2, hinge[1]))
+    # Hinged to the world (connected = the nil UUID): a joint connected to an entity with no body is never
+    # created by the engine, which is how every door stood rigid until D-29.
     leaf_t = 0.044  # 1 3/4 in solid door
+    # The hinge axis stands 3 cm inside the opening: a 44 mm leaf turning about its own edge
+    # sweeps 22 mm, so it clears the jamb instead of jamming against it.
+    gap = 0.03
+    leaf_w = width - 2 * gap
     if along == "x":
-        pos = (hinge[0] + swing * width / 2, y0 + DOOR_H / 2 - 0.005, hinge[1])
-        scale = (width - 0.006, DOOR_H - 0.012, leaf_t)
+        pos = (hinge[0] + swing * (gap + leaf_w / 2), y0 + DOOR_H / 2 + 0.005, hinge[1])
+        scale = (leaf_w, DOOR_H - 0.02, leaf_t)
         anchor = [-swing * 0.5, 0, 0]
     else:
-        pos = (hinge[0], y0 + DOOR_H / 2 - 0.005, hinge[1] + swing * width / 2)
-        scale = (leaf_t, DOOR_H - 0.012, width - 0.006)
+        pos = (hinge[0], y0 + DOOR_H / 2 + 0.005, hinge[1] + swing * (gap + leaf_w / 2))
+        scale = (leaf_t, DOOR_H - 0.02, leaf_w)
         anchor = [0, 0, -swing * 0.5]
     comps = {
         "MeshRenderer": renderer([0.36, 0.25, 0.16, 1], "planks", 0.6),
@@ -146,7 +151,7 @@ def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
         "RigidBody": {"type": "dynamic", "mass": 20, "linear_damping": 0.6, "angular_damping": 2.5,
                       "gravity_scale": 1, "continuous": True, "lock_rotation": False, "start_awake": False,
                       "linear_velocity": [0, 0, 0], "angular_velocity": [0, 0, 0]},
-        "Joint": {"type": "hinge", "connected": post, "anchor": anchor, "axis": [0, 1, 0],
+        "Joint": {"type": "hinge", "connected": "00000000-0000-0000-0000-000000000000", "anchor": anchor, "axis": [0, 1, 0],
                   "connected_anchor": [0, 0, 0], "limits": True, "min_limit": -100, "max_limit": 100,
                   "motor": False, "motor_speed": 0, "motor_force": 40, "break_force": 0,
                   "collide_connected": False},
@@ -403,6 +408,25 @@ box("Hall Mirror Frame", 3.3, UP + 1.2, 5.235, 4.0, UP + 1.9, 5.245, [0.30, 0.22
 # Old silvering: slightly warm and hazed at the edges of age (haze is uniform for now).
 mirror("Hall Mirror", 3.65, UP + 1.55, 5.235 - 0.005, "-z", 0.64, 0.64, reflectance=0.85,
        tint=(0.92, 0.90, 0.85), haze=0.12, tags=["interactable", "hall_mirror", "coverable"])
+# Five framed photos on the hall wall past Paul's door (GAME_DESIGN.md section 19). Each frame
+# is a different size so a change of order can be seen; scripts/house_memory.luau may swap two.
+PHOTOS = [("Hall Photo Wedding", 0.20, 0.26, [0.62, 0.52, 0.30, 1]),
+          ("Hall Photo Crane", 0.24, 0.18, [0.22, 0.16, 0.10, 1]),
+          ("Hall Photo Communion", 0.16, 0.22, [0.85, 0.83, 0.78, 1]),
+          ("Hall Photo Tess", 0.22, 0.17, [0.55, 0.15, 0.12, 1]),
+          ("Hall Photo Mother", 0.18, 0.24, [0.12, 0.10, 0.09, 1])]
+_px = 5.98
+for (pname, pw, ph, pcol) in PHOTOS:
+    _cy = UP + 1.55
+    box(pname, _px, _cy - ph / 2, 4.2 + INT / 2, _px + pw, _cy + ph / 2, 4.2 + INT / 2 + 0.02, pcol,
+        solid=False, rough=0.45, tags=["interactable", "hall_photo"])
+    # The print, behind glass in a 2 cm border: faded silver-gelatin greys going to sepia.
+    _tone = 0.42 + 0.06 * (len(pname) % 4)
+    box(f"{pname} Print", _px + 0.02, _cy - ph / 2 + 0.02, 4.2 + INT / 2 + 0.02, _px + pw - 0.02, _cy + ph / 2 - 0.02,
+        4.2 + INT / 2 + 0.0215, [_tone, _tone * 0.9, _tone * 0.74, 1], solid=False, rough=0.25)
+    _px += pw + 0.04
+memory = ent("House Memory", {"Script": {"script": "scripts/house_memory.luau", "enabled": True, "properties": {}}},
+             (3.65, UP + 1.5, 4.8))
 # Mary's five dish towels (scripts/towel.luau, towels.luau): one rule each, embroidered in 1968.
 # Two still cover glass at 1:58; the hall one slips off in Stage II (GAME_DESIGN.md section 6, the
 # towel). The other three are folded on the linen-closet shelves.

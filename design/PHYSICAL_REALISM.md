@@ -70,7 +70,7 @@ If a playtester finds a place they cannot go without seeing why, that is a bug.
 
 ## 4. Doors
 
-- Doors are physics bodies on **hinge joints,** with real mass (a 1922 solid-wood door is about 20 kg) and friction in the hinge.
+- Doors are physics bodies on **hinge joints** to the world, with real mass (a 1922 solid-wood door is about 20 kg), 3 cm of jamb clearance at the hinge, and friction in the hinge (a zero-speed motor holds the leaf where it stops; Paul can still push it). `victus check` rejects a joint that is connected to a body-less entity, the mistake that kept every door shut until D-29.
 - The player opens a door by interacting with the knob, then pushing or pulling with movement, so the door swings as fast as the player pushes it.
 - **A door can never trap the player.** If a door would close against the capsule, it stops and rebounds 5°. If the player is standing in a door's swing, the door cannot be closed by anything, including the Sweetheart or a script.
 - **A door can never launch the player.** Door-to-character impulses are clamped so a door at full swing moves the player no more than 3 cm.

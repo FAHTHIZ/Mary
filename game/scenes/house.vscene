@@ -11065,30 +11065,6 @@
    }
   },
   {
-   "uuid": "553555df-6c0a-5d14-b564-d79d71eee12a",
-   "name": "Front Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      3.035,
-      1.025,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
    "uuid": "c466653a-ef97-529a-89e3-c5ffd1ef3b6b",
    "name": "Front Door",
    "components": {
@@ -11151,7 +11127,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "553555df-6c0a-5d14-b564-d79d71eee12a",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -11186,7 +11162,7 @@
     "Transform": {
      "position": [
       3.5,
-      1.02,
+      1.0299999999999998,
       0
      ],
      "rotation": [
@@ -11196,37 +11172,13 @@
       1
      ],
      "scale": [
-      0.924,
-      2.038,
+      0.8700000000000001,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "24529a5d-21ca-5d5b-b493-889ff382b127",
-   "name": "Back Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      3.2,
-      1.025,
-      10.0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -11293,7 +11245,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "24529a5d-21ca-5d5b-b493-889ff382b127",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -11328,7 +11280,7 @@
     "Transform": {
      "position": [
       3.665,
-      1.02,
+      1.0299999999999998,
       10.0
      ],
      "rotation": [
@@ -11338,37 +11290,13 @@
       1
      ],
      "scale": [
-      0.924,
-      2.038,
+      0.8700000000000001,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "3b14a923-97df-52bc-9baf-28dd12fe5b71",
-   "name": "Front Room Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      3.0,
-      1.025,
-      0.15
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -11435,7 +11363,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "3b14a923-97df-52bc-9baf-28dd12fe5b71",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       0,
       0,
@@ -11470,8 +11398,8 @@
     "Transform": {
      "position": [
       3.0,
-      1.02,
-      0.565
+      1.0299999999999998,
+      0.5650000000000001
      ],
      "rotation": [
       0,
@@ -11481,36 +11409,12 @@
      ],
      "scale": [
       0.044,
-      2.038,
-      0.824
+      2.03,
+      0.77
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "83296226-8a11-502a-9479-fcc194deed61",
-   "name": "Kitchen Door W Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      1.0,
-      1.025,
-      5.0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -11577,7 +11481,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "83296226-8a11-502a-9479-fcc194deed61",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -11612,7 +11516,7 @@
     "Transform": {
      "position": [
       1.415,
-      1.02,
+      1.0299999999999998,
       5.0
      ],
      "rotation": [
@@ -11622,37 +11526,13 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "5e5eb857-82f8-5198-8ed3-35faff417069",
-   "name": "Kitchen Door Hall Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      3.085,
-      1.025,
-      5.0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -11719,7 +11599,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "5e5eb857-82f8-5198-8ed3-35faff417069",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -11754,7 +11634,7 @@
     "Transform": {
      "position": [
       3.5,
-      1.02,
+      1.0299999999999998,
       5.0
      ],
      "rotation": [
@@ -11764,37 +11644,13 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "8d332314-b1ae-5466-a59d-7742e190b3f2",
-   "name": "Mary's Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      1.6,
-      3.783,
-      4.2
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -11861,7 +11717,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "8d332314-b1ae-5466-a59d-7742e190b3f2",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -11896,7 +11752,7 @@
     "Transform": {
      "position": [
       2.015,
-      3.778,
+      3.788,
       4.2
      ],
      "rotation": [
@@ -11906,37 +11762,13 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "555cdd63-468e-57b8-8245-6f4a61e1721d",
-   "name": "Paul's Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      5.0,
-      3.783,
-      4.2
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -12003,7 +11835,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "555cdd63-468e-57b8-8245-6f4a61e1721d",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -12038,7 +11870,7 @@
     "Transform": {
      "position": [
       5.415,
-      3.778,
+      3.788,
       4.2
      ],
      "rotation": [
@@ -12048,37 +11880,13 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "b67e599c-2ebf-5416-9891-1f915c4a15a9",
-   "name": "Bathroom Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      1.3,
-      3.783,
-      5.3
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -12145,7 +11953,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "b67e599c-2ebf-5416-9891-1f915c4a15a9",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -12180,7 +11988,7 @@
     "Transform": {
      "position": [
       1.715,
-      3.778,
+      3.788,
       5.3
      ],
      "rotation": [
@@ -12190,37 +11998,13 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
     "Tags": {
      "tags": "door interactable"
-    }
-   }
-  },
-  {
-   "uuid": "ff1603cf-234d-5550-abf4-e48ac83f5635",
-   "name": "Back Bedroom Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      4.6,
-      3.783,
-      5.3
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
     }
    }
   },
@@ -12287,7 +12071,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "ff1603cf-234d-5550-abf4-e48ac83f5635",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -12322,7 +12106,7 @@
     "Transform": {
      "position": [
       5.015,
-      3.778,
+      3.788,
       5.3
      ],
      "rotation": [
@@ -12332,8 +12116,8 @@
       1
      ],
      "scale": [
-      0.824,
-      2.038,
+      0.77,
+      2.03,
       0.044
      ]
     },
@@ -13828,30 +13612,6 @@
    }
   },
   {
-   "uuid": "72e29ff4-7e92-59da-b4a0-19a8072d26c6",
-   "name": "Cellar Door Hinge",
-   "components": {
-    "Transform": {
-     "position": [
-      6.27,
-      1.025,
-      6.0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
    "uuid": "262b344d-029b-552a-9754-11d60097883c",
    "name": "Cellar Door",
    "components": {
@@ -13914,7 +13674,7 @@
     },
     "Joint": {
      "type": "hinge",
-     "connected": "72e29ff4-7e92-59da-b4a0-19a8072d26c6",
+     "connected": "00000000-0000-0000-0000-000000000000",
      "anchor": [
       -0.5,
       0,
@@ -13949,7 +13709,7 @@
     "Transform": {
      "position": [
       6.67,
-      1.02,
+      1.0299999999999998,
       6.0
      ],
      "rotation": [
@@ -13959,8 +13719,8 @@
       1
      ],
      "scale": [
-      0.794,
-      2.038,
+      0.74,
+      2.03,
       0.044
      ]
     },
@@ -15677,6 +15437,440 @@
     },
     "Tags": {
      "tags": "interactable hall_mirror coverable mirror"
+    }
+   }
+  },
+  {
+   "uuid": "be54c2b5-f985-5550-99b2-3f3b3e2b3a9e",
+   "name": "Hall Photo Wedding",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.52,
+      0.3,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.08,
+      4.308,
+      4.265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.20000000000000018,
+      0.2599999999999998,
+      0.019999999999999574
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_photo"
+    }
+   }
+  },
+  {
+   "uuid": "6a3cf474-f8a6-5a49-abbd-e8e6be34f838",
+   "name": "Hall Photo Wedding Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.54,
+      0.48600000000000004,
+      0.3996,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.08,
+      4.308,
+      4.2757499999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.16000000000000103,
+      0.22000000000000064,
+      0.0015000000000000568
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "96157272-2cec-5140-8972-965d126cea6d",
+   "name": "Hall Photo Crane",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.22,
+      0.16,
+      0.1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.340000000000001,
+      4.308,
+      4.265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.2400000000000002,
+      0.17999999999999972,
+      0.019999999999999574
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_photo"
+    }
+   }
+  },
+  {
+   "uuid": "1fc703b9-6810-5f11-b96c-1616227032b1",
+   "name": "Hall Photo Crane Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.42,
+      0.378,
+      0.31079999999999997,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.340000000000001,
+      4.308,
+      4.2757499999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.20000000000000107,
+      0.14000000000000057,
+      0.0015000000000000568
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "28f1f728-44dd-5722-b7b1-8b9288936c9c",
+   "name": "Hall Photo Communion",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.83,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.580000000000001,
+      4.308,
+      4.265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.16000000000000014,
+      0.22000000000000064,
+      0.019999999999999574
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_photo"
+    }
+   }
+  },
+  {
+   "uuid": "508852ce-a990-5f29-b399-4150eaceee75",
+   "name": "Hall Photo Communion Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.42,
+      0.378,
+      0.31079999999999997,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.580000000000001,
+      4.308,
+      4.2757499999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.120000000000001,
+      0.1800000000000015,
+      0.0015000000000000568
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "775b46ee-9f83-542f-b56e-959acb26b711",
+   "name": "Hall Photo Tess",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.15,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.8100000000000005,
+      4.308,
+      4.265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.21999999999999975,
+      0.16999999999999993,
+      0.019999999999999574
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_photo"
+    }
+   }
+  },
+  {
+   "uuid": "cd6f7e1f-72e0-5301-82df-d1579f650030",
+   "name": "Hall Photo Tess Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.6,
+      0.54,
+      0.444,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.8100000000000005,
+      4.308,
+      4.2757499999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.1800000000000006,
+      0.13000000000000078,
+      0.0015000000000000568
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b91b25a0-5c33-5a89-b555-7deff7ca7e8a",
+   "name": "Hall Photo Mother",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.1,
+      0.09,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.050000000000001,
+      4.308,
+      4.265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.17999999999999972,
+      0.2400000000000002,
+      0.019999999999999574
+     ]
+    },
+    "Tags": {
+     "tags": "interactable hall_photo"
+    }
+   }
+  },
+  {
+   "uuid": "2ad296c4-4153-53d5-b421-d149859b7beb",
+   "name": "Hall Photo Mother Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.48,
+      0.432,
+      0.35519999999999996,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.050000000000001,
+      4.308,
+      4.2757499999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.14000000000000057,
+      0.20000000000000107,
+      0.0015000000000000568
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b4c3ebdb-a1bd-5e03-9041-37f04a2abcd4",
+   "name": "House Memory",
+   "components": {
+    "Script": {
+     "script": "scripts/house_memory.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      4.258,
+      4.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },

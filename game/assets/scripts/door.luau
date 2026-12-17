@@ -17,24 +17,30 @@ end
 
 function Door:angle()
     local js = self.entity:joint_state()
-    if js and js.valid then return math.deg(js.angle or 0) end
+    if js and js.active then return js.angle or 0 end   -- joint_state().angle is in degrees
     return 0
 end
 
+-- interact: Paul opens or closes it. door_push (house_memory.luau): something did, out of his
+-- sight; the latch is heard softer, from wherever he is.
 function Door:on_event(name, p)
-    if name ~= "interact" or not p or p.name ~= self.entity.name then return end
+    if (name ~= "interact" and name ~= "door_push") or not p or p.name ~= self.entity.name then return end
     local a = math.abs(self:angle())
     self.goal = if a > 20 then 0 else self.open_angle
     self.driving = true
-    audio.play("audio/sfx/door_latch.wav", { volume = 0.6, bus = "Sfx", position = self.entity.world_position })
+    local volume = if name == "door_push" then 0.25 else 0.6
+    audio.play("audio/sfx/door_latch.wav", { volume = volume, bus = "Sfx", position = self.entity.world_position })
 end
+
+function Door:is_open() return math.abs(self:angle()) > 20 end
 
 function Door:fixed_update(dt)
     if not self.driving then return end
     local a = self:angle()
     local err = self.goal - math.abs(a)
     if math.abs(err) < 2 then
-        self.entity:set_motor(false, 0)
+        -- Hinge friction: a zero-speed motor holds it where it stopped (it can still be pushed).
+        self.entity:set_motor(true, 0)
         self.driving = false
         if self.goal == 0 then
             audio.play("audio/sfx/door_close.wav", { volume = 0.7, bus = "Sfx", position = self.entity.world_position })
@@ -42,13 +48,15 @@ function Door:fixed_update(dt)
         return
     end
     local sign = if a < -1 then -1 else 1
-    self.entity:set_motor(true, sign * (if err > 0 then 1 else -1) * self.swing_speed)
+    -- Ease in over the last 15 degrees so it arrives instead of overshooting.
+    local speed = math.min(self.swing_speed, 8 + 4 * math.abs(err))
+    self.entity:set_motor(true, sign * (if err > 0 then 1 else -1) * speed)
     -- Something heavy is in the way (Paul, a chair): the motor is weak enough that it stalls,
     -- and after a moment we give up instead of grinding (anti-trap).
     self.stall = if math.abs(a - (self.last or a)) < 0.05 then (self.stall or 0) + dt else 0
     self.last = a
     if self.stall > 0.6 then
-        self.entity:set_motor(false, 0)
+        self.entity:set_motor(true, 0)
         self.driving = false
         self.stall = 0
     end

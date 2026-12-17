@@ -1,0 +1,203 @@
+-- The house remembers what moved (design/GAME_DESIGN.md section 19, story/STORY_BIBLE.md
+-- "The house remembers what moved"). Records the baseline at the start of the night and lets the Sweetheart
+-- change one fact at a time where Paul cannot see: two hallway photos trade places, or a door
+-- he left shut stands open (or one he left open is shut). Rules are in anomalies.luau.
+-- Restoring: interact on any photo puts the row back; a door is restored by setting it back.
+local S = require("scripts/state")
+local A = require("scripts/anomalies")
+local Voice = require("scripts/voice")
+
+local Memory = {}
+
+-- What Paul knows about each photo (left to right as Mary hung them).
+local CAPTIONS = {
+    ["Hall Photo Wedding"] = "Mary and Walter on their wedding day, 1953. She is not smiling at the camera; she is looking past it.",
+    ["Hall Photo Crane"] = "Walter in the cab of the slab-yard crane, thumbs up, 1979.",
+    ["Hall Photo Communion"] = "Paul at his First Communion, 1968, in a borrowed jacket.",
+    ["Hall Photo Tess"] = "Tess, Christmas 1997, holding up the drawing she made for her grandmother.",
+    ["Hall Photo Mother"] = "Zuzana Kostelnik in this front room, 1943. Behind her, a mirror with a towel over it.",
+}
+-- Doors it may move. Not the outside doors (a cold draught is its own event) or the cellar.
+local DOORS = { "Front Room Door", "Kitchen Door W", "Kitchen Door Hall", "Mary's Door", "Paul's Door",
+    "Bathroom Door", "Back Bedroom Door" }
+
+local function door_open(e)
+    local js = e:joint_state()
+    return js ~= nil and js.active and math.abs(js.angle or 0) > 20   -- degrees
+end
+
+function Memory:start()
+    self.since = 0
+    self.t = 0
+    self.open = {}            -- open anomalies: { kind, name, noticed_at, ignored }
+    self.photos = {}
+    for _, e in scene.tagged("hall_photo") do table.insert(self.photos, e) end
+    table.sort(self.photos, function(a, b) return a.position.x < b.position.x end)
+    self.slots = {}
+    self.baseline = { photos = {}, doors = {} }
+    for i, e in self.photos do
+        self.slots[i] = e.position.x
+        self.baseline.photos[i] = e.name
+    end
+    self.order = table.clone(self.baseline.photos)
+    self.doors = {}
+    for _, n in DOORS do
+        local e = scene.find(n)
+        if e then self.doors[n] = e end
+    end
+    self.recorded = false
+end
+
+function Memory:record_doors()
+    -- Doors settle into their authored angles over the first seconds; record after that.
+    for n, e in self.doors do self.baseline.doors[n] = door_open(e) end
+    self.recorded = true
+end
+
+function Memory:place_photos()
+    for i, name in self.order do
+        for _, e in self.photos do
+            if e.name == name then
+                local p = e.position
+                e.position = vector.create(self.slots[i], p.y, p.z)
+                local print_ = scene.find(name .. " Print")   -- the print inside the frame moves with it
+                if print_ then
+                    local q = print_.position
+                    print_.position = vector.create(self.slots[i], q.y, q.z)
+                end
+            end
+        end
+    end
+end
+
+function Memory:eyes()
+    local paul = S.paul
+    if not paul or not paul.valid then return nil end
+    local e = paul:find_child("Paul's Eyes")
+    if not e then return nil end
+    return e.world_position, e.world_forward
+end
+
+-- target: the entity itself (a ray that hits it is not blocked).
+function Memory:unseen(target)
+    local eye, fwd = self:eyes()
+    if not eye then return false end
+    local p = target.world_position
+    local to = p - eye
+    local d = vector.magnitude(to)
+    local blocked = false
+    if d > 0.05 then
+        local hit = physics.raycast(eye, to / d, d, nil, S.paul)
+        blocked = hit ~= nil and hit.entity ~= target and hit.distance < d - 0.05
+    end
+    return A.unseen(eye, fwd, p, blocked), d, blocked
+end
+
+function Memory:in_view(target)
+    local unseen, d = self:unseen(target)
+    return (not unseen) and d <= A.NOTICE_RANGE
+end
+
+function Memory:is_open(kind, name)
+    for _, a in self.open do if a.kind == kind and (name == nil or a.name == name) then return true end end
+    return false
+end
+
+-- Try one change. Returns true if the house moved something.
+function Memory:change()
+    local options = {}
+    -- Photos: two neighbours, both out of sight, trade places.
+    if #self.photos >= 2 and not self:is_open("photos") then
+        for i = 1, #self.order - 1 do
+            local a, b = self.photos[1], nil
+            for _, e in self.photos do
+                if e.name == self.order[i] then a = e end
+                if e.name == self.order[i + 1] then b = e end
+            end
+            if b and self:unseen(a) and self:unseen(b) then
+                table.insert(options, { kind = "photos", i = i })
+            end
+        end
+    end
+    for n, e in self.doors do
+        if not self:is_open("door", n) and door_open(e) == self.baseline.doors[n] and self:unseen(e) then
+            table.insert(options, { kind = "door", name = n })
+        end
+    end
+    if #options == 0 then return false end
+    local o = options[math.random(1, #options)]
+    if o.kind == "photos" then
+        self.order = A.swapped(self.order, o.i, o.i + 1)
+        self:place_photos()
+        table.insert(self.open, { kind = "photos", name = "Hall Photos" })
+        events.emit("anomaly", { kind = "photo_order", name = self.order[o.i] })
+    else
+        events.emit("door_push", { name = o.name })
+        table.insert(self.open, { kind = "door", name = o.name })
+        events.emit("anomaly", { kind = "door", name = o.name })
+    end
+    return true
+end
+
+function Memory:update(dt)
+    if S.paused then return end
+    self.t += dt
+    if not self.recorded then
+        if self.t > 3.0 then self:record_doors() end
+        return
+    end
+    self.since += dt
+    if A.may_change(S.stage, S.director_state, self.since, dt, math.random()) and self:change() then
+        self.since = 0
+    end
+    -- Restored facts close; noticed ones left alone push the Director.
+    local keep = {}
+    for _, a in self.open do
+        local restored, where
+        if a.kind == "photos" then
+            restored = A.same(self.order, self.baseline.photos)
+            where = self.photos[3] or self.photos[1]
+        else
+            local e = self.doors[a.name]
+            restored = (not e) or (not e.valid) or door_open(e) == self.baseline.doors[a.name]
+            where = if e and e.valid then e else nil
+        end
+        -- A door takes a second or two to swing; do not close it as restored before it moves.
+        if a.kind == "door" and not a.moved then
+            a.moved = not restored
+            a.age = (a.age or 0) + dt
+            if not a.moved and a.age < 4 then restored = false end
+        end
+        if not restored then
+            local step = A.tick(a, S.clock or 0, where ~= nil and self:in_view(where))
+            if step == "noticed" or step == "ignored" then events.emit("unexplained", { kind = a.kind, name = a.name }) end
+            table.insert(keep, a)
+        end
+    end
+    self.open = keep
+end
+
+function Memory:on_event(name, p)
+    if name ~= "interact" or not p or not CAPTIONS[p.name] then return end
+    if not A.same(self.order, self.baseline.photos) then
+        self.order = table.clone(self.baseline.photos)
+        self:place_photos()
+        Voice.show("He puts them back the way she hung them.", 3)
+        audio.play("audio/sfx/cloth_take.wav", { volume = 0.15, pitch = 0.7, bus = "Sfx", position = S.paul and S.paul.position })
+    else
+        Voice.show(CAPTIONS[p.name], 6)
+    end
+end
+
+function Memory:save_state()
+    return { order = self.order, open = self.open, doors = self.baseline.doors, recorded = self.recorded }
+end
+
+function Memory:load_state(d)
+    if type(d) ~= "table" then return end
+    if d.order and #d.order == #self.photos then self.order = d.order self:place_photos() end
+    self.open = d.open or {}
+    if d.recorded then self.baseline.doors = d.doors or {} self.recorded = true end
+end
+
+return Memory
