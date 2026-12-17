@@ -9,7 +9,7 @@
 
 ## What this is
 
-*Mary* is a single-location, looping first-person horror game. It takes one night in one house, November 21–22, 1998, in Calder, Indiana, and replays it until the player understands what happened in it.
+*Mary* is a single-location, real-time first-person horror game. It is one night in one house in Calder, Indiana: November 21, 1998, from 1:58 to 3:10 AM, played in real time as one continuous take. There are no loops, no levels and no cuts. Mary's dying body is the clock.
 
 You are Paul Orris, 38. You moved home to care for your mother, Mary, who is bedbound and dying after a stroke. Her stroke left her with aphasia; she can say only one phrase. A hospice nurse comes during the day. The nights are yours.
 
@@ -22,7 +22,7 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 | Path | Contents |
 |---|---|
 | `research/` | Studio research: game teardowns, fear science, audio research, jump-scare catalogue |
-| `story/` | Story bible: world, characters, backstory, loop-by-loop script, endings |
+| `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
 | `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
 | `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
 
