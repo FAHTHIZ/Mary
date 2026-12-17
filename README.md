@@ -1,2 +1,44 @@
-# DEMO-X
-Just for fun 
+# MARY
+
+**An Evil Banana production.** First-person psychological horror, built on the VICTUS engine.
+
+> "Who's that, Danny?"
+> - the only words Mary Orris can still say
+
+---
+
+## What this is
+
+*Mary* is a single-location, looping first-person horror game. It takes one night in one house, November 21–22, 1998, in Calder, Indiana, and replays it until the player understands what happened in it.
+
+You are Daniel Orris, 38. You moved home to care for your mother, Mary, who is bedbound and dying after a stroke. Her stroke left her with aphasia; she can say only one phrase. A hospice nurse comes during the day. The nights are yours.
+
+Something has stood behind Mary since she was twelve. Tonight she is dying, and it is looking for somewhere new to stand.
+
+The design goal is blunt: **the most frightening game anyone has played.** We study P.T., Silent Hill 2, Amnesia, Alien: Isolation, Dead Space, Fatal Frame, Hellblade, Visage, Iron Lung, MADiSON, The Mortuary Assistant and RE7, along with the peer-reviewed science of fear. Then we build something they did not do.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `research/` | Studio research: game teardowns, fear science, audio research, jump-scare catalogue |
+| `story/` | Story bible: world, characters, backstory, loop-by-loop script, endings |
+| `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
+| `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
+
+## Pillars (short form)
+
+1. **It is always behind you.** The threat's home is the space you cannot see. This is borrowed from P.T.'s Lisa, and grounded in the neuroscience of "felt presence," which is felt behind the body.
+2. **Care is the gameplay.** You turn her, medicate her, clean her and answer her. Every minute spent caring is a minute spent exposed. Neglect has visible, physical consequences on her body.
+3. **The house remembers.** Hidden metrics track how you treat Mary, how long you look into mirrors, and whether you answer the thing. The ending is a verdict, not a choice.
+4. **Uncertainty, not shock.** Scares are scheduled so the player's estimate of "something will happen" sits near 50%, the point where measured stress peaks.
+5. **Gore with a reason.** Every wound in this game was caused by someone, often the player. Nothing is there for decoration.
+6. **Silence is a weapon.** Long quiet passages, a hard dynamic range, and stingers placed against expectation.
+
+## Engine
+
+VICTUS (C++20, Luau scripting, clustered PBR, volumetric fog, spatial audio with occlusion and reverb sends). See `game/README.md` for build and run steps.
+
+## Studio
+
+Evil Banana. All story, characters and design in this repository are original work for *Mary*.
