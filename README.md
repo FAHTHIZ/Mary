@@ -2,7 +2,7 @@
 
 **An Evil Banana production.** First-person psychological horror, built on the VICTUS engine.
 
-> "Who's that, Danny?"
+> "Who's that?"
 > - the only words Mary Orris can still say
 
 ---
@@ -11,7 +11,7 @@
 
 *Mary* is a single-location, looping first-person horror game. It takes one night in one house, November 21–22, 1998, in Calder, Indiana, and replays it until the player understands what happened in it.
 
-You are Daniel Orris, 38. You moved home to care for your mother, Mary, who is bedbound and dying after a stroke. Her stroke left her with aphasia; she can say only one phrase. A hospice nurse comes during the day. The nights are yours.
+You are Paul Orris, 38. You moved home to care for your mother, Mary, who is bedbound and dying after a stroke. Her stroke left her with aphasia; she can say only one phrase. A hospice nurse comes during the day. The nights are yours.
 
 Something has stood behind Mary since she was twelve. Tonight she is dying, and it is looking for somewhere new to stand.
 
