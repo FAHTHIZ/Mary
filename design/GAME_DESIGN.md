@@ -187,7 +187,7 @@ The Strange-Face-in-the-Mirror illusion: in dim light (about 0.4 lux), most obse
 
 ### 6.3 Peripheral rendering
 
-The Sweetheart in peripheral vision (the Hag sequence in Stage III, and the hallway from Stage IV on) uses a screen-space mask: its opacity is `smoothstep(10°, 25°, angle_from_view_centre)`. It is fully visible at the edge of the screen and invisible at the centre. This mirrors how sleep-paralysis intruders are reported: seen, but not looked at ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
+The Sweetheart in peripheral vision (the Hag sequence in Stage III, and the hallway from Stage IV on) uses VICTUS peripheral visibility (ADR-0284): its coverage is `smoothstep(10°, 25°, angle_from_view_centre)`, a screen-door dither, so it is solid at the edge of the screen and absent at the centre. It stands 32° off Paul's line of sight and moves only while it is not visible: turn to it and it is already on the other side. It is fully visible at the edge of the screen and invisible at the centre. This mirrors how sleep-paralysis intruders are reported: seen, but not looked at ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
 
 ## 7. The Sweetheart (presence AI)
 

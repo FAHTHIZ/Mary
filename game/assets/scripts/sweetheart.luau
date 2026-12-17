@@ -9,11 +9,21 @@
 -- sweetheart_body) is on the render layer "reflection_only" (VICTUS ADR-0282), so it appears
 -- only in the planar reflection of the mirror or night window nearest the camera. The
 -- SWEETHEART ending switches the layer to "all": the one time it is seen with your own eyes.
+--
+-- Edge of vision (GAME_DESIGN.md section 6.3): from Stage IV in the upstairs hall, and during
+-- sleep paralysis (S.paralysis), it also stands in front of Paul, about 32 degrees to one side,
+-- drawn in the main view with peripheral visibility (VICTUS ADR-0284): invisible within 10
+-- degrees of the centre of view, solid beyond 25. It moves only when it is not visible: when
+-- Paul turns to look at it, it is already somewhere else.
 local S = require("scripts/state")
 
 local Sweet = {}
 Sweet.min_distance = 0.9
 Sweet.step_clip = "audio/sfx/step_wood_2.wav"
+Sweet.peripheral_inner = 10   -- degrees from the centre of view: invisible
+Sweet.peripheral_outer = 25   -- degrees: fully drawn
+Sweet.edge_angle = 32         -- where it stands, off Paul's line of sight
+Sweet.edge_distance = 2.2
 
 function Sweet:start()
     self.pos = nil
@@ -28,6 +38,8 @@ function Sweet:start()
         end
     end
     self.shown = false
+    self.edge = false
+    self.edge_side = 1
     S.sweetheart = self
 end
 
@@ -51,8 +63,13 @@ function Sweet:anchor()
     if not paul or not paul.valid then return nil end
     local yaw = math.rad((paul.rotation.y or 0) + 180 + 15)
     local d = Sweet.distance(S.clock, S.tension or 0, S.nerve)
+    return self:place(vector.create(-math.sin(yaw), 0, -math.cos(yaw)), d)
+end
+
+-- Floor point `d` metres from Paul along the horizontal direction `dir`, short of walls.
+function Sweet:place(dir, d)
+    local paul = S.paul
     local base = paul.position
-    local dir = vector.create(-math.sin(yaw), 0, -math.cos(yaw))
     -- Walls: stop short of anything solid between Paul and the anchor.
     -- (from waist height: the controller origin is at the feet, on the floor)
     local hit = physics.raycast(base + vector.create(0, 0.9, 0), dir, d, nil, paul)
@@ -72,8 +89,80 @@ function Sweet:seen()
     return S.looking_at_mirror and S.lux < 30
 end
 
+-- True while it should stand at the edge of Paul's vision instead of behind him.
+function Sweet.edge_mode()
+    if S.ending == "SWEETHEART" then return false end
+    return S.paralysis == true or (S.stage >= 4 and S.room == "hall")
+end
+
+function Sweet:set_edge(on)
+    if self.edge == on then return end
+    self.edge = on
+    self.pos = nil
+    for _, part in self.parts do
+        if part.valid then
+            part:set_render_layer(if on then "all" else "reflection_only")
+            if on then part:set_peripheral(self.peripheral_inner, self.peripheral_outer)
+            else part:set_peripheral(0, 0) end
+        end
+    end
+end
+
+-- Paul's eyes: position and horizontal forward (nil before Paul exists).
+function Sweet.view()
+    local paul = S.paul
+    if not paul or not paul.valid then return nil end
+    local eyes = paul:find_child("Paul's Eyes")
+    if not eyes then return nil end
+    local f = eyes.world_forward
+    local flat = vector.create(f.x, 0, f.z)
+    local m = vector.magnitude(flat)
+    if m < 1e-3 then return nil end
+    return eyes.world_position, f, flat / m
+end
+
+-- Angle in degrees between Paul's line of sight and its chest.
+function Sweet:view_angle()
+    local eye, fwd = Sweet.view()
+    if not eye or not self.pos then return 180 end
+    local to = self.pos + vector.create(0, 1.0, 0) - eye
+    local d = vector.magnitude(to)
+    if d < 1e-3 then return 0 end
+    return math.deg(math.acos(math.clamp(vector.dot(to / d, fwd), -1, 1)))
+end
+
+function Sweet:update_edge(dt)
+    local eye, _, flat = Sweet.view()
+    if not eye then self:show(false) return end
+    local angle = self:view_angle()
+    -- Visible (beyond the inner angle, still inside the picture): it holds still and is felt.
+    if self.pos and angle > self.peripheral_inner and angle < 50 then
+        if angle >= self.peripheral_outer then S.add("gaze", 2 * dt) end
+        self:show(true)
+        return
+    end
+    -- Looked at, or left behind: it is already elsewhere, on the other side of his vision.
+    if self.pos then self.edge_side = -self.edge_side end
+    local a = math.rad(self.edge_angle * self.edge_side)
+    local dir = vector.create(flat.x * math.cos(a) + flat.z * math.sin(a), 0, -flat.x * math.sin(a) + flat.z * math.cos(a))
+    local p = self:place(dir, self.edge_distance)
+    if not p then
+        self.edge_side = -self.edge_side
+        a = -a
+        dir = vector.create(flat.x * math.cos(a) + flat.z * math.sin(a), 0, -flat.x * math.sin(a) + flat.z * math.cos(a))
+        p = self:place(dir, self.edge_distance)
+    end
+    if not p then self.pos = nil self:show(false) return end
+    self.pos = p
+    self.entity.position = p
+    self:show(true)
+    S.sweetheart_pos = p
+end
+
 function Sweet:update(dt)
     if not S.mary.alive and S.ending ~= "SWEETHEART" then return end
+    self:set_edge(Sweet.edge_mode())
+    if self.edge then return self:update_edge(dt) end
     local a = self:anchor()
     if not a then
         self.pos = nil
@@ -112,6 +201,7 @@ end
 function Sweet:on_event(name, p)
     if name == "ending" and p and p.ending == "SWEETHEART" then
         -- The one time the main camera is allowed to see it.
+        self:set_edge(false)
         for _, part in self.parts do
             if part.valid then
                 part:set_render_layer("all")

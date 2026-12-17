@@ -213,7 +213,7 @@ end
 function Paul:find_target()
     if not self.eyes then return nil end
     local eye = self.eyes.world_position
-    local fwd = self.eyes.forward
+    local fwd = self.eyes.world_forward
     local best, best_score = nil, 0
     for _, e in scene.tagged("interactable") do
         local to = e.world_position - eye

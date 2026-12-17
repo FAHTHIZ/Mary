@@ -35,7 +35,7 @@ function Eyes:sample()
     end
     S.lux = lux + (S.torch_lux or 0) * 0.3
     -- What is he looking at?
-    local fwd = self.entity.forward
+    local fwd = self.entity.world_forward   -- world space: the eyes are a child of the turning body
     if not S.looking_at_mirror then S.mirror_time = (S.mirror_time or 0) * 0.5 end
     S.looking_at_mirror = false
     S.mirror_seen = nil

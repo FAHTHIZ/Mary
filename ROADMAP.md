@@ -31,6 +31,8 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | D-09 | Weakness audit and second redesign: lost minutes, four-state Director, regard profile, locked spaces, silence after the fuse, Vigil mode, binaural model | Mary | `research/07_WEAKNESS_AUDIT.md`; `design/GAME_DESIGN.md §22–27` |
 | D-10 | R-01 + R-02 Mirrors and render layers: `Mirror` component on any plane, nearest mirror or water owns the planar view, `MeshRenderer.layer` (`reflection_only`, `main_only`), `entity:set_render_layer`, local lights in reflections; 64 mirrors submitted, nearest 16 drawn | VICTUS | ADR-0282; GPU tests `gpu mirror: *` (4 cases) |
 | D-11 | G-01 Mirrors in the house: 15 night window panes, hall mirror, medicine cabinet mirror, the Zenith's dead screen; the Sweetheart has a body on the `reflection_only` layer (shown in the ending). Also fixed: Paul's eyes were at 0.78 m (the controller origin is at the feet), now 1.68 m; crouch stand-up check, footstep surface ray and the Sweetheart's wall ray corrected for the same reason. | Mary | `tools/build_house.py`, `sweetheart.luau`, `paul.luau`; render `design/images/g01_medicine_cabinet_mirror.jpg` |
+| D-12 | R-03 Peripheral visibility: `Material`/`MeshRenderer` `peripheral_inner`/`peripheral_outer` (hidden near the view centre, dithered in towards the edge), Studio "Peripheral Only", `entity:set_peripheral`; and world-space axes `entity.world_forward/right/up` for child cameras | VICTUS | ADR-0284 (GPU test `gpu peripheral visibility`: 0 at 0 deg, 61 % at 20 deg, 100 % at 35 deg), ADR-0285 |
+| D-13 | G-21 Edge of vision: from Stage IV in the upstairs hall and during sleep paralysis (`S.paralysis`), the Sweetheart stands 32 deg off Paul's line of sight in the main view, invisible within 10 deg, solid beyond 25 deg, and moves only while unseen (when he turns to it, it is on the other side). Also fixed: `eyes.luau` (mirror gaze) and `paul.luau` (interaction target) read the camera's parent-relative `forward`, so both ignored Paul's turning; they now use `world_forward`. | Mary | `sweetheart.luau`, `eyes.luau`, `paul.luau`; render `design/images/g21_edge_of_vision.jpg` |
 
 ## Engine (VICTUS), in order
 
@@ -38,7 +40,7 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 |---|---|---|---|
 | R-01 | **Mirror component**: planar reflection on any plane (walls, windows, hand mirror), oblique near-plane clipping, several mirrors per frame, `reflectance` weight | The Sweetheart is only ever seen in glass (§6, §17) | Done (D-10) |
 | R-02 | **Render layers**: MeshRenderer `reflection_only` and `main_only` flags, honoured by every view | The Sweetheart is visible only in reflections | Done (D-10) |
-| R-03 | **Peripheral visibility**: per-material opacity from angle to view centre | Sleep-paralysis intruder (§6.3) | Planned |
+| R-03 | **Peripheral visibility**: per-material opacity from angle to view centre | Sleep-paralysis intruder (§6.3) | Done (D-12) |
 | R-04 | **Binaural voice**: near-field HRTF approximation (ITD and ILD with head shadow) per source | "Who's that, Daddy?" at the ear (AUDIO §4.4) | Planned |
 | R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Planned |
 | R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Planned |
@@ -67,6 +69,8 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | G-17 | Silence after the fuse (§26) | G-14 | Planned |
 | G-18 | Vigil mode (§27) | G-15 | Planned |
 | G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
+| G-21 | Edge-of-vision Sweetheart (§6.3) with R-03 | R-03 | Done (D-13) |
+| G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III, Paul's bed) | G-21 | Planned |
 | G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Planned |
 
 ## Known gaps (honest list)
