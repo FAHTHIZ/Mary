@@ -60,6 +60,7 @@ function Paul:start()
     self.target = nil
     self.dot = scene.find("Dot")
     S.paul = self.entity
+    S.paul_script = self
     -- He wakes on his bed at 1:58. The line plays once the night starts.
     self.woke = false
 end
@@ -343,6 +344,16 @@ function Paul:load_state(d)
     self.pitch = d.pitch or 0
     self.bedside_i = d.bedside_i or 1
     if d.crouched then self:try_crouch(true) end
+end
+
+-- A hard cut (lost minutes): stand at `pos` (feet) facing `yaw` degrees, at rest, upright.
+function Paul:teleport(pos, yaw)
+    self.yaw = yaw
+    self.pitch = 0
+    self.vel = vector.create(0, 0, 0)
+    if self.crouched then self:try_crouch(false) end
+    self.entity.position = pos
+    self.entity.rotation = vector.create(0, yaw, 0)
 end
 
 return Paul

@@ -77,6 +77,8 @@ end
 function Night.resolve_ending()
     if S.mary.enough then return "ENOUGH" end
     if S.looking_at_mirror and S.gaze >= 40 then return "SWEETHEART" end
+    -- Section 22: six lost minutes or more, and not holding her hand at 3:10.
+    if require("scripts/lost").alone(S.lost_seconds, S.holding_hand) then return "ALONE" end
     if S.holding_hand and S.looking_at_face and S.tenderness >= 55 and S.gaze < 60 then
         if S.mic and S.answer == "SPOKE_NAME" and S.hummed_stage5 >= 20 then return "VIGIL" end
         return "PALKO"

@@ -16,6 +16,7 @@
 -- degrees of the centre of view, solid beyond 25. It moves only when it is not visible: when
 -- Paul turns to look at it, it is already somewhere else.
 local S = require("scripts/state")
+local Lost = require("scripts/lost")
 
 local Sweet = {}
 Sweet.min_distance = 0.9
@@ -40,6 +41,7 @@ function Sweet:start()
     self.shown = false
     self.edge = false
     self.edge_side = 1
+    self.close = 0          -- metres gained on Paul by steps taken while frontstage (section 22)
     S.sweetheart = self
 end
 
@@ -62,7 +64,7 @@ function Sweet:anchor()
     local paul = S.paul
     if not paul or not paul.valid then return nil end
     local yaw = math.rad((paul.rotation.y or 0) + 180 + 15)
-    local d = Sweet.distance(S.clock, S.tension or 0, S.nerve)
+    local d = math.max(self.min_distance, Sweet.distance(S.clock, S.tension or 0, S.nerve) - (self.close or 0))
     return self:place(vector.create(-math.sin(yaw), 0, -math.cos(yaw)), d)
 end
 
@@ -182,6 +184,7 @@ function Sweet:update(dt)
     if not self.pos or vector.magnitude(a - self.pos) > 0.45 then
         if self.pos and S.stage >= 2 then
             audio.play(self.step_clip, { volume = 0.12 + 0.05 * S.stage, pitch = 0.9, bus = "Sfx", position = a })
+            if self:frontstage() then self.close += Lost.STEP_CLOSE end
         end
         self.pos = a
         self.entity.position = a
@@ -189,6 +192,43 @@ function Sweet:update(dt)
     self:show(true)
     -- Bulbs within 3 m dim 10 % (AUDIO_DESIGN.md section 8).
     S.sweetheart_pos = self.pos
+    -- Light and her hand push it back; in the dark it keeps what it gained.
+    if S.holding_hand or (S.room == "marys_room" and S.lux > 5) then self.close = 0 end
+    if Sweet.distance(S.clock, S.tension or 0, S.nerve) - self.close <= Lost.TRIGGER_DISTANCE then
+        self:take_time()
+    end
+end
+
+-- Frontstage: the Director is building or peaking and it is dark enough to be there.
+function Sweet:frontstage()
+    local st = S.director_state
+    return (st == nil or st == "BUILD" or st == "PEAK") and S.stage >= 2 and S.lux < 5
+end
+
+-- Section 22: the only hard cut in the game. Paul is standing in front of the glass he looked
+-- into longest in the last five minutes, and 90-240 s have gone.
+function Sweet:take_time()
+    self.close = 0
+    if not Lost.allowed(S.stage, S.lost_stages, S.paralysis, S.vigil) then return false end
+    local id = Lost.pick(S.mirror_looks)
+    local glass = id and S.mirror_entities[id]
+    local paul = S.paul_script
+    if not glass or not glass.valid or not paul then return false end
+    local spot, yaw = Lost.stand(glass.world_position, glass.world_forward * -1)
+    if not spot then return false end
+    local floor = physics.raycast(spot + vector.create(0, 0.5, 0), vector.create(0, -1, 0), 3.0, nil, S.paul)
+    if not floor then return false end
+    local seconds = Lost.duration(math.random())
+    local from = S.clock
+    S.lost_stages[S.stage] = true
+    S.clock += seconds
+    S.lost_seconds += seconds
+    paul:teleport(floor.point, yaw)
+    self.pos = nil
+    self:show(false)
+    table.insert(S.events_log, { id = "lost_minutes", t = from, seconds = seconds })
+    events.emit("lost_minutes", { seconds = seconds, from = from, to = S.clock, mirror = id })
+    return true
 end
 
 function Sweet:whisper()

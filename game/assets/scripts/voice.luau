@@ -17,6 +17,17 @@ local function pick(line, variant)
     return line.text, line.clip
 end
 
+-- Performance tags for the voice pipeline ([pause 300], [breath], [shaky], [whisper], ...)
+-- are not shown: the subtitle keeps only the words, with the spaces around a tag collapsed.
+function Voice.subtitle_text(text)
+    local t = string.gsub(text, "%s*%[[^%]]*%]%s*", " ")
+    t = string.gsub(t, "%s+", " ")
+    t = string.gsub(t, "^%s+", "")
+    t = string.gsub(t, "%s+$", "")
+    t = string.gsub(t, " ([%.,!%?])", "%1")
+    return t
+end
+
 -- say(id, {position=vector, volume=, variant=, bus=}) -> seconds the subtitle stays up
 function Voice.say(id, opts)
     opts = opts or {}
@@ -26,6 +37,7 @@ function Voice.say(id, opts)
         return 0
     end
     local text, clip = pick(line, opts.variant)
+    text = Voice.subtitle_text(text)
     audio.play(clip, { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position })
     local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
     if Voice.subtitles then

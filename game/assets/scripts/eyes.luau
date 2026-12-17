@@ -2,6 +2,7 @@
 -- (inverse square, blocked by walls) plus the torch, and notices when he is looking at a
 -- mirror or at Mary's face. Those facts feed Nerve and the presence (sweetheart.luau).
 local S = require("scripts/state")
+local Lost = require("scripts/lost")
 
 local Eyes = {}
 Eyes.interval = 0.2   -- seconds between light samples (raycasts are not free)
@@ -47,10 +48,13 @@ function Eyes:sample()
             S.mirror_seen = m
             if S.lux < 3 then S.add("gaze", 0.5 * self.interval) end
             S.mirror_time = (S.mirror_time or 0) + self.interval
+            S.mirror_entities[m.id] = m
             if S.mirror_time > 40 then S.add_nerve(-1 * self.interval) end
             break
         end
     end
+    -- Remember which glass he looks into (lost minutes return him to it).
+    Lost.remember(S.mirror_looks, if S.mirror_seen then S.mirror_seen.id else nil, self.interval)
     S.looking_at_face = false
     local was_face = self.face_t
     self.face_t = 0

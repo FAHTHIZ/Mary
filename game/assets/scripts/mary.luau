@@ -141,6 +141,16 @@ function Mary:care(what)
 end
 
 function Mary:on_event(name, p)
+    if name == "lost_minutes" and p and S.mary.alive then
+        -- Section 22: what happened while he was gone happened without him. Pain kept rising
+        -- (unless morphine still covered her) and her mouth dried; nobody held her hand.
+        local since = math.huge
+        for _, d in S.mary.morphine_ml do since = math.min(since, S.clock - d.t) end
+        if since >= 4 * 3600 then S.mary.pain = math.clamp(S.mary.pain + p.seconds / 900, 0, 1) end
+        S.mary.mouth_dry = math.clamp(S.mary.mouth_dry + p.seconds / 1800, 0, 1)
+        if S.stage >= 3 then S.add("neglect", p.seconds / 60) end
+        return
+    end
     if name == "interact" and p then
         if p.name == "Mary" then
             -- At the bed: turn her if she has been on one side 2 h, else wet her mouth.

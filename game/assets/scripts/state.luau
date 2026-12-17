@@ -92,6 +92,10 @@ State.called_tess = false
 State.fired = {}               -- event id -> clock time it fired
 State.fourth_wall = 0
 State.events_log = {}
+State.lost_seconds = 0         -- hidden: time the Sweetheart took (section 22)
+State.lost_stages = {}         -- stage -> true once lost minutes happened in it
+State.mirror_looks = {}        -- mirror id -> decayed seconds of gaze (scripts/lost.luau)
+State.mirror_entities = {}     -- mirror id -> entity
 
 -- Tenderness / Neglect / Gaze are 0-100 (GAME_DESIGN.md section 4.2).
 function State.add(metric, delta)
@@ -117,6 +121,7 @@ function State.snapshot()
         power = State.power, called_tess = State.called_tess, fired = State.fired,
         fourth_wall = State.fourth_wall, cigarette_used = State.cigarette_used,
         hand_bonus = State.hand_bonus, speak_bonus = State.speak_bonus, hummed_stage5 = State.hummed_stage5,
+        lost_seconds = State.lost_seconds, lost_stages = State.lost_stages,
     }
 end
 
