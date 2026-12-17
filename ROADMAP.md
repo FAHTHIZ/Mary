@@ -28,6 +28,8 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | D-07 | Genre study (immersive sims, deduction, database narrative, survival horror AI) and originality audit | Mary | `research/06_GENRE_STUDY.md` |
 | D-08 | Redesign: pillow removed (Silent Hill 2 overlap), ENOUGH ending through the comfort kit, light-makes-doors rule, frontstage/backstage Director, hand mirror, baseline anomalies, knowledge rules, replayability. Script canon fixed (Paul Orris 38, Mary Orris 67, stroke and pneumonia). | Mary | `story/STORY_BIBLE.md §6, §10`; `design/GAME_DESIGN.md §3.4, §17–21` |
 
+| D-09 | Weakness audit and second redesign: lost minutes, four-state Director, regard profile, locked spaces, silence after the fuse, Vigil mode, binaural model | Mary | `research/07_WEAKNESS_AUDIT.md`; `design/GAME_DESIGN.md §22–27` |
+
 ## Engine (VICTUS), in order
 
 | # | Capability | Why MARY needs it | Status |
@@ -57,6 +59,13 @@ victus simulate game --frames 600 --hold W --print Paul --saves /tmp/sv
 | G-11 | `game/README.md`: how to run, controls | none | Planned |
 | G-12 | Binaural Sweetheart voice and live monitor filter | R-04, R-05 | Planned |
 | G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Planned |
+| G-14 | Director as a four-state pacing machine (§23) | none | Planned |
+| G-15 | Lost minutes (§22) | G-14 | Planned |
+| G-16 | Regard profile (§24) | none | Planned |
+| G-17 | Silence after the fuse (§26) | G-14 | Planned |
+| G-18 | Vigil mode (§27) | G-15 | Planned |
+| G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
+| G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Planned |
 
 ## Known gaps (honest list)
 

@@ -195,6 +195,7 @@ It is not a chaser. It has no pathfinding to the player, no kill animation and n
 
 - **Anchor:** a point 1.2–3.0 m behind the camera, on the floor plane, offset 15° toward the left shoulder (the "over the shoulder" of the divination).
 - **Distance** is a function of the clock and the Director: `d = lerp(3.0, 1.2, (t - 1:58)/72 min) - 0.4 × tension - 0.3 × (1 - nerve/100)`. It is clamped to at least 0.9 m, and it is always placed where the floor and walls allow: if the anchor is inside a wall, it is placed at the nearest valid floor point behind the player, or it is not placed at all.
+- **It is never described further than this.** A tall shape in a coat, seen only in glass. Its mesh ends above the collar in a smooth cap (research/07 C6).
 - **It never moves while it is seen.** If any reflection camera that the player is looking at contains it, it freezes. When unseen, it steps to the anchor with a step sound from the delayed-footstep library, on the floor material under it.
 - **Turning:** when the player turns more than 120°, the anchor rotates with them, so it is still behind. This is why turning never shows it. In Stage IV the rotation lags by 300 ms, once. For one frame, the player sees the edge of a coat.
 - **Light:** the ceiling bulb dims 10% within 3 m (see `AUDIO_DESIGN.md §8`).
@@ -340,3 +341,31 @@ The Sweetheart's five rules (`story/STORY_BIBLE.md §3`) are learned from object
 3. **Knowledge.** The second run is played by someone who knows the rules.
 4. **Six verdicts.** PALKO, VIGIL, ENOUGH, ALONE, SWEETHEART, and the silent variant of PALKO.
 5. **No checkpoints inside a run.** The autosave exists only to survive a crash or a quit; it is deleted when the night ends.
+
+## 22. Lost minutes (second redesign, December 2026)
+
+From `research/07_WEAKNESS_AUDIT.md` C1. When the Sweetheart's anchor distance reaches 0.4 m while it is frontstage, it takes time. The image **cuts** (the only hard cut in the game) to Paul standing elsewhere, facing glass, with the clock 90–240 s later. The world shows what happened while he was gone: any apnoea, pain cry or monitor event in that window is resolved as if he were absent.
+
+- At most once per Stage, never inside an S beat, never in Vigil mode.
+- `lost_seconds` is a hidden metric. ALONE also triggers if `lost_seconds ≥ 360` and Paul is not holding her hand at 3:10.
+- The destination is the reflective surface Paul looked at longest in the last 5 minutes (the door it came through).
+
+## 23. Director state machine
+
+Replaces the smoothed target in §3.3 (C2). States BUILD → PEAK (3–5 s) → FADE (until `tension < 0.55` and a natural break) → RELAX (45 s in Stages I–II, 30 s after) → BUILD. `tension` jumps on witnessed events (+0.1 to +0.4 by size) and on look-backs (+0.05), and decays at 0.02/s only while nothing is engaging Paul (no frontstage, no distress cry). Only BUILD may start ambient events or send the Sweetheart frontstage. S beats ignore the machine. The §3.3 ratio rule (3 fake-outs per real scare) still applies inside BUILD.
+
+## 24. Regard profile
+
+C3. Seconds of gaze (object within 12° of view centre, under 4 m, not occluded) accumulate on tagged objects in four channels: `her`, `him`, `glass`, `away`. The dominant channel (if it leads the next by 30%) changes presentation only: Strange Face targets, anchor distance (−0.3 m for `glass`), monitor crosstalk order (`away`). Nothing is ever gated by it, and it is never shown.
+
+## 25. Locked spaces
+
+C4. Linen closet (key on Mary's wrist ribbon, taken while holding her hand), cellar (stuck door, claw hammer in the porch toolbox), Paul's childhood bedroom (taped shut, kitchen scissors). Each is optional. None is needed to reach 3:10.
+
+## 26. After the fuse: silence
+
+C5. From the fuse blowout (about 2:47) to 3:10, reflections no longer open doors (there is no light), and the Sweetheart's anchor distance is driven by Paul's noise instead: `d -= 0.15` per footstep at hurry speed, `-0.4` per dropped object, `-0.2` per spoken line; holding breath (Hold with nothing in hand, up to 20 s, Nerve −0.5/s) adds `+0.05/s`. The rule is never announced. The baby monitor's LEDs, which respond to sound, become the radar.
+
+## 27. Vigil mode
+
+C7. Chosen before the night. Disables lost minutes and fourth-wall events and softens stingers by 6 dB. Story, metrics and endings are unchanged. The menu says exactly that.
