@@ -36,6 +36,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | D-14 | G-14 Director as a four-state pacing machine (`scripts/pacing.luau`, pure): BUILD → PEAK (3–5 s) → FADE (tension < 0.55 and 6 s without an event) → RELAX (45 s / 30 s) → BUILD; witnessed events +0.1..+0.4, look-backs (view swings > 120° in 0.5 s) +0.05, decay 0.02/s only while nothing engages Paul; only BUILD starts ambient sounds, a 90 s quiet ends in one fake-out, the hall Sweetheart comes frontstage only in BUILD/PEAK; state saved. G-20 Luau test runner `tools/test_luau.py` (tests in `tests/luau/`, 14 tests) | Mary | `pacing.luau`, `director.luau`, `sweetheart.luau` |
 | D-16 | G-22 The Hag (`scripts/paralysis.luau`, pure): in Stage III, 20 s still and Paul falls asleep where he is, once per night (`S.fired.hag`, survives a crash). DROWSY 4 s (lids sink, he catches himself once) → ASLEEP 5 s (black, he slumps) → WAKING 2 s (lids part to a slit, `paralysis_onset.wav`) → PARALYSED 24 s (eyes only at a third of the look speed; no interact, speech or look-back; struggling ends it up to 1.5× sooner at −1.5 Nerve/s; Mary asks "Who's... that?" at 8 s at her bedside) → RELEASE 1.5 s. While WAKING/PARALYSED `S.paralysis` puts the Sweetheart at the edge of his view, always on his right. New `Eyelids` HUD panel; `tools/synth_sfx.py` (ST08 placeholder: room tone low-passed 20 kHz→300 Hz over 2 s, 6.3 kHz tinnitus, 52 bpm heartbeat). Also fixed: `tools/build_house.py` gave every entity a new random uuid on each build (churned the scene, broke saves); uuids are now uuid5 of name and occurrence. 28 Luau tests. | Mary | `paralysis.luau`, `night.luau`, `paul.luau`, `sweetheart.luau`, `state.luau`, `build_house.py`, `synth_sfx.py`; render `design/images/g22_the_hag.jpg` |
 | D-15 | G-15 Lost minutes (`scripts/lost.luau`, pure): each step the Sweetheart takes while frontstage (BUILD/PEAK, Stage II+, dark) gains 0.2 m; light or her hand resets it; at 0.4 m the image cuts to Paul 0.9 m in front of the glass he looked into longest (300 s memory), 90–240 s later, once per Stage, never in sleep paralysis or Vigil. Mary's pain, dry mouth and Neglect advance as if he was absent; `lost_seconds ≥ 360` without her hand at 3:10 makes ALONE. Also fixed: subtitles showed the voice pipeline's tags (`[pause 300]`, `[breath]`). 22 Luau tests. | Mary | `lost.luau`, `sweetheart.luau`, `eyes.luau`, `paul.luau`, `mary.luau`, `night.luau`, `voice.luau`; render `design/images/g15_lost_minutes_hall_mirror.jpg` |
+| D-17 | Research 08: the disturbing study (SOMA, P.T. from its code, Mouthwashing originality audit, Silent Hill f, Hellblade, Local 58, recreational-fear ceiling, enduring fright, last offices) and changes C9–C18 | Mary | `research/08_DISTURBING_STUDY.md` |
 | D-13 | G-21 Edge of vision: from Stage IV in the upstairs hall and during sleep paralysis (`S.paralysis`), the Sweetheart stands 32 deg off Paul's line of sight in the main view, invisible within 10 deg, solid beyond 25 deg, and moves only while unseen (when he turns to it, it is on the other side). Also fixed: `eyes.luau` (mirror gaze) and `paul.luau` (interaction target) read the camera's parent-relative `forward`, so both ignored Paul's turning; they now use `world_forward`. | Mary | `sweetheart.luau`, `eyes.luau`, `paul.luau`; render `design/images/g21_edge_of_vision.jpg` |
 
 ## Engine (VICTUS), in order
@@ -48,6 +49,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | R-04 | **Binaural voice**: near-field HRTF approximation (ITD and ILD with head shadow) per source | "Who's that, Daddy?" at the ear (AUDIO §4.4) | Planned |
 | R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Planned |
 | R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Planned |
+| R-08 | **Shadow-only render layer**: mesh casts into shadow maps but is never drawn in main or reflection colour passes | The Sweetheart's shadow leak (research 08 C10) | Planned |
 | R-07 | Script API for all of the above, with docs | Game scripts | With each item |
 
 ## Game (Mary), in order
@@ -76,6 +78,16 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-21 | Edge-of-vision Sweetheart (§6.3) with R-03 | R-03 | Done (D-13) |
 | G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III) | G-21 | Done (D-16) |
 | G-23 | The Hag at Mary's bedside: figure behind her bed, her eyes moving between it and Paul; fatigue-limit trigger | G-22, G-02 | Planned |
+| G-24 | Mouthwashing separation rules: morphine never lowers her utterance rate below Stage baseline, no cut-away on any dose, script pass on `DIALOGUE.md`, add to `06 §1` table (08 C9) | none | Planned |
+| G-25 | Shadow leak (08 C10) | R-08, G-02 | Planned |
+| G-26 | Real backstage acts with a test that every consequence has a backstage animation event (08 C11) | G-02 | Planned |
+| G-27 | The Look: one lucid 20 s gaze, sheet pulled away or hand reached, by Gaze/Tenderness (08 C12) | G-16 | Planned |
+| G-28 | Lorraine's contradictory notes, cap 3 (08 C13) | G-03 | Planned |
+| G-29 | Last offices after 3:10: eyes, jaw towel, washing, eyes reopening, rice bag (08 C14); advisor review required | none | Planned |
+| G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Planned |
+| G-31 | Begin at the real hour, optional (08 C16) | none | Planned |
+| G-32 | RELAX recovery metric in playtest telemetry, content note, aftercare card (08 C17) | G-14 | Planned |
+| G-33 | Quitting is stepping out: dose saved before animation ends, Mary's eyes on the door on Continue (08 C18) | none | Planned |
 | G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Done (D-14); add tests with each new pure system |
 
 ## Known gaps (honest list)
@@ -84,4 +96,5 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 - All audio except VO is synthesised placeholder. Key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors.
 - Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.
 - Mirrors, markers and small props lack colliders; interaction uses view-cone proximity.
-- The ENOUGH theme (double effect in hospice care) needs review by a palliative-care clinician before release.
+- The ENOUGH theme (double effect in hospice care) and the last offices scene (G-29) need review by a palliative-care clinician and by at least two people who cared for a dying parent at home (research 08 §6).
+- Mouthwashing (2024) overlaps strongly with our premise (a mute patient dosed by the protagonist); G-24 must land before any public footage.

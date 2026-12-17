@@ -15,6 +15,8 @@
 - The face over Mary's shoulder in 1943 was her own future son. That is a time-loop of guilt that is not in any game we have found.
 - **The name.** Folklorist Alan Dundes noted that the mirror figure is in some sense a self-image, and that the ritual belongs to girls aged roughly seven to twelve ([Dundes 1998, Western Folklore](https://home.iscte-iul.pt/~fgvs/Dundes%20bloody.pdf)). Indiana's preferred name for the mirror ghost is "Bloody Mary Whales" ([Edgepedia](https://www.edgepedia.org/bloody-mary-folklore)). Our Mary did the ritual at 12, in Indiana. The title points at the folklore, not at Silent Hill.
 
+**Second problem (December 2026, `08 §4`).** *Mouthwashing* (2024) has a mute, maimed man in bed dosed with painkillers by the protagonist, and a painkiller overdose. The separation rules are in `08_DISTURBING_STUDY.md` C9.
+
 **Decision.** The pillow is removed from the game entirely. Earl's act and the player's darkest option both move to the hospice comfort kit, which the player already uses all night (see section 7 and `story/STORY_BIBLE.md §6`). This is also better design: the same tool that comforts her can kill her, so the choice grows out of a verb the player has practised, not out of a prop that appears with a prompt.
 
 ## 2. Immersive sims: rules, not scripts

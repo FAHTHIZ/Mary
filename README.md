@@ -21,7 +21,7 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 
 | Path | Contents |
 |---|---|
-| `research/` | Studio research: game teardowns, fear science, audio research, jump-scare catalogue |
+| `research/` | Studio research: game teardowns, fear science, the scariest games, genre study, weakness audit, the disturbing study (`08`) |
 | `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
 | `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
 | `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
