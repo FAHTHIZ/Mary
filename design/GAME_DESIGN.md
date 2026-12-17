@@ -325,6 +325,7 @@ The physical rule: window glass reflects about 4% per surface; at night the refl
 - A door is **open** when its reflectance is above 0.35, it is not covered, and Paul has looked at it (within 35° of view centre) in the last 20 s.
 - Covering: the five embroidered dish towels. Each covers one mirror or window. They are physical objects and can fall (anomaly A-towel), be moved, or be used as a dressing pad.
 - Turning a light off closes every window in that room. Turning it on opens them, which is why Mary kept the house dark for thirty years.
+- Consequences (implemented in `scripts/glass.luau` and `eyes.luau`): with no door open anywhere in the house the Sweetheart cannot come frontstage (it gains no ground on Paul, so no lost minutes); it can only be seen in glass that is an open door; a covered glass (tag `covered`, set by the towels) gives no Gaze and renders nothing. From the fuse blowout until the upstairs circuit is restored, no glass opens (C5).
 
 ## 18. The hand mirror
 

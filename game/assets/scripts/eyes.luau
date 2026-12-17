@@ -3,6 +3,7 @@
 -- mirror or at Mary's face. Those facts feed Nerve and the presence (sweetheart.luau).
 local S = require("scripts/state")
 local Lost = require("scripts/lost")
+local Glass = require("scripts/glass")
 
 local Eyes = {}
 Eyes.interval = 0.2   -- seconds between light samples (raycasts are not free)
@@ -19,28 +20,63 @@ local function visible_from(eye, p, ignore)
     return (not hit) or hit.distance > d - 0.3, d
 end
 
-function Eyes:sample()
-    local eye = self.entity.world_position
-    local paul = S.paul
+-- Illuminance at a point from every lit lamp (inverse square, walls block, a little bounce).
+local function lux_at(p, ignore)
     local lux = 0
     for _, lamp in S.lamps or {} do
         if lamp.entity.valid and lamp.level > 0.02 then
-            local ok, d = visible_from(eye, lamp.entity.world_position, paul)
-            if ok then
-                lux += lamp.lumens * lamp.level / (4 * math.pi * math.max(d * d, 0.25))
-            else
-                -- Light reaching round a doorway: a little bounce.
-                lux += 0.03 * lamp.lumens * lamp.level / (4 * math.pi * math.max(d * d, 1))
-            end
+            local ok, d = visible_from(p, lamp.entity.world_position, ignore)
+            lux += Glass.lux_from(lamp.lumens, lamp.level, d, ok)
         end
     end
-    S.lux = lux + (S.torch_lux or 0) * 0.3
+    return lux
+end
+Eyes.lux_at = lux_at
+
+-- Light makes doors (section 17): every glass surface, every sample.
+function Eyes:doors(eye, fwd)
+    local powered = S.power.upstairs ~= false
+    local open = 0
+    for _, m in scene.tagged("mirror") do
+        local id = m.id
+        local door = S.doors[id]
+        if not door then
+            local mc = m:get("Mirror")
+            door = { kind = Glass.kind(m:tags()), base = (mc and mc.reflectance) or 0.2, weight = -1, name = m.name }
+            S.doors[id] = door
+        end
+        local normal = m.world_forward * -1          -- a Mirror faces its local +Z
+        local front = m.world_position + normal * 0.3
+        door.covered = m:has_tag("covered")
+        door.refl = if door.kind == "mirror" then 1 else Glass.reflectance(door.kind, lux_at(front, S.paul), Glass.L_OUT)
+        local looking, d = Glass.in_view(eye, fwd, m.world_position)
+        if looking and vector.dot(m.world_position - eye, normal) < 0 and visible_from(eye, m.world_position, S.paul) then
+            door.seen_at = S.clock
+        end
+        door.open = Glass.is_open(door.refl, door.covered, door.seen_at, S.clock, powered)
+        if door.open then open += 1 end
+        local w = Glass.render_weight(door.kind, door.refl, door.covered)
+        if math.abs(w - door.weight) > 0.03 then
+            door.weight = w
+            m:set("Mirror", { reflectance = door.base * w, visible = not door.covered })
+        end
+    end
+    S.doors_open = open
+end
+
+function Eyes:sample()
+    local eye = self.entity.world_position
+    local paul = S.paul
+    S.lux = lux_at(eye, paul) + (S.torch_lux or 0) * 0.3
+    self:doors(eye, self.entity.world_forward)
     -- What is he looking at?
     local fwd = self.entity.world_forward   -- world space: the eyes are a child of the turning body
     if not S.looking_at_mirror then S.mirror_time = (S.mirror_time or 0) * 0.5 end
     S.looking_at_mirror = false
     S.mirror_seen = nil
     for _, m in scene.tagged("mirror") do
+        local door = S.doors[m.id]
+        if door and door.covered then continue end   -- a towel over it: nothing to look into
         local to = m.world_position - eye
         local d = vector.magnitude(to)
         if d < 4 and d > 0.1 and vector.dot(to / d, fwd) > 0.93 then

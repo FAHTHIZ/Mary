@@ -88,7 +88,10 @@ end
 
 function Sweet:seen()
     -- Seen = Paul is looking into a mirror (its reflection would contain the space behind him).
-    return S.looking_at_mirror and S.lux < 30
+    -- Only through a door (section 17): a window in a dark room shows the night, not the room.
+    local m = S.mirror_seen
+    local door = m and S.doors[m.id]
+    return S.looking_at_mirror and S.lux < 30 and (door == nil or door.open == true)
 end
 
 -- True while it should stand at the edge of Paul's vision instead of behind him.
@@ -201,10 +204,13 @@ function Sweet:update(dt)
     end
 end
 
--- Frontstage: the Director is building or peaking and it is dark enough to be there.
+-- Frontstage: the Director is building or peaking, it is dark enough to be there, and a door
+-- is open somewhere (glass.luau).
 function Sweet:frontstage()
     local st = S.director_state
+    -- It comes in through reflections: with no glass door open in the house it stays back.
     return (st == nil or st == "BUILD" or st == "PEAK") and S.stage >= 2 and S.lux < 5
+        and (S.doors_open or 0) > 0
 end
 
 -- Section 22: the only hard cut in the game. Paul is standing in front of the glass he looked
