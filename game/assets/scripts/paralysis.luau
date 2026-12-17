@@ -27,9 +27,20 @@ local function smooth(x)
     return x * x * (3 - 2 * x)
 end
 
--- Should he fall asleep now? Once per night (fired is S.fired), Stage III only, still for 20 s.
-function Paralysis.should_start(stage, sitting, fired, paused)
+-- The fatigue limit: once the fatigue ceiling (S.fatigue_ceiling, 100 at 1:58 falling to 70 at
+-- 3:10) is at or below this, his body no longer waits for 20 s of stillness, and Stage IV counts
+-- too. A player who never stops moving through Stage III still meets the Hag, the first time he
+-- sits with her for 8 s.
+Paralysis.fatigue_limit = 80
+Paralysis.exhausted_still_seconds = 8
+
+-- Should he fall asleep now? Once per night (fired is S.fired): Stage III after 20 s still, or,
+-- past the fatigue limit, Stage III or IV after 8 s still.
+function Paralysis.should_start(stage, sitting, fired, paused, ceiling)
     if paused or (fired and fired["hag"]) then return false end
+    if (ceiling or 100) <= Paralysis.fatigue_limit and (stage == 3 or stage == 4) then
+        return sitting >= Paralysis.exhausted_still_seconds
+    end
     return stage == Paralysis.stage and sitting >= Paralysis.still_seconds
 end
 

@@ -23,6 +23,16 @@ function T.stage_three_after_twenty_still_seconds_once()
     assert(not P.should_start(3, 60, {}, true), "not while paused")
 end
 
+function T.fatigue_limit_shortens_stillness_and_reaches_stage_four()
+    assert(not P.should_start(3, 8, {}, false, 81), "above the limit: still 20 s")
+    assert(P.should_start(3, 8, {}, false, 80))
+    assert(not P.should_start(3, 7.9, {}, false, 75))
+    assert(P.should_start(4, 8, {}, false, 72), "Stage IV once exhausted")
+    assert(not P.should_start(5, 60, {}, false, 70), "never in Stage V")
+    assert(not P.should_start(2, 60, {}, false, 70))
+    assert(not P.should_start(4, 60, { hag = 1 }, false, 70), "still once per night")
+end
+
 function T.phases_run_in_order_and_end()
     local p = P.new()
     P.begin(p)

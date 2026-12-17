@@ -18,6 +18,12 @@
 -- drawn in the main view with peripheral visibility (VICTUS ADR-0284): invisible within 10
 -- degrees of the centre of view, solid beyond 25. It moves only when it is not visible: when
 -- Paul turns to look at it, it is already somewhere else.
+--
+-- The Hag at her bedside (G-23): if he wakes paralysed in Mary's room, it does not stand at his
+-- edge. It stands at the head of her bed, where it always is backstage, but now drawn in his
+-- view (peripheral, so it is gone at the centre of his gaze). Her eyes go between it and him
+-- (mary_eyes.luau): she is looking at it, and he can only see it by looking at her.
+-- It always faces Paul when it is placed (the mesh faces local +Z).
 local S = require("scripts/state")
 local Lost = require("scripts/lost")
 local Silence = require("scripts/silence")
@@ -145,7 +151,38 @@ function Sweet:view_angle()
     return math.deg(math.acos(math.clamp(vector.dot(to / d, fwd), -1, 1)))
 end
 
+-- Yaw in degrees that turns the mesh's +Z toward `to` from `from` (rotation y: +Z -> (sin, 0, cos)).
+function Sweet.facing_yaw(from, to)
+    local d = to - from
+    if d.x * d.x + d.z * d.z < 1e-6 then return nil end
+    return math.deg(math.atan2(d.x, d.z))
+end
+
+function Sweet:face_paul()
+    if not self.pos or not S.paul or not S.paul.valid then return end
+    local yaw = Sweet.facing_yaw(self.pos, S.paul.world_position)
+    if yaw then self.entity.rotation = vector.create(0, yaw, 0) end
+end
+
+-- True while the Hag finds him in her room: the figure stands behind her bed instead.
+function Sweet.bedside()
+    return S.paralysis == true and S.room == "marys_room" and S.mary.alive
+end
+
+function Sweet:update_bedside()
+    local a = self:backstage()
+    if not a then self.pos = nil self:show(false) return end
+    if not self.pos or vector.magnitude(a - self.pos) > 0.05 then
+        self.pos = a
+        self.entity.position = a
+        self:face_paul()
+    end
+    S.sweetheart_pos = a
+    self:show(true)
+end
+
 function Sweet:update_edge(dt)
+    if Sweet.bedside() then return self:update_bedside() end
     local eye, _, flat = Sweet.view()
     if not eye then self:show(false) return end
     local angle = self:view_angle()
@@ -171,6 +208,7 @@ function Sweet:update_edge(dt)
     if not p then self.pos = nil self:show(false) return end
     self.pos = p
     self.entity.position = p
+    self:face_paul()
     self:show(true)
     S.sweetheart_pos = p
 end
@@ -204,6 +242,7 @@ function Sweet:update(dt)
         end
         self.pos = a
         self.entity.position = a
+        self:face_paul()
     end
     self:show(true)
     -- Bulbs within 3 m dim 10 % (AUDIO_DESIGN.md section 8).

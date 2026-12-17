@@ -71,7 +71,7 @@ end
 function Night:paralysis(dt)
     local hag = self.hag
     if not hag.phase then
-        if not Paralysis.should_start(S.stage, S.sitting, S.fired, S.paused) then return end
+        if not Paralysis.should_start(S.stage, S.sitting, S.fired, S.paused, S.fatigue_ceiling) then return end
         S.fire("hag")
         Paralysis.begin(hag)
         events.emit("paralysis", { phase = "DROWSY" })
