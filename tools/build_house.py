@@ -53,8 +53,16 @@ ICE = [0.70, 0.74, 0.78, 1]
 entities = []
 
 
-def uid():
-    return str(uuid.uuid4())
+# Stable ids: the same entity gets the same uuid on every build (save games and diffs rely on
+# it). Derived from the entity name and how many earlier entities share that name.
+_NS = uuid.UUID("6d617279-0000-4000-8000-141800000000")  # "mary", 1418 Ondrej Street
+_seen = {}
+
+
+def uid(name=""):
+    n = _seen.get(name, 0)
+    _seen[name] = n + 1
+    return str(uuid.uuid5(_NS, f"{name}#{n}"))
 
 
 def quat_y(deg):
@@ -63,7 +71,7 @@ def quat_y(deg):
 
 
 def ent(name, comps, pos=(0, 0, 0), rot=(0, 0, 0, 1), scale=(1, 1, 1), parent=None, tags=None):
-    e = {"uuid": uid(), "name": name, "components": dict(comps)}
+    e = {"uuid": uid(name), "name": name, "components": dict(comps)}
     e["components"]["Transform"] = {"position": list(pos), "rotation": list(rot), "scale": list(scale)}
     if parent:
         e["parent"] = parent
@@ -491,6 +499,10 @@ ent("Flashlight", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "i
 hud = ent("HUD", {"Script": {"script": "scripts/hud.luau", "enabled": True, "properties": {}},
                   "UiCanvas": {"visible": True, "scale_mode": "scale_with_screen", "reference_size": [1280, 720],
                                "match": 1, "sort_order": 0, "keyboard_navigation": False, "blocks_input": False}})
+# Eyelids: full-screen black, faded in when Paul falls asleep (the Hag sequence, scripts/paralysis.luau).
+ent("Eyelids", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
+                "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
+                           "size": [0, 0], "visible": False, "opacity": 0, "clip_children": False}}, parent=hud)
 ent("Dot", {"UiPanel": {"color": [0.9, 0.88, 0.82, 0.55], "corner_radius": 2, "border_color": [0, 0, 0, 0], "border_width": 0},
             "UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, 0],
                        "size": [4, 4], "visible": False, "opacity": 1, "clip_children": False}}, parent=hud)

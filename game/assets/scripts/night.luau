@@ -3,6 +3,7 @@
 -- It advances the clock, changes stage, fires the scheduled events once each, autosaves every
 -- 60 seconds so a crash costs at most a minute, and resolves the ending at 3:10.
 local S = require("scripts/state")
+local Paralysis = require("scripts/paralysis")
 
 local Night = {}
 Night.autosave_every = 60
@@ -31,6 +32,8 @@ function Night:start()
     S.stage = S.stage_for(S.clock)
     self.since_save = 0
     self.finished = false
+    self.hag = Paralysis.new()
+    self.eyelids = scene.find("Eyelids")
     -- Resume an autosave if one exists (crash recovery, not a checkpoint system).
     if save.available() and save.exists("night") then
         local d = save.read("night")
@@ -52,6 +55,7 @@ function Night:update(dt)
             events.emit(e[3], { id = e[1], clock = S.clock })
         end
     end
+    self:paralysis(dt)
     -- Fatigue: 41 hours awake. Nerve's ceiling falls from 100 to 70 across the night.
     S.fatigue_ceiling = 100 - 30 * math.clamp(S.clock / (S.END - S.START), 0, 1)
 
@@ -61,6 +65,45 @@ function Night:update(dt)
         if save.available() then save.write("night", S.snapshot(), "Mary - " .. S.clock_text()) end
     end
     if S.fired["end"] and not self.finished then self:finish() end
+end
+
+-- The Hag (scripts/paralysis.luau). Drives the phase machine and applies it to the world.
+function Night:paralysis(dt)
+    local hag = self.hag
+    if not hag.phase then
+        if not Paralysis.should_start(S.stage, S.sitting, S.fired, S.paused) then return end
+        S.fire("hag")
+        Paralysis.begin(hag)
+        events.emit("paralysis", { phase = "DROWSY" })
+    end
+    local struggling = vector.magnitude(input.vector("move_x", "move_y")) > 0.3
+    local bedside = S.room == "marys_room" and S.mary.alive
+    for _, what in Paralysis.step(hag, dt, struggling, bedside) do
+        if what == "enter:ASLEEP" then
+            if S.paul_script then S.paul_script:try_crouch(true) end   -- he slumps where he is
+        elseif what == "enter:WAKING" then
+            audio.play("audio/sfx/paralysis_onset.wav", { volume = 0.7, bus = "Sfx" })
+        elseif what == "enter:PARALYSED" then
+            events.emit("scare", { nerve = 15, id = "hag" })
+        elseif what == "question" then
+            require("scripts/voice").say("mary_question")
+        elseif what == "end" then
+            if S.paul_script then S.paul_script:try_crouch(false) end
+            events.emit("relief", { nerve = 3, id = "hag_released" })
+        end
+        if string.sub(what, 1, 6) == "enter:" then
+            events.emit("paralysis", { phase = string.sub(what, 7) })
+        end
+    end
+    if struggling and hag.phase == "PARALYSED" then S.add_nerve(-1.5 * dt) end
+    S.paralysis = Paralysis.figure(hag.phase)
+    S.body_control = Paralysis.control(hag.phase)
+    if S.body_control ~= "free" then S.sitting = 0 end
+    local lid = Paralysis.lid(hag.phase, hag.t)
+    if self.eyelids and self.eyelids.valid then
+        self.eyelids:set_visible(lid > 0.001)
+        self.eyelids:set("UiRect", { opacity = lid })
+    end
 end
 
 function Night:on_event(name, payload)

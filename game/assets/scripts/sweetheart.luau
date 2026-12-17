@@ -149,7 +149,9 @@ function Sweet:update_edge(dt)
         return
     end
     -- Looked at, or left behind: it is already elsewhere, on the other side of his vision.
-    if self.pos then self.edge_side = -self.edge_side end
+    -- In the Hag it is always on his right (side -1): wherever he looks, it is top right.
+    if S.paralysis == true then self.edge_side = -1
+    elseif self.pos then self.edge_side = -self.edge_side end
     local a = math.rad(self.edge_angle * self.edge_side)
     local dir = vector.create(flat.x * math.cos(a) + flat.z * math.sin(a), 0, -flat.x * math.sin(a) + flat.z * math.cos(a))
     local p = self:place(dir, self.edge_distance)

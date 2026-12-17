@@ -15,6 +15,7 @@
 local S = require("scripts/state")
 local Nerve = require("scripts/nerve")
 local Voice = require("scripts/voice")
+local Paralysis = require("scripts/paralysis")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -67,6 +68,9 @@ end
 
 -- ---------------------------------------------------------------- looking
 function Paul:look(dt)
+    -- The Hag (scripts/paralysis.luau): asleep, nothing answers; paralysed, only the eyes.
+    if S.body_control == "none" then return end
+    local scale = if S.body_control == "look" then Paralysis.look_scale else 1
     if S.holding_hand then
         -- Holding her hand pins the body. He can still turn his head a little.
         local m = input.mouse_delta()
@@ -75,8 +79,8 @@ function Paul:look(dt)
     end
     local m = input.mouse_delta()
     local stick = input.vector("look_x", "look_y")
-    self.yaw -= m.x * self.mouse_sensitivity + stick.x * self.stick_look_speed * dt
-    self.pitch -= m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt
+    self.yaw -= (m.x * self.mouse_sensitivity + stick.x * self.stick_look_speed * dt) * scale
+    self.pitch -= (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * scale
     self.pitch = math.clamp(self.pitch, -80, 75)
     self.entity.rotation = vector.create(0, self.yaw, 0)
 end
@@ -97,9 +101,10 @@ function Paul:try_crouch(want)
 end
 
 function Paul:move(dt)
-    if input.action_pressed("crouch") then self:try_crouch(not self.crouched) end
+    local free = S.body_control == nil or S.body_control == "free"
+    if free and input.action_pressed("crouch") then self:try_crouch(not self.crouched) end
     local stick = input.vector("move_x", "move_y")
-    if S.holding_hand then stick = vector.create(0, 0, 0) end
+    if S.holding_hand or not free then stick = vector.create(0, 0, 0) end
     local speed = if self.crouched then self.crouch_speed
         elseif input.action("hurry") then self.hurry_speed else self.walk_speed
     speed *= Nerve.speed_scale()
@@ -195,7 +200,8 @@ function Paul:body(dt)
     local sway_p = math.sin(t * 0.7) * 0.4 * stress + math.sin(t * 1.9) * 0.15 * stress
     local sway_r = math.sin(t * 0.5 + 1.3) * 0.6 * stress
     local back = 0
-    if input.action("look_back") and not S.holding_hand then
+    local free = S.body_control == nil or S.body_control == "free"
+    if input.action("look_back") and not S.holding_hand and free then
         self.look_back = math.min(1, self.look_back + dt * 3.5)
     else
         self.look_back = math.max(0, self.look_back - dt * 4)
@@ -330,8 +336,14 @@ function Paul:update(dt)
     self:look(dt)
     self:move(dt)
     self:body(dt)
-    self:interact(dt)
-    self:speak(dt)
+    if S.body_control == nil or S.body_control == "free" then
+        self:interact(dt)
+        self:speak(dt)   -- paralysed, he tries to shout and nothing comes out
+    else
+        self.target = nil
+        self.speak_held = 0
+        if self.dot then self.dot:set_visible(false) end
+    end
     self:nerve(dt)
 end
 

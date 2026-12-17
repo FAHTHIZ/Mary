@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Synthesised placeholder sound effects that have no recording yet (48 kHz mono, 16-bit).
+
+    python3 tools/synth_sfx.py
+
+paralysis_onset.wav: AUDIO_DESIGN.md ST08. Room tone low-passed from 20 kHz down to 300 Hz
+over 2 s (the world going away), then tinnitus at 6.3 kHz that swells and holds, under a slow
+pulse at 52 bpm (his heart, heard from inside). 8 s; the sequence fades it with the volume.
+"""
+import os, wave
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SR = 48000
+
+
+def write(name, x):
+    x = np.clip(x, -1, 1)
+    path = os.path.join(ROOT, "game", "assets", "audio", "sfx", name)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+    print("wrote", path)
+
+
+def one_pole_sweep(x, f_from, f_to, seconds):
+    """One-pole low-pass whose cutoff falls exponentially from f_from to f_to over `seconds`."""
+    y = np.empty_like(x)
+    acc = 0.0
+    n_sweep = int(seconds * SR)
+    for i, v in enumerate(x):
+        t = min(i, n_sweep) / n_sweep
+        f = f_from * (f_to / f_from) ** t
+        a = 1 - np.exp(-2 * np.pi * f / SR)
+        acc += a * (v - acc)
+        y[i] = acc
+    return y
+
+
+def paralysis_onset():
+    rng = np.random.default_rng(1418)
+    n = 8 * SR
+    t = np.arange(n) / SR
+    tone = rng.standard_normal(n) * 0.25                   # room tone (brown-ish after filtering)
+    tone = one_pole_sweep(tone, 20000, 300, 2.0)
+    tone *= np.minimum(1, t / 0.05) * (0.9 - 0.4 * np.minimum(1, t / 8))
+    tin_env = np.clip((t - 1.0) / 2.5, 0, 1) ** 2 * 0.06    # tinnitus swells in after a second
+    tin = np.sin(2 * np.pi * 6300 * t + 0.4 * np.sin(2 * np.pi * 0.3 * t)) * tin_env
+    beat = np.zeros(n)
+    period = 60 / 52
+    for k in range(int(8 / period) + 1):
+        for off, amp in ((0.0, 1.0), (0.16, 0.6)):          # lub-dub
+            i0 = int((k * period + off + 0.5) * SR)
+            m = int(0.09 * SR)
+            if i0 + m < n:
+                tt = np.arange(m) / SR
+                beat[i0:i0 + m] += amp * np.sin(2 * np.pi * 48 * tt) * np.exp(-tt / 0.025)
+    beat *= 0.35 * np.clip(t / 2.0, 0, 1)
+    out = tone + tin + beat
+    out[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))
+    return out / max(1e-9, np.max(np.abs(out))) * 0.8
+
+
+if __name__ == "__main__":
+    write("paralysis_onset.wav", paralysis_onset())
