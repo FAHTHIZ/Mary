@@ -16645,10 +16645,10 @@
       0.0947,
       1
      ],
-     "intensity": 6.75,
+     "intensity": 4.05,
      "range": 9,
      "shadows": true,
-     "radius": 0.03,
+     "radius": 0.06,
      "inner_angle_degrees": 20,
      "outer_angle_degrees": 30
     },
@@ -16656,14 +16656,14 @@
      "script": "scripts/lamp.luau",
      "enabled": true,
      "properties": {
-      "lumens": 450,
+      "lumens": 270.0,
       "on": true
      }
     },
     "Transform": {
      "position": [
       1.45,
-      3.708,
+      4.158,
       0.85
      ],
      "rotation": [
@@ -16680,6 +16680,137 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "7390bbc0-3f8a-5410-ab61-7d6b4f69dcd7",
+   "name": "Mary's Room Lamp Downlight",
+   "components": {
+    "Light": {
+     "type": "spot",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 2.6999999999999997,
+     "range": 9,
+     "shadows": true,
+     "radius": 0.06,
+     "inner_angle_degrees": 50,
+     "outer_angle_degrees": 75
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 180.0,
+      "on": true
+     }
+    },
+    "Transform": {
+     "position": [
+      1.45,
+      3.708,
+      0.85
+     ],
+     "rotation": [
+      -0.70710678,
+      0,
+      0,
+      0.70710678
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "bcd2db82-e633-58e4-9b89-6293099e9816",
+   "name": "Mary's Room Lamp Shade",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.72,
+      0.52,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.45,
+      3.748,
+      0.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.22,
+      0.3
+     ]
+    },
+    "Tags": {
+     "tags": "lampshade"
+    }
+   }
+  },
+  {
+   "uuid": "3b251b68-e22f-5771-95ec-69b1d6d2d0d5",
+   "name": "Mary's Room Lamp Base",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.42,
+      0.36,
+      0.3,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.45,
+      3.5380000000000003,
+      0.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.1,
+      0.2,
+      0.1
+     ]
     }
    }
   },

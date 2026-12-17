@@ -155,13 +155,37 @@ def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
     return ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
 
 
-def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True):
+def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False):
     """A 60 W incandescent bulb: about 800 lm at about 2700 K (PHYSICAL_REALISM.md section 6).
     VICTUS point-light intensity is in engine units; LUMEN_TO_INTENSITY is calibrated so that
     800 lm gives about 150 lux at 1 m (800 / 4 pi sr = 64 cd plus inter-reflection in a small room
     is handled by the bake). Recalibrate once against the light meter in tools/ (planned)."""
     LUMEN_TO_INTENSITY = 0.015
     r, g, b = kelvin_rgb(kelvin)
+    if shade:
+        # A drum shade hides the bulb from the side. Its light leaves through the open bottom
+        # (a pool on the nightstand and floor) and the open top (thrown on the ceiling, which
+        # lights the room by bounce). VICTUS has no real-time bounce, so the top is modelled as
+        # a softer point light at the ceiling-facing rim, high enough that a face on the pillow
+        # beside the lamp is lit from above rather than glared at from 70 cm. Both halves are
+        # lamps on the same circuit; their lumens add up to the bulb's.
+        def half(nm, kind, py, lm, rot, cone):
+            return ent(nm, {"Light": {"type": kind, "color": [r, g, b, 1],
+                                      "intensity": lm * LUMEN_TO_INTENSITY if on else 0,
+                                      "range": 9, "shadows": shadows, "radius": 0.06,
+                                      "inner_angle_degrees": cone[0], "outer_angle_degrees": cone[1]},
+                            "Script": {"script": "scripts/lamp.luau", "enabled": True,
+                                       "properties": {"lumens": lm, "on": on}}},
+                       (x, py, z), rot=rot, tags=["lamp"])
+        lamp = half(name, "point", y + 0.45, lumens * 0.6, (0, 0, 0, 1), (20, 30))
+        half(name + " Downlight", "spot", y, lumens * 0.4, (-0.70710678, 0, 0, 0.70710678), (50, 75))
+        sr = renderer([0.85, 0.72, 0.52, 1], None, 0.95, shadows=False, lightmapped=False)
+        sr["primitive"] = "cylinder"
+        ent(name + " Shade", {"MeshRenderer": sr}, (x, y + 0.04, z), scale=(0.30, 0.22, 0.30), tags=["lampshade"])
+        br = renderer([0.42, 0.36, 0.30, 1], None, 0.4, shadows=True, lightmapped=False)
+        br["primitive"] = "cylinder"   # a turned-wood base from the table top up into the shade
+        ent(name + " Base", {"MeshRenderer": br}, (x, y - 0.17, z), scale=(0.10, 0.20, 0.10))
+        return lamp
     return ent(name, {"Light": {"type": "point", "color": [r, g, b, 1], "intensity": lumens * LUMEN_TO_INTENSITY if on else 0,
                                 "range": 9, "shadows": shadows, "radius": 0.03,
                                 "inner_angle_degrees": 20, "outer_angle_degrees": 30},
@@ -399,7 +423,7 @@ box("Fuse Box", 7.24, CELLAR + 1.4, 7.0, 7.3, CELLAR + 1.8, 7.35, [0.3, 0.3, 0.3
 box("Canning Shelves", 0.0, CELLAR, 7.5, 0.4, CELLAR + 1.8, 9.8, [0.4, 0.3, 0.2, 1], "planks")
 
 # --- lights (60 W bulbs; the upstairs hall bulb is dead, as written in the story)
-bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450)       # 40 W bedside lamp, shaded
+bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450, shade=True)   # 40 W bedside lamp
 bulb("Hall Bulb (dead)", 3.6, UP + CEIL - 0.25, 4.75, on=False)
 bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False)
 bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False)

@@ -23,6 +23,9 @@ function Lamp:start()
     self.level = if self.on then 1 else 0
     self.flicker = 0
     S.lamps[self.entity.name] = self
+    -- A shaded lamp (build_house.py bulb(shade=True)): the fabric glows with the bulb.
+    local shade = scene.find(self.entity.name .. " Shade")
+    self.shade = if shade and shade.valid then shade else nil
     self:apply()
 end
 
@@ -33,6 +36,9 @@ end
 function Lamp:apply()
     local l = self.level
     self.entity:set("Light", { intensity = self.lumens * self.LUMEN_TO_INTENSITY * l })
+    if self.shade then
+        self.shade:set_emissive(vector.create(1.0, 0.62, 0.30), 0.05 * l)
+    end
 end
 
 function Lamp:update(dt)
