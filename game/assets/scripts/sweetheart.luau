@@ -34,7 +34,7 @@ function Sweet:start()
     self.pos = nil
     self.whispered = {}
     self.parts = {}
-    for _, name in { "Sweetheart Body", "Sweetheart Head" } do
+    for _, name in { "Sweetheart Body" } do   -- tools/make_sweetheart.py
         local part = self.entity:find_descendant(name)
         if part then
             part:set_render_layer("reflection_only")

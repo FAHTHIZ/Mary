@@ -19839,12 +19839,11 @@
    "name": "Sweetheart Body",
    "components": {
     "MeshRenderer": {
-     "primitive": "cylinder",
      "material": null,
      "base_color": [
-      0.3,
-      0.27,
-      0.25,
+      0.11,
+      0.1,
+      0.1,
       1
      ],
      "metallic": 0.0,
@@ -19852,12 +19851,14 @@
      "cast_shadows": false,
      "visible": true,
      "lightmapped": false,
-     "layer": "reflection_only"
+     "layer": "reflection_only",
+     "mesh": "07a619c7-36ab-4373-8cd4-98375783901a",
+     "mesh_index": 0
     },
     "Transform": {
      "position": [
       0,
-      0.8,
+      0,
       0
      ],
      "rotation": [
@@ -19867,53 +19868,9 @@
       1
      ],
      "scale": [
-      0.36,
-      1.6,
-      0.26
-     ]
-    },
-    "Tags": {
-     "tags": "sweetheart_body"
-    }
-   },
-   "parent": "ae20d75e-4900-5e1d-ad36-c133b6039643"
-  },
-  {
-   "uuid": "0ef26b01-64a1-5af2-a55d-e7453c543b7e",
-   "name": "Sweetheart Head",
-   "components": {
-    "MeshRenderer": {
-     "primitive": "sphere",
-     "material": null,
-     "base_color": [
-      0.3,
-      0.27,
-      0.25,
+      1,
+      1,
       1
-     ],
-     "metallic": 0.0,
-     "roughness": 0.95,
-     "cast_shadows": false,
-     "visible": true,
-     "lightmapped": false,
-     "layer": "reflection_only"
-    },
-    "Transform": {
-     "position": [
-      0,
-      1.72,
-      0.05
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "scale": [
-      0.21,
-      0.26,
-      0.23
      ]
     },
     "Tags": {

@@ -502,8 +502,18 @@ def figure_part(name, prim, pos, scale):
     r["primitive"] = prim
     r["layer"] = "reflection_only"
     return ent(name, {"MeshRenderer": r}, pos, scale=scale, parent=sweet, tags=["sweetheart_body"])
-figure_part("Sweetheart Body", "cylinder", (0, 0.80, 0), (0.36, 1.60, 0.26))
-figure_part("Sweetheart Head", "sphere", (0, 1.72, 0.05), (0.21, 0.26, 0.23))
+# The body is tools/make_sweetheart.py's mesh (2.06 m, a long coat, no face). Origin at the feet.
+def asset_uuid(rel):
+    with open(os.path.join(ROOT, "game", "assets", rel + ".meta")) as f:
+        return json.load(f)["uuid"]
+body = figure_part("Sweetheart Body", "cube", (0, 0, 0), (1, 1, 1))
+for e in entities:
+    if e["uuid"] == body:
+        mr = e["components"]["MeshRenderer"]
+        del mr["primitive"]
+        mr["mesh"] = asset_uuid("models/sweetheart.glb")
+        mr["mesh_index"] = 0
+        mr["base_color"] = [0.11, 0.10, 0.10, 1]   # dark wool, and the cap the same: no face to light
 
 # --- director, player, camera
 ent("Night", {"Script": {"script": "scripts/night.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
