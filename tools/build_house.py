@@ -541,7 +541,9 @@ for i in range(5):
     x = 5.752 + i * 0.024
     led = box(f"Monitor LED {i + 1}", x - 0.006, UP + 0.705, 0.540, x + 0.006, UP + 0.717, 0.546,
               [0.05, 0.05, 0.04, 1], solid=False, rough=0.3, tags=["monitor_led"])
-marker("Comfort Kit", 4.75, 1.35, 9.22, ["comfort_kit", "interactable"])   # on the fridge door shelf
+kit = marker("Comfort Kit", 4.75, 1.35, 9.22, ["comfort_kit", "interactable"])   # on the fridge door shelf
+next(e for e in entities if e["uuid"] == kit)["components"]["Script"] = {
+    "script": "scripts/comfort_kit.luau", "enabled": True, "properties": {}}
 marker("Lorraine's Note", 1.7, UP + 1.2, 4.14, ["note", "interactable"], props=None)
 sweet = marker("Sweetheart", 0, -50, 0, ["sweetheart"], "scripts/sweetheart.luau")
 # Its body: drawn only in reflections (render layer reflection_only, ADR-0282). The main camera

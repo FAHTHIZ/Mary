@@ -20529,6 +20529,11 @@
     },
     "Tags": {
      "tags": "comfort_kit interactable"
+    },
+    "Script": {
+     "script": "scripts/comfort_kit.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },

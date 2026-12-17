@@ -28,7 +28,7 @@ python3 ../tools/validate_scene.py                            # 0 errors: physic
 |---|---|---|
 | Move | W A S D | Left stick |
 | Look | Mouse | Right stick |
-| Interact (take, open, read, set down) | E | X / Square |
+| Interact (take, open, read, set down, give); hold it with the comfort kit and nothing in reach to draw the dropper | E | X / Square |
 | Hold: her hand at her bedside; the hand mirror elsewhere; after the fuse, your breath | Right mouse button | Left trigger |
 | Speak (hold to hum) | V | Right bumper |
 | Flashlight | F | Y / Triangle |

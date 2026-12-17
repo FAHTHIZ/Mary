@@ -57,6 +57,9 @@ State.carrying = nil          -- name of the towel in Paul's hand (towel.luau), 
 State.has_hand_mirror = false -- found in the third hat box (hat_boxes.luau)
 State.hand_mirror_wanted = false   -- paul.luau: Hold with the mirror and free hands
 State.hand_mirror_raised = false   -- hand_mirror.luau: fully up (an open door)
+State.has_kit = false         -- the comfort kit, taken from the fridge (comfort_kit.luau)
+State.dropper_ml = 0          -- what is drawn in the dropper now
+State.drawing = false         -- paul.luau: Interact held with the kit and nothing in reach
 State.knows = {}              -- rule index -> clock time he first read it (telemetry only; section 20)
 State.water_cooldown = 0
 State.sober_spoken_stage = 0
@@ -132,6 +135,7 @@ function State.snapshot()
         hand_bonus = State.hand_bonus, speak_bonus = State.speak_bonus, hummed_stage5 = State.hummed_stage5,
         lost_seconds = State.lost_seconds, lost_stages = State.lost_stages,
         knows = State.knows, carrying = State.carrying, has_hand_mirror = State.has_hand_mirror,
+        has_kit = State.has_kit, dropper_ml = State.dropper_ml,
     }
 end
 

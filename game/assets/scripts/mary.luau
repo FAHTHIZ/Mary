@@ -15,6 +15,7 @@
 --   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the ENOUGH ending happens first
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
+local Dropper = require("scripts/dropper")
 local MaryEyes = require("scripts/mary_eyes")
 
 local Mary = {}
@@ -156,12 +157,18 @@ end
 -- Care verbs. Each one has a real reason and a real cost (time away from the rest of the house).
 function Mary:care(what)
     if not S.mary.alive then return end
-    if what == "comfort_kit" then
-        local since = math.huge
-        for _, d in S.mary.morphine_ml do since = math.min(since, S.clock - d.t) end
+    if what == "morphine" then
         -- The chart says every hour as needed. He can give it sooner; the game lets him.
-        table.insert(S.mary.morphine_ml, { t = S.clock, ml = self.morphine_dose_ml })
-        S.mary.pain = math.max(0, S.mary.pain - 0.4)
+        -- ml is what he drew (dropper.luau), less any drop his hand spilled.
+        local drawn = S.dropper_ml or 0
+        local ml, spilled = Dropper.given(drawn, S.nerve, math.random())
+        S.dropper_ml = 0
+        events.emit("dose_given", { ml = ml, drawn = drawn, spilled = spilled })
+        if spilled then Voice.show("A drop runs down her chin.", 2.5) end
+        if ml <= 0 then return end
+        table.insert(S.mary.morphine_ml, { t = S.clock, ml = ml })
+        -- 0.25 mL (5 mg) relieves 0.4 of her pain; more relieves more, up to all of it.
+        S.mary.pain = math.max(0, S.mary.pain - 0.4 * math.min(ml / self.morphine_dose_ml, 2.5))
         -- Overdose check: 0.75 ml or more within 60 minutes (GAME_DESIGN.md 5.1).
         local recent = 0
         for _, d in S.mary.morphine_ml do if S.clock - d.t < 3600 then recent += d.ml end end
@@ -201,10 +208,10 @@ function Mary:on_event(name, p)
     end
     if name == "interact" and p then
         if p.name == "Mary" then
-            -- At the bed: turn her if she has been on one side 2 h, else wet her mouth.
-            if S.clock - S.mary.last_turn_t > 2 * 3600 then self:care("turn") else self:care("swab") end
-        elseif p.name == "Comfort Kit" then
-            self:care("comfort_kit")
+            -- At the bed: a filled dropper goes under her tongue; otherwise turn her if she has
+            -- been on one side 2 h, else wet her mouth.
+            if (S.dropper_ml or 0) > 0 then self:care("morphine")
+            elseif S.clock - S.mary.last_turn_t > 2 * 3600 then self:care("turn") else self:care("swab") end
         end
     elseif name == "hand" and p and p.held and S.mary.alive and S.stage <= 2 and math.random() < 0.35 then
         Voice.say("mary_recognition", { position = self.entity.world_position })

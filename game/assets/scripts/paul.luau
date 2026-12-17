@@ -255,6 +255,9 @@ function Paul:interact(dt)
     elseif input.action_pressed("interact") and S.carrying then
         events.emit("drop_carried", { name = S.carrying })   -- towel.luau: set it down
     end
+    -- The comfort kit (section 5.1): holding Interact with nothing in reach draws the dropper.
+    S.drawing = S.has_kit and not S.carrying and self.target == nil and input.action("interact")
+        and S.body_control == "free"
     -- Hold Mary's hand: right mouse / LT, only at her bedside.
     local at_mary = self.target and self.target:has_tag("mary")
     local hold = input.action("hold")
