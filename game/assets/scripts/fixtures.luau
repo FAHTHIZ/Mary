@@ -66,8 +66,10 @@ Fixtures.KEEPSAKES = {
     ["Crucifix"] = "The palm from Palm Sunday is still tucked behind it, gone the colour of straw. She folded it into a cross herself.",
     ["Infant of Prague"] = "The Infant of Prague in his green robe. She changed his robes with the Church year. Nobody has changed them since she took to the bed.",
     ["Chux Pads"] = "Chux pads, the big ones. Lorraine left the sleeve. Six gone since Sunday.",
+    ["Get-well Card 2"] = "From the Altar and Rosary Society. 'Mary, we are praying for you at every Mass.' Eleven names, the same handwriting for four of them.",
+    ["Commode"] = "The commode from the rental place. She used it until Thursday. Now it holds the clean sheets.",
     ["Sacred Heart"] = "The Sacred Heart, where Dad could see it from his recliner. The glass is dusty at the bottom edge where she couldn't reach.",
-    ["Parish Calendar"] = "St. John the Baptist, Calder. Still on November. She wrote 'Lorraine 10' on the Mondays and 'Tess?' on the 28th.",
+    ["Parish Calendar"] = "St. John the Baptist, Calder. November, in her hand: 'Lorraine 10' on the Mondays, and on Thanksgiving, the 26th, 'Tess?'",
     ["Walter's Lunch Pail"] = "Dad's lunch pail. CALDER WORKS on the lid in label tape. It has been by the back door since 1984. Nobody moves it.",
 }
 

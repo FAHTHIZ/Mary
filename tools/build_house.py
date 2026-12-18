@@ -1089,6 +1089,21 @@ def devotion_and_care():
     box("Infant of Prague Face", 2.668, top + 0.24, 0.548, 2.712, top + 0.285, 0.592, [0.88, 0.74, 0.62, 1], solid=False, rough=0.5)
     box("Infant of Prague Crown", 2.66, top + 0.285, 0.54, 2.72, top + 0.33, 0.60, BRASS, "metal", solid=False, rough=0.3)
     box("Chux Pads", 2.50, top, 0.95, 2.88, top + 0.11, 1.28, [0.80, 0.86, 0.92, 1], solid=False, rough=0.35, tags=K)
+    # Get-well cards from the parish, standing open on her dresser behind the Infant.
+    for k, (cx, cz, cw) in enumerate(((2.86, 0.42, 0.11), (2.87, 0.60, 0.13), (2.85, 0.78, 0.10))):
+        box(f"Get-well Card {k + 1}", cx - 0.004, top, cz - cw / 2, cx + 0.004, top + 0.15, cz + cw / 2,
+            [(0.92, 0.88, 0.80, 1), (0.80, 0.86, 0.90, 1), (0.92, 0.84, 0.86, 1)][k], solid=False, rough=0.9,
+            tags=K if k == 1 else None)
+    # The rented bedside commode in the corner by the cylinder cart: grey steel, a plastic seat.
+    GREY = [0.62, 0.63, 0.62, 1]
+    box("Commode", 0.28, UP, 3.45, 0.74, UP + 0.47, 3.92, GREY, "metal", rough=0.5, tags=K)
+    find("Commode")["components"]["MeshRenderer"]["visible"] = False   # collider; parts below
+    for k, (lx, lz) in enumerate(((0.30, 3.47), (0.30, 3.88), (0.70, 3.47), (0.70, 3.88))):
+        box(f"Commode Leg {k + 1}", lx, UP, lz, lx + 0.025, UP + 0.43, lz + 0.025, GREY, "metal", solid=False, rough=0.4)
+    box("Commode Seat", 0.28, UP + 0.43, 3.45, 0.74, UP + 0.47, 3.92, [0.85, 0.84, 0.80, 1], solid=False, rough=0.3)
+    box("Commode Lid", 0.33, UP + 0.47, 3.50, 0.69, UP + 0.49, 3.87, [0.80, 0.79, 0.75, 1], solid=False, rough=0.3)
+    box("Commode Folded Sheets", 0.36, UP + 0.49, 3.53, 0.66, UP + 0.58, 3.82, [0.93, 0.93, 0.90, 1], solid=False, rough=0.9)
+    box("Commode Back", 0.28, UP + 0.47, 3.89, 0.74, UP + 0.80, 3.92, GREY, "metal", solid=False, rough=0.4)
     # The Sacred Heart in the front room (west wall, north of the window).
     box("Sacred Heart", 0.0, 1.38, 3.30, 0.025, 1.86, 3.68, [0.42, 0.30, 0.12, 1], "planks", solid=False, rough=0.4, tags=K)
     box("Sacred Heart Print", 0.025, 1.42, 3.34, 0.03, 1.82, 3.64, [0.55, 0.18, 0.14, 1], solid=False, rough=0.7)

@@ -26,7 +26,8 @@ end
 
 function T.every_keepsake_in_the_house_has_a_line()
     assert(F.kind({ "keepsake", "interactable" }, nil) == "keepsake")
-    for _, n in { "Crucifix", "Infant of Prague", "Chux Pads", "Sacred Heart", "Parish Calendar", "Walter's Lunch Pail" } do
+    for _, n in { "Crucifix", "Infant of Prague", "Chux Pads", "Sacred Heart", "Parish Calendar", "Walter's Lunch Pail",
+        "Get-well Card 2", "Commode" } do
         assert(type(F.KEEPSAKES[n]) == "string", n)
     end
 end
