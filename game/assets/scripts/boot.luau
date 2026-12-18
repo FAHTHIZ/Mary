@@ -9,12 +9,15 @@
 local S = require("scripts/state")
 local Settings = require("scripts/settings")
 local Voice = require("scripts/voice")
+local Listen = require("scripts/listen")
 
 local Boot = {}
 Boot.disabled = false     -- testing only (tools/play_night.py): skip straight to the night
 
--- Row centres, in reference pixels below the screen centre (UI +y is down; house.vscene "Boot Row n").
-Boot.ROW_Y = { -96, -58, -20, 18, 56, 116 }
+-- Row centres, in reference pixels below the screen centre (UI +y is down). house.vscene has six
+-- "Boot Row n" texts; rows past those are made at run time from the first one, and every row is
+-- moved to its place here, so the scene does not have to be rebuilt when a row is added.
+Boot.ROW_Y = { -112, -74, -36, 2, 40, 78, 126 }
 Boot.REF_H = 720
 Boot.TAP_BAND = 18
 
@@ -30,6 +33,7 @@ end
 -- Apply the settings to the night. resumed: Vigil stays what the night began with.
 function Boot.apply(s, resumed)
     Voice.subtitles = s.subtitles
+    S.mic = Listen.open(s.mic == true)
     S.photosensitive = s.photosensitive
     S.pause_bleed = s.pause_bleed
     if not resumed then S.vigil = s.vigil end
@@ -67,6 +71,7 @@ function Boot:open()
     self.panel = find("Boot Panel")
     self.rows = {}
     for i = 1, #Settings.ROWS do self.rows[i] = find("Boot Row " .. i) end
+    self:lay_out_rows()
     self.say = find("Boot Say")
     local w = find("Boot Warning")
     if w then w:set_text(Settings.WARNING) end
@@ -77,6 +82,27 @@ function Boot:open()
     for _, e in self.rows do e:set_visible(true) end
     self.touch_down = false
     self:draw()
+end
+
+-- Makes any row the scene lacks (a copy of row 1) and puts each row at Boot.ROW_Y.
+function Boot:lay_out_rows()
+    local first = self.rows[1]
+    if not first then return end
+    local rect = first:get("UiRect")
+    local text = first:get("UiText")
+    for i = 1, #Settings.ROWS do
+        if not self.rows[i] and rect and text then
+            local e = scene.spawn("Boot Row " .. i, first.parent)
+            e:set("UiText", text)
+            self.rows[i] = e
+        end
+        local e = self.rows[i]
+        if e and rect then
+            local r = table.clone(rect)
+            r.position = { 0, Boot.ROW_Y[i] or 0 }
+            e:set("UiRect", r)
+        end
+    end
 end
 
 function Boot:draw()

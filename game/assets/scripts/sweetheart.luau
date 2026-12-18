@@ -522,6 +522,11 @@ function Sweet:on_event(name, p)
         self:act_log("act_begin", self.act)
         return
     end
+    if name == "loud_voice" and not Silence.active(S.power.upstairs) then
+        -- Section 13: the player's loud noise brings it one step closer (once per Stage, listen.luau).
+        -- After the fuse the sound rule below already covers it.
+        self.close += Lost.STEP_CLOSE
+    end
     if name == "sound" and p and p.source == "paul" then
         -- Section 26: in the dark after the fuse it comes to sound.
         self.close = Silence.apply(self.close, Silence.gain(p.kind, Silence.active(S.power.upstairs)))

@@ -289,6 +289,8 @@ Off by default. Consent is requested on first boot, in plain words: "The game ca
   2. Humming at the bedside for 20 s in Stage V (VIGIL).
   3. **Loud noise anywhere** (above -20 dBFS for 300 ms) makes Mary's next utterance the fear intonation, and the Sweetheart takes one step closer. This is the Phasmophobia lesson, used at most once per Stage.
 
+Implemented in `scripts/listen.luau` (D-55) on VICTUS's voice activity detection (ADR-0393), with the consent words on the pre-night row "Listen for my voice". The keyword model is not in yet: in the 1943 answer window any utterance counts as the name.
+
 ## 14. Endings logic
 
 Evaluated at 3:10 AM on the real-time clock, in this priority order:

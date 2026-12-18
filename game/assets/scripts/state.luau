@@ -81,6 +81,8 @@ State.neglect = 0
 State.gaze = 0
 State.answer = "NONE"          -- NONE | SILENT | FLED | SPOKE_NAME
 State.hummed_stage5 = 0
+State.mic = false              -- the microphone is listening tonight (listen.luau, from the settings)
+State.mary_fear_next = false   -- a loud noise: her next words are the whisper
 
 -- ------------------------------------------------------------------ Mary
 State.mary = {

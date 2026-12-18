@@ -7,7 +7,7 @@
 local Settings = {}
 
 Settings.SLOT = "settings"
-Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, vigil = false, real_hour = false }
+Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, mic = false, vigil = false, real_hour = false }
 
 -- The rows, in order. `say` is the line under the row when it is selected: what it does,
 -- exactly (section 27: "The menu says exactly that").
@@ -18,6 +18,8 @@ Settings.ROWS = {
       say = "No flicker when the fuse goes. Lightning is a soft glow instead of a strobe." },
     { key = "pause_bleed", label = "Pause-menu bleed",
       say = "Twice a night, something of the house carries on while the game is paused. Off: pausing is always silent." },
+    { key = "mic", label = "Listen for my voice",
+      say = require("scripts/listen").CONSENT },
     { key = "vigil", label = "Vigil mode",
       say = "No lost minutes and no fourth-wall events, and the sudden sounds are 6 dB softer. The story, everything you do for her, and the endings are unchanged." },
     { key = "real_hour", label = "Begin at the real hour",

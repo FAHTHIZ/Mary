@@ -76,6 +76,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | D-52 | The monitor sounds like a monitor, and the oxygen runs down. With VICTUS per-source filters (ADR-0390) the receiver's hiss, Earl's crosstalk and Mary's breathing through it (ENOUGH, the first pause) pass a 300-3400 Hz band with a little drive (`Voice.MONITOR`), live instead of pre-baked. C29 (X05): once the fuse has gone and the cylinder valve is open, its hiss sinks from pitch 1.0 to 0.82 over ten minutes on a smoothstep, too slowly to hear move; it is saved with the cylinder. 3 tests. | Audio | `scripts/voice.luau`, `scripts/baby_monitor.luau`, `scripts/oxygen.luau`, `tests/luau/test_oxygen.luau` |
 | D-53 | Whispers at the ear. The Sweetheart's lines and Kayla's "Who's that, Daddy?" go through VICTUS's binaural head model (ADR-0391) whenever they have a position: the far ear hears them up to 0.66 ms later and darker, and a voice just behind his left shoulder is much louder and brighter in his left ear (VICTUS measures ~24 dB at 4 kHz for 20 cm to the side, against ~14 dB from level panning). Room voices (Earl, Mary) still pan; nothing through the monitor is binaural. `Voice.AT_THE_EAR`, per-line override `binaural=`. 1 test. | Audio | `scripts/voice.luau`, `tests/luau/test_voice.luau` |
 | D-54 | The Sweetheart's shadow leaks. A shadow twin of her body is spawned at runtime on VICTUS's `shadow_only` layer (ADR-0392): it casts into shadow maps but is never drawn. Only on frontstage BUILD/PEAK steps, at most one frontstage step in four with a 0.5 chance, and only with a lit lamp behind Paul that is further back than she is, within 0.8 of its range and ray-clear to her chest at 1.4 m; never after the fuse. Logged as `shadow_leak`. 3 tests. | Visual | `scripts/shadow_leak.luau`, `scripts/sweetheart.luau`, `tests/luau/test_shadow_leak.luau` |
+| D-55 | The optional microphone. A seventh row on the pre-night screen, "Listen for my voice", off by default, says in plain words that nothing is recorded, sent or stored. On, it uses VICTUS's voice activity detection (ADR-0393): an utterance of 0.25 s or more is Paul speaking (the effect of Speak without his recorded line; in 1943 it is the spoken name), a voice held a second at her hand is humming (VIGIL's 20 s), and a loud noise (-20 dBFS for 300 ms) makes her next words the whisper and brings the Sweetheart a step closer, once per Stage. No microphone, no permission or an older engine is the same as off. The new row is made at run time from row 1, so house.vscene is unchanged. No keyword model yet: any utterance in the answer window counts as the name. 6 tests. | Audio, Systems | `scripts/listen.luau`, `scripts/paul.luau`, `scripts/settings.luau`, `scripts/boot.luau`, `scripts/mary.luau`, `scripts/sweetheart.luau`, `scripts/state.luau`, `tests/luau/test_listen.luau` |
 
 ## Engine (VICTUS), in order
 
@@ -86,7 +87,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | R-03 | **Peripheral visibility**: per-material opacity from angle to view centre | Sleep-paralysis intruder (§6.3) | Done (D-12) |
 | R-04 | **Binaural voice**: near-field HRTF approximation (ITD and ILD with head shadow) per source | "Who's that, Daddy?" at the ear (AUDIO §4.4) | Done (VICTUS ADR-0391, D-53) |
 | R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Done (VICTUS ADR-0390, D-52) |
-| R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Planned |
+| R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Done (VICTUS ADR-0393, D-55) |
 | R-08 | **Shadow-only render layer**: mesh casts into shadow maps but is never drawn in main or reflection colour passes | The Sweetheart's shadow leak (research 08 C10) | Done (VICTUS ADR-0392, D-54) |
 | R-09 | Film grain in post | Grain that knows (C22) | Already in VICTUS (`Environment.film_grain`); no work needed |
 | R-07 | Script API for all of the above, with docs | Game scripts | With each item |
@@ -107,7 +108,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-10 | Fix `design/PHYSICAL_REALISM.md` to the builder's real numbers (2.54 m ceilings, 0.218 m floor structure, 2.758 m storey, cellar −2.16 m with 1.94 m headroom) | none | Done (D-27) |
 | G-11 | `game/README.md`: how to run, controls | none | Done (D-27) |
 | G-12 | Binaural Sweetheart voice and live monitor filter | R-04, R-05 | Done (D-52, D-53) |
-| G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Planned |
+| G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Done (D-55; keyword model not yet) |
 | G-14 | Director as a four-state pacing machine (§23) | none | Done (D-14) |
 | G-15 | Lost minutes (§22) | G-14 | Done (D-15) |
 | G-16 | Regard profile (§24) | none | Done (D-43): `glass` and `away` effects live; `her`/`him` recorded, effects wait on Strange Face / Walter reflection |

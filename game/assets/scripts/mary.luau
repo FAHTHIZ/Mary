@@ -244,6 +244,11 @@ function Mary:pain(dt)
         self.last_vocal = S.clock
         local near = S.room == "marys_room"
         local id, vol = Mary.utterance(S.mary.pain, near, S.director_state, S.tenderness, math.random())
+        if S.mary_fear_next then
+            -- A loud noise in the house (listen.luau, section 13): her next words are the whisper.
+            S.mary_fear_next = false
+            id, vol = "mary_fear", 1
+        end
         Voice.say(id, { position = self.entity.world_position, volume = vol })
         if S.mary.pain > 0.7 then self.pain_ignored_since = self.pain_ignored_since or S.clock end
     end

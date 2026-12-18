@@ -22,6 +22,7 @@ local Bedside = require("scripts/bedside")
 local Breath = require("scripts/breath")
 local Posture = require("scripts/posture")
 local Interp = require("scripts/interp")
+local Listen = require("scripts/listen")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -50,6 +51,7 @@ end
 
 function Paul:start()
     S.keep(self)   -- crash recovery (state.luau)
+    self.listen = Listen.new()
     self.eyes = self.entity:find_child("Paul's Eyes")
     local r = self.entity.rotation
     self.yaw = if typeof(r) == "vector" then r.y else 180
@@ -325,6 +327,7 @@ end
 -- ---------------------------------------------------------------- speech
 function Paul:speak(dt)
     if Controls.action("speak") then self.speak_held += dt else self.speak_held = 0 end
+    if S.mic then self:hear(dt) end
     -- Holding Speak for more than a second while holding her hand is humming (PALKO ending).
     if S.holding_hand and self.speak_held > 1 then
         if S.stage == 5 then S.hummed_stage5 += dt end
@@ -343,6 +346,29 @@ function Paul:speak(dt)
         return
     end
     if not Controls.released("speak") or (self.speak_cooldown or 0) > time.now() then return end
+    self:say_line(true)
+end
+
+-- The optional microphone (listen.luau): the player's voice is Paul's.
+function Paul:hear(dt)
+    self.listen = self.listen or Listen.new()
+    local h = Listen.step(self.listen, Listen.read(), { holding_hand = S.holding_hand, stage = S.stage }, dt)
+    if h.hum_on and not self.humming then events.emit("hum", { on = true, voice = true }) end
+    if h.hum_off and not self.humming then events.emit("hum", { on = false, voice = true }) end
+    if h.hum_dt and S.stage == 5 and not self.humming then S.hummed_stage5 += h.hum_dt end
+    if h.spoke and (self.speak_cooldown or 0) <= time.now() then self:say_line(false) end
+    if h.loud then
+        -- Section 13: a loud noise frightens her next words and brings it a step closer.
+        S.mary_fear_next = true
+        table.insert(S.events_log, { id = "mic_loud", t = S.clock })
+        events.emit("loud_voice", { position = self.entity.position })
+        events.emit("sound", { kind = "shout", position = self.entity.position, volume = 1, source = "paul" })
+    end
+end
+
+-- What Paul says, and what saying it does. voiced: his recorded line plays (Speak); false when
+-- the player said it aloud into the microphone.
+function Paul:say_line(voiced)
     local id
     if S.answer_window then
         -- 1943 (cellar_1943.luau): the girl has asked who he is. Whatever he says is his name.
@@ -367,9 +393,9 @@ function Paul:speak(dt)
     else
         id = "paul_who_there"
     end
-    local hold = Voice.say(id, { position = self.entity.position })
+    local hold = if voiced then Voice.say(id, { position = self.entity.position }) else 1.5
     self.speak_cooldown = time.now() + hold
-    events.emit("paul_spoke", { id = id })
+    events.emit("paul_spoke", { id = id, voice = not voiced })
     events.emit("sound", { kind = "spoke", position = self.entity.position, volume = 0.8, source = "paul" })
 end
 
