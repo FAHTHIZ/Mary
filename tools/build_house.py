@@ -260,6 +260,32 @@ def kelvin_rgb(k):
     return [round(v ** 2.2, 4) for v in c]
 
 
+def planck_rgb(k):
+    """Linear Rec.709 colour of a Planckian radiator at k kelvin (Kim et al. 2002 locus, the
+    fit VICTUS uses for white balance), normalised so the largest channel is 1. For the cold
+    sources (the storm sky, lightning), which must sit on the same locus as the camera balance to
+    read as cool white light through it. kelvin_rgb is a display-referred approximation for warm
+    bulbs; the old hand-picked blues ([0.5, 0.55, 0.7], [0.78, 0.84, 1.0]) sat off the locus,
+    towards cyan, once the camera was balanced for 3300 K."""
+    t = float(k)
+    if t <= 4000:
+        x = -0.2661239e9 / t**3 - 0.2343589e6 / t**2 + 0.8776956e3 / t + 0.179910
+    else:
+        x = -3.0258469e9 / t**3 + 2.1070379e6 / t**2 + 0.2226347e3 / t + 0.240390
+    if t <= 2222:
+        y = -1.1063814 * x**3 - 1.34811020 * x**2 + 2.18555832 * x - 0.20219683
+    elif t <= 4000:
+        y = -0.9549476 * x**3 - 1.37418593 * x**2 + 2.09137015 * x - 0.16748867
+    else:
+        y = 3.0817580 * x**3 - 5.87338670 * x**2 + 3.75112997 * x - 0.37001483
+    X, Y, Z = x / y, 1.0, (1 - x - y) / y
+    rgb = [3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z,
+           -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z,
+           0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z]
+    m = max(rgb)
+    return [round(max(v, 0) / m, 4) for v in rgb]
+
+
 def marker(name, x, y, z, tags, script=None, props=None, rot_y=0):
     comps = {}
     if script:
@@ -609,7 +635,7 @@ ent("Mill Floodlight", {"Light": {"type": "spot", "color": [1.0, 0.42, 0.04, 1],
                                   "shadows": True, "radius": 0.5, "inner_angle_degrees": 25,
                                   "outer_angle_degrees": 40}},
     (3.5, 9, D + 40), rot=[0.0, 0.0, 0.0, 1.0])
-ent("Ice Storm Night", {"Light": {"type": "directional", "color": [0.5, 0.55, 0.7, 1], "intensity": 0.02,
+ent("Ice Storm Night", {"Light": {"type": "directional", "color": planck_rgb(4000) + [1], "intensity": 0.0156,
                                   "range": 10, "shadows": False}}, (0, 20, 0),
     rot=[-0.5, 0.0, 0.0, 0.866])
 
@@ -841,7 +867,7 @@ audio("Wind Bed", "audio/amb/wind_bed.wav", 3.65, UP + 3.5, 5.0, 0.0, min_d=4, m
 audio("Wind Eaves", "audio/amb/wind_eaves.wav", 6.9, UP + CEIL + 0.2, 9.8, 0.0, min_d=1, max_d=10)
 audio("Gutter Drip", "audio/amb/gutter_drip.wav", 7.35, 1.9, 9.9, 0.0, min_d=0.5, max_d=8)
 # Lightning: a second moonless directional light, off except for the strobe (atmosphere.luau).
-ent("Lightning", {"Light": {"type": "directional", "color": [0.78, 0.84, 1.0, 1], "intensity": 0,
+ent("Lightning", {"Light": {"type": "directional", "color": planck_rgb(5200) + [1], "intensity": 0,
                             "range": 10, "shadows": True}}, (0, 30, 0), rot=quat_mul(quat_y(35), quat_x(-62)))
 ent("Atmosphere", {"Script": {"script": "scripts/atmosphere.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
 

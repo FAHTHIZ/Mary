@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Play the whole night headless, once per ending, and check each one reaches the credits.
 
-    python3 tools/play_night.py [--victus PATH] [--scale 60] [-k PALKO]
+    python3 tools/play_night.py [--victus PATH] [--scale 20] [-k PALKO]
 
 For each ending the game is copied to a temp folder and patched for testing only:
-Night.time_scale is raised (default 60: the 72-minute night in 72 s of game time), and
+Night.time_scale is raised (default 20: the 72-minute night in 216 s of game time; at 60 the
+opening take and the Hag, which run in real seconds, cover most of Stage III and its posture
+beat cannot be checked), and
 Night.resolve_ending is wrapped so that, at 3:10, the state that ending needs is written into
 the real game state before the real resolver runs. ENOUGH is set up the way the game does it,
 by marking the 2.0 mL dose at 2:30, so Mary dies on her own schedule.
@@ -22,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 SCENARIOS = {
-    "ENOUGH":     {"early": "S.mary.enough = true; S.mary.enough_t = S.clock", "late": "S.room = 'marys_room'"},
+    # ENOUGH: she dies a few minutes after 2:30, so there is no Stage IV care for a beat to answer.
+    "ENOUGH":     {"early": "S.mary.enough = true; S.mary.enough_t = S.clock", "late": "S.room = 'marys_room'", "beats": 0},
     "SWEETHEART": {"late": "S.room = 'hall'; S.looking_at_mirror = true; S.gaze = 80"},
     "ALONE":      {"late": "S.room = 'kitchen'; S.holding_hand = false; S.lost_seconds = 0"},
     "VIGIL":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.looking_at_mirror = false; "
@@ -46,12 +49,22 @@ end
 PROBE = r'''
 local S = require("scripts/state")
 local Probe = {}
-function Probe:start() self.t = 0; self.early_done = false; self.credits_at = -1; self.errs = 0 end
+function Probe:start() self.t = 0; self.tasks = {}; self.early_done = false; self.credits_at = -1; self.errs = 0 end
 function Probe:update(dt)
     self.t += dt
     if not self.early_done and S.clock >= S.at(2, 30) then
         self.early_done = true
         {EARLY}
+    end
+    -- X02, the posture beat: care tasks through Stages III and IV, one every 2 minutes of the
+    -- night (eyes on her for 4 s, the way mary.luau sets it when he turns her). Each Stage's
+    -- beat must land in one of them (a busy Sweetheart defers it to the next task).
+    for at = S.at(2, 30), S.at(3, 0), 120 do
+        if S.clock >= at and not self.tasks[at] then
+            self.tasks[at] = true
+            local m = scene.find("Mary")
+            S.posture = { until_t = time.now() + 4, at = if m then m.world_position else vector.create(1.5, 4, 2) }
+        end
     end
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
     local fired = {}
@@ -63,11 +76,12 @@ function Probe:update(dt)
 end
 -- research/08 C11: every consequence in the night's log has its act (scripts/acts.luau).
 function Probe:backstage()
-    local acts, cons = 0, 0
+    local acts, cons, beats = 0, 0, 0
     for _, e in S.events_log do
-        if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1 end
+        if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1
+        elseif e.id == "posture_beat" then beats += 1 end
     end
-    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log)
+    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log) .. "," .. beats
 end
 return Probe
 '''
@@ -110,9 +124,9 @@ def run(victus, name, sc, scale, frames):
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
         _, ending, over, cat, clock, alive, fired, backstage = probe.split("|")
-        acts, cons, missing = (int(x) for x in backstage.split(","))
+        acts, cons, missing, beats = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
-                "acts": acts, "consequences": cons, "unacted": missing,
+                "acts": acts, "consequences": cons, "unacted": missing, "beats": beats,
                 "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": r.stdout.strip()}
 
 
@@ -120,7 +134,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--victus", default=os.environ.get("VICTUS", shutil.which("victus") or
                     str(ROOT.parent / "VICTUS/build/release/bin/victus")))
-    ap.add_argument("--scale", type=float, default=60)
+    ap.add_argument("--scale", type=float, default=20)
     ap.add_argument("--frames", type=int, default=0, help="default: the night plus 120 s of epilogue")
     ap.add_argument("-k", default="")
     a = ap.parse_args()
@@ -129,11 +143,13 @@ def main():
     for name, sc in SCENARIOS.items():
         if a.k and a.k not in name: continue
         r = run(a.victus, name, sc, a.scale, frames)
-        ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0
+        ok = (r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0
+              # X02: one posture beat in Stage III and one in Stage IV (at most, for ENOUGH)
+              and (r.get("beats", 0) == 2 if sc.get("beats", 2) == 2 else r.get("beats", 9) <= 2))
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
-              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} "
+              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('beats')} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))

@@ -79,7 +79,7 @@ Each event is scored 1 to 5 on: **A**nticipation, **S**urprise, **C**larity (cou
 | ID | Event | Trigger | Why | Dependency |
 |---|---|---|---|---|
 | X01 | **The shadow leak** (C10) | Frontstage in a lit room, one frame in thirty: its shadow on the wall ahead | P.T.'s Lisa: real in the simulation, glimpsed by accident | VICTUS shadow-only render layer (R-08) |
-| X02 | **The posture beat** | During a care task in Stage III+, a towel slip or a door is scheduled for the task's seconds | Mortuary Assistant: the task is when it acts. The chance boost is built (E04); a guaranteed beat is not | none |
+| X02 | **The posture beat** | The first care task in Stage III and in Stage IV: the unseen change nearest Paul (a door, the photos, the tap, the Zenith) is made in the task's seconds, whatever the Director's state | Mortuary Assistant: the task is when it acts. Built (D-60): `anomalies.luau` `posture_beat`, `house_memory.luau`; checked by `play_night.py` | none |
 | X03 | **Her hand closes** | Holding her hand in Stage IV, she squeezes once, hard, while her eyes go past him | The safe place answers; her body is the cue | Mary's character (G-39) with finger animation |
 | X04 | **The reflection lags** | Once, in the hall mirror, his reflection turns a fraction late | The Sweetheart wears his body the way it wears faces | A per-mirror delay buffer (engine) |
 | X05 | **The oxygen falls** (C29) | After the fuse: the backup cylinder's hiss very slowly falls in pitch | Amnesia: The Bunker's Shepard-tone clock | A per-source pitch automation |
