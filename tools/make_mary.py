@@ -22,7 +22,7 @@ section 7.1 is the brief:
   sides and the foot) with the sheet turned back over its top edge; the arms are lifted onto it.
 - Gown: a flannel nightgown, a shell over the torso and the arms to the wrist.
 - Hair: white and thin, set the week before by a parish volunteer, flattened where it meets the
-  pillow; an alpha-tested shell so the scalp shows through.
+  pillow; six alpha-tested shells (shell texturing) for its volume, so the scalp shows through.
 - The oxygen cannula: prongs at the nose, tubing over both ears, joined under the chin.
 
 The eyes are not part of the mesh: the scene keeps "Mary Eye L/R" and "Mary Iris L/R", which
@@ -57,6 +57,8 @@ BED_TOP = UP + 0.66
 ORIGIN = np.array([0.705, BED_TOP, 1.615])  # mattress top centre (build_house.py hospital_bed)
 MATTRESS = dict(x0=0.280, x1=1.130, z0=0.670, z1=2.560)
 HEIGHT = 1.58
+HAIR_SHELLS = 6
+VCOL = {}   # part name -> (V, 4) linear vertex colour, written as COLOR_0
 AGE = 67
 
 
@@ -387,46 +389,77 @@ def quilt_parts(B, G, z_edge, seed=7):
 
 
 def pillow_part(B):
-    """A feather pillow in a cotton case, dented where her head and shoulders press it down."""
+    """A feather pillow in a cotton case, dented where her head and shoulders press it down.
+
+    A standard pillow (about 64 x 42 cm here) is not a box: the case is two cotton panels sewn at
+    a seam, so its section is a lens, full in the middle and tapering to the seam all round, with
+    the corners (the "ears") thinnest. It sits flat on the mattress, and where her head presses in
+    the cloth pulls into soft creases that run out from the dent toward the edges."""
     from scipy.spatial import cKDTree
     head_v = np.flatnonzero(B.w_head > 0.5)
     occ = B.H[head_v][np.argmin(B.H[head_v, 1])]
     cx, cz = ORIGIN[0], max(occ[2] + 0.06, MATTRESS["z0"] + 0.20)
-    a, b, c = 0.31, 0.075, 0.20
-    nu, nv = 72, 36
+    a, c = 0.32, 0.21          # half width and half depth of the case
+    T = 0.15                   # loft through the middle, top seam to bottom seam, unpressed
+    y0 = BED_TOP + 0.30 * T    # the seam plane: the bottom panel is pressed flatter than the top
+    nu, nv = 192, 96
 
     def pos(u, v):
         th = u * 2 * math.pi
         ph = (v - 0.5) * math.pi
-        e = 0.28
-
-        def sp(x):
-            return np.sign(x) * np.abs(x) ** e
-        x = a * sp(np.cos(ph) * np.cos(th))
-        z = c * sp(np.cos(ph) * np.sin(th))
-        y = b * sp(np.sin(ph))
-        # Corners fall (a filled pillow is thinner at its ears).
-        y *= 1 - 0.35 * (np.abs(x) / a) ** 4 * (np.abs(z) / c) ** 2
-        return np.stack([cx + x, BED_TOP + b + y, cz + z], -1)
+        rho = np.cos(ph)                      # 0 at the middle of a panel, 1 at the seam
+        up = np.sign(np.sin(ph))
+        cs, sn = np.cos(th), np.sin(th)
+        bx = a * np.sign(cs) * np.abs(cs) ** 0.5   # a squircle outline (exponent 4)
+        bz = c * np.sign(sn) * np.abs(sn) ** 0.5
+        # Ears: the corners pull in a little and are thinner (the filling cannot reach them).
+        corner = (np.abs(cs) * np.abs(sn) * 2) ** 2
+        x = cx + rho * bx * (1 - 0.05 * corner)
+        z = cz + rho * bz * (1 - 0.05 * corner)
+        g = (1 - rho ** 2.5) ** 0.55 * (1 - 0.45 * corner * rho)
+        y = y0 + np.where(up > 0, 0.70, 0.30) * T * g * up
+        return np.stack([x, np.maximum(y, BED_TOP + 0.002), z], -1)
 
     P, tri, uv = grid_mesh(nu, nv, pos)
-    near = np.flatnonzero((B.w_arm < 0.3) & (B.H[:, 2] < cz + c + 0.02))
+    vv = np.repeat(np.linspace(0, 1, nv), nu)
+    top = vv > 0.5
+    near = np.flatnonzero(B.H[:, 2] < cz + c + 0.02)   # head, neck and shoulders (and upper arms)
     near = near[np.isin(near, B.used)]
-    T = cKDTree(B.H[near][:, [0, 2]])
+    Tq = cKDTree(B.H[near][:, [0, 2]])
     lim = np.full(len(P), np.inf)
-    for k, idx in enumerate(T.query_ball_point(P[:, [0, 2]], r=0.014)):
+    for k, idx in enumerate(Tq.query_ball_point(P[:, [0, 2]], r=0.014)):
         if idx:
-            lim[k] = B.H[near[idx], 1].min() - 0.002
-    top = P[:, 1] > BED_TOP + b
+            lim[k] = B.H[near[idx], 1].min() - 0.009   # under the skin and the flannel over it
     target = np.where(top, np.minimum(P[:, 1], lim), P[:, 1])
     target = np.maximum(target, BED_TOP + 0.012)
     d = target - P[:, 1]
     # Spread the dent so the cloth slopes into it (Jacobi smoothing on the grid, keeping the minimum).
     D = d.reshape(nv, nu)
-    for _ in range(25):
+    for _ in range(40):
         S = 0.25 * (np.roll(D, 1, 1) + np.roll(D, -1, 1) + np.roll(D, 1, 0) + np.roll(D, -1, 0))
         D = np.minimum(D, 0.6 * D + 0.4 * S)
-    P[:, 1] += D.reshape(-1) * top
+    dent = -D.reshape(-1) * top
+    P[:, 1] -= dent
+    # Creases: the case is pulled toward the dent, so folds radiate from it, deepest near it and
+    # gone at the seam; plus the slack ripples of a case a size too big along the seam.
+    dx, dz = P[:, 0] - occ[0], P[:, 2] - occ[2]
+    ang = np.arctan2(dz, dx)
+    r = np.hypot(dx, dz)
+    wob = bake.fbm(P, 9, 2, seed=91)
+    fold = (1 - np.abs(np.sin(5.5 * ang + 2.2 * wob))) ** 5
+    pull = dent / max(float(dent.max()), 1e-6)
+    reach = smooth01((r - 0.06) / 0.05) * smooth01((0.30 - r) / 0.12)
+    rho_v = np.cos((vv - 0.5) * math.pi)
+    edge = smooth01((rho_v - 0.80) / 0.15) * (1 - smooth01((rho_v - 0.985) / 0.015))
+    slack = (0.5 + 0.5 * np.sin(np.repeat(np.linspace(0, 1, nu)[None], nv, 0).reshape(-1) * 2 * math.pi * 23 + 3 * wob)) ** 3
+    P[:, 1] += top * (0.0045 * fold * reach * (0.35 + 0.65 * smooth01(pull * 4 + 0.2)) + 0.0025 * slack * edge)
+    P[:, 1] = np.where(top, np.minimum(P[:, 1], np.maximum(lim, BED_TOP + 0.012)), P[:, 1])  # creases stay under her
+    # Where the dent reaches the seam, the bottom panel must give way under the top one, or the top
+    # panel sinks through it and the case shows a torn notch: keep every bottom-panel vertex just
+    # under its mirror on the top panel.
+    Y = P[:, 1].reshape(nv, nu)
+    Y = np.minimum(Y, Y[::-1] - 0.004 * (np.arange(nv) < nv // 2)[:, None] + 1.0 * (np.arange(nv) >= nv // 2)[:, None])
+    P[:, 1] = np.maximum(Y.reshape(-1), BED_TOP + 0.002)
     return P, tri, uv * np.array([2.0, 1.0])
 
 
@@ -589,7 +622,7 @@ def skin_maps(tx, P, N, M):
         col = col * (1 - 0.55 * (brow * strands)[:, None]) + BROW * 0.55 * (brow * strands)[:, None]
     # Scalp under the hair shell: painted with the hair itself (white set hair over pink scalp),
     # so where the alpha-tested shell lets the skin through it reads as thin hair, not a bald head.
-    st = bake.value_noise(P * [1.0, 0.25, 1.0], 1400, seed=21) * 0.5 + 0.5
+    st = (0.6 * bake.value_noise(P * [1.0, 0.10, 1.0], 520, seed=21) + 0.4 * bake.value_noise(P * [1.0, 0.16, 1.0], 160, seed=23)) * 0.5 + 0.5
     hc = np.array([0.62, 0.60, 0.56]) * (0.7 + 0.3 * st)[:, None]
     scalp = np.array([0.60, 0.43, 0.39])
     mixh = np.clip(0.35 + 0.6 * st, 0, 1) * hair
@@ -665,10 +698,12 @@ def hair_maps(tx, P, N, M):
     n = len(P)
     h = hairness(P, M)
     rel = P - M.eye_mid
-    flow = bake.value_noise(P * [1.0, 0.25, 1.0], 1400, seed=21)  # strands, roughly front to back
+    # Strands, roughly front to back: long and coherent (an isotropic noise at texel scale, cut at
+    # the alpha threshold, read as white dots on a bald scalp). Two scales: locks and hairs.
+    flow = 0.6 * bake.value_noise(P * [1.0, 0.10, 1.0], 520, seed=21) + 0.4 * bake.value_noise(P * [1.0, 0.16, 1.0], 160, seed=23)
     curl = bake.worley(P, 0.016, seed=22)                         # the set: flattened pin curls
-    dens = 0.75 + 0.35 * smooth01((rel[:, 1] - 0.02) / 0.06) - 0.25 * (1 - h)
-    alpha = np.clip((flow * 0.5 + 0.5) * 1.4 * dens + 0.25 * (1 - curl), 0, 1) * smooth01(h * 1.6)
+    dens = 0.80 + 0.35 * smooth01((rel[:, 1] - 0.02) / 0.06) - 0.30 * (1 - h)
+    alpha = np.clip((flow * 0.5 + 0.5) * 1.5 * dens + 0.22 * (1 - curl), 0, 1) * smooth01(h * 1.6)
     col = np.array([0.66, 0.64, 0.60]) * (0.75 + 0.25 * (flow * 0.5 + 0.5))[:, None] * (0.85 + 0.15 * curl)[:, None]
     H = 0.0009 * (1 - curl) + 0.00015 * flow
     nrm = bake.height_to_normal(tx, H, 1.0)
@@ -814,6 +849,8 @@ def write_glb(path, meshes):
                  "NORMAL": add(np.asarray(nrm, np.float32), 5126, "VEC3", 34962),
                  "TANGENT": add(np.asarray(tan, np.float32), 5126, "VEC4", 34962),
                  "TEXCOORD_0": add(np.asarray(uv, np.float32), 5126, "VEC2", 34962)}
+        if name in VCOL:
+            attrs["COLOR_0"] = add(np.asarray(VCOL[name], np.float32), 5126, "VEC4", 34962)
         ind = add(np.asarray(tri, np.uint32).reshape(-1), 5125, "SCALAR", 34963)
         jm.append({"name": name, "primitives": [{"attributes": attrs, "indices": ind}]})
         nodes.append({"mesh": k, "name": name})
@@ -967,10 +1004,28 @@ def assemble(B, size):
     qh, Sh = meshops.catmull_clark(qh)   # 200 base quads are visibly faceted on a skull
     qh = repack(qh)
     rh = meshops.renderable(qh)
+    # Volume: set hair stands off the scalp (about 2 cm at the crown, 1 cm at the temples, pressed
+    # flat into the pillow), and one shell gave her the outline of a bare skull. Shell texturing:
+    # HAIR_SHELLS copies of the shell between the scalp and the outer surface, all on the same
+    # texture; vertex alpha falls outward so only the densest strands reach the outer shells (a
+    # soft, broken silhouette), and vertex colour darkens toward the roots (hair shadows itself).
+    hout = np.maximum((0.006 + 0.016 * top * h + 0.004 * bake.fbm(B.rest, 60, 2, seed=43)) * flat ** 1.5, hoff + 0.001)
+    P1 = Sh @ (H + Nh * hout[:, None])[hu]
+    shells, cols, nv0 = [], [], 0
+    for k in range(HAIR_SHELLS):
+        t = k / (HAIR_SHELLS - 1)
+        rk = meshops.renderable(meshops.Quads(qh.v + (P1 - qh.v) * t, qh.f, qh.uv, qh.fuv))
+        shells.append((rk, nv0))
+        nv0 += len(rk.pos)
+        cols.append(np.tile([0.50 + 0.50 * t, 0.50 + 0.50 * t, 0.50 + 0.50 * t, 1.0 - 0.42 * t], (len(rk.pos), 1)))
+    hair_all = meshops.Renderable(np.vstack([r.pos for r, _ in shells]), np.vstack([r.nrm for r, _ in shells]),
+                                  np.vstack([r.uv for r, _ in shells]), np.vstack([r.tan for r, _ in shells]),
+                                  np.vstack([r.tri + o for r, o in shells]), np.concatenate([r.src for r, _ in shells]))
+    VCOL["Hair"] = np.vstack(cols)
     rhr = meshops.renderable(meshops.Quads(Sh @ B.rest[hu], qh.f, qh.uv, qh.fuv))
-    save_vmat(os.path.join(LIB, "mary_hair"), "mary_hair", tex=bake_maps(rh, rhr, size // 2, lambda tx, P, N: hair_maps(tx, P, N, M)),
+    save_vmat(os.path.join(LIB, "mary_hair"), "mary_hair", tex=bake_maps(rh, rhr, size, lambda tx, P, N: hair_maps(tx, P, N, M)),
               alpha_cutoff=0.5, double=True, note="thin white hair shell, alpha tested, procedural")
-    parts["Hair"] = rh
+    parts["Hair"] = hair_all
     # Mouth: no dentures tonight; a dark cavity behind the lips.
     mp, mt, muv = ellipsoid(M.mouth + [0, -0.004, -0.028], (0.024, 0.016, 0.026))
     parts["Mouth"] = rend(B.head_rigid(mp), mt, muv)
