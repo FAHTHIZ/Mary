@@ -35,21 +35,21 @@ function T.to_local_undoes_the_body_yaw()
     assert(near(l.x, 0) and near(l.y, 1.7) and near(l.z, -2), "in front is local -Z")
 end
 
-function T.the_opening_is_well_formed_and_about_38_seconds()
+function T.the_opening_is_well_formed_and_under_a_minute()
     local ok, why = Cine.valid(Opening.SHOTS)
     assert(ok, why)
     local len = Cine.length(Opening.SHOTS)
-    assert(len >= 35 and len <= 45, "length " .. len)
+    assert(len >= 45 and len <= 60, "length " .. len)
     local last = Opening.SHOTS.cues[#Opening.SHOTS.cues]
     assert(last.cue == "control", "the take ends by giving him his body")
 end
 
 function T.the_opening_ends_where_paul_stands_facing_the_door()
     local tr = Opening.SHOTS.tracks
-    local p = Cine.sample(tr.pos, 40)
+    local p = Cine.sample(tr.pos, 51)
     assert(near(p.x, Opening.BODY.x) and near(p.z, Opening.BODY.z), "camera over his feet")
-    assert(near(Cine.sample(tr.yaw, 40, true) % 360, 180, 0.5))
-    assert(near(Cine.sample(tr.roll, 40), 0))
+    assert(near(Cine.sample(tr.yaw, 51, true) % 360, 180, 0.5))
+    assert(near(Cine.sample(tr.roll, 51), 0))
 end
 
 function T.the_first_image_is_the_monitor()
@@ -59,6 +59,27 @@ function T.the_first_image_is_the_monitor()
     local pos = Cine.sample(tr.pos, 15)
     local want = Cine.yaw_to(pos, vector.create(5.8, 2.758 + 0.67, 0.5))
     assert(near(yaw, want, 0.5))
+end
+
+function T.the_lightning_lands_while_he_is_looking_into_the_window()
+    -- PRODUCTION_BIBLE 4.1 rule 5: the glass is introduced by showing it, then breaking it.
+    local tr = Opening.SHOTS.tracks
+    local flash
+    for _, c in Opening.SHOTS.cues do if c.cue == "lightning" then flash = c.t end end
+    local pos = Cine.sample(tr.pos, flash)
+    local want = Cine.yaw_to(pos, vector.create(5.6, 2.758 + 1.42, -0.06))
+    assert(math.abs(((Cine.sample(tr.yaw, flash, true) - want + 180) % 360) - 180) < 6)
+    local body
+    for _, c in Opening.SHOTS.cues do if c.cue == "body" then body = c.t end end
+    assert(body and body < flash, "his reflection exists before the window shows it")
+end
+
+function T.the_first_human_sound_is_his_breath()
+    local first
+    for _, c in Opening.SHOTS.cues do
+        if c.cue == "breath_in" or c.cue == "mary_pain" or c.cue == "paul_wake" then first = first or c.cue end
+    end
+    assert(first == "breath_in")
 end
 
 return T

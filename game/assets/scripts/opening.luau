@@ -1,18 +1,25 @@
 -- The opening (story/STORY_BIBLE.md section 5, design/PRODUCTION_BIBLE.md section 4.1).
--- One continuous take, 38 seconds, from black to control. No cuts, no letterbox, no music.
+-- One continuous take, 52 seconds, from black to control. No cuts, no letterbox, no music.
 --
 --   0.0   Black. Only the freezing rain on the roof, and the house.
 --   3.5   Far thunder, nine kilometres off (the cell has not arrived yet).
+--   6.2   His breath, surfacing out of sleep: the first human sound is the player's own body.
 --   8.0   The monitor's squelch. 8.6: Mary, through it: "Who's that. Who's that. Who's that." (pain)
 --  12.5   His eyes open halfway, sink, and open: face-down on his childhood bed, shoes on, cheek on
 --         the pillow. The first image of the game is the receiver 60 cm away, its LEDs moving
 --         with her voice. We see her before we see anything, as a light that answers sound.
 --  17.5   She calls again; the LEDs reach amber. 19.0: "Okay. Okay. I'm up."
---  19.5   He sits up (a heavy, slow ease), looking down between his shoes.
---  27.0   He stands, turning to the door and the dark hall.
---  31.5   Lightning: for a fifth of a second the window is a window and not a mirror. Thunder
---         follows in 5.2 s (1.8 km). 32.5: the title, over the doorway, and gone.
---  37.5   Control. The night has been running since the first frame: the clock is real.
+--  19.5   He sits up (a heavy, slow ease) and stays there, on the edge of the bed, looking down
+--         between his shoes. Two breaths. Forty-one hours awake; nobody gets up fast at 2 AM.
+--  28.6   The house settles out in the hall, by his door. His head lifts toward it, and waits.
+--  31.0   He stands. On his feet, his reflection exists (the mirror body is shown).
+--  35.0   Turning, the dark front window comes through the frame and holds him: a man standing in
+--         a lit room, reflected in black glass. The player has not been told what glass is.
+--  39.6   Lightning: for a fifth of a second the window is a window, the yard is there, and he is
+--         not. Thunder follows in 5.2 s (1.8 km).
+--  41.0   He turns away from it to the door and the dark hall. 45.0: the title, over the black
+--         of the doorway, and gone.
+--  51.5   Control. The night has been running since the first frame: the clock is real.
 --
 -- It plays once. A resumed autosave starts in the body, not in a cinematic. A replay can skip it
 -- by holding Interact for 1.5 s (no prompt; the controls help card says so).
@@ -21,6 +28,7 @@ local Cine = require("scripts/cinematic")
 local Voice = require("scripts/voice")
 local Ui = require("scripts/ui_fx")
 local D = require("scripts/data/dialogue")
+local Controls = require("scripts/controls")
 
 local Opening = {}
 
@@ -30,28 +38,43 @@ Opening.BODY_YAW = 180                                  -- facing north, the doo
 local MONITOR = vector.create(5.8, UP + 0.67, 0.5)
 local LYING = vector.create(6.42, UP + 0.66, 0.62)
 
+-- The front window of his room (build_house.py "Pane Front U 5.2"): where he sees himself.
+local PANE = vector.create(5.6, UP + 1.42, -0.06)
+local EYE = Opening.BODY + vector.create(0, 1.68, 0)
+local SIT = vector.create(6.30, UP + 1.22, 1.05)
+local HALL_DOOR = vector.create(4.6, UP + 1.0, 4.1)
+
 Opening.SHOTS = {
     tracks = {
         pos = {
             { t = 0, v = LYING },
             { t = 19.5, v = LYING },
-            { t = 24.0, v = vector.create(6.30, UP + 1.22, 1.05), ease = "heavy" },
-            { t = 27.0, v = vector.create(6.26, UP + 1.20, 1.08), ease = "smooth" },
-            { t = 30.5, v = Opening.BODY + vector.create(0, 1.68, 0), ease = "inout" },
+            { t = 24.0, v = SIT, ease = "heavy" },
+            { t = 28.6, v = SIT + vector.create(0, -0.03, 0), ease = "smooth" },   -- he sinks a little
+            { t = 31.0, v = SIT + vector.create(-0.02, 0, 0.02), ease = "smooth" },
+            { t = 34.5, v = EYE, ease = "heavy" },
         },
         yaw = {
             { t = 0, v = Cine.yaw_to(LYING, MONITOR) },
             { t = 19.5, v = Cine.yaw_to(LYING, MONITOR) },
             { t = 24.0, v = 95, ease = "heavy" },
-            { t = 27.0, v = 100, ease = "smooth" },
-            { t = 30.5, v = 180, ease = "inout" },
+            { t = 28.6, v = 100, ease = "smooth" },
+            { t = 30.6, v = Cine.yaw_to(SIT, HALL_DOOR) - 25, ease = "inout" },   -- toward the sound, not all the way
+            { t = 34.5, v = 70, ease = "inout" },
+            { t = 37.5, v = Cine.yaw_to(EYE, PANE), ease = "smooth" },
+            { t = 41.0, v = Cine.yaw_to(EYE, PANE) + 2, ease = "smooth" },
+            { t = 45.0, v = 180, ease = "inout" },
         },
         pitch = {
             { t = 0, v = -3 },
             { t = 19.5, v = -3 },
             { t = 24.0, v = -48, ease = "heavy" },
-            { t = 27.0, v = -44, ease = "smooth" },
-            { t = 30.5, v = -4, ease = "inout" },
+            { t = 28.6, v = -52, ease = "smooth" },
+            { t = 30.6, v = -14, ease = "inout" },
+            { t = 34.5, v = -6, ease = "inout" },
+            { t = 37.5, v = -8, ease = "smooth" },
+            { t = 41.0, v = -9, ease = "smooth" },
+            { t = 45.0, v = -4, ease = "inout" },
         },
         roll = {
             { t = 0, v = -72 },
@@ -60,12 +83,14 @@ Opening.SHOTS = {
             { t = 24.5, v = 0, ease = "smooth" },
         },
         sway = {
-            { t = 0, v = 1.0 }, { t = 27, v = 0.8 }, { t = 37.5, v = 0.0, ease = "smooth" },
+            { t = 0, v = 1.0 }, { t = 31, v = 0.8 }, { t = 51.5, v = 0.0, ease = "smooth" },
         },
     },
     cues = {
         { t = 0.0, cue = "black" },
         { t = 3.5, cue = "thunder_far" },
+        { t = 6.2, cue = "breath_in" },
+        { t = 7.3, cue = "breath_out" },
         { t = 8.0, cue = "squelch" },
         { t = 8.6, cue = "mary_pain" },
         { t = 12.5, cue = "eyes_half" },
@@ -74,11 +99,17 @@ Opening.SHOTS = {
         { t = 17.5, cue = "mary_pain_loud" },
         { t = 19.0, cue = "paul_wake" },
         { t = 19.6, cue = "bed_creak" },
-        { t = 27.2, cue = "step" },
-        { t = 28.6, cue = "step" },
-        { t = 31.5, cue = "lightning" },
-        { t = 32.5, cue = "title" },
-        { t = 37.5, cue = "control" },
+        { t = 25.0, cue = "breath_out" },
+        { t = 26.8, cue = "breath_in" },
+        { t = 27.9, cue = "breath_out" },
+        { t = 28.6, cue = "house_settle" },
+        { t = 31.0, cue = "bed_creak" },
+        { t = 33.0, cue = "body" },
+        { t = 33.2, cue = "step" },
+        { t = 34.3, cue = "step" },
+        { t = 39.6, cue = "lightning" },
+        { t = 45.0, cue = "title" },
+        { t = 51.5, cue = "control" },
     },
 }
 
@@ -143,6 +174,15 @@ function Opening:cue(c)
     elseif c == "paul_wake" then Voice.say("paul_wake")
     elseif c == "bed_creak" then
         audio.play("audio/sfx/step_creak_2.wav", { volume = 0.5, pitch = 0.7, bus = "Sfx", position = LYING })
+    elseif c == "breath_in" or c == "breath_out" then
+        -- His own breath, from inside his head (breath.luau's clips, so it is the same body).
+        local B = require("scripts/breath")
+        local list = if c == "breath_in" then B.CLIPS.breath else B.CLIPS.exhale
+        audio.play(list[math.random(1, #list)], { volume = 0.22, pitch = 0.95 + math.random() * 0.06, bus = "Sfx" })
+    elseif c == "house_settle" then
+        audio.play("audio/sfx/house_settle.wav", { volume = 0.45, bus = "Sfx", position = HALL_DOOR })
+    elseif c == "body" then
+        if self.body then self.body:set_visible(true) end   -- on his feet: the glass can hold him
     elseif c == "step" then
         audio.play("audio/sfx/step_wood_" .. math.random(1, 4) .. ".wav", { volume = 0.6, bus = "Sfx", position = Opening.BODY })
     elseif c == "lightning" then events.emit("force_lightning", { strength = 0.85, distance = 1800 })
@@ -186,7 +226,7 @@ function Opening:update(dt)
     if not self.begun then self:begin() end
     if self.done or S.paused then return end
     self.t += dt
-    if input.action("interact") then self.skip_held += dt else self.skip_held = 0 end
+    if Controls.action("interact") then self.skip_held += dt else self.skip_held = 0 end
     if self.skip_held > 1.5 and Opening.seen_before then
         self:finish()
         return
