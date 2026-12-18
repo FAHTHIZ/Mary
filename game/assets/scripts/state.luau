@@ -95,6 +95,8 @@ State.mary = {
     breathing = "restless",    -- restless | normal | irregular | apnoea | rattle | agonal | none
     enough = false,            -- 2.0 ml or more in total (the ENOUGH ending)
     enough_t = 0,
+    turn_overdue = false,      -- the one-time Neglect charges, kept here so a restored night
+    dry_flag = false,          -- does not charge them twice
 }
 
 -- ------------------------------------------------------------------ the world

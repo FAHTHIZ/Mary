@@ -99,8 +99,21 @@ function Mary:look(dt)
     end
 end
 
+-- What interact at the bed does (pure; tests/luau/test_mary_care.luau). A filled dropper goes
+-- under her tongue. With a fresh pad from the linen closet (Stage II on), the dressing is changed
+-- once she is on her side: turned, the sacrum is reachable. Otherwise turn her if she has been on
+-- one side (or her back) for 2 h, else wet her mouth.
+function Mary.care_choice(c)
+    if (c.dropper_ml or 0) > 0 then return "morphine" end
+    local m = c.mary
+    if c.has_dressing and c.stage >= 2 and not m.dressing_changed and m.side ~= "back" then return "dressing" end
+    if c.clock - m.last_turn_t > 2 * 3600 then return "turn" end
+    return "swab"
+end
+
 function Mary:breathing_for_stage()
     if not S.mary.alive then return "none" end
+    if S.mary.enough then return "agonal" end   -- 2.0 mL: respiratory depression, whatever the hour
     if S.stage == 1 then return "restless" end
     if S.stage == 2 then return "normal" end
     if S.stage == 3 then return "irregular" end
@@ -166,13 +179,13 @@ function Mary:pain(dt)
         end
     end
     -- Neglect never decreases (GAME_DESIGN.md 4.2).
-    if not self.turn_overdue and S.clock - S.mary.last_turn_t > 2.5 * 3600 then
-        self.turn_overdue = true
+    if not S.mary.turn_overdue and S.clock - S.mary.last_turn_t > 2.5 * 3600 then
+        S.mary.turn_overdue = true
         S.add("neglect", 15)
     end
     if S.mary.mouth_dry >= 1 then
         self.dry_t = (self.dry_t or 0) + dt
-        if self.dry_t > 1800 and not self.dry_flag then self.dry_flag = true S.add("neglect", 5) end
+        if self.dry_t > 1800 and not S.mary.dry_flag then S.mary.dry_flag = true S.add("neglect", 5) end
     else
         self.dry_t = 0
     end
@@ -224,7 +237,7 @@ function Mary:care(what)
         if #seen > 0 then Voice.show(table.concat(seen, " "), 4) end
         Voice.say("paul_turn")
     elseif what == "dressing" then
-        -- Gauze, saline, a new foam pad (linen closet). Only after a turn: she is on her side.
+        -- Gauze, saline, a new foam pad (linen closet). Only once she is on her side (care_choice).
         S.has_dressing = false
         S.mary.dressing_changed = true
         S.mary.dressing = "clean"
@@ -252,12 +265,8 @@ function Mary:on_event(name, p)
     end
     if name == "interact" and p then
         if p.name == "Mary" then
-            -- At the bed: a filled dropper goes under her tongue; otherwise turn her if she has
-            -- been on one side 2 h, else wet her mouth.
-            if (S.dropper_ml or 0) > 0 then self:care("morphine")
-            elseif S.has_dressing and S.stage >= 2 and not S.mary.dressing_changed
-                and S.clock - S.mary.last_turn_t < 600 then self:care("dressing")
-            elseif S.clock - S.mary.last_turn_t > 2 * 3600 then self:care("turn") else self:care("swab") end
+            self:care(Mary.care_choice({ dropper_ml = S.dropper_ml, has_dressing = S.has_dressing,
+                stage = S.stage, mary = S.mary, clock = S.clock }))
         end
     elseif name == "hand" and p and p.held and S.mary.alive and S.stage <= 2 and math.random() < 0.35 then
         Voice.say("mary_recognition", { position = self.entity.world_position })
