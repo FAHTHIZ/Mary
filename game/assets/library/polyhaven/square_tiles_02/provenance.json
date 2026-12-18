@@ -1,0 +1,69 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "square_tiles_02",
+    "name": "Square Tiles 02",
+    "type": "material",
+    "category": "floor",
+    "tags": [
+      "floor",
+      "man made",
+      "uneven",
+      "rough",
+      "tiles",
+      "multicoloured",
+      "patterned",
+      "outdoor",
+      "square",
+      "square tiles"
+    ],
+    "author": "Charlotte Baglioni",
+    "page_url": "https://polyhaven.com/a/square_tiles_02",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/square_tiles_02.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 11144
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T00:50:05Z",
+  "files": [
+    "square_tiles_02_color_1k.jpg",
+    "square_tiles_02_height_1k.jpg",
+    "square_tiles_02_normal_1k.jpg",
+    "square_tiles_02_orm_1k.jpg",
+    "square_tiles_02.vmat"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/square_tiles_02/square_tiles_02_disp_1k.jpg"
+  ],
+  "primary": "square_tiles_02.vmat"
+}

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Look at the house: render stills from fixed camera positions, scripts off.
+
+    python3 tools/shoot.py [--victus PATH] [--out DIR] [--only NAME,...] [--frames 90] [--size 960x540]
+
+The game is copied to a temp folder; the scene's scripts and HUD are removed and Paul's Eyes is
+placed at each shot below. Lights, materials, fog and post are the shipping ones. This is for
+art review (design/PRODUCTION_BIBLE.md §4), not a gameplay test (that is play_night.py).
+Run under xvfb-run with lavapipe when there is no GPU.
+"""
+import argparse, json, math, os, shutil, subprocess, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UP = 0.197 * 14
+CELLAR = -2.16
+SHOTS = {
+    # name: (x, y, z, yaw deg (0 faces -z, 90 faces -x, 180 faces +z), pitch deg)
+    "marys_room":   (2.6, UP + 1.6, 3.8, 35, -12),
+    "hall_up":      (3.5, UP + 1.6, 9.0, 0, -6),
+    "bathroom":     (2.2, UP + 1.6, 5.8, 160, -18),
+    "stairs":       (3.5, 1.6, 5.2, 0, 22),
+    "kitchen":      (5.3, 1.6, 7.2, 90, -12),
+    "front_room":   (2.7, 1.6, 3.6, 17, -10),
+    "mary_bed":     (1.9, UP + 1.5, 2.9, 30, -25),
+    "cellar":       (6.7, CELLAR + 1.6, 6.3, 140, -10),
+    "exterior":     (3.6, 1.7, -9.0, 180, 4),
+}
+
+
+def quat(yaw, pitch):
+    cy, sy = math.cos(math.radians(yaw) / 2), math.sin(math.radians(yaw) / 2)
+    cp, sp = math.cos(math.radians(pitch) / 2), math.sin(math.radians(pitch) / 2)
+    # yaw about Y then pitch about local X: q = qy * qx
+    return [cy * sp, sy * cp, -sy * sp, cy * cp]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--victus", default="/home/user/workspace/VICTUS/build/release/bin/victus")
+    ap.add_argument("--out", default="/tmp/mary_shots")
+    ap.add_argument("--only", default="")
+    ap.add_argument("--frames", type=int, default=90)
+    ap.add_argument("--size", default="960x540")
+    ap.add_argument("--lights-on", action="store_true", help="switch every house lamp on (art review)")
+    a = ap.parse_args()
+    w, h = a.size.split("x")
+    os.makedirs(a.out, exist_ok=True)
+    names = [n for n in SHOTS if not a.only or n in a.only.split(",")]
+    with tempfile.TemporaryDirectory() as td:
+        game = Path(td) / "game"
+        shutil.copytree(ROOT / "game", game, ignore=shutil.ignore_patterns(".victus", "build"))
+        scene_p = game / "scenes" / "house.vscene"
+        base = json.loads(scene_p.read_text())
+        for n in names:
+            s = json.loads(json.dumps(base))
+            hud = {e["uuid"] for e in s["entities"] if "UiRect" in e["components"] and "parent" not in e}
+            keep = []
+            for e in s["entities"]:
+                c = e["components"]
+                sc = c.pop("Script", None)
+                if a.lights_on and "Light" in c and sc and "lumens" in sc.get("properties", {}):
+                    c["Light"]["intensity"] = sc["properties"]["lumens"] * 0.015
+                if "UiRect" in c or e.get("parent") in hud:
+                    continue
+                if e["name"] == "Paul's Eyes":
+                    x, y, z, yaw, pitch = SHOTS[n]
+                    e.pop("parent", None)
+                    c["Transform"]["position"] = [x, y, z]
+                    c["Transform"]["rotation"] = quat(yaw, pitch)
+                keep.append(e)
+            s["entities"] = keep
+            scene_p.write_text(json.dumps(s))
+            png = os.path.join(a.out, f"{n}.png")
+            r = subprocess.run([a.victus, "run", str(game), "--frames", str(a.frames), "--screenshot", png,
+                                "--width", w, "--height", h, "--sync-assets", "--no-hot-reload"],
+                               capture_output=True, text=True, env=dict(os.environ, VICTUS_NO_AUDIO="1"))
+            print(f"{n:12s} {'ok' if os.path.exists(png) else 'FAILED ' + r.stderr[-300:]}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,18 @@
+Painted Wooden Nightstand
+=========================
+
+Provider:  polyhaven
+Source:    https://polyhaven.com/a/painted_wooden_nightstand
+Author:    Kirill Sannikov
+Licence:   CC0 1.0 Universal (public domain dedication)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/
+Attribution required: no
+
+Credit line:
+  "Painted Wooden Nightstand" by Kirill Sannikov (https://polyhaven.com/a/painted_wooden_nightstand), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/)
+
+Notes:
+  Poly Haven assets are CC0: no attribution is required (credit is appreciated).
+
+Installed by the VICTUS Studio Asset Store. provenance.json in this folder records the exact
+files and download URLs. Keep this file with the asset.

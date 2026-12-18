@@ -9,15 +9,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "cc3fd288-bbc5-54e7-9467-6503100961d4",
      "base_color": [
-      0.42,
-      0.4,
-      0.33,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.5,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -48,15 +48,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -129,15 +129,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -210,15 +210,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -291,15 +291,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -372,15 +372,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.147,
+      1.08,
+      0.992,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.92,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -453,15 +453,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -534,15 +534,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -615,15 +615,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -696,15 +696,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -777,15 +777,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -858,15 +858,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -939,15 +939,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1020,15 +1020,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1101,15 +1101,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1182,15 +1182,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1263,15 +1263,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1344,15 +1344,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1425,15 +1425,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1506,15 +1506,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1587,15 +1587,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1668,15 +1668,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1749,15 +1749,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1830,15 +1830,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1911,15 +1911,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -1992,15 +1992,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2073,15 +2073,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2154,15 +2154,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2235,15 +2235,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2316,15 +2316,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2397,15 +2397,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2478,15 +2478,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2559,15 +2559,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2640,15 +2640,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2721,15 +2721,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2802,15 +2802,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.147,
+      1.08,
+      0.992,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.92,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2883,15 +2883,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.147,
+      1.08,
+      0.992,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.92,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -2964,15 +2964,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.147,
+      1.08,
+      0.992,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.92,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3045,15 +3045,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.147,
+      1.08,
+      0.992,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.92,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3126,15 +3126,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3207,15 +3207,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3288,15 +3288,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3369,15 +3369,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3450,15 +3450,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3531,15 +3531,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3612,15 +3612,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3693,15 +3693,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3774,15 +3774,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3855,15 +3855,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -3936,15 +3936,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4017,15 +4017,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4098,15 +4098,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4179,15 +4179,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4260,15 +4260,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4341,15 +4341,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4422,15 +4422,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4503,15 +4503,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4584,15 +4584,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4665,15 +4665,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4746,15 +4746,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4827,15 +4827,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4908,15 +4908,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -4989,15 +4989,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -5070,15 +5070,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -5151,15 +5151,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -5232,15 +5232,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -5313,15 +5313,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7389,15 +7389,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7470,15 +7470,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7551,15 +7551,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7632,15 +7632,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7713,15 +7713,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7794,15 +7794,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7875,15 +7875,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -7956,15 +7956,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8037,15 +8037,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8118,15 +8118,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8199,15 +8199,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8280,15 +8280,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8361,15 +8361,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8442,15 +8442,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8526,15 +8526,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8610,15 +8610,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8694,15 +8694,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8778,15 +8778,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8862,15 +8862,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -8946,15 +8946,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9030,15 +9030,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9114,15 +9114,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9198,15 +9198,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9282,15 +9282,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9366,15 +9366,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9450,15 +9450,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.28,
-      0.18,
+      0.648,
+      0.821,
+      1.128,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9534,15 +9534,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9615,15 +9615,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9696,15 +9696,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.3,
-      0.2,
-      0.12,
+      0.486,
+      0.586,
+      0.752,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9735,15 +9735,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9816,15 +9816,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9897,15 +9897,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -9978,15 +9978,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10059,15 +10059,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10140,15 +10140,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10221,15 +10221,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10302,15 +10302,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10383,15 +10383,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10464,15 +10464,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10545,15 +10545,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10626,15 +10626,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10707,15 +10707,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10788,15 +10788,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10869,15 +10869,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -10950,15 +10950,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11031,15 +11031,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "64ace7eb-fd49-5447-8ddd-72551f8f422e",
      "base_color": [
-      0.78,
-      0.55,
-      0.56,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.3,
+     "roughness": 0.35,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11070,15 +11070,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11188,15 +11188,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11306,15 +11306,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11424,15 +11424,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11542,15 +11542,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11660,15 +11660,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11778,15 +11778,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -11896,15 +11896,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12014,15 +12014,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12132,15 +12132,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "41d1b30b-56c2-4579-aa04-8db688955042",
+     "material": "a8029637-778e-5969-bc41-5f571143d305",
      "base_color": [
-      0.35,
-      0.34,
-      0.32,
+      0.773,
+      1.2,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12213,11 +12213,11 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "41d1b30b-56c2-4579-aa04-8db688955042",
+     "material": "f77454ae-4070-5039-bb53-a8b968763180",
      "base_color": [
-      0.4,
-      0.38,
-      0.34,
+      1.188,
+      1.558,
+      1.6,
       1
      ],
      "metallic": 0.0,
@@ -12294,11 +12294,11 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "41d1b30b-56c2-4579-aa04-8db688955042",
+     "material": "f77454ae-4070-5039-bb53-a8b968763180",
      "base_color": [
-      0.4,
-      0.38,
-      0.34,
+      1.188,
+      1.558,
+      1.6,
       1
      ],
      "metallic": 0.0,
@@ -12375,11 +12375,11 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "41d1b30b-56c2-4579-aa04-8db688955042",
+     "material": "f77454ae-4070-5039-bb53-a8b968763180",
      "base_color": [
-      0.4,
-      0.38,
-      0.34,
+      1.188,
+      1.558,
+      1.6,
       1
      ],
      "metallic": 0.0,
@@ -12456,11 +12456,11 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "41d1b30b-56c2-4579-aa04-8db688955042",
+     "material": "f77454ae-4070-5039-bb53-a8b968763180",
      "base_color": [
-      0.4,
-      0.38,
-      0.34,
+      1.188,
+      1.558,
+      1.6,
       1
      ],
      "metallic": 0.0,
@@ -12537,15 +12537,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12621,15 +12621,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12705,15 +12705,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12789,15 +12789,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12873,15 +12873,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -12957,15 +12957,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13041,15 +13041,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13125,15 +13125,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13209,15 +13209,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.33,
-      0.25,
-      0.17,
+      0.534,
+      0.733,
+      1.066,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13293,15 +13293,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13374,15 +13374,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13455,15 +13455,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13536,15 +13536,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "0e587e95-d745-596a-82b9-90c3f869ac03",
      "base_color": [
-      0.62,
-      0.58,
-      0.5,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.9,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13617,15 +13617,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.36,
-      0.25,
-      0.16,
+      0.583,
+      0.733,
+      1.003,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13735,15 +13735,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13816,15 +13816,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13897,15 +13897,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -13978,15 +13978,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.45,
-      0.33,
-      0.22,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -14069,7 +14069,7 @@
      "metallic": 0.0,
      "roughness": 0.5,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -14143,17 +14143,17 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.35,
-      0.25,
-      0.15,
+      0.567,
+      0.733,
+      0.94,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -14424,7 +14424,7 @@
      "metallic": 0.0,
      "roughness": 0.9,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -14508,7 +14508,7 @@
      "metallic": 0.0,
      "roughness": 0.9,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -14582,17 +14582,17 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.35,
-      0.25,
-      0.15,
+      0.567,
+      0.733,
+      0.94,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -14969,15 +14969,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.7,
-      0.68,
-      0.6,
+      1.134,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -15050,15 +15050,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.7,
-      0.68,
-      0.6,
+      1.134,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -15131,15 +15131,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.7,
-      0.68,
-      0.6,
+      1.134,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -15212,15 +15212,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.7,
-      0.68,
-      0.6,
+      1.134,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -15382,15 +15382,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.3,
-      0.22,
-      0.14,
+      0.486,
+      0.645,
+      0.878,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.6,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -16445,17 +16445,17 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.5,
-      0.36,
-      0.22,
+      0.81,
+      1.055,
+      1.379,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -16662,17 +16662,17 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.25,
-      0.18,
-      0.12,
+      0.405,
+      0.527,
+      0.752,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -16805,7 +16805,7 @@
      "metallic": 0.0,
      "roughness": 0.9,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -16879,15 +16879,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.35,
-      0.25,
-      0.15,
+      0.567,
+      0.733,
+      0.94,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -17177,17 +17177,17 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.3,
-      0.2,
+      0.648,
+      0.879,
+      1.254,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -17258,15 +17258,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      0.4,
-      0.3,
-      0.2,
+      0.648,
+      0.879,
+      1.254,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -17903,15 +17903,15 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "material": "7102a33f-bb1f-5284-9f60-4e9d6d38e9bc",
      "base_color": [
-      0.4,
-      0.38,
-      0.36,
+      0.657,
+      0.746,
+      0.808,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.78,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -22866,9 +22866,9 @@
      ],
      "tonemapper": "aces",
      "exposure": 1.6,
-     "exposure_compensation": 0,
+     "exposure_compensation": -0.7,
      "auto_exposure": true,
-     "auto_exposure_min_ev": -6,
+     "auto_exposure_min_ev": -3,
      "auto_exposure_max_ev": 2,
      "saturation": 0.85,
      "contrast": 1.05,
@@ -22912,6 +22912,4957 @@
       1,
       1,
       1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cc1f9dbd-edcb-52fa-a79c-2e8a2c2611b3",
+   "name": "Nightstand Model",
+   "components": {
+    "Transform": {
+     "position": [
+      1.4704792267152809,
+      2.758000014793268,
+      0.8240007279868484
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.8845799977521541,
+      0.8845799977521541,
+      0.8845799977521541
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "69c39a83-d917-5222-8e80-08faa14f9dca",
+   "name": "Nightstand Model / painted_wooden_nightstand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "cc1f9dbd-edcb-52fa-a79c-2e8a2c2611b3"
+  },
+  {
+   "uuid": "791cf7c9-68ae-56ad-8fbe-1095ed8a986d",
+   "name": "Nightstand Model / painted_wooden_nightstand_drawer",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.000606271147262305,
+      0.5120623707771301,
+      0.2108605057001114
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "cc1f9dbd-edcb-52fa-a79c-2e8a2c2611b3"
+  },
+  {
+   "uuid": "db90a635-f5f5-5029-9e01-58d6cced1f31",
+   "name": "Paul's Nightstand Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.8240007279868475,
+      2.758000014793268,
+      0.5295207732847192
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.8845799977521542,
+      0.8845799977521542,
+      0.8845799977521542
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a0caccb0-85c4-5e1a-bd04-b86710c1b984",
+   "name": "Paul's Nightstand Model / painted_wooden_nightstand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "db90a635-f5f5-5029-9e01-58d6cced1f31"
+  },
+  {
+   "uuid": "65f9cb56-bb89-58aa-8931-7594df39bb24",
+   "name": "Paul's Nightstand Model / painted_wooden_nightstand_drawer",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.000606271147262305,
+      0.5120623707771301,
+      0.2108605057001114
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "db90a635-f5f5-5029-9e01-58d6cced1f31"
+  },
+  {
+   "uuid": "3f48b3ed-6590-57e0-9728-b57103225d69",
+   "name": "Paul's Bed Model",
+   "components": {
+    "Transform": {
+     "position": [
+      6.69528162582753,
+      2.7579999496902636,
+      1.297590535082968
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.9991377285020957,
+      0.9991377285020957,
+      0.9991377285020957
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8ed9a363-52d1-5346-ad5b-8ce79dc12ef5",
+   "name": "Paul's Bed Model / old_bed_frame",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3be889aa-e9dc-4500-8891-921fdadbf6f8",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3f48b3ed-6590-57e0-9728-b57103225d69"
+  },
+  {
+   "uuid": "17fd4533-e3a0-5dea-aa4f-90d7b110fe5a",
+   "name": "Zenith TV Model",
+   "components": {
+    "Transform": {
+     "position": [
+      0.5960477536051126,
+      1.4214511731154049e-05,
+      4.475
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9166667213042606,
+      0.9166667213042606,
+      0.9166667213042606
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6f6ca14d-ec1a-50b1-b7fe-e6145055db7e",
+   "name": "Zenith TV Model / Television_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "009fb43f-1dab-4e41-a54a-b1b77f50440c",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "17fd4533-e3a0-5dea-aa4f-90d7b110fe5a"
+  },
+  {
+   "uuid": "68ce1f67-0c06-52ba-828e-901a7a2f6b7e",
+   "name": "Kitchen Table Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.2,
+      0.000996974105624655,
+      7.0499999774634
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.7562028082857114,
+      0.7562028082857114,
+      0.7562028082857114
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ecb2d28a-8739-5aee-8366-9c9e6f316a78",
+   "name": "Kitchen Table Model / round_wooden_table_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c86694a6-1a35-41c7-aa1e-ced5d3bc44f2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "68ce1f67-0c06-52ba-828e-901a7a2f6b7e"
+  },
+  {
+   "uuid": "776d4e91-a179-5c47-9372-9ce67f9df4b4",
+   "name": "Kitchen Table Model / round_wooden_table_01_bolts",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c86694a6-1a35-41c7-aa1e-ced5d3bc44f2",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "68ce1f67-0c06-52ba-828e-901a7a2f6b7e"
+  },
+  {
+   "uuid": "ca5ba5eb-1c09-55e3-a89c-9658a4b7e139",
+   "name": "Walter's Recliner Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.0500000139905494,
+      0.0004051279191014836,
+      1.4176773398787568
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.938889878157511,
+      0.938889878157511,
+      0.938889878157511
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "74650ba3-1ea5-56d8-8dc7-978ea2bf0c32",
+   "name": "Walter's Recliner Model / ArmChair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "fad32cee-0588-42da-8cb4-88d983d0e975",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ca5ba5eb-1c09-55e3-a89c-9658a4b7e139"
+  },
+  {
+   "uuid": "a8d35d59-d91b-51a5-8e3d-1d7721154c0a",
+   "name": "Recliner Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.4692561446708146,
+      2.655842611259976,
+      3.0942561446708146
+     ],
+     "rotation": [
+      0,
+      0.9238795325112867,
+      0,
+      -0.3826834323650897
+     ],
+     "scale": [
+      1.0050973948148931,
+      1.0050973948148931,
+      1.0050973948148931
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "788b5b9e-e7b1-53fc-b3cd-88d8df61735b",
+   "name": "Recliner Model / Rockingchair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "fab77a8d-d8ff-4b5e-a465-d1f5311ba0a1",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "a8d35d59-d91b-51a5-8e3d-1d7721154c0a"
+  },
+  {
+   "uuid": "712c5415-2df5-565f-9487-2d698709b8ca",
+   "name": "Canning Shelves Model",
+   "components": {
+    "Transform": {
+     "position": [
+      0.08882382560280012,
+      -2.16,
+      8.65
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.865255515644229,
+      0.865255515644229,
+      0.865255515644229
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "db93530b-e578-5e38-b75d-b02f6ef2dc33",
+   "name": "Canning Shelves Model / Shelf_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "743aafec-6d51-416d-8740-1c264ec0b002",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "712c5415-2df5-565f-9487-2d698709b8ca"
+  },
+  {
+   "uuid": "292e0fac-13ff-5240-8de4-e5177bd4282e",
+   "name": "Alarm Clock",
+   "components": {
+    "Transform": {
+     "position": [
+      1.3940968540397771,
+      3.4609165004616096,
+      0.7234081829092003
+     ],
+     "rotation": [
+      0,
+      0.8660254037844386,
+      0,
+      0.5000000000000001
+     ],
+     "scale": [
+      0.7464598382698588,
+      0.7464598382698588,
+      0.7464598382698588
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3b00f167-a716-51fe-9dac-3b00a5c8d2b0",
+   "name": "Alarm Clock / alarm_clock_01",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      -0.5,
+      -0.5,
+      -0.5,
+      0.5
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+  },
+  {
+   "uuid": "6d6daeed-6cc6-5f20-a081-fac9f382dab8",
+   "name": "Alarm Clock / alarm_clock_01[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ed493e33-a352-4e7b-97f7-2c5f06f2e54a",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3b00f167-a716-51fe-9dac-3b00a5c8d2b0"
+  },
+  {
+   "uuid": "f768d56a-d8a8-53e0-8123-fa02a5e75284",
+   "name": "Alarm Clock / alarm_clock_01[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ed493e33-a352-4e7b-97f7-2c5f06f2e54a",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3b00f167-a716-51fe-9dac-3b00a5c8d2b0"
+  },
+  {
+   "uuid": "5784ac6d-4cec-51ad-bcad-feb4abf01c8c",
+   "name": "Alarm Clock / houd_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ed493e33-a352-4e7b-97f7-2c5f06f2e54a",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      0.39852431416511536,
+      0.5841047167778015,
+      0.5841047763824463,
+      0.39852431416511536
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+  },
+  {
+   "uuid": "d40988b0-7475-5d7e-896f-95003252b661",
+   "name": "Alarm Clock / minute_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ed493e33-a352-4e7b-97f7-2c5f06f2e54a",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      0.6842025518417358,
+      -0.17851309478282928,
+      -0.17851300537586212,
+      0.6842025518417358
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+  },
+  {
+   "uuid": "f2689134-82ee-5c3d-86be-2877cbe303e4",
+   "name": "Alarm Clock / second_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ed493e33-a352-4e7b-97f7-2c5f06f2e54a",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      -0.1445818543434143,
+      -0.6921676993370056,
+      -0.1445818692445755,
+      0.6921676397323608
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+  },
+  {
+   "uuid": "9d8b2323-7793-5e07-8671-0d53909f22ae",
+   "name": "Kitchen Wall Clock",
+   "components": {
+    "Transform": {
+     "position": [
+      3.2,
+      2.0,
+      9.897101896751357
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.9360637677908827,
+      0.9360637677908827,
+      0.9360637677908827
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "90dc7cf2-ce64-5799-a06c-2ccd43a8e106",
+   "name": "Kitchen Wall Clock / wall_clock_minute_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "65232221-d64c-493e-a324-1bf86639d233",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
+  },
+  {
+   "uuid": "bf85595d-1988-5ced-86f1-024155df85a0",
+   "name": "Kitchen Wall Clock / wall_clock_second_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "65232221-d64c-493e-a324-1bf86639d233",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
+  },
+  {
+   "uuid": "32ecfbae-3a53-51b9-883a-c8e48875e600",
+   "name": "Kitchen Wall Clock / wall_clock_hours_hand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "65232221-d64c-493e-a324-1bf86639d233",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
+  },
+  {
+   "uuid": "2d36312c-8633-5dac-a8d2-79448c90d7b5",
+   "name": "Kitchen Wall Clock / wall_clock",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
+  },
+  {
+   "uuid": "03829ca9-eed1-5d03-958c-5db7de2209c5",
+   "name": "Kitchen Wall Clock / wall_clock[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "65232221-d64c-493e-a324-1bf86639d233",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2d36312c-8633-5dac-a8d2-79448c90d7b5"
+  },
+  {
+   "uuid": "0b512a3a-f0e3-5cbf-957b-8788e0c591b8",
+   "name": "Kitchen Wall Clock / wall_clock[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "65232221-d64c-493e-a324-1bf86639d233",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2d36312c-8633-5dac-a8d2-79448c90d7b5"
+  },
+  {
+   "uuid": "7137d5bd-84cb-5be5-bb69-37e9c8b2988a",
+   "name": "Kitchen Stool 1",
+   "components": {
+    "Transform": {
+     "position": [
+      1.45,
+      -5.216476405095094e-05,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1.4176202605502621,
+      1.4176202605502621,
+      1.4176202605502621
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4de37a61-bcce-5eb8-9203-8d75e3abb4a6",
+   "name": "Kitchen Stool 1 / wooden_stool_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "18e2edaf-3369-45e7-a84e-15d896748745",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "7137d5bd-84cb-5be5-bb69-37e9c8b2988a"
+  },
+  {
+   "uuid": "fda2232e-50a6-5d23-8825-ed6d7102e413",
+   "name": "Kitchen Stool 2",
+   "components": {
+    "Transform": {
+     "position": [
+      2.95,
+      -5.216476405095094e-05,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0.7071067811865476,
+      0,
+      -0.7071067811865475
+     ],
+     "scale": [
+      1.4176202605502621,
+      1.4176202605502621,
+      1.4176202605502621
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "698964bf-4ee5-5937-a617-416741d9ede5",
+   "name": "Kitchen Stool 2 / wooden_stool_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "18e2edaf-3369-45e7-a84e-15d896748745",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fda2232e-50a6-5d23-8825-ed6d7102e413"
+  },
+  {
+   "uuid": "940e666c-1437-526e-8086-910ade95aa36",
+   "name": "Cellar Oil Lamp",
+   "components": {
+    "Transform": {
+     "position": [
+      0.3000000118965827,
+      -0.89999999272342,
+      9.30000001040951
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.39918307636113587,
+      0.39918307636113587,
+      0.39918307636113587
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f870bc32-d9e1-5ac7-b7be-f79ca951101a",
+   "name": "Cellar Oil Lamp / vintage_oil_lamp_glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7c41b662-3936-4bdb-92d0-d72c3ec2170b",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "940e666c-1437-526e-8086-910ade95aa36"
+  },
+  {
+   "uuid": "eedc166e-97ce-5874-9172-d357616fbd38",
+   "name": "Cellar Oil Lamp / vintage_oil_lamp",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7c41b662-3936-4bdb-92d0-d72c3ec2170b",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "940e666c-1437-526e-8086-910ade95aa36"
+  },
+  {
+   "uuid": "6a753f5a-e952-5fad-a451-f29b892434b2",
+   "name": "Cellar Oil Lamp / vintage_oil_lamp_flame",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7c41b662-3936-4bdb-92d0-d72c3ec2170b",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "940e666c-1437-526e-8086-910ade95aa36"
+  },
+  {
+   "uuid": "969b64a3-ecf9-584b-a043-0db3e55d39da",
+   "name": "Hospital Bed Mattress",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.42,
+      0.48,
+      0.52,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.343,
+      1.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8499999999999999,
+      0.15,
+      1.8899999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "95617498-092e-5090-8465-8332930e8f9b",
+   "name": "Hospital Bed Deck",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.253,
+      1.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8699999999999999,
+      0.03,
+      1.9299999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "027a9a0c-dd8e-5212-a541-33e7257f9d90",
+   "name": "Hospital Bed Frame Rail",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.28,
+      3.218,
+      1.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04,
+      0.06,
+      1.9299999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ba82fc6c-285f-5f24-86f0-c27597494f29",
+   "name": "Hospital Bed Frame Rail",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.13,
+      3.218,
+      1.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04,
+      0.06,
+      1.9299999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b320b9b6-2a5b-58c2-b35e-f1612849b6ad",
+   "name": "Hospital Bed Under Frame",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      2.978,
+      1.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08,
+      0.06,
+      1.6299999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2e5f9500-7cef-53f8-a55a-0311f363ca0f",
+   "name": "Hospital Bed Headboard Panel",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.66,
+      0.48,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.423,
+      0.6300000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8099999999999999,
+      0.58,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "57af343b-b35e-5c8c-a629-537c4a986f2a",
+   "name": "Hospital Bed Headboard Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.275,
+      3.248,
+      0.6300000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.035,
+      0.98,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b788afc5-0e62-5c60-b01e-dcf9a2026d9e",
+   "name": "Hospital Bed Headboard Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.135,
+      3.248,
+      0.6300000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.035,
+      0.98,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "367e75df-4758-5536-954a-e88049d792e6",
+   "name": "Hospital Bed Headboard Top Tube",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.738,
+      0.6300000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071067811865475,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.035,
+      0.9099999999999999,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5f0738d9-7d46-58c9-8d7f-366f4c7bd4ba",
+   "name": "Hospital Bed Footboard Panel",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.66,
+      0.48,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.353,
+      2.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8099999999999999,
+      0.43999999999999995,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "257d2840-04c3-5781-b192-18a946ad947b",
+   "name": "Hospital Bed Footboard Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.275,
+      3.178,
+      2.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.035,
+      0.84,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "32474db6-857b-59c3-9051-64e4a984c86b",
+   "name": "Hospital Bed Footboard Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.135,
+      3.178,
+      2.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.035,
+      0.84,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d1b8a1c-8a67-5419-82eb-99033a1e11f9",
+   "name": "Hospital Bed Footboard Top Tube",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.7,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.598,
+      2.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071067811865475,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.035,
+      0.9099999999999999,
+      0.035
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b007fb45-cac2-5f89-87aa-5ff15e5b8d48",
+   "name": "Hospital Bed Side Rail W0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.24,
+      3.598,
+      1.415
+     ],
+     "rotation": [
+      0.7071067811865475,
+      0,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.025,
+      1.05,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4daf770d-c523-54cc-a82e-7cc0c1a76419",
+   "name": "Hospital Bed Side Rail W1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.24,
+      3.738,
+      1.415
+     ],
+     "rotation": [
+      0.7071067811865475,
+      0,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.025,
+      1.05,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b3013e6b-d9e9-5c43-84e3-ad93472f1712",
+   "name": "Hospital Bed Side Rail W Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.24,
+      3.618,
+      0.965
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fd412bd8-7752-5d03-a99b-464ec3cb9cb5",
+   "name": "Hospital Bed Side Rail W Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.24,
+      3.618,
+      1.865
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7cd442a9-3360-5dc5-a28b-bf3dbfc38397",
+   "name": "Hospital Bed Side Rail E0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.17,
+      3.318,
+      1.415
+     ],
+     "rotation": [
+      0.7071067811865475,
+      0,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.025,
+      1.05,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "734ad047-ddd4-55a3-9a9f-3a94b215accb",
+   "name": "Hospital Bed Side Rail E1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.17,
+      3.458,
+      1.415
+     ],
+     "rotation": [
+      0.7071067811865475,
+      0,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.025,
+      1.05,
+      0.025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "275d580f-5700-5b2a-90d5-76f8ae194069",
+   "name": "Hospital Bed Side Rail E Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.17,
+      3.338,
+      0.965
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5e1a607d-ed6c-5824-9359-31f188703c8d",
+   "name": "Hospital Bed Side Rail E Post",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.17,
+      3.338,
+      1.865
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9a9a8e8e-e309-51f2-910d-2e13ee90e755",
+   "name": "Hospital Bed Leg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.31,
+      2.998,
+      0.68
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.38,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "391d82d9-b2e7-50de-81df-24369c61ae90",
+   "name": "Hospital Bed Caster",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.31,
+      2.798,
+      0.68
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.075,
+      0.075,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1e4b9a16-9cb2-5862-ac7c-e8e6d8d62218",
+   "name": "Hospital Bed Leg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.31,
+      2.998,
+      2.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.38,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "23907939-d663-5b2e-8a67-4337ee3a66b3",
+   "name": "Hospital Bed Caster",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.31,
+      2.798,
+      2.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.075,
+      0.075,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9efbabab-57fb-56c1-9c78-2540521fa9b9",
+   "name": "Hospital Bed Leg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0999999999999999,
+      2.998,
+      0.68
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.38,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71540dee-a367-57dc-85b9-08188114add8",
+   "name": "Hospital Bed Caster",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0999999999999999,
+      2.798,
+      0.68
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.075,
+      0.075,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "beeeb7a5-f935-589a-8c4a-4231382fde3b",
+   "name": "Hospital Bed Leg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.66,
+      0.58,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0999999999999999,
+      2.998,
+      2.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.38,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f577140d-9275-573d-b7c4-67a927c73f72",
+   "name": "Hospital Bed Caster",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0999999999999999,
+      2.798,
+      2.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.075,
+      0.075,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6235b80a-1e42-505f-be6a-aa828d200ad4",
+   "name": "Hospital Bed Crank",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.905,
+      3.058,
+      2.69
+     ],
+     "rotation": [
+      0.7071067811865475,
+      0,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.02,
+      0.14,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7a92c49c-b91a-53b7-a5a9-c615ad8a1151",
+   "name": "Ceiling under Upstairs Floor W",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
+     "base_color": [
+      1.052,
+      0.986,
+      0.913,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      2.535,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      3.0,
+      0.009999999999999787,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8238d94e-e474-58bb-847f-8147400d054c",
+   "name": "Ceiling under Upstairs Floor E",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
+     "base_color": [
+      1.052,
+      0.986,
+      0.913,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.535,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      3.3000000000000007,
+      0.009999999999999787,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "09dad9cf-5de3-54f8-90a1-6d7675154b11",
+   "name": "Ceiling under Upstairs Floor Hall S",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
+     "base_color": [
+      1.052,
+      0.986,
+      0.913,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      2.535,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      0.009999999999999787,
+      0.9
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "667907ba-4961-560c-88fa-1f8d08ab4da2",
+   "name": "Ceiling under Upstairs Floor Hall N",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "ed3f49ed-aa4f-51f4-bdbf-e1038fdd8fb9",
+     "base_color": [
+      1.052,
+      0.986,
+      0.913,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      2.535,
+      7.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      0.009999999999999787,
+      5.800000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a8d3af00-3167-5764-bcc7-e44316fea649",
+   "name": "Siding Front Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.55,
+      1.27,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1,
+      2.54,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8b49a1ab-fe88-5ea6-8fb9-694d75248f55",
+   "name": "Siding Front Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      0.38,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999998,
+      0.76,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "771115a7-75cf-5eba-b4c7-216e2f7ddfc9",
+   "name": "Siding Front Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      2.31,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999998,
+      0.45999999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5a4ed1d0-0b5f-5004-b77b-2cbf10a9fa61",
+   "name": "Siding Front Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.4675000000000002,
+      1.27,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1349999999999998,
+      2.54,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4f595bd5-e83c-55d3-8fcd-8f5afa8acd8e",
+   "name": "Siding Front Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      2.295,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9299999999999997,
+      0.4900000000000002,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8e76af7f-5770-5ef8-9645-c4d4374fd29a",
+   "name": "Siding Front Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.5825000000000005,
+      1.27,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.2349999999999994,
+      2.54,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aed505a8-2167-540b-84c2-52f250b6dd32",
+   "name": "Siding Front Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      0.38,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.76,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0f7f7968-3010-5249-8123-b63ffc4491a7",
+   "name": "Siding Front Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      2.31,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.45999999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f24111cd-60bc-55a0-8a97-4531dae401be",
+   "name": "Siding Front Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.65,
+      1.27,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3000000000000007,
+      2.54,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bde48f74-59ba-5395-ab2f-43c98bb16dc9",
+   "name": "Siding Back Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.5,
+      1.27,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      2.54,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ff2a751f-5ea8-5aa6-ad30-92e127cdbf1b",
+   "name": "Siding Back Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      0.38,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999999,
+      0.76,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a8207462-c96e-5bee-8ade-61d997fada00",
+   "name": "Siding Back Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      2.31,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999999,
+      0.45999999999999996,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "301ce03c-c699-5004-97d8-a872a53ffca4",
+   "name": "Siding Back Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      1.27,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4000000000000004,
+      2.54,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3efc906f-a246-5642-ba33-6a1709799de7",
+   "name": "Siding Back Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.665,
+      2.295,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9299999999999997,
+      0.4900000000000002,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6f2f8a21-3f79-51d6-877c-a408737eaa0d",
+   "name": "Siding Back Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.8149999999999995,
+      1.27,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.370000000000001,
+      2.54,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9d23c644-09fe-51e4-9f55-14f6d3ab0bcb",
+   "name": "Siding Back Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      0.38,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.76,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9a92c0f4-aff0-5e9b-b6c4-d5413dd48216",
+   "name": "Siding Back Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      2.31,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.45999999999999996,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ef4c5820-7706-51ed-8972-ad2d30ffba1f",
+   "name": "Siding Back Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.8,
+      1.27,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      2.54,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "58eb9aed-d10d-513c-8da1-c9ec7ac7f070",
+   "name": "Siding West Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      1.27,
+      0.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.54,
+      2.15
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7414e3d8-39bf-516d-a3d6-0fec768ca757",
+   "name": "Siding West Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      0.38,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.76,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8fc599e1-89dd-5054-b54d-713594fb24c6",
+   "name": "Siding West Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      2.31,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.45999999999999996,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "99d6a9da-e839-5a66-8f13-deb22fb0a0b8",
+   "name": "Siding West Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      1.27,
+      4.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.54,
+      4.199999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b50b682e-0770-5f75-b28c-23a46fb0c824",
+   "name": "Siding West Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      0.38,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.76,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8526398c-c9a4-5218-ab08-ff649e043583",
+   "name": "Siding West Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      2.31,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.45999999999999996,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "88ad3da2-5a35-5c1e-bcb0-840f78107d49",
+   "name": "Siding West Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      1.27,
+      8.975
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.54,
+      2.3500000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "161754cf-7883-52f0-b10c-18dc6a7b3e4b",
+   "name": "Siding East Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      1.27,
+      0.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      2.54,
+      2.15
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6db12f80-2108-5f68-8cc6-cc8b893e922d",
+   "name": "Siding East Wall G below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      0.38,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      0.76,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "329b462c-05f2-51e6-aed1-af6fb6837310",
+   "name": "Siding East Wall G above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      2.31,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      0.45999999999999996,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86bee5c4-3960-59f5-95ae-97f75d5b1e1c",
+   "name": "Siding East Wall G seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      1.27,
+      6.475
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      2.54,
+      7.350000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d61863fd-51fe-5007-a37c-9df169024db9",
+   "name": "Siding Front Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.55,
+      4.0280000000000005,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1,
+      2.5399999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b0e1dbdd-fa01-5647-a931-bfcf58f39c2c",
+   "name": "Siding Front Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      3.138,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999998,
+      0.7599999999999998,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2ea6926a-9901-5a58-8f25-e4915357ea46",
+   "name": "Siding Front Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      5.068,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999998,
+      0.46000000000000085,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9ede7c0c-3ce9-5921-adbb-d66c9d6d6ada",
+   "name": "Siding Front Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      4.0280000000000005,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.2000000000000002,
+      2.5399999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "59a46647-4515-52a2-8375-5ffc9f4ac695",
+   "name": "Siding Front Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      3.138,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.7599999999999998,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "290ebf16-c891-5da0-94cf-fa222d1ad2ac",
+   "name": "Siding Front Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      5.068,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.46000000000000085,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "212f28d7-655e-527a-a371-90bbf6a15e37",
+   "name": "Siding Front Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.550000000000001,
+      4.0280000000000005,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3000000000000003,
+      2.5399999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2ed9d94f-b450-5ab8-83bb-bf4300fb0986",
+   "name": "Siding Front Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      3.138,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.7599999999999998,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cd0158ee-f15c-51ad-9f58-099c666dc4c7",
+   "name": "Siding Front Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      5.068,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.46000000000000085,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d8ab53f-866d-5ec7-a740-0a85315034f6",
+   "name": "Siding Front Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.65,
+      4.0280000000000005,
+      -0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3000000000000007,
+      2.5399999999999996,
+      0.010000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fc5f25fd-014d-518c-bf74-d20a4321e20c",
+   "name": "Siding Back Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.5,
+      4.0280000000000005,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      2.5399999999999996,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "93ced400-7da1-51ea-91c3-977c7ed4e579",
+   "name": "Siding Back Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      3.138,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999999,
+      0.7599999999999998,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "093f3abf-c3d8-505d-8a7f-12a6bbb5b56d",
+   "name": "Siding Back Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      5.068,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7999999999999999,
+      0.46000000000000085,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9994d1fc-3b7a-5583-92ce-c632e3785a46",
+   "name": "Siding Back Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      4.0280000000000005,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      3.7,
+      2.5399999999999996,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0f5b2517-da87-51f0-8c6e-8168b424c220",
+   "name": "Siding Back Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      3.138,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.7599999999999998,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "99928dac-ffd6-535c-87ff-d16250346317",
+   "name": "Siding Back Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      5.068,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      0.46000000000000085,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "525fcf4c-c52d-53ba-ab7d-32a7a883429d",
+   "name": "Siding Back Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.8,
+      4.0280000000000005,
+      10.154999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      2.5399999999999996,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bc97998d-c8d6-5ad0-9a3c-0e52b7b659ef",
+   "name": "Siding West Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      4.0280000000000005,
+      0.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.5399999999999996,
+      2.15
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "997ed2f7-1291-5e30-a6ee-c35e7827112a",
+   "name": "Siding West Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      3.138,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.7599999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "46c53e43-7167-5bd6-aa0b-031b6234b8b8",
+   "name": "Siding West Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      5.068,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.46000000000000085,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2035f102-3aaa-544b-873f-d422b8629906",
+   "name": "Siding West Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      4.0280000000000005,
+      4.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.5399999999999996,
+      4.199999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a1a8d8ec-7777-5667-9791-0e1b339571b3",
+   "name": "Siding West Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      3.138,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.7599999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "785084b8-4ecd-572d-96df-6221dbaea24e",
+   "name": "Siding West Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      5.068,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      0.46000000000000085,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "222b1eb4-3df8-533f-8168-78f9a961b8d9",
+   "name": "Siding West Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.155,
+      4.0280000000000005,
+      8.975
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000009,
+      2.5399999999999996,
+      2.3500000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c7c8222f-ead0-5702-be8a-16401e073ff6",
+   "name": "Siding East Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      4.0280000000000005,
+      0.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      2.5399999999999996,
+      2.15
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "303e803e-fb0e-53ff-9574-a71fc08a1d42",
+   "name": "Siding East Wall U below",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      3.138,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      0.7599999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aa6b7987-76b8-5035-b9e6-46087abcdef3",
+   "name": "Siding East Wall U above",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      5.068,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      0.46000000000000085,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "565e01dd-ac81-5378-8819-59e89313ed32",
+   "name": "Siding East Wall U seg",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.0,
+      1.0,
+      1.0,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.455,
+      4.0280000000000005,
+      6.475
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      2.5399999999999996,
+      7.350000000000001
      ]
     }
    }

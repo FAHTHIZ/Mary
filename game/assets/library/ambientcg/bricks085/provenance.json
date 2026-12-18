@@ -1,0 +1,161 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "ambientcg",
+    "id": "Bricks085",
+    "name": "Bricks 085",
+    "type": "material",
+    "category": "Bricks",
+    "tags": [
+      "85",
+      "bricks",
+      "factory",
+      "red",
+      "stone",
+      "wall"
+    ],
+    "author": "ambientCG (Lennart Demes)",
+    "description": "A photo texture with PBR maps.",
+    "page_url": "https://ambientcg.com/a/Bricks085",
+    "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bricks085.png",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "ambientCG assets are CC0. Suggested credit: \"Created using Bricks 085 from ambientCG.com\"."
+    },
+    "variants": [
+      {
+        "id": "1K-JPG",
+        "label": "1K-JPG (4.6 MB)",
+        "bytes": 4835502
+      },
+      {
+        "id": "2K-JPG",
+        "label": "2K-JPG (14.1 MB)",
+        "bytes": 14737060
+      },
+      {
+        "id": "4K-JPG",
+        "label": "4K-JPG (51.8 MB)",
+        "bytes": 54306711
+      },
+      {
+        "id": "8K-JPG",
+        "label": "8K-JPG (192.8 MB)",
+        "bytes": 202126792
+      },
+      {
+        "id": "12K-JPG",
+        "label": "12K-JPG (397.2 MB)",
+        "bytes": 416459722
+      },
+      {
+        "id": "16K-JPG",
+        "label": "16K-JPG (652.8 MB)",
+        "bytes": 684480927
+      },
+      {
+        "id": "1K-PNG",
+        "label": "1K-PNG (8.8 MB)",
+        "bytes": 9222370
+      },
+      {
+        "id": "2K-PNG",
+        "label": "2K-PNG (31.1 MB)",
+        "bytes": 32603187
+      },
+      {
+        "id": "4K-PNG",
+        "label": "4K-PNG (120.7 MB)",
+        "bytes": 126528922
+      },
+      {
+        "id": "8K-PNG",
+        "label": "8K-PNG (469.3 MB)",
+        "bytes": 492074566
+      },
+      {
+        "id": "12K-PNG",
+        "label": "12K-PNG (1019.1 MB)",
+        "bytes": 1068643305
+      },
+      {
+        "id": "16K-PNG",
+        "label": "16K-PNG (1.7 GB)",
+        "bytes": 1813094890
+      }
+    ],
+    "extra": {
+      "data_type": "Material",
+      "downloads": {
+        "1K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_1K-JPG.zip",
+          "size": 4835502
+        },
+        "2K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_2K-JPG.zip",
+          "size": 14737060
+        },
+        "4K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_4K-JPG.zip",
+          "size": 54306711
+        },
+        "8K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_8K-JPG.zip",
+          "size": 202126792
+        },
+        "12K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_12K-JPG.zip",
+          "size": 416459722
+        },
+        "16K-JPG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_16K-JPG.zip",
+          "size": 684480927
+        },
+        "1K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_1K-PNG.zip",
+          "size": 9222370
+        },
+        "2K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_2K-PNG.zip",
+          "size": 32603187
+        },
+        "4K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_4K-PNG.zip",
+          "size": 126528922
+        },
+        "8K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_8K-PNG.zip",
+          "size": 492074566
+        },
+        "12K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_12K-PNG.zip",
+          "size": 1068643305
+        },
+        "16K-PNG": {
+          "url": "https://ambientcg.com/get?file=Bricks085_16K-PNG.zip",
+          "size": 1813094890
+        }
+      }
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T00:49:19Z",
+  "files": [
+    "Bricks085_1K-JPG_Color.jpg",
+    "Bricks085_1K-JPG_Displacement.jpg",
+    "Bricks085_1K-JPG_NormalGL.jpg",
+    "bricks085_orm.png",
+    "bricks085.vmat"
+  ],
+  "source_urls": [
+    "https://ambientcg.com/get?file=Bricks085_1K-JPG.zip"
+  ],
+  "primary": "bricks085.vmat"
+}

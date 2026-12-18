@@ -1,0 +1,14 @@
+{
+  "victus_meta": 1,
+  "uuid": "eff2938d-319b-4851-a4e7-8180dc05a0fa",
+  "importer": "texture",
+  "settings": {
+    "srgb": false,
+    "mipmaps": true,
+    "max_size": 4096,
+    "flip_y": false,
+    "filter": "linear",
+    "compression": "auto"
+  }
+}
+

@@ -1,0 +1,73 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "concrete_floor",
+    "name": "Concrete Floor",
+    "type": "material",
+    "category": "outdoor",
+    "tags": [
+      "outdoor",
+      "man made",
+      "floor",
+      "plaster-concrete",
+      "concrete",
+      "rough",
+      "concrete",
+      "floor",
+      "old",
+      "brown",
+      "wall",
+      "dirty",
+      "cement",
+      "worn"
+    ],
+    "author": "eye-candy.xyz",
+    "page_url": "https://polyhaven.com/a/concrete_floor",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 29091
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T00:50:12Z",
+  "files": [
+    "concrete_floor_color_1k.jpg",
+    "concrete_floor_height_1k.jpg",
+    "concrete_floor_normal_1k.jpg",
+    "concrete_floor_orm_1k.jpg",
+    "concrete_floor.vmat"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor/concrete_floor_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor/concrete_floor_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor/concrete_floor_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor/concrete_floor_disp_1k.jpg"
+  ],
+  "primary": "concrete_floor.vmat"
+}

@@ -1,0 +1,70 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "old_bed_frame",
+    "name": "Old Bed Frame",
+    "type": "model",
+    "category": "collection: project_lighthouse",
+    "tags": [
+      "collection: project_lighthouse",
+      "bed",
+      "furniture",
+      "rusty",
+      "metal",
+      "bedroom",
+      "vintage",
+      "antique",
+      "hospital",
+      "traditional"
+    ],
+    "author": "Luca B",
+    "page_url": "https://polyhaven.com/a/old_bed_frame",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/old_bed_frame.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 2886
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T01:05:37Z",
+  "files": [
+    "old_bed_frame.gltf",
+    "textures/old_bed_frame_nor_gl_1k.jpg",
+    "textures/old_bed_frame_diff_1k.jpg",
+    "textures/old_bed_frame_arm_1k.jpg",
+    "old_bed_frame.bin"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_bed_frame/old_bed_frame_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/old_bed_frame/old_bed_frame.bin"
+  ],
+  "primary": "old_bed_frame.gltf"
+}

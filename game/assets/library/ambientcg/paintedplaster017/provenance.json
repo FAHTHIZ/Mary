@@ -1,0 +1,160 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "ambientcg",
+    "id": "PaintedPlaster017",
+    "name": "Painted Plaster 017",
+    "type": "material",
+    "category": "Painted Plaster",
+    "tags": [
+      "17",
+      "paint",
+      "painted",
+      "plaster",
+      "white"
+    ],
+    "author": "ambientCG (Lennart Demes)",
+    "description": "A photo texture with PBR maps.",
+    "page_url": "https://ambientcg.com/a/PaintedPlaster017",
+    "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/PaintedPlaster017.png",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "ambientCG assets are CC0. Suggested credit: \"Created using Painted Plaster 017 from ambientCG.com\"."
+    },
+    "variants": [
+      {
+        "id": "1K-JPG",
+        "label": "1K-JPG (4.5 MB)",
+        "bytes": 4721132
+      },
+      {
+        "id": "2K-JPG",
+        "label": "2K-JPG (14.2 MB)",
+        "bytes": 14871615
+      },
+      {
+        "id": "4K-JPG",
+        "label": "4K-JPG (55.7 MB)",
+        "bytes": 58386608
+      },
+      {
+        "id": "8K-JPG",
+        "label": "8K-JPG (220.0 MB)",
+        "bytes": 230635212
+      },
+      {
+        "id": "12K-JPG",
+        "label": "12K-JPG (473.7 MB)",
+        "bytes": 496758537
+      },
+      {
+        "id": "16K-JPG",
+        "label": "16K-JPG (822.0 MB)",
+        "bytes": 861889280
+      },
+      {
+        "id": "1K-PNG",
+        "label": "1K-PNG (8.7 MB)",
+        "bytes": 9157929
+      },
+      {
+        "id": "2K-PNG",
+        "label": "2K-PNG (31.1 MB)",
+        "bytes": 32656875
+      },
+      {
+        "id": "4K-PNG",
+        "label": "4K-PNG (123.8 MB)",
+        "bytes": 129767617
+      },
+      {
+        "id": "8K-PNG",
+        "label": "8K-PNG (491.0 MB)",
+        "bytes": 514815884
+      },
+      {
+        "id": "12K-PNG",
+        "label": "12K-PNG (1.1 GB)",
+        "bytes": 1136793741
+      },
+      {
+        "id": "16K-PNG",
+        "label": "16K-PNG (1.9 GB)",
+        "bytes": 1995685815
+      }
+    ],
+    "extra": {
+      "data_type": "Material",
+      "downloads": {
+        "1K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_1K-JPG.zip",
+          "size": 4721132
+        },
+        "2K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_2K-JPG.zip",
+          "size": 14871615
+        },
+        "4K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_4K-JPG.zip",
+          "size": 58386608
+        },
+        "8K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_8K-JPG.zip",
+          "size": 230635212
+        },
+        "12K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_12K-JPG.zip",
+          "size": 496758537
+        },
+        "16K-JPG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_16K-JPG.zip",
+          "size": 861889280
+        },
+        "1K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_1K-PNG.zip",
+          "size": 9157929
+        },
+        "2K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_2K-PNG.zip",
+          "size": 32656875
+        },
+        "4K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_4K-PNG.zip",
+          "size": 129767617
+        },
+        "8K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_8K-PNG.zip",
+          "size": 514815884
+        },
+        "12K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_12K-PNG.zip",
+          "size": 1136793741
+        },
+        "16K-PNG": {
+          "url": "https://ambientcg.com/get?file=PaintedPlaster017_16K-PNG.zip",
+          "size": 1995685815
+        }
+      }
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T00:49:01Z",
+  "files": [
+    "PaintedPlaster017_1K-JPG_Color.jpg",
+    "PaintedPlaster017_1K-JPG_Displacement.jpg",
+    "PaintedPlaster017_1K-JPG_NormalGL.jpg",
+    "paintedplaster017_orm.png",
+    "paintedplaster017.vmat"
+  ],
+  "source_urls": [
+    "https://ambientcg.com/get?file=PaintedPlaster017_1K-JPG.zip"
+  ],
+  "primary": "paintedplaster017.vmat"
+}

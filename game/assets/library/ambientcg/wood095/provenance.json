@@ -1,0 +1,170 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "ambientcg",
+    "id": "Wood095",
+    "name": "Wood 095",
+    "type": "material",
+    "category": "Wood",
+    "tags": [
+      "095",
+      "95",
+      "beige",
+      "clean",
+      "indoor",
+      "light",
+      "minimalist",
+      "modern",
+      "natural",
+      "polished",
+      "rustic",
+      "smooth",
+      "subtle",
+      "uniform",
+      "wood"
+    ],
+    "author": "ambientCG (Lennart Demes)",
+    "description": "A photo texture with PBR maps.",
+    "page_url": "https://ambientcg.com/a/Wood095",
+    "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Wood095.png",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "ambientCG assets are CC0. Suggested credit: \"Created using Wood 095 from ambientCG.com\"."
+    },
+    "variants": [
+      {
+        "id": "1K-JPG",
+        "label": "1K-JPG (3.7 MB)",
+        "bytes": 3882297
+      },
+      {
+        "id": "2K-JPG",
+        "label": "2K-JPG (12.3 MB)",
+        "bytes": 12931993
+      },
+      {
+        "id": "4K-JPG",
+        "label": "4K-JPG (51.7 MB)",
+        "bytes": 54190542
+      },
+      {
+        "id": "8K-JPG",
+        "label": "8K-JPG (213.3 MB)",
+        "bytes": 223690900
+      },
+      {
+        "id": "12K-JPG",
+        "label": "12K-JPG (465.8 MB)",
+        "bytes": 488417557
+      },
+      {
+        "id": "16K-JPG",
+        "label": "16K-JPG (850.5 MB)",
+        "bytes": 891782590
+      },
+      {
+        "id": "1K-PNG",
+        "label": "1K-PNG (8.7 MB)",
+        "bytes": 9156988
+      },
+      {
+        "id": "2K-PNG",
+        "label": "2K-PNG (32.4 MB)",
+        "bytes": 34016478
+      },
+      {
+        "id": "4K-PNG",
+        "label": "4K-PNG (131.7 MB)",
+        "bytes": 138139267
+      },
+      {
+        "id": "8K-PNG",
+        "label": "8K-PNG (527.7 MB)",
+        "bytes": 553316807
+      },
+      {
+        "id": "12K-PNG",
+        "label": "12K-PNG (1.1 GB)",
+        "bytes": 1225009660
+      },
+      {
+        "id": "16K-PNG",
+        "label": "16K-PNG (2.0 GB)",
+        "bytes": 2194524720
+      }
+    ],
+    "extra": {
+      "data_type": "Material",
+      "downloads": {
+        "1K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_1K-JPG.zip",
+          "size": 3882297
+        },
+        "2K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_2K-JPG.zip",
+          "size": 12931993
+        },
+        "4K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_4K-JPG.zip",
+          "size": 54190542
+        },
+        "8K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_8K-JPG.zip",
+          "size": 223690900
+        },
+        "12K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_12K-JPG.zip",
+          "size": 488417557
+        },
+        "16K-JPG": {
+          "url": "https://ambientcg.com/get?file=Wood095_16K-JPG.zip",
+          "size": 891782590
+        },
+        "1K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_1K-PNG.zip",
+          "size": 9156988
+        },
+        "2K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_2K-PNG.zip",
+          "size": 34016478
+        },
+        "4K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_4K-PNG.zip",
+          "size": 138139267
+        },
+        "8K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_8K-PNG.zip",
+          "size": 553316807
+        },
+        "12K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_12K-PNG.zip",
+          "size": 1225009660
+        },
+        "16K-PNG": {
+          "url": "https://ambientcg.com/get?file=Wood095_16K-PNG.zip",
+          "size": 2194524720
+        }
+      }
+    }
+  },
+  "variant": "",
+  "installed_at": "2026-12-18T00:49:39Z",
+  "files": [
+    "Wood095_1K-JPG_Color.jpg",
+    "Wood095_1K-JPG_Displacement.jpg",
+    "Wood095_1K-JPG_NormalGL.jpg",
+    "wood095_orm.png",
+    "wood095.vmat"
+  ],
+  "source_urls": [
+    "https://ambientcg.com/get?file=Wood095_1K-JPG.zip"
+  ],
+  "primary": "wood095.vmat"
+}

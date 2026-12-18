@@ -765,7 +765,7 @@ env = {
     "sky_zenith": [0.004, 0.005, 0.008, 1], "sky_horizon": [0.03, 0.02, 0.012, 1],
     "ground": [0.01, 0.01, 0.01, 1], "ambient_intensity": 0.015, "draw_sky": True,
     "clear_color": [0.005, 0.005, 0.007, 1], "tonemapper": "aces", "exposure": 1.6,
-    "exposure_compensation": 0, "auto_exposure": True, "auto_exposure_min_ev": -6, "auto_exposure_max_ev": 2,
+    "exposure_compensation": -0.7, "auto_exposure": True, "auto_exposure_min_ev": -3, "auto_exposure_max_ev": 2,
     "saturation": 0.85, "contrast": 1.05, "vignette": 0.35, "lens_distortion": 0, "chromatic_aberration": 0.002,
     "film_grain": 0.06, "bloom_intensity": 0.05, "bloom_threshold": 1, "ao_intensity": 1.2, "ao_radius": 0.5,
     "contact_shadow_length": 0.3, "contact_shadow_thickness": 0.25, "shadow_distance": 25,
@@ -773,6 +773,297 @@ env = {
     "fog_density": 0.03, "fog_max_opacity": 0.9, "fog_from_sky": False,
 }
 ent("Environment", {"Environment": env}, (0, 0, 0))
+
+# --- furniture: photoscanned CC0 models (Poly Haven) where the greybox had boxes. The box keeps
+# its collider and stops drawing; the model is fitted inside it (uniform scale, standing on its
+# floor, turned to face the room). glTF nodes become child entities, as instantiate_model does.
+LIB = os.path.join(ROOT, "game", "assets", "library")
+
+
+def _gltf_nodes(rel):
+    """(nodes, first cooked mesh index per glTF mesh, local bounds min/max) of a library glTF."""
+    import numpy as np
+    g = json.load(open(os.path.join(LIB, rel)))
+    first, k = [], 0
+    for m in g["meshes"]:
+        first.append(k)
+        k += len(m["primitives"])
+
+    def mat(n):
+        t = np.array(n.get("translation", [0, 0, 0]), float)
+        x, y, z, w = n.get("rotation", [0, 0, 0, 1])
+        r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        M = np.eye(4)
+        M[:3, :3] = r * np.array(n.get("scale", [1, 1, 1]), float)
+        M[:3, 3] = t
+        return M
+    lo, hi = np.full(3, 1e9), np.full(3, -1e9)
+    parent = {c: i for i, n in enumerate(g["nodes"]) for c in n.get("children", [])}
+
+    def world(i):
+        M = mat(g["nodes"][i])
+        while i in parent:
+            i = parent[i]
+            M = mat(g["nodes"][i]) @ M
+        return M
+    for i, n in enumerate(g["nodes"]):
+        if "mesh" not in n:
+            continue
+        M = world(i)
+        for p in g["meshes"][n["mesh"]]["primitives"]:
+            a = g["accessors"][p["attributes"]["POSITION"]]
+            for cx in (a["min"][0], a["max"][0]):
+                for cy in (a["min"][1], a["max"][1]):
+                    for cz in (a["min"][2], a["max"][2]):
+                        v = M @ np.array([cx, cy, cz, 1.0])
+                        lo, hi = np.minimum(lo, v[:3]), np.maximum(hi, v[:3])
+    return g, first, parent, lo, hi
+
+
+def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", lightmapped=False, tags=None):
+    """Put the glTF `rel` (under assets/library) in place of the box `box_name`, or at `at`
+    (x, floor y, z) sized `size` (sx, sy, sz). yaw: degrees about Y (0 = the model's own front,
+    +z in Poly Haven files, faces +z). fit: 'all' fits inside every box dimension, 'height' or
+    'footprint' fit only those."""
+    g, first, parent, lo, hi = _gltf_nodes(rel)
+    if box_name:
+        b = find(box_name)
+        t = b["components"]["Transform"]
+        (cx, cy, cz), (sx, sy, sz) = t["position"], t["scale"]
+        b["components"]["MeshRenderer"]["visible"] = False
+        at, size = (cx, cy - sy / 2, cz), (sx, sy, sz)
+    ext = hi - lo
+    q = abs(round(yaw / 90)) % 2 == 1          # turned a quarter: the footprint swaps
+    mx, mz = (ext[2], ext[0]) if q else (ext[0], ext[2])
+    fits = {"height": [size[1] / ext[1]], "footprint": [size[0] / mx, size[2] / mz]}
+    sc = min(sum(fits.values(), []) if fit == "all" else fits[fit])
+    # Root at the box's floor centre; the model's own bounds centred on it.
+    centre = (lo + hi) / 2
+    r = math.radians(yaw)
+    ox, oz = centre[0] * sc, centre[2] * sc
+    off = (ox * math.cos(r) + oz * math.sin(r), -ox * math.sin(r) + oz * math.cos(r))
+    root = ent(name, {}, (at[0] - off[0], at[1] - lo[1] * sc, at[2] - off[1]), rot=quat_y(yaw),
+               scale=(sc, sc, sc), tags=tags)
+    model = asset_uuid("library/" + rel)
+    made = {}
+
+    def node(i):
+        if i in made:
+            return made[i]
+        n = g["nodes"][i]
+        par = node(parent[i]) if i in parent else root
+        comps = {}
+        prims = len(g["meshes"][n["mesh"]]["primitives"]) if "mesh" in n else 0
+        if prims == 1:
+            comps["MeshRenderer"] = {"mesh": model, "mesh_index": first[n["mesh"]], "base_color": [1, 1, 1, 1],
+                                     "metallic": 0, "roughness": 0.5, "cast_shadows": True, "visible": True,
+                                     "lightmapped": lightmapped}
+        e = ent(f"{name} / {n.get('name', i)}", comps, n.get("translation", (0, 0, 0)),
+                rot=n.get("rotation", (0, 0, 0, 1)), scale=n.get("scale", (1, 1, 1)), parent=par)
+        for k in range(prims if prims > 1 else 0):
+            ent(f"{name} / {n.get('name', i)}[{k}]",
+                {"MeshRenderer": {"mesh": model, "mesh_index": first[n["mesh"]] + k, "base_color": [1, 1, 1, 1],
+                                  "metallic": 0, "roughness": 0.5, "cast_shadows": True, "visible": True,
+                                  "lightmapped": lightmapped}}, parent=e)
+        made[i] = e
+        return e
+    for i in range(len(g["nodes"])):
+        node(i)
+    return root
+
+
+# The hospital bed: a rented 1990s home-care bed (Invacare-style), built from parts. The
+# greybox box keeps the collider; what you see is a mattress in blue vinyl, a beige enamel steel
+# frame, wood-grain laminate head and foot boards, chrome side rails (down on the chair side, up
+# on the wall side), and casters.
+def hospital_bed():
+    b = find("Hospital Bed")
+    t = b["components"]["Transform"]
+    (cx, cy, cz), (sx, sy, sz) = t["position"], t["scale"]
+    b["components"]["MeshRenderer"]["visible"] = False
+    x0, x1, y0, z0, z1 = cx - sx / 2, cx + sx / 2, cy - sy / 2, cz - sz / 2, cz + sz / 2
+    ENAMEL, CHROME = [0.70, 0.66, 0.58, 1], [0.80, 0.80, 0.82, 1]
+
+    def part(name, prim, pos, scale, color, rough, metal=0.0, mat=None, rot=(0, 0, 0, 1)):
+        r = renderer(color, mat, rough, shadows=True, lightmapped=False)
+        r["primitive"], r["metallic"] = prim, metal
+        return ent(f"Hospital Bed {name}", {"MeshRenderer": r}, pos, rot=rot, scale=scale)
+    along_z = [math.sin(math.radians(45)), 0, 0, math.cos(math.radians(45))]   # cylinder Y -> Z
+    along_x = [0, 0, math.sin(math.radians(45)), math.cos(math.radians(45))]   # cylinder Y -> X
+    L = z1 - z0 - 0.10
+    # Mattress: 0.15 m of vinyl over the deck, a little narrower than the frame.
+    part("Mattress", "cube", (cx, y0 + 0.585, cz), (sx - 0.06, 0.15, L - 0.04), [0.42, 0.48, 0.52, 1], 0.55)
+    part("Deck", "cube", (cx, y0 + 0.495, cz), (sx - 0.04, 0.03, L), ENAMEL, 0.45, 0.6)
+    for x in (x0 + 0.03, x1 - 0.03):
+        part("Frame Rail", "cube", (x, y0 + 0.46, cz), (0.04, 0.06, L), ENAMEL, 0.45, 0.6)
+    part("Under Frame", "cube", (cx, y0 + 0.22, cz), (0.08, 0.06, L - 0.3), ENAMEL, 0.5, 0.6)
+    # Head and foot boards: laminate panels in steel tube frames.
+    for nm, z, h in (("Headboard", z0 + 0.03, 0.98), ("Footboard", z1 - 0.03, 0.84)):
+        part(f"{nm} Panel", "cube", (cx, y0 + 0.35 + (h - 0.35) / 2, z), (sx - 0.10, h - 0.40, 0.025),
+             [0.85, 0.66, 0.48, 1], 0.5, mat=HOUSE_UUID.get("wood"))
+        for x in (x0 + 0.025, x1 - 0.025):
+            part(f"{nm} Post", "cylinder", (x, y0 + h / 2, z), (0.035, h, 0.035), ENAMEL, 0.4, 0.7)
+        part(f"{nm} Top Tube", "cylinder", (cx, y0 + h, z), (0.035, sx, 0.035), ENAMEL, 0.4, 0.7, rot=along_x)
+    # Side rails: chrome, two bars on posts. Wall side (x0) up; chair side (x1) down.
+    for side, x, top in (("W", x0 - 0.01, 0.98), ("E", x1 + 0.01, 0.70)):
+        for k, y in enumerate((top - 0.14, top)):
+            part(f"Side Rail {side}{k}", "cylinder", (x, y0 + y, cz - 0.2), (0.025, 1.05, 0.025), CHROME, 0.18, 1.0, rot=along_z)
+        for dz in (-0.65, 0.25):
+            part(f"Side Rail {side} Post", "cylinder", (x, y0 + top - 0.12, cz + dz), (0.022, 0.30, 0.022), CHROME, 0.18, 1.0)
+    # Legs and casters.
+    for x in (x0 + 0.06, x1 - 0.06):
+        for z in (z0 + 0.08, z1 - 0.08):
+            part("Leg", "cylinder", (x, y0 + 0.24, z), (0.045, 0.38, 0.045), ENAMEL, 0.45, 0.6)
+            part("Caster", "sphere", (x, y0 + 0.04, z), (0.075, 0.075, 0.04), [0.08, 0.08, 0.08, 1], 0.6)
+    # The hand crank at the foot (turned down: the motor bed was not covered).
+    part("Crank", "cylinder", (cx + 0.2, y0 + 0.30, z1 + 0.06), (0.02, 0.14, 0.02), CHROME, 0.2, 1.0, rot=along_z)
+
+
+PH = "polyhaven/"
+model_in("Nightstand Model", PH + "painted_wooden_nightstand/painted_wooden_nightstand.gltf", 90, "Nightstand")
+model_in("Paul's Nightstand Model", PH + "painted_wooden_nightstand/painted_wooden_nightstand.gltf", 180, "Paul's Nightstand")
+model_in("Paul's Bed Model", PH + "old_bed_frame/old_bed_frame.gltf", 0, "Paul's Bed", fit="footprint")
+model_in("Zenith TV Model", PH + "television_01/Television_01.gltf", 90, "Zenith TV", fit="footprint")
+model_in("Kitchen Table Model", PH + "round_wooden_table_01/round_wooden_table_01.gltf", 0, "Kitchen Table", fit="height")
+model_in("Walter's Recliner Model", PH + "armchair_01/ArmChair_01.gltf", 180, "Walter's Recliner")
+model_in("Recliner Model", PH + "rockingchair_01/Rockingchair_01.gltf", 225, "Recliner")
+model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
+# Set dressing with no gameplay box of its own.
+model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12))
+model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(3.2, 1.85, 9.875), size=(0.3, 0.3, 0.05))
+for i, (x, z, yw) in enumerate(((1.45, 7.05, 90), (2.95, 7.05, 270))):
+    model_in(f"Kitchen Stool {i + 1}", PH + "wooden_stool_01/wooden_stool_01.gltf", yw, at=(x, 0.0, z), size=(0.4, 0.62, 0.4), fit="height")
+model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
+
+# --- surfaces: photoscanned CC0 materials (ambientCG, Poly Haven) in world-space triplanar
+# (ADR-0197) so a 7 m wall and a 0.3 m strip show the same plaster at the same scale. Each house
+# material is written here as a .vmat that points at the library's textures; the per-entity
+# base_color is a tint relative to the scan's own average colour (design/PRODUCTION_BIBLE.md §4).
+LIB = os.path.join(ROOT, "game", "assets", "library")
+HOUSE_MATS = {
+    # name: (library vmat, repeats per metre, roughness, normal strength, anti-tiling)
+    "plaster":  ("polyhaven/plastered_wall_04/plastered_wall_04.vmat", 0.45, 0.9, 0.6, 0.5),
+    "ceiling":  ("ambientcg/paintedplaster017/paintedplaster017.vmat", 0.5, 0.92, 0.4, 0.4),
+    "floor":    ("ambientcg/woodfloor051/woodfloor051.vmat", 0.55, 0.78, 1.0, 0.5),
+    "wood":     ("ambientcg/wood095/wood095.vmat", 1.2, 0.55, 0.8, 0.0),
+    "stone":    ("polyhaven/rustic_stone_wall_02/rustic_stone_wall_02.vmat", 0.5, 0.95, 1.4, 0.6),
+    "concrete": ("polyhaven/concrete_floor/concrete_floor.vmat", 0.35, 0.9, 1.0, 0.6),
+    "tile":     ("polyhaven/square_tiles_02/square_tiles_02.vmat", 1.0, 0.35, 1.0, 0.0),
+    "lino":     ("polyhaven/dirty_tiles/dirty_tiles.vmat", 0.8, 0.55, 0.7, 0.3),
+    "siding":   ("ambientcg/woodsiding008/woodsiding008.vmat", 0.6, 0.8, 1.2, 0.4),
+    "brick":    ("ambientcg/bricks085/bricks085.vmat", 0.8, 0.9, 1.0, 0.3),
+}
+MAT_DIR = os.path.join(ROOT, "game", "assets", "materials", "house")
+
+
+def _albedo(vmat_path, tex_uuid):
+    """Mean linear albedo of a library colour texture (to turn a target colour into a tint)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return [0.5, 0.5, 0.5]
+    d = os.path.dirname(vmat_path)
+    for fn in os.listdir(d):
+        if fn.endswith(".meta") and json.load(open(os.path.join(d, fn))).get("uuid") == tex_uuid:
+            im = Image.open(os.path.join(d, fn[:-5])).convert("RGB").resize((64, 64))
+            px = list(im.get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.getdata())
+            return [sum(((p[i] / 255) ** 2.2) for p in px) / len(px) for i in range(3)]
+    return [0.5, 0.5, 0.5]
+
+
+HOUSE_UUID, HOUSE_ALBEDO = {}, {}
+os.makedirs(MAT_DIR, exist_ok=True)
+for key, (src, rep, rough, nrm, anti) in HOUSE_MATS.items():
+    path = os.path.join(LIB, src)
+    lib = json.load(open(path))
+    m = dict(lib)
+    m.update({"base_color": [1, 1, 1, 1], "metallic": 0, "roughness": rough, "normal_scale": nrm,
+              "uv_scale": [rep, rep], "triplanar": True, "triplanar_sharpness": 8, "anti_tiling": anti})
+    with open(os.path.join(MAT_DIR, f"{key}.vmat"), "w") as f:
+        json.dump(m, f, indent=2)
+    u = str(uuid.uuid5(_NS, f"material/{key}"))
+    with open(os.path.join(MAT_DIR, f"{key}.vmat.meta"), "w") as f:
+        json.dump({"victus_meta": 1, "uuid": u, "importer": "", "settings": {}}, f, indent=2)
+    HOUSE_UUID[key], HOUSE_ALBEDO[key] = u, _albedo(path, lib["base_color_texture"])
+
+
+def surface_for(name, mr):
+    n = name.lower()
+    col = tuple(round(v, 2) for v in mr["base_color"][:3])
+    if n.startswith("cellar wall"):
+        return "stone"
+    if n.startswith("cellar floor"):
+        return "concrete"
+    if n.startswith(("ground floor", "upstairs floor", "porch")) and "step" not in n:
+        return "floor"
+    if n.startswith("bathroom tile"):
+        return "tile"
+    if n.startswith("kitchen lino"):
+        return "lino"
+    if n.startswith(("roof ceiling", "rim ")):
+        return "ceiling"
+    if col == tuple(PLASTER[:3]):
+        return "plaster"
+    if mr.get("material") == MAT["planks"]:
+        return "wood"
+    return None
+
+
+for e in entities:
+    mr = e["components"].get("MeshRenderer")
+    if not mr or mr.get("primitive") != "cube" or mr.get("layer") == "reflection_only":
+        continue
+    key = surface_for(e["name"], mr)
+    if not key:
+        continue
+    # The tint: the colour the greybox asked for, divided by the scan's own mean albedo.
+    alb = HOUSE_ALBEDO[key]
+    want = {"plaster": [0.62, 0.56, 0.45], "ceiling": [0.60, 0.57, 0.50], "stone": [0.30, 0.28, 0.25],
+            "concrete": [0.30, 0.29, 0.27], "tile": [0.78, 0.55, 0.56], "lino": [0.42, 0.40, 0.33],
+            "floor": [0.22, 0.15, 0.09]}.get(key, mr["base_color"][:3])
+    mr["base_color"] = [round(min(1.6, max(0.05, w / max(a, 1e-3))), 3) for w, a in zip(want, alb)] + [1]
+    mr["material"] = HOUSE_UUID[key]
+    mr["roughness"] = HOUSE_MATS[key][2]
+
+hospital_bed()
+
+# Ceilings: the underside of the upstairs floor is plaster on lath, not floorboards. A 1 cm
+# skin under each upstairs floor box (the cellar keeps its exposed subfloor).
+for e in list(entities):
+    if not e["name"].startswith("Upstairs Floor") or "MeshRenderer" not in e["components"]:
+        continue
+    t = e["components"]["Transform"]
+    (cx, cy, cz), (sx, sy, sz) = t["position"], t["scale"]
+    box(f"Ceiling under {e['name']}", cx - sx / 2, cy - sy / 2 - 0.01, cz - sz / 2, cx + sx / 2, cy - sy / 2, cz + sz / 2,
+        color=[1, 1, 1, 1], solid=False)
+    mr = entities[-1]["components"]["MeshRenderer"]
+    alb = HOUSE_ALBEDO["ceiling"]
+    mr["material"], mr["roughness"] = HOUSE_UUID["ceiling"], 0.92
+    mr["base_color"] = [round(min(1.6, w / max(a, 1e-3)), 3) for w, a in zip([0.55, 0.52, 0.46], alb)] + [1]
+
+# Painted clapboard on the outside faces of the exterior walls: a 1 cm skin, not solid, so the
+# collision boxes are untouched and the inside stays plaster.
+SKIN = 0.01
+for e in list(entities):
+    n = e["name"]
+    side = next((s for s in ("Front Wall", "Back Wall", "West Wall", "East Wall") if n.startswith(s)), None)
+    if not side or "MeshRenderer" not in e["components"]:
+        continue
+    t = e["components"]["Transform"]
+    (cx, cy, cz), (sx, sy, sz) = t["position"], t["scale"]
+    if side == "Front Wall":
+        b = (cx - sx / 2, cy - sy / 2, cz - sz / 2 - SKIN, cx + sx / 2, cy + sy / 2, cz - sz / 2)
+    elif side == "Back Wall":
+        b = (cx - sx / 2, cy - sy / 2, cz + sz / 2, cx + sx / 2, cy + sy / 2, cz + sz / 2 + SKIN)
+    elif side == "West Wall":
+        b = (cx - sx / 2 - SKIN, cy - sy / 2, cz - sz / 2, cx - sx / 2, cy + sy / 2, cz + sz / 2)
+    else:
+        b = (cx + sx / 2, cy - sy / 2, cz - sz / 2, cx + sx / 2 + SKIN, cy + sy / 2, cz + sz / 2)
+    sid = box(f"Siding {n}", *b, color=[1.0, 1.0, 1.0, 1], solid=False, rough=0.8)
+    mr = entities[-1]["components"]["MeshRenderer"]
+    mr["material"], mr["lightmapped"] = HOUSE_UUID["siding"], False
 
 scene = {"format": "victus.scene", "version": 1, "name": "1418 Ondrej Street", "entities": entities}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
