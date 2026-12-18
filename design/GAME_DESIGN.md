@@ -326,6 +326,20 @@ Logged locally to `user://telemetry.jsonl`, never sent. Fields per 1 s tick: clo
 - Toggles: subtitles (with speaker and intonation tags, for example "[Mary, pain] Who's that?"), photosensitivity mode (no flicker during the fuse blowout), pause-menu bleed off, mic off (default), gore reduction (the wound is covered by a dressing at all times).
 - A "Hospice and grief resources" link in the credits.
 
+### 16.1 Title screen, options and the toy (December 2026)
+
+The game opens on a title screen over black, with the house silent and the clock stopped: **Begin the night** (Continue, for a saved night), **Options**, **The toy on the shelf**, **Credits**, **Quit**. Begin leads to the pre-night screen above (warning and the night's choices). Quit works on the first press. Keyboard, pad and touch all work: up and down choose, Interact chooses, Pause goes back, and on a phone a row is tapped, then tapped again (`scripts/menu.luau`, drawn by `scripts/boot.luau`).
+
+Options has four pages, saved with the pre-night choices in the `settings` slot and applied at once:
+- Picture: quality (Automatic, Low, Medium, High, Ultra; VICTUS `graphics.set_quality`), render scale (50-100%), brightness (-1 to +1 stops on the house's exposure, so the menu text does not change), field of view (55-80, default 62), film grain on or off.
+- Sound: master, voice, effects and ambience volume (the engine buses).
+- Controls: look sensitivity (0.2-3x, mouse, stick and touch), invert vertical look, head bob on or off.
+- Accessibility: subtitles, photosensitivity mode, pause-menu bleed (the same toggles as the pre-night screen).
+
+The toy (`scripts/toy.luau`) is Paul's own four-light memory game from 1978, the kind that plays a pattern and asks for it back, one light longer each round. A strip of tape on the back says PALKO 14 in his father's capitals: the score to beat. On the fourteenth round the last light does not play the toy's tone; it plays Mary's "Who's that?" through the monitor, once per sitting. The best score is kept. The toy is a title-screen object only; nothing in the night is a minigame (care tasks stay care, section 5).
+
+The pause screen opens the same Options over the frozen house (H or Back; on a phone, a double tap on the left) and quits at once (Q or the left bumper; the night is kept). While the title and pre-night screens cover everything, the house is not drawn (VICTUS `graphics.set_draw_world`), so a phone left on the menu does not heat up.
+
 ## 17. Light makes doors (redesign, December 2026)
 
 The physical rule: window glass reflects about 4% per surface; at night the reflection of a lit room outshines the dark outside ([Arizona optics](https://wp.optics.arizona.edu/visualopticslab/wp-content/uploads/sites/52/2018/09/201HW2_2018Solutions.pdf)). The Sweetheart comes in through reflections.

@@ -7,7 +7,54 @@
 local Settings = {}
 
 Settings.SLOT = "settings"
-Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, mic = false, vigil = false, real_hour = false }
+Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, mic = false, vigil = false, real_hour = false,
+    toy_best = 0 }   -- the toy on the title screen (scripts/toy.luau): the best run
+
+-- The options screen (scripts/menu.luau): picture, sound and controls, kept in the same slot.
+-- kind: "bool", "choice" (one of `values`) or "number" (min..max in steps of `step`).
+-- `show` turns the stored value into what the row says.
+local function pct(v) return string.format("%d%%", math.floor(v * 100 + 0.5)) end
+Settings.OPTIONS = {
+    { tab = "Picture", key = "quality", label = "Quality", kind = "choice", default = "auto",
+      values = { "auto", "low", "medium", "high", "ultra" },
+      names = { auto = "Automatic", low = "Low", medium = "Medium", high = "High", ultra = "Ultra" },
+      say = "Shadows, reflections and anti-aliasing. Automatic picks from your graphics card and memory." },
+    { tab = "Picture", key = "render_scale", label = "Resolution", kind = "number", default = 1.0, min = 0.5, max = 1.0, step = 0.05,
+      show = pct, say = "How much of the screen's resolution the house is drawn at. Lower is faster and softer." },
+    { tab = "Picture", key = "brightness", label = "Brightness", kind = "number", default = 0, min = -1, max = 1, step = 0.1,
+      show = function(v) return string.format("%+.1f", v) end,
+      say = "In stops: +1 is twice the light. The house is meant to be dark; raise it only if you cannot find the doors." },
+    { tab = "Picture", key = "fov", label = "Field of view", kind = "number", default = 62, min = 55, max = 80, step = 1,
+      show = function(v) return string.format("%d degrees", v) end,
+      say = "Vertical angle of view. 62 is a person's eyes at this distance from the screen." },
+    { tab = "Picture", key = "film_grain", label = "Film grain", kind = "bool", default = true,
+      say = "The fine grain over the image, which grows when something is close." },
+    { tab = "Picture", key = "head_bob", label = "Head movement", kind = "bool", default = true,
+      say = "His head rises and sways with each step. Off: the view stays level while he walks." },
+    { tab = "Sound", key = "vol_master", label = "Master volume", kind = "number", default = 1, min = 0, max = 1, step = 0.05, show = pct,
+      say = "Everything. Headphones are best: some sounds are placed behind you." },
+    { tab = "Sound", key = "vol_voice", label = "Voices", kind = "number", default = 1, min = 0, max = 1, step = 0.05, show = pct,
+      say = "Mary, Paul, the telephone and the baby monitor." },
+    { tab = "Sound", key = "vol_sfx", label = "Effects", kind = "number", default = 1, min = 0, max = 1, step = 0.05, show = pct,
+      say = "Footsteps, doors, the house." },
+    { tab = "Sound", key = "vol_ambient", label = "Storm and house", kind = "number", default = 1, min = 0, max = 1, step = 0.05, show = pct,
+      say = "The ice storm, the furnace, the oxygen concentrator." },
+    { tab = "Controls", key = "look_sensitivity", label = "Look sensitivity", kind = "number", default = 1, min = 0.2, max = 3, step = 0.1,
+      show = function(v) return string.format("%.1f", v) end,
+      say = "How far he turns for a movement of the mouse, stick or finger." },
+    { tab = "Controls", key = "invert_y", label = "Invert vertical look", kind = "bool", default = false,
+      say = "Pushing up looks down." },
+    { tab = "Access", key = "subtitles", label = "Subtitles", kind = "bool", default = true, say = nil },
+    { tab = "Access", key = "photosensitive", label = "Photosensitivity mode", kind = "bool", default = false, say = nil },
+    { tab = "Access", key = "pause_bleed", label = "Pause-menu bleed", kind = "bool", default = true, say = nil },
+}
+Settings.TABS = { "Picture", "Sound", "Controls", "Access" }
+Settings.TAB_NAMES = { Picture = "Picture", Sound = "Sound", Controls = "Controls", Access = "Accessibility" }
+for _, o in Settings.OPTIONS do
+    if Settings.DEFAULTS[o.key] == nil then Settings.DEFAULTS[o.key] = o.default end
+end
+Settings.OPTION = {}
+for _, o in Settings.OPTIONS do Settings.OPTION[o.key] = o end
 
 -- The rows, in order. `say` is the line under the row when it is selected: what it does,
 -- exactly (section 27: "The menu says exactly that").
@@ -38,10 +85,73 @@ function Settings.merge(saved)
     for k, v in Settings.DEFAULTS do s[k] = v end
     if type(saved) == "table" then
         for k, v in saved do
-            if Settings.DEFAULTS[k] ~= nil and type(v) == "boolean" then s[k] = v end
+            local d = Settings.DEFAULTS[k]
+            if d ~= nil and type(v) == type(d) then
+                local o = Settings.OPTION[k]
+                if type(v) == "number" then
+                    if v == v and o then s[k] = Settings.snap(o, v) elseif v == v then s[k] = v end
+                elseif type(v) == "string" then
+                    if o and table.find(o.values, v) then s[k] = v end
+                else
+                    s[k] = v
+                end
+            end
         end
     end
     return s
+end
+
+-- A number option's value on its grid, within its range.
+function Settings.snap(o, v)
+    v = math.clamp(v, o.min, o.max)
+    local n = math.floor((v - o.min) / o.step + 0.5)
+    return math.clamp(o.min + n * o.step, o.min, o.max)
+end
+
+-- Move an option one notch (dir -1 or +1; bools and choices wrap, numbers stop at the ends).
+function Settings.nudge(s, key, dir)
+    local o = Settings.OPTION[key]
+    if o.kind == "bool" then
+        s[key] = not s[key]
+    elseif o.kind == "choice" then
+        local i = table.find(o.values, s[key]) or 1
+        s[key] = o.values[(i - 1 + dir) % #o.values + 1]
+    else
+        s[key] = Settings.snap(o, s[key] + dir * o.step)
+    end
+end
+
+-- What an option's row says: "Quality:  Automatic", "Master volume:  80%".
+function Settings.option_text(o, s)
+    local v = s[o.key]
+    local shown
+    if o.kind == "bool" then shown = if v then "On" else "Off"
+    elseif o.kind == "choice" then shown = o.names[v] or v
+    else shown = if o.show then o.show(v) else tostring(v) end
+    return o.label .. ":  " .. shown
+end
+
+-- What an option says when selected (the accessibility rows share the pre-night lines).
+function Settings.option_say(o)
+    if o.say then return o.say end
+    for _, r in Settings.ROWS do if r.key == o.key then return r.say end end
+    return ""
+end
+
+-- The parts of the settings that act on the engine and the night, as plain numbers. Pure.
+Settings.BASE_EXPOSURE_COMP = -0.7   -- tools/build_house.py Environment
+function Settings.effects(s)
+    return {
+        quality = s.quality,
+        render_scale = s.render_scale,
+        exposure_compensation = Settings.BASE_EXPOSURE_COMP + s.brightness,
+        fov = s.fov,
+        grain_scale = if s.film_grain then 1 else 0,
+        bob_scale = if s.head_bob then 1 else 0,
+        look_scale = s.look_sensitivity,
+        invert_y = s.invert_y,
+        volumes = { Master = s.vol_master, Voice = s.vol_voice, Sfx = s.vol_sfx, Ambient = s.vol_ambient },
+    }
 end
 
 function Settings.load()

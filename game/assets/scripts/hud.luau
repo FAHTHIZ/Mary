@@ -43,10 +43,10 @@ Hud.CONTROLS_TOUCH = table.concat({
     "With the comfort kit and nothing in reach, tap and then keep holding on the right to draw the dropper.",
 }, "\n")
 
--- Windowed, a second Escape leaves the game (the engine quits once the cursor is free); full
--- screen, it returns. Either is fine, so the hint names only the ways back.
-Hud.HINT_KEYS = "Click, or press E or Start, to return.  If you leave now, the night is kept."
-Hud.HINT_TOUCH = "Tap, or three fingers, to return.  If you leave now, the night is kept."
+-- Escape only pauses and returns (VICTUS ADR-0400: a bound Escape is the game's). Leaving is Q or
+-- the left bumper here, at once (GAME_DESIGN section 12); options open over the frozen house.
+Hud.HINT_KEYS = "Click, or press E or Start, to return.   H or Back: options.   Q or the left bumper: quit (the night is kept)."
+Hud.HINT_TOUCH = "Tap, or three fingers, to return.   Double tap on the left: options.   If you leave now, the night is kept."
 
 -- The pause screen: the frozen house under a veil, the word, and how to go back.
 function Hud:show_pause(on)
@@ -72,7 +72,22 @@ function Hud:update(dt)
         input.capture_mouse(want)
         self.captured = want
     end
-    if S.booting then return end
+    if S.booting or S.in_options or S.options_closed_frame == time.frame() then return end
+    if S.paused then
+        if Controls.pressed("help") or (Controls.used_touch and Controls.pressed("crouch")) then
+            S.in_options = true
+            self:show_pause(false)
+            local veil = scene.find("Pause Panel")
+            if veil and veil.valid then veil:set_visible(true) end
+            events.emit("options_open", {})
+            return
+        end
+        if Controls.pressed("look_back") and game and game.quit then
+            events.emit("quitting", {})
+            game.quit()
+            return
+        end
+    end
     local resume = S.paused and (Controls.pressed("interact") or (input.mouse_pressed and input.mouse_pressed(0)))
     local help = not S.paused and Controls.pressed("help")
     if resume or help or Controls.pressed("pause") then
@@ -95,6 +110,11 @@ function Hud:update(dt)
             end
         end
     end
+end
+
+-- Back from the options (boot.luau) to the pause screen.
+function Hud:on_event(name, p)
+    if name == "options_closed" and S.paused then self:show_pause(true) end
 end
 
 return Hud

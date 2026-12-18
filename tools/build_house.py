@@ -929,6 +929,33 @@ boot_text("Boot Say", 180, 18, [0.62, 0.60, 0.56, 1], 70, w=900)
 boot_text("Boot Hint", 300, 16, [0.45, 0.44, 0.41, 1], 30,
           "Up and down to choose.  Interact (E, or the left face button) to change or begin.  On a phone, tap a row, then tap it again.")
 
+# --- the title screen, the options screen and the toy (scripts/menu.luau, scripts/toy.luau),
+# drawn by boot.luau over the Boot Panel's black. Rows are 40 px apart (boot.luau Boot.TITLE_Y,
+# Boot.OPT_Y), tappable.
+for i, y in enumerate((-40, 0, 40, 80, 120), 1):              # boot.luau Boot.TITLE_Y
+    boot_text("Title Row %d" % i, y, 26, [0.55, 0.53, 0.50, 1], 36, w=900)
+boot_text("Title Say", 210, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
+boot_text("Opt Title", -280, 30, [0.86, 0.84, 0.78, 1], 44, "Options")
+boot_text("Opt Tabs", -220, 22, [0.75, 0.73, 0.69, 1], 34, w=1000)
+for i in range(1, 9):                                         # boot.luau Boot.OPT_Y
+    boot_text("Opt Row %d" % i, -170 + 40 * (i - 1), 22, [0.55, 0.53, 0.50, 1], 34, w=900)
+boot_text("Opt Say", 190, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
+# The toy: a dark disc and four lights in a ring (up, right, down, left), 1978 plastic colours.
+ent("Toy Body", {"UiPanel": {"color": [0.045, 0.043, 0.04, 1], "corner_radius": 190, "border_color": [0.12, 0.115, 0.11, 1],
+                             "border_width": 3},
+                 "UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, -40],
+                            "size": [380, 380], "visible": False, "opacity": 1, "clip_children": False}}, parent=hud)
+for i, (x, y) in enumerate(((0, -135), (135, 0), (0, 135), (-135, 0)), 1):   # toy.luau light n
+    ent("Toy Light %d" % i, {"UiPanel": {"color": [0.2, 0.2, 0.2, 1], "corner_radius": 18, "border_color": [0, 0, 0, 0.6],
+                                         "border_width": 2},
+                             "UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5],
+                                        "position": [x, y - 40], "size": [104, 104], "visible": False, "opacity": 1,
+                                        "clip_children": False}}, parent=hud)
+boot_text("Toy Caption", 200, 22, [0.75, 0.73, 0.69, 1], 34, w=900)
+boot_text("Toy Tape", 240, 16, [0.62, 0.60, 0.56, 1], 26, w=900)
+boot_text("Menu Credits", -40, 17, [0.70, 0.68, 0.64, 1], 460, w=1000)
+boot_text("Menu Hint", 300, 16, [0.45, 0.44, 0.41, 1], 30, w=1100)
+
 # --- environment: a night in an ice storm
 env = {
     "sky_zenith": [0.004, 0.005, 0.008, 1], "sky_horizon": [0.03, 0.02, 0.012, 1],

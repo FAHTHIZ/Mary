@@ -83,22 +83,24 @@ function Paul:look(dt)
     -- The Hag (scripts/paralysis.luau): asleep, nothing answers; paralysed, only the eyes.
     if S.body_control == "none" then return end
     local scale = if S.body_control == "look" then Paralysis.look_scale else 1
+    scale *= S.look_scale or 1                            -- Options: look sensitivity
+    local pscale = if S.invert_y then -scale else scale  -- Options: invert vertical look
     if S.holding_hand then
         -- Holding her hand pins the body. He can still turn his head a little.
         local m = Controls.mouse_delta()
         local tl = Controls.touch_look()
         local stick = input.vector("look_x", "look_y")   -- a gamepad nods too, not only a mouse
-        self.pitch = math.clamp(self.pitch - (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * 0.5 * scale
-            + tl.y * 0.5 * scale, -40, 30)
+        self.pitch = math.clamp(self.pitch - (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * 0.5 * pscale
+            + tl.y * 0.5 * pscale, -40, 30)
         return
     end
     local m = Controls.mouse_delta()
     local stick = input.vector("look_x", "look_y")
     self.yaw -= (m.x * self.mouse_sensitivity + stick.x * self.stick_look_speed * dt) * scale
-    self.pitch -= (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * scale
+    self.pitch -= (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * pscale
     local tl = Controls.touch_look()   -- a finger dragged on the right half of a phone screen
     self.yaw += tl.x * scale
-    self.pitch += tl.y * scale
+    self.pitch += tl.y * pscale
     self.pitch = math.clamp(self.pitch, -80, 75)
     -- A care task (posture.luau): eyes on her for the seconds the work takes.
     local pz = S.posture
@@ -221,7 +223,7 @@ function Paul:body(dt)
     local target_y = if self.crouched then self.crouch_eye_height else self.eye_height
     self.eye_y += (target_y - self.eye_y) * (1 - math.exp(-8 * dt))
     local phase = self.stride_t * math.pi
-    local amp = math.clamp(speed / self.walk_speed, 0, 1.3)
+    local amp = math.clamp(speed / self.walk_speed, 0, 1.3) * (S.bob_scale or 1)   -- Options: head bob
     local bob_y = math.abs(math.sin(phase)) * self.bob_up * amp
     local bob_x = math.sin(phase) * self.bob_side * amp
     local stress = Nerve.stress()

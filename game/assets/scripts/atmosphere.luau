@@ -102,7 +102,7 @@ function Atmo:mix(dt)
         front = sw:frontstage()
         dist = vector.magnitude(sw.entity.position - S.paul.position)
     end
-    local g = Ui.grain(front, dist)
+    local g = Ui.grain(front, dist) * (S.grain_scale or 1)   -- Options: film grain off is off
     self.grain = (self.grain or Ui.GRAIN_BASE) + (g - (self.grain or Ui.GRAIN_BASE)) * (1 - math.exp(-dt / 2))
     if math.abs(self.grain - (self.grain_set or -1)) > 0.004 then
         self.grain_set = self.grain

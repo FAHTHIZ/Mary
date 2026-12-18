@@ -7,6 +7,9 @@ paralysis_onset.wav: AUDIO_DESIGN.md ST08. Room tone low-passed from 20 kHz down
 over 2 s (the world going away), then tinnitus at 6.3 kHz that swells and holds, under a slow
 pulse at 52 bpm (his heart, heard from inside). 8 s; the sequence fades it with the volume.
 cloth_take.wav, cloth_drop.wav: a dish towel lifted, and set or fallen down (towel.luau).
+toy_tone_1..4.wav, toy_buzz.wav: the 1978 four-light memory toy on the title screen (toy.luau):
+a small speaker driven by a square wave (415, 310, 252 and 209 Hz, the classic toy's tones),
+band-limited by the cone, with a soft click on. The buzz is 42 Hz for 1.2 s.
 """
 import os, wave
 import numpy as np
@@ -84,7 +87,33 @@ def cloth(seed, seconds, peak_hz, thump):
     return out / max(1e-9, np.max(np.abs(out))) * 0.6
 
 
+def toy_tone(hz, seconds=0.5):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    sq = np.sign(np.sin(2 * np.pi * hz * t))
+    # A two-inch speaker in a plastic case: no deep bass, rolled-off highs, a little cabinet buzz.
+    y = one_pole_sweep(sq, 3200, 3200, 0.01)
+    y = y - one_pole_sweep(y, 180, 180, 0.01)
+    env = np.minimum(1, t / 0.004) * np.clip((seconds - t) / 0.06, 0, 1)
+    return y * env * 0.32
+
+
+def toy_buzz():
+    return toy_tone(42, 1.2) * 1.4
+
+
+def toy_sounds():
+    for i, hz in enumerate((415, 310, 252, 209), 1):
+        write("toy_tone_%d.wav" % i, toy_tone(hz))
+    write("toy_buzz.wav", toy_buzz())
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["toy"]:
+        toy_sounds()
+        sys.exit(0)
+    toy_sounds()
     write("paralysis_onset.wav", paralysis_onset())
     write("cloth_take.wav", cloth(5, 0.6, 3500, False))
     write("cloth_drop.wav", cloth(6, 0.6, 2500, True))
