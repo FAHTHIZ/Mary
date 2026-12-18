@@ -18,6 +18,8 @@ local S = require("scripts/state")
 local Voice = require("scripts/voice")
 local Dropper = require("scripts/dropper")
 local MaryEyes = require("scripts/mary_eyes")
+local Look = require("scripts/the_look")
+local Regard = require("scripts/regard")
 
 local Mary = {}
 Mary.morphine_dose_ml = 0.25   -- 5 mg in 0.25 ml of 20 mg/ml concentrate, under the tongue
@@ -55,11 +57,48 @@ function Mary:start()
     self.chest = {}
     for _, n in { "Mary Quilt", "Mary Gown", "Mary Sheet" } do
         local e = scene.find(n)
-        if e then table.insert(self.chest, { e = e, y = e.position.y }) end
+        if e then table.insert(self.chest, { e = e, y = e.position.y, z = e.position.z, cover = n ~= "Mary Gown" }) end
     end
     self.rise, self.rise_t = 0, 0
     self.look_t = 0
     self.closed = false
+    self.lucid = Look.new()   -- the Look (the_look.luau)
+    self.face_t = 0
+    self.pull = 0             -- metres the covers are drawn towards her chin
+end
+
+-- The Look (research/08 C12): once, late, her eyes clear for twenty seconds.
+function Mary:lucid_step(dt)
+    local l = self.lucid
+    local in_room = S.room == "marys_room"
+    if in_room and S.looking_at_face then self.face_t += dt else self.face_t = 0 end
+    if l.phase == "NONE" then
+        if not Look.can_begin({ stage = S.stage, fired = S.fired, alive = S.mary.alive, enough = S.mary.enough,
+            paul_in_room = in_room, face_t = self.face_t, paralysis = S.paralysis == true, paused = S.paused }) then return end
+        if not S.fire("the_look") then return end
+        Look.begin(l, Look.verdict(S.gaze, S.tenderness, Regard.dominant(S.regard or Regard.new())))
+        S.the_look = { verdict = l.verdict, t = S.clock, held = false, broken = false }
+        events.emit("the_look", { phase = "OPEN", verdict = l.verdict })
+    end
+    for _, what in Look.step(l, dt, in_room) do
+        if what == "act" then
+            Voice.show(Look.CAPTION[l.verdict], 5)
+            if l.verdict == "away" then
+                audio.play("audio/sfx/cloth_take.wav", { volume = 0.25, bus = "Sfx", position = self.entity.world_position })
+            end
+            events.emit("the_look", { phase = "ACT", verdict = l.verdict })
+        elseif what == "broken" then
+            if S.the_look then S.the_look.broken = true end
+            events.emit("the_look", { phase = "BROKEN", verdict = l.verdict })
+        elseif what == "done" then
+            events.emit("the_look", { phase = "DONE", verdict = l.verdict })
+        end
+    end
+    -- She does not let the sheet go again.
+    if l.verdict == "away" or (S.the_look and S.the_look.verdict == "away" and l.phase == "NONE") then
+        local u = if l.phase == "NONE" then 1 else Look.sheet_u(l)
+        self.pull = Look.SHEET_PULL * u
+    end
 end
 
 -- Her eyes (mary_eyes.luau): where they point is where it is.
@@ -73,6 +112,8 @@ function Mary:look(dt)
     })
     -- Once he is back in her room she has seen him come in; the wait is over.
     if S.watch_door_until and S.room == "marys_room" then S.watch_door_until = nil end
+    -- The Look: lucid, her eyes are open and on his face, whatever her breathing says.
+    if Look.eyes_on_him(self.lucid.phase) and S.mary.alive then what = "paul" end
     S.mary_looking_at = what
     local closed = what == "closed"
     if closed ~= self.closed then
@@ -197,6 +238,8 @@ function Mary:pain(dt)
     if on_back > 2 * 3600 then S.mary.pain = math.clamp(S.mary.pain + dt / 3000, 0, 1) end
     S.mary.mouth_dry = math.clamp(S.mary.mouth_dry + dt / 1800, 0, 1)
     local gap = Mary.utterance_gap(S.stage, S.mary.pain)
+    -- No words through the Look: she says nothing, not even her phrase.
+    if Look.active(self.lucid.phase) then gap = nil end
     if S.mary.alive and gap and S.clock - self.last_vocal > gap then
         self.last_vocal = S.clock
         local near = S.room == "marys_room"
@@ -310,6 +353,11 @@ function Mary:on_event(name, p)
             self:care(Mary.care_choice({ dropper_ml = S.dropper_ml, has_dressing = S.has_dressing,
                 stage = S.stage, mary = S.mary, clock = S.clock }))
         end
+    elseif name == "hand" and p and p.held and S.mary.alive and Look.can_take_hand(self.lucid) and S.the_look and not S.the_look.held then
+        -- Her hand was out for his, and he took it.
+        S.the_look.held = true
+        S.add("tenderness", 6)
+        Voice.show("Her fingers close on yours. She is still looking at you.", 4)
     elseif name == "hand" and p and p.held and S.mary.alive and S.stage <= 2 and math.random() < 0.35 then
         Voice.say("mary_recognition", { position = self.entity.world_position })
     elseif name == "hum" and p and p.on and S.mary.alive then
@@ -334,16 +382,21 @@ function Mary:chest_motion(dt)
         local u = self.rise_t / self.rise_len
         if u < 1 then h = (self.rise_depth or 0.004) * (if u < 0.4 then math.sin(u / 0.4 * math.pi / 2) else 0.5 + 0.5 * math.cos((u - 0.4) / 0.6 * math.pi)) end
     end
-    if math.abs(h - self.rise) < 1e-5 then return end
-    self.rise = h
+    local pull = self.pull or 0
+    if math.abs(h - self.rise) < 1e-5 and math.abs(pull - (self.pulled or 0)) < 1e-5 then return end
+    self.rise, self.pulled = h, pull
     for _, c in self.chest do
         local p = c.e.position
-        c.e.position = vector.create(p.x, c.y + h, p.z)
+        -- Her head lies towards -Z: the covers drawn up travel that way, and lift a little over her chest.
+        local dz = if c.cover then -pull else 0
+        local dy = if c.cover then pull * 0.2 else 0
+        c.e.position = vector.create(p.x, c.y + h + dy, c.z + dz)
     end
 end
 
 function Mary:update(dt)
     if S.paused then return end  -- pausing truly stops the clock (hud.luau)
+    self:lucid_step(dt)
     self:look(dt)
     self:chest_motion(dt)
     if not S.mary.alive then return end
