@@ -40,7 +40,10 @@ local LYING = vector.create(6.42, UP + 0.66, 0.62)
 
 -- The front window of his room (build_house.py "Pane Front U 5.2"): where he sees himself.
 local PANE = vector.create(5.6, UP + 1.42, -0.06)
-local EYE = Opening.BODY + vector.create(0, 1.68, 0)
+-- Where paul.luau draws the eyes standing still (eye_height 1.68 less its 1.5 cm), so the take
+-- hands over without a jump.
+Opening.EYE_Y = 1.665
+local EYE = Opening.BODY + vector.create(0, Opening.EYE_Y, 0)
 local SIT = vector.create(6.30, UP + 1.22, 1.05)
 local HALL_DOOR = vector.create(4.6, UP + 1.0, 4.1)
 
@@ -113,11 +116,14 @@ Opening.SHOTS = {
     },
 }
 
+Opening.SKIP_FADE = 0.4
+
 function Opening:start()
     Ui.init()
     self.t = 0
     self.ci = 1
     self.skip_held = 0
+    self.skip_t = nil
     self.done = false
     self.begun = false
     -- Black from the first frame, so nothing of the room flashes up before the take begins.
@@ -227,9 +233,19 @@ function Opening:update(dt)
     if self.done or S.paused then return end
     self.t += dt
     if Controls.action("interact") then self.skip_held += dt else self.skip_held = 0 end
-    if self.skip_held > 1.5 and Opening.seen_before then
-        self:finish()
+    -- A skip goes through black: the take is never cut, from lying down to standing, on screen.
+    if self.skip_t then
+        self.skip_t -= dt
+        if self.skip_t <= 0 then
+            self:finish()
+            Ui.fade(0, 0.8)
+        end
         return
+    end
+    if self.skip_held > 1.5 and Opening.seen_before then
+        self.skip_t = Opening.SKIP_FADE
+        Ui.fade(1, Opening.SKIP_FADE)
+        Ui.card_out(Opening.SKIP_FADE)   -- a title card goes with the picture
     end
     local cues = Opening.SHOTS.cues
     while self.ci <= #cues and cues[self.ci].t <= self.t do

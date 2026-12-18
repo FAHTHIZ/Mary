@@ -10,11 +10,13 @@ local Cine = {}
 Cine.EASE = {
     linear = function(u) return u end,
     smooth = function(u) return u * u * (3 - 2 * u) end,
-    out = function(u) return 1 - (1 - u) * (1 - u) end,
+    out = function(u) return 1 - (1 - u) * (1 - u) end,   -- starts at full speed: only after motion
     inout = function(u) if u < 0.5 then return 4 * u * u * u end return 1 - ((-2 * u + 2) ^ 3) / 2 end,
 }
--- heavy: front-loaded effort and a long settle, a body that is heavy getting up
-Cine.EASE.heavy = function(u) return 1 - (1 - u) ^ 2.6 end
+-- heavy: front-loaded effort and a long settle, a body that is heavy getting up. It still starts
+-- from rest (zero velocity at u = 0, peak speed a third of the way in): a body cannot go from
+-- still to full speed in one frame, and the camera must not either.
+Cine.EASE.heavy = function(u) return 1 - (1 - u) ^ 3 * (1 + 3 * u) end
 
 local function lerp(a, b, k) return a + (b - a) * k end
 

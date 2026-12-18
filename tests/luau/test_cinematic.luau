@@ -82,4 +82,66 @@ function T.the_first_human_sound_is_his_breath()
     assert(first == "breath_in")
 end
 
+-- Peak per-frame acceleration of a track sampled at 60 fps (units per second squared).
+local function peak_accel(track, angle, len)
+    local dt = 1 / 60
+    local function at(t)
+        local v = Cine.sample(track, t, angle)
+        return if type(v) == "number" then v else vector.magnitude(v)
+    end
+    local function comp(t, k)
+        local v = Cine.sample(track, t, angle)
+        if type(v) == "number" then return v end
+        return if k == 1 then v.x elseif k == 2 then v.y else v.z
+    end
+    local worst = 0
+    local comps = if type(track[1].v) == "number" then 1 else 3
+    for k = 1, comps do
+        local t = 0
+        while t < len do
+            local a, b, c = comp(t, k), comp(t + dt, k), comp(t + 2 * dt, k)
+            local d1, d2 = b - a, c - b
+            if angle then
+                d1 = ((d1 + 180) % 360) - 180
+                d2 = ((d2 + 180) % 360) - 180
+            end
+            worst = math.max(worst, math.abs(d2 - d1) / (dt * dt))
+            t += dt
+        end
+    end
+    local _ = at
+    return worst
+end
+
+function T.the_opening_camera_never_jolts()
+    -- A held key followed by a move must start from rest: no track may change speed faster than
+    -- a head can (the old "heavy" ease went from still to 49 deg/s in one frame when he sat up).
+    local tr = Opening.SHOTS.tracks
+    local len = Cine.length(Opening.SHOTS)
+    assert(peak_accel(tr.pos, false, len) < 3, "position " .. peak_accel(tr.pos, false, len))
+    for _, name in { "yaw", "pitch", "roll" } do
+        local a = peak_accel(tr[name], name == "yaw", len)
+        assert(a < 300, name .. " " .. a)
+    end
+end
+
+function T.eases_start_from_rest_except_out()
+    for name, f in Cine.EASE do
+        if name ~= "out" and name ~= "linear" then
+            assert(f(0.001) < 0.0005, name .. " starts at full speed")
+        end
+    end
+end
+
+function T.the_take_ends_where_play_begins()
+    -- paul.luau draws the eyes at eye_height (1.68) less 1.5 cm, facing BODY_YAW, pitch -4, level.
+    local tr = Opening.SHOTS.tracks
+    local len = Cine.length(Opening.SHOTS)
+    local pos = Cine.sample(tr.pos, len)
+    assert(near(pos.y - Opening.BODY.y, 1.68 - 0.015) and near(pos.x, Opening.BODY.x) and near(pos.z, Opening.BODY.z))
+    assert(near(Cine.sample(tr.yaw, len, true) % 360, Opening.BODY_YAW % 360))
+    assert(near(Cine.sample(tr.pitch, len), -4) and near(Cine.sample(tr.roll, len), 0))
+    assert(near(Cine.sample(tr.sway, len), 0))
+end
+
 return T

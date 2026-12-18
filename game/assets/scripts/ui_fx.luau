@@ -61,9 +61,17 @@ function Ui.card(text, sub, hold)
     Ui.init()
     Ui.card_t = 0
     Ui.card_hold = hold or 4
+    Ui.card_cap = nil
     if Ui.title_e then Ui.title_e:set_text(text or "") end
     if Ui.sub_e then Ui.sub_e:set_text(sub or "") end
     Ui.apply_card(0)
+end
+
+-- Fade a showing card out from wherever it is, over t seconds (a skipped sequence).
+function Ui.card_out(t)
+    if Ui.card_hold <= 0 then return end
+    Ui.card_cap = Ui.card_alpha(Ui.card_t, Ui.card_hold)
+    Ui.card_cap_rate = Ui.card_cap / math.max(t, 1e-3)
 end
 
 function Ui.apply_card(a)
@@ -96,8 +104,16 @@ function Ui.update(dt)
     if Ui.card_hold > 0 then
         Ui.card_t += dt
         local a = Ui.card_alpha(Ui.card_t, Ui.card_hold)
+        if Ui.card_cap then
+            Ui.card_cap = math.max(0, Ui.card_cap - Ui.card_cap_rate * dt)
+            a = math.min(a, Ui.card_cap)
+        end
         Ui.apply_card(a)
-        if Ui.card_t > Ui.card_hold + 1 then Ui.card_hold = 0 Ui.apply_card(0) end
+        if Ui.card_t > Ui.card_hold + 1 or Ui.card_cap == 0 then
+            Ui.card_hold = 0
+            Ui.card_cap = nil
+            Ui.apply_card(0)
+        end
     end
 end
 
