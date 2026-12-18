@@ -29,6 +29,9 @@ function Monitor:start()
     self.level = 0
     self.lit = -1
     self.leds = {}
+    -- The hiss and whatever the transmitter hears come out of the same small speaker.
+    local rx = scene.find("Monitor Receiver")
+    if rx and rx:has("AudioSource") then rx:set("AudioSource", Voice.MONITOR) end
     for i = 1, Silence.LEDS do
         local e = scene.find("Monitor LED " .. i)
         if e then self.leds[i] = e end
@@ -75,8 +78,8 @@ function Monitor:update(dt)
         self.ghost_t = (self.ghost_t or 6) - dt
         if self.ghost_t <= 0 then
             self.ghost_t = 12 * (0.85 + math.random() * 0.3)   -- agonal, 5 a minute
-            audio.play("audio/amb/mary_breath_agonal.wav", { volume = 0.35, pitch = 0.97 + math.random() * 0.06,
-                bus = "Sfx", position = self.entity.world_position })
+            audio.play("audio/amb/mary_breath_agonal.wav", Voice.through_monitor({ volume = 0.35,
+                pitch = 0.97 + math.random() * 0.06, bus = "Sfx", position = self.entity.world_position }))
             self.level = math.max(self.level, 0.45)
         end
     end
@@ -85,7 +88,7 @@ function Monitor:update(dt)
             self.done[c.id] = true
             -- One who keeps looking at the way out hears more of the way out (regard.luau).
             local v = 0.55 * (if S.regard_lead == "away" then Regard.EARL_AWAY else 1)
-            Voice.say(c.id, { position = self.entity.world_position, volume = v })
+            Voice.say(c.id, { position = self.entity.world_position, volume = v, monitor = true })
         end
     end
 end
@@ -105,7 +108,7 @@ function Monitor:on_event(name, p)
         events.emit("scare", { nerve = 14, id = "shotgun" })
     elseif name == "pause_bleed" then
         -- FW1: during the first pause after 2:28, the monitor keeps playing her breathing.
-        audio.play("audio/amb/mary_breath_normal.wav", { volume = 0.5, bus = "Ui" })
+        audio.play("audio/amb/mary_breath_normal.wav", Voice.through_monitor({ volume = 0.5, bus = "Ui" }))
     end
 end
 

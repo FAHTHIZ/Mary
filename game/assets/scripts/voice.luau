@@ -41,7 +41,19 @@ function Voice.audible(position, listener)
     return vector.magnitude(position - listener) <= Voice.CAPTION_RANGE
 end
 
--- say(id, {position=vector, volume=, variant=, bus=}) -> seconds the subtitle stays up
+-- The receiver's little speaker (ROADMAP R-05/G-12): a 49 MHz FM monitor passes roughly the
+-- telephone band and clips softly when someone is close to the transmitter. Applied live by the
+-- engine's per-source filters, so the room recordings are not baked twice.
+Voice.MONITOR = { highpass = 300, lowpass = 3400, distortion = 0.3 }
+
+-- Adds the monitor filter to audio.play options.
+function Voice.through_monitor(o)
+    o = o or {}
+    o.highpass, o.lowpass, o.distortion = Voice.MONITOR.highpass, Voice.MONITOR.lowpass, Voice.MONITOR.distortion
+    return o
+end
+
+-- say(id, {position=vector, volume=, variant=, bus=, monitor=bool}) -> seconds the subtitle stays up
 function Voice.say(id, opts)
     opts = opts or {}
     local line = D[id]
@@ -51,7 +63,9 @@ function Voice.say(id, opts)
     end
     local text, clip = pick(line, opts.variant)
     text = Voice.subtitle_text(text)
-    audio.play(clip, { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position })
+    local play = { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position }
+    if opts.monitor then Voice.through_monitor(play) end
+    audio.play(clip, play)
     local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
     if Voice.subtitles and Voice.audible(opts.position) then
         local sub = scene.find("Subtitle")
