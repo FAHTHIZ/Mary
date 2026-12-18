@@ -585,19 +585,14 @@ def kitchen_1979():
     box("Fridge Kick Grille", 4.42, 0.02, FZ - 0.006, 5.13, 0.10, FZ, DARK, "metal", solid=False, rough=0.6)
     box("Fridge Badge", 4.98, 1.50, FZ - 0.004, 5.10, 1.52, FZ, CHROME, "metal", solid=False, rough=0.3)
 
-    # Two dinette chairs, chrome tube and red vinyl, facing the table from its two ends.
-    VINYL = [0.30, 0.07, 0.06, 1]
+    # Two pressed-back oak kitchen chairs (PRODUCTION_BIBLE section 2.6) facing the table from its
+    # two ends: each box is the chair's collider, the model (Poly Haven "Wooden Chair 01", CC0) is
+    # placed over it (research/16 R16-4; they were vinyl boxes).
     for i, (cx, cz, face) in enumerate(((1.36, 7.05, 1), (3.04, 7.05, -1))):
-        n = f"Dinette Chair {i + 1}"
-        box(n + " Seat", cx - 0.21, 0.42, cz - 0.21, cx + 0.21, 0.47, cz + 0.21, VINYL, rough=0.45)
-        box(n + " Seat Band", cx - 0.213, 0.415, cz - 0.213, cx + 0.213, 0.43, cz + 0.213, CHROME, "metal", solid=False, rough=0.25)
-        for k, (lx, lz) in enumerate(((-0.18, -0.18), (-0.18, 0.18), (0.18, -0.18), (0.18, 0.18))):
-            box(f"{n} Leg {k + 1}",
-                cx + lx - 0.011, 0.0, cz + lz - 0.011, cx + lx + 0.011, 0.415, cz + lz + 0.011, CHROME, "metal", solid=False, rough=0.25)
-        bx = cx - face * 0.19                      # the back is on the side away from the table
-        for lz in (-0.15, 0.15):
-            box(f"{n} Back Post {int(lz * 100)}", bx - 0.011, 0.47, cz + lz - 0.011, bx + 0.011, 0.90, cz + lz + 0.011, CHROME, "metal", solid=False, rough=0.25)
-        box(n + " Back", bx - 0.025, 0.68, cz - 0.19, bx + 0.025, 0.89, cz + 0.19, VINYL, solid=False, rough=0.45)
+        box(f"Dinette Chair {i + 1}", cx - 0.22, 0.0, cz - 0.22, cx + 0.22, 0.92, cz + 0.22, [0.45, 0.32, 0.2, 1], "planks")
+        model_in(f"Dinette Chair {i + 1} Model", PH + "woodenchair_01/WoodenChair_01.gltf", 90 * face,
+                 f"Dinette Chair {i + 1}", fit="height")
+
 
 # On the wall beside the hall door (it hung 10 cm into the doorway at x 3.0).
 box("Wall Phone", 2.76, 1.45, 5.06, 2.94, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
