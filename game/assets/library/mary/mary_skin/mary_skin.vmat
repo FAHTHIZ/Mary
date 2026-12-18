@@ -36,5 +36,11 @@
   "vertex_alpha": "opacity",
   "coverage_response": 1,
   "blend": "opaque",
-  "occlusion_strength": 1
+  "occlusion_strength": 1,
+  "subsurface_color": [
+    0.8,
+    0.24,
+    0.16
+  ],
+  "subsurface_thickness": 0.55
 }

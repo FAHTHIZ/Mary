@@ -570,9 +570,9 @@ def gown_flag(P, M, B, src=None):
 # ---- textures --------------------------------------------------------------------------------
 
 SKIN = np.array([0.60, 0.45, 0.385])
-LIPS = np.array([0.40, 0.255, 0.26])
+LIPS = np.array([0.36, 0.25, 0.285])   # mauve: a little cyanosis, she is on oxygen
 BROW = np.array([0.42, 0.40, 0.38])
-NAIL = np.array([0.56, 0.47, 0.47])
+NAIL = np.array([0.52, 0.46, 0.50])   # pale, faintly blue nail beds
 
 
 def line(x, width=0.12):
@@ -588,6 +588,11 @@ def skin_maps(tx, P, N, M):
     f2 = bake.fbm(P, 420, 3, seed=2)
     f3 = bake.value_noise(P, 2600, seed=3)
     col = np.tile(SKIN, (n, 1)) * (1 + 0.07 * f1)[:, None]
+    # Real skin is never one colour: blotches of redder (capillaries) and sallower (yellow, grey)
+    # tone a few centimetres across, and finer mottling inside them.
+    hue = bake.fbm(P, 18, 3, seed=11)
+    mot = bake.fbm(P, 90, 2, seed=12)
+    col *= (1 + 0.06 * hue[:, None] * np.array([1.0, -0.35, -0.55]) + 0.035 * mot[:, None] * np.array([0.5, -0.2, -0.6]))
     hair = hairness(P, M)
     head = P[:, 1] > M.clav[1] + 0.02
     # Colour zones.
@@ -762,7 +767,10 @@ def save_png(folder, name, arr, is_srgb):
     return u
 
 
-def save_vmat(folder, name, color=(1, 1, 1, 1), tex=None, rough=1.0, alpha_cutoff=0.0, double=False, note=""):
+def save_vmat(folder, name, color=(1, 1, 1, 1), tex=None, rough=1.0, alpha_cutoff=0.0, double=False, note="",
+              sheen=None, sss=None):
+    """sheen = (linear rgb, roughness): the retro-reflective fuzz of cloth (VICTUS ADR-0231).
+    sss = (linear rgb, thickness 0..1): light scattering under the surface (ADR-0233)."""
     os.makedirs(folder, exist_ok=True)
     uc = un = uo = None
     if tex is not None:
@@ -776,6 +784,10 @@ def save_vmat(folder, name, color=(1, 1, 1, 1), tex=None, rough=1.0, alpha_cutof
            "emissive_texture": None, "alpha_cutoff": alpha_cutoff, "uv_scale": [1, 1], "uv_offset": [0, 0],
            "filter": "linear", "unlit": False, "double_sided": double, "shader": None, "shader_params": [],
            "vertex_alpha": "opacity", "coverage_response": 1, "blend": "opaque", "occlusion_strength": 1}
+    if sheen:
+        mat["sheen_color"], mat["sheen_roughness"] = list(sheen[0]), sheen[1]
+    if sss:
+        mat["subsurface_color"], mat["subsurface_thickness"] = list(sss[0]), sss[1]
     with open(os.path.join(folder, f"{name}.vmat"), "w") as fh:
         json.dump(mat, fh, indent=2)
     with open(os.path.join(folder, f"{name}.vmat.meta"), "w") as fh:
@@ -935,7 +947,8 @@ def assemble(B, size):
     r_h = meshops.renderable(qd)
     r_r = meshops.renderable(meshops.Quads(rest_d, qd.f, qd.uv, qd.fuv))
     col, nrm, orm = bake_maps(r_h, r_r, size, lambda tx, P, N: skin_maps(tx, P, N, M))
-    save_vmat(os.path.join(LIB, "mary_skin"), "mary_skin", tex=(col, nrm, orm), note="aged skin, procedural")
+    save_vmat(os.path.join(LIB, "mary_skin"), "mary_skin", tex=(col, nrm, orm), note="aged skin, procedural",
+              sss=((0.80, 0.24, 0.16), 0.55))   # blood under thin old skin: the shadow edge softens and reddens
     parts["Skin"] = r_h
     # Lids: the faces the closing moves, at their closed positions, over the open ones.
     moved = np.linalg.norm(closed_d - qd.v, axis=1) > 0.0004
@@ -991,7 +1004,8 @@ def assemble(B, size):
     rg = meshops.renderable(qg)
     rgr = meshops.renderable(meshops.Quads(B.rest[gu], qg.f, qg.uv, qg.fuv))
     save_vmat(os.path.join(LIB, "mary_gown"), "mary_gown", tex=bake_maps(rg, rgr, size // 2, gown_maps), double=True,
-              note="cotton flannel nightgown, procedural")
+              note="cotton flannel nightgown, procedural",
+              sheen=((0.26, 0.25, 0.24), 0.55))
     parts["Gown"] = rg
     # Hair: thin white set hair, flattened where it rests on the pillow.
     head_low = H[head_only, 1].min()
@@ -1075,9 +1089,12 @@ def assemble(B, size):
     parts["Quilt"] = rend(qp, qt, qu)
     parts["Sheet"] = rend(sp_, st, su)
     save_vmat(os.path.join(LIB, "mary_chenille"), "mary_chenille", tex=chenille_tile(size), double=True,
-              note="1950s chenille bedspread tile (0.60 m), procedural")
-    save_vmat(os.path.join(LIB, "mary_flat"), "mary_cotton", color=(0.80, 0.79, 0.75, 1), rough=0.85, double=True)
-    save_vmat(os.path.join(LIB, "mary_flat"), "mary_pillow", color=(0.84, 0.83, 0.79, 1), rough=0.8)
+              note="1950s chenille bedspread tile (0.60 m), procedural",
+              sheen=((0.40, 0.39, 0.36), 0.45))   # tufted pile: bright at grazing angles
+    save_vmat(os.path.join(LIB, "mary_flat"), "mary_cotton", color=(0.80, 0.79, 0.75, 1), rough=0.85, double=True,
+              sheen=((0.16, 0.16, 0.15), 0.70))
+    save_vmat(os.path.join(LIB, "mary_flat"), "mary_pillow", color=(0.84, 0.83, 0.79, 1), rough=0.8,
+              sheen=((0.16, 0.16, 0.15), 0.70))
     info = {"eyes": {t: {"centre": (c - ORIGIN + ORIGIN).tolist(), "radius": r} for t, (c, r) in B.eyes.items()},
             "face": B.head_rigid(M.eye_mid[None] + [0, -0.03, 0.04])[0].tolist(),
             "hand_L": H[np.flatnonzero(B.w_hand > 0.5)][H[np.flatnonzero(B.w_hand > 0.5), 0] > ORIGIN[0]].mean(0).tolist(),
