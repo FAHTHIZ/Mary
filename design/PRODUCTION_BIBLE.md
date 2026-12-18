@@ -259,3 +259,16 @@ VICTUS has no on-screen sticks; games read touches directly (`VICTUS/docs/ANDROI
 4. Art: before and after stills (§4.4).
 5. Sound: listened to in context, on headphones and on a phone speaker.
 6. Docs: `ROADMAP.md` updated in the same commit.
+
+
+---
+
+## 11. Photorealism and physical-presence production mandate
+
+MARY's visual target is literal photorealism, achieved through a coherent combination of rendering, lighting, materials, atmosphere, character presentation, animation, physical interaction, audio and temporal stability. It must not be reduced to texture resolution or a handful of expensive effects.
+
+The mandatory research and production assignment is [research/12_PHOTOREALISM_AND_PERFORMANCE_RESEARCH.md](../research/12_PHOTOREALISM_AND_PERFORMANCE_RESEARCH.md). It defines the required game studies, VICTUS/MARY capability audit, dust and breath-vapor requirements, character/body work, interaction and collision validation, performance baselines, scalable quality tiers and implementation gates.
+
+**Optimization is a first-class requirement.** The performance targets in this bible are targets until measured on named hardware. Any claim of performance must include the build, device, driver, workload, resolution, quality profile and frame-time evidence. Software-rasterizer timings are not representative GPU benchmarks.
+
+No visual feature is complete until it is integrated, validated in motion and its performance cost is measured. High, medium and low tiers must preserve the essential visual language and gameplay information. The agent must follow the research-first, phased execution gates in the linked assignment.
