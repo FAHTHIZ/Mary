@@ -23,4 +23,15 @@ function T.far_lines_are_not_captioned()
     assert(not Voice.audible(vector.create(0, -2, 15), here), "Mary upstairs, Paul in the far yard")
 end
 
+function T.whispers_are_at_the_ear()
+    local here = vector.create(0, 0, 0)
+    assert(Voice.binaural({ speaker = "sweetheart" }, { position = here }))
+    assert(Voice.binaural({ speaker = "kayla" }, { position = here }))
+    assert(not Voice.binaural({ speaker = "earl" }, { position = here }), "the room's voices pan")
+    assert(not Voice.binaural({ speaker = "sweetheart" }, {}), "no position, no ear")
+    assert(not Voice.binaural({ speaker = "sweetheart" }, { position = here, monitor = true }), "a speaker is a speaker")
+    assert(Voice.binaural({ speaker = "earl" }, { position = here, binaural = true }))
+    assert(not Voice.binaural({ speaker = "kayla" }, { position = here, binaural = false }))
+end
+
 return T

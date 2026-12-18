@@ -53,7 +53,18 @@ function Voice.through_monitor(o)
     return o
 end
 
--- say(id, {position=vector, volume=, variant=, bus=, monitor=bool}) -> seconds the subtitle stays up
+-- Voices that are at Paul's ear rather than in the room (ROADMAP R-04/G-12, AUDIO section 4.4):
+-- rendered through VICTUS's head model (ADR-0391), so a whisper behind his left shoulder is in
+-- his left ear, late and dark in the right, instead of a speaker panned left. Only with a
+-- position, and never through the monitor (that is a speaker).
+Voice.AT_THE_EAR = { sweetheart = true, kayla = true }
+
+function Voice.binaural(line, opts)
+    return line ~= nil and opts ~= nil and opts.position ~= nil and not opts.monitor
+        and (opts.binaural == true or (opts.binaural == nil and Voice.AT_THE_EAR[line.speaker] == true))
+end
+
+-- say(id, {position=vector, volume=, variant=, bus=, monitor=bool, binaural=bool}) -> seconds the subtitle stays up
 function Voice.say(id, opts)
     opts = opts or {}
     local line = D[id]
@@ -65,6 +76,7 @@ function Voice.say(id, opts)
     text = Voice.subtitle_text(text)
     local play = { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position }
     if opts.monitor then Voice.through_monitor(play) end
+    if Voice.binaural(line, opts) then play.binaural = true end
     audio.play(clip, play)
     local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
     if Voice.subtitles and Voice.audible(opts.position) then
