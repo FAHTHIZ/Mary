@@ -35,7 +35,7 @@ Ordered by how much of every frame it fixes, then by cost. Each item is one comm
 
 | # | Item | Why now | Acceptance |
 |---|---|---|---|
-| R16-1 | **White balance and grade** (research/15 P1): set `Environment.white_balance` so 2700 K lamps read warm, not orange; retune saturation | Every interior frame | A neutral grey surface under a house lamp reads R/B 1.1-1.5 (was > 2); moonlight reads blue |
+| R16-1 | **Done (D-57).** **White balance and grade** (research/15 P1): set `Environment.white_balance` so 2700 K lamps read warm, not orange; retune saturation | Every interior frame | A neutral grey surface under a house lamp reads R/B 1.1-1.5 (was > 2); moonlight reads blue |
 | R16-2 | **Clear indoor air** (P9): remove the orange exp² fog from the whole house | Every frame; free | Stills; no orange veil at 3-5 m |
 | R16-3 | **A fixture for every visible bulb** (P3): ceiling canopies and glass shades, the cellar pull-chain socket, a bulb that glows when lit | research/12 §4 "every light has a source" | No light in any still without a fixture; emissive follows the lamp |
 | R16-4 | **No primitive boxes in sight**: replace placeholder boxes (the commode and others found in the stills) with built or scanned objects | Breaks realism instantly | Room stills show no untextured box |

@@ -962,7 +962,11 @@ env = {
     "ground": [0.01, 0.01, 0.01, 1], "ambient_intensity": 0.015, "draw_sky": True,
     "clear_color": [0.005, 0.005, 0.007, 1], "tonemapper": "aces", "exposure": 1.6,
     "exposure_compensation": -0.7, "auto_exposure": True, "auto_exposure_min_ev": -3, "auto_exposure_max_ev": 2,
-    "saturation": 0.85, "contrast": 1.05, "vignette": 0.35, "lens_distortion": 0, "chromatic_aberration": 0.002,
+    # White balance (VICTUS ADR-0403): the camera is balanced for 3300 K, as a film crew shoots
+    # tungsten interiors, so 2700 K bulbs read warm-but-white and the window light reads blue
+    # (research/16, R16-1). Saturation returns towards neutral now the orange cast is gone.
+    "white_balance": 3300, "white_balance_tint": 0.0,
+    "saturation": 0.95, "contrast": 1.05, "vignette": 0.35, "lens_distortion": 0, "chromatic_aberration": 0.002,
     "film_grain": 0.06, "bloom_intensity": 0.05, "bloom_threshold": 1, "ao_intensity": 1.2, "ao_radius": 0.5,
     "contact_shadow_length": 0.3, "contact_shadow_thickness": 0.25, "shadow_distance": 25,
     "fog": "exponential_squared", "fog_color": [0.04, 0.03, 0.02, 1], "fog_start": 2, "fog_end": 80,

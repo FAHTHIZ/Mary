@@ -38,7 +38,7 @@ Silent Hill had fog; Mary has **glass at night** (research/10 §1.2, C27). With 
 | Baby monitor LEDs | green to amber to red | The brightest saturated colours in the house. |
 
 - Exposure: auto-exposure on, compensation -0.7 EV, so a lit room reads normally and a dark doorway is black, not grey. The eye should not adapt to see into the hall from a lit room; that is where it stands.
-- Tonemapper ACES; no colour filter on the image. The grade is the lights.
+- Tonemapper ACES; no colour filter on the image. The grade is the lights. The camera is white-balanced for 3300 K (`Environment.white_balance`, VICTUS ADR-0403), the way a film crew balances for tungsten: 2700 K bulbs read warm white, not orange, and moonlight through the windows reads blue (D-57).
 - Post: bloom 0.05 (only bulbs bloom), film grain 0.06 base (rising to 0.16 near it, `ui_fx.luau`, C22), vignette from the lens only. No chromatic aberration, no lens dirt, no motion blur (a body, not a camera).
 
 ### 2.3 References (what to look at, and why)

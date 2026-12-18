@@ -65,6 +65,14 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         game = Path(td) / "game"
         shutil.copytree(ROOT / "game", game, ignore=shutil.ignore_patterns(".victus", "build"))
+        # Reuse the imported-asset cache (run `victus import game` first): without it every still
+        # re-imports about 1.2 GB of textures and models and takes many minutes on a software GPU.
+        cache = ROOT / "game" / ".victus"
+        if cache.is_dir():
+            (game / ".victus").mkdir()
+            for c in cache.iterdir():
+                if c.name != "saves":
+                    (game / ".victus" / c.name).symlink_to(c)
         scene_p = game / "scenes" / "house.vscene"
         base = json.loads(scene_p.read_text())
         for n in names:
