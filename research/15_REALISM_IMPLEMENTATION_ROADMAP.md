@@ -57,3 +57,4 @@ The §11 suite maps onto existing tools as follows. Items marked "new" are added
 ## Progress
 
 - P1 engine part: VICTUS ADR-0369 (white balance).
+- P2 done (ROADMAP D-49): 666 trim pieces generated from `WALLS`. Deviation from the plan: the trim is not lightmapped and casts no shadows (thin pieces would need lightmap texels the 0.17 m baseboard cannot fill, and the lightmap is baked without them, so it stays valid); it takes the room's lights and probes. Remaining: exterior casings, stair skirt board.

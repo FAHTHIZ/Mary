@@ -107,8 +107,12 @@ def box(name, x0, y0, z0, x1, y1, z1, color=PLASTER, mat=None, solid=True, rough
     return ent(name, comps, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), scale=(sx, sy, sz), tags=tags)
 
 
+WALLS = []  # every wall run, for the trim pass (baseboards, casings, picture rail)
+
+
 def wall_x(name, z, x0, x1, y0, h, t, openings=(), color=PLASTER):
     """A wall along x at depth z (thickness t). openings: list of (x_start, width, sill, top)."""
+    WALLS.append(("x", name, z, x0, x1, y0, h, t, tuple(openings)))
     xs = x0
     for (ox, ow, sill, top) in sorted(openings):
         box(f"{name} seg", xs, y0, z - t / 2, ox, y0 + h, z + t / 2, color)
@@ -119,6 +123,7 @@ def wall_x(name, z, x0, x1, y0, h, t, openings=(), color=PLASTER):
 
 
 def wall_z(name, x, z0, z1, y0, h, t, openings=(), color=PLASTER):
+    WALLS.append(("z", name, x, z0, z1, y0, h, t, tuple(openings)))
     zs = z0
     for (oz, ow, sill, top) in sorted(openings):
         box(f"{name} seg", x - t / 2, y0, zs, x + t / 2, y0 + h, oz, color)
@@ -1203,6 +1208,155 @@ def devotion_and_care():
 
 devotion_and_care()
 model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
+
+# --- architectural trim (research/15 P2). A 1920s Foursquare has stained fir trim: baseboards with a
+# cap and a shoe, flat casings with a head and a cap around every door and window, window stools
+# and aprons, double-hung sashes (three-over-one) and a picture rail. None of it is solid, lightmapped
+# or shadow-casting: the colliders are untouched, the lightmap charts are unchanged, and SSAO and
+# the probes ground the pieces. Kitchen, bathroom and linen trim is painted enamel.
+def architectural_trim():
+    STAIN = [0.30, 0.20, 0.12, 1]
+    ENAMEL = [0.70, 0.67, 0.58, 1]
+    BASE_H, CAP_H, BASE_T, CAP_T, SHOE_H, SHOE_T = 0.17, 0.02, 0.019, 0.026, 0.016, 0.013
+    CASE_W, CASE_T, HEAD_H, HCAP_H, HCAP_T = 0.09, 0.022, 0.12, 0.02, 0.034
+    RAIL_Y, RAIL_H, RAIL_T = CEIL - 0.31, 0.04, 0.022
+    solids, zones = [], []
+    for e in entities:
+        c, t = e["components"], e["components"].get("Transform")
+        if not t or t["rotation"] != [0, 0, 0, 1]:
+            continue
+        (px, py, pz), (sx, sy, sz) = t["position"], t["scale"]
+        bb = (px - sx / 2, py - sy / 2, pz - sz / 2, px + sx / 2, py + sy / 2, pz + sz / 2)
+        col = c.get("Collider")
+        if col and col.get("is_trigger") and e["name"].startswith("Zone "):
+            zones.append((bb, c["Script"]["properties"]["room"]))
+        elif col and not col.get("is_trigger") and c.get("RigidBody", {}).get("type") == "static":
+            solids.append(bb)
+
+    def inside(p, boxes):
+        return any(b[0] < p[0] < b[3] and b[1] < p[1] < b[4] and b[2] < p[2] < b[5] for b in boxes)
+
+    def zone_at(p):
+        return next((r for b, r in zones if inside(p, [b])), None)
+
+    n_pieces = [0]
+    for (axis, wname, c, a0, a1, y0, h, t, openings) in WALLS:
+        if wname.startswith("Cellar"):
+            if not wname.startswith("Cellar Door Wall"):
+                continue
+        ext = wname.split(" Wall")[0] in ("Front", "Back", "West", "East") and " Wall " in wname + " "
+        if ext:
+            s = {"Front": 1, "Back": -1, "West": 1, "East": -1}[wname.split()[0]]
+            faces = [s]
+        else:
+            faces = [1, -1]
+        for s in faces:
+            f = c + s * t / 2
+
+            def P(u, y, d):
+                n = f + s * d
+                return (u, y, n) if axis == "x" else (n, y, u)
+
+            def piece(label, u0, u1, ya, yb, d0, d1, color, mat=None, rough=0.5):
+                if u1 - u0 < 0.005:
+                    return
+                p0, p1 = P(u0, ya, d0), P(u1, yb, d1)
+                box(f"Trim {label} {wname} {'+' if s > 0 else '-'}", min(p0[0], p1[0]), ya, min(p0[2], p1[2]),
+                    max(p0[0], p1[0]), yb, max(p0[2], p1[2]), color, mat, solid=False, rough=rough)
+                mr = entities[-1]["components"]["MeshRenderer"]
+                mr["cast_shadows"], mr["lightmapped"] = False, False
+                n_pieces[0] += 1
+
+            def free(u, y, d=0.01):
+                return not inside(P(u, y, d), solids)
+
+            room = zone_at(P((a0 + a1) / 2, y0 + 1.2, 0.4))
+            painted = room in ("kitchen", "bathroom", "linen")
+            col, mat, rough = (ENAMEL, None, 0.35) if painted else (STAIN, "planks", 0.5)
+            blocked = []  # (u0, u1) spans the baseboard and picture rail must skip
+            for (ou, ow, sill, top) in openings:
+                e0, e1 = ou, ou + ow
+
+                def leg(edge, sign, y):
+                    w = 0.0
+                    while w < CASE_W and free(edge + sign * (w + 0.005), y):
+                        w += 0.005
+                    return w if w >= 0.03 else 0.0
+                door_like = sill <= 0.01
+                ymid = y0 + (sill + top) / 2
+                wl, wr = leg(e0, -1, ymid), leg(e1, 1, ymid)
+                lo = y0 + sill + (0 if door_like else 0.025)
+                if wl:
+                    piece("Casing", e0 - wl, e0, lo, y0 + top, 0, CASE_T, col, mat, rough)
+                if wr:
+                    piece("Casing", e1, e1 + wr, lo, y0 + top, 0, CASE_T, col, mat, rough)
+                hl = e0 - wl - (0.012 if wl and free(e0 - wl - 0.012, y0 + top + 0.06) else 0)
+                hr = e1 + wr + (0.012 if wr and free(e1 + wr + 0.012, y0 + top + 0.06) else 0)
+                piece("Head", hl, hr, y0 + top, y0 + top + HEAD_H, 0, CASE_T, col, mat, rough)
+                piece("Head Cap", hl - 0.01, hr + 0.01, y0 + top + HEAD_H, y0 + top + HEAD_H + HCAP_H, 0, HCAP_T, col, mat, rough)
+                blocked.append((e0 - wl - 0.001, e1 + wr + 0.001) if door_like else (1e9, 1e9))
+                if door_like:
+                    # Jamb boards line the reveal, thin enough to clear the leaf's swing.
+                    if s == faces[0]:
+                        for (u_a, u_b) in ((e0, e0 + 0.008), (e1 - 0.008, e1)):
+                            piece("Jamb", u_a, u_b, y0, y0 + top, -t, 0, col, mat, rough)
+                        piece("Head Jamb", e0, e1, y0 + top - 0.004, y0 + top, -t, 0, col, mat, rough)
+                    continue
+                # Window: liners to the sash, the stool and its horns, the apron, two sashes.
+                gd = -t / 2  # glass plane, from this face
+                for (u_a, u_b) in ((e0, e0 + 0.012), (e1 - 0.012, e1)):
+                    piece("Window Liner", u_a, u_b, y0 + sill, y0 + top, gd + 0.006, 0, col, mat, rough)
+                piece("Window Head Liner", e0, e1, y0 + top - 0.012, y0 + top, gd + 0.006, 0, col, mat, rough)
+                piece("Window Stool", e0 - wl - 0.02, e1 + wr + 0.02, y0 + sill, y0 + sill + 0.025, gd + 0.04, CASE_T + 0.045,
+                      col, mat, rough)
+                piece("Window Apron", e0 - wl, e1 + wr, y0 + sill - 0.09, y0 + sill, 0, 0.02, col, mat, rough)
+                mid = y0 + (sill + top) / 2
+                i0, i1 = e0 + 0.012, e1 - 0.012
+                for (name, ya, yb, d0, d1, bottom, topr) in (
+                        ("Lower Sash", y0 + sill, mid + 0.015, gd + 0.040, gd + 0.070, 0.07, 0.03),
+                        ("Upper Sash", mid - 0.015, y0 + top - 0.012, gd + 0.006, gd + 0.036, 0.03, 0.05)):
+                    piece(name + " Stile", i0, i0 + 0.05, ya, yb, d0, d1, col, mat, rough)
+                    piece(name + " Stile", i1 - 0.05, i1, ya, yb, d0, d1, col, mat, rough)
+                    piece(name + " Rail", i0 + 0.05, i1 - 0.05, ya, ya + bottom, d0, d1, col, mat, rough)
+                    piece(name + " Rail", i0 + 0.05, i1 - 0.05, yb - topr, yb, d0, d1, col, mat, rough)
+                # Three-over-one: two muntins in the upper sash.
+                span = (i1 - i0 - 0.10) / 3
+                for k in (1, 2):
+                    um = i0 + 0.05 + k * span
+                    piece("Muntin", um - 0.01, um + 0.01, mid + 0.015, y0 + top - 0.062, gd + 0.012, gd + 0.030, col, mat, rough)
+                um = (i0 + i1) / 2
+                piece("Sash Lock", um - 0.03, um + 0.03, mid + 0.015, mid + 0.03, gd + 0.045, gd + 0.075,
+                      [0.55, 0.42, 0.20, 1], "metal", 0.35)
+
+            def runs(y, need_floor):
+                out, start, u = [], None, a0
+                step = 0.02
+                while u <= a1 + 1e-6:
+                    ok = free(u, y) and not any(b0 <= u <= b1 for b0, b1 in blocked)
+                    if ok and need_floor:
+                        ok = inside(P(u, y0 - 0.02, 0.05), solids)
+                    if ok and start is None:
+                        start = u
+                    if not ok and start is not None:
+                        out.append((start, u - step))
+                        start = None
+                    u += step
+                if start is not None:
+                    out.append((start, a1))
+                return [(r0 - 0.01 if r0 > a0 else r0, r1 + 0.01 if r1 < a1 else r1) for r0, r1 in out if r1 - r0 >= 0.04]
+
+            for (r0, r1) in runs(y0 + 0.08, True):
+                piece("Baseboard", r0, r1, y0, y0 + BASE_H, 0, BASE_T, col, mat, rough)
+                piece("Base Cap", r0, r1, y0 + BASE_H, y0 + BASE_H + CAP_H, 0, CAP_T, col, mat, rough)
+                piece("Base Shoe", r0, r1, y0, y0 + SHOE_H, BASE_T, BASE_T + SHOE_T, col, mat, rough)
+            if room not in ("kitchen", "bathroom", "linen", "cellar") and not wname.startswith("Cellar"):
+                blocked[:] = []
+                for (r0, r1) in runs(y0 + RAIL_Y + RAIL_H / 2, False):
+                    piece("Picture Rail", r0, r1, y0 + RAIL_Y, y0 + RAIL_Y + RAIL_H, 0, RAIL_T, col, mat, rough)
+    print(f"architectural trim: {n_pieces[0]} pieces")
+
+
+architectural_trim()
 
 # --- surfaces: photoscanned CC0 materials (ambientCG, Poly Haven) in world-space triplanar
 # (ADR-0197) so a 7 m wall and a 0.3 m strip show the same plaster at the same scale. Each house
