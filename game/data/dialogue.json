@@ -6,7 +6,7 @@
     "tess": "Tess Orris-Vance, 43. ICU nurse in Phoenix. Precise, warm, angry when frightened.",
     "earl": "Earl Pruitt, 71. Two doors down, on a cordless phone to his sister June in Kokomo. Caring for his wife Bev, who has advanced Alzheimer's. Heard only through the baby monitor.",
     "sweetheart": "Paul's own voice, whispered, close, behind the left ear.",
-    "kayla": "Kayla Orris, 7. Heard only as the Sweetheart's borrowed voice.",
+    "kayla": "Kayla Orris, 7. Heard as the Sweetheart's borrowed voice; once, in the ENOUGH ending, herself at 15 (2006).",
     "young_mary": "Mary Kostelnik, 12, in 1943."
   },
   "lines": [
@@ -84,6 +84,7 @@
     {"id": "sweetheart_2", "speaker": "sweetheart", "when": "Stage IV, holding her hand", "text": "[whisper]She's not looking at you.[/whisper]"},
     {"id": "sweetheart_3", "speaker": "sweetheart", "when": "SWEETHEART ending", "text": "[whisper]Who's that?[/whisper]"},
     {"id": "kayla_daddy", "speaker": "kayla", "when": "Stage IV, the Sweetheart in glass", "text": "Who's that, Daddy?"},
+    {"id": "kayla_dad_2006", "speaker": "kayla", "when": "ENOUGH ending, 2006: Kayla at 15 at the bathroom mirror, to her father in the hall", "filter": "room", "text": "[pause 400] Who's that, Dad?"},
 
     {"id": "young_mary_q", "speaker": "young_mary", "when": "1943, the cellar stairs", "text": "[shaky] Who's that?"},
     {"id": "young_mary_palko", "speaker": "young_mary", "when": "VIGIL ending only", "text": "[breath] Palko."}

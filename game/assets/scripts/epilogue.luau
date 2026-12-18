@@ -1,0 +1,84 @@
+-- Plays an ending's script (scripts/endings.luau) when night.luau resolves the verdict at 3:10.
+-- Nothing names the ending on screen. What the player gets is a held moment in the room, a fade,
+-- at most one card with a time and place, a note in Lorraine's hand, and the credits.
+local S = require("scripts/state")
+local Endings = require("scripts/endings")
+local Voice = require("scripts/voice")
+local Ui = require("scripts/ui_fx")
+
+local Epi = {}
+
+function Epi:start()
+    self.steps = nil
+    self.i = 0
+    self.wait = 0
+    Ui.init()
+end
+
+function Epi:where(at)
+    if at == "mary" and S.mary_entity and S.mary_entity.valid then
+        return (S.mary_face and S.mary_face.valid and S.mary_face.world_position) or S.mary_entity.world_position
+    elseif at == "paul" and S.paul and S.paul.valid then
+        return S.paul.position + vector.create(0, 1.6, 0)
+    elseif at == "monitor" then
+        local m = scene.find("Baby Monitor")
+        if m and m.valid then return m.world_position end
+    end
+    return nil
+end
+
+function Epi:run(step)
+    local k = step.kind
+    if k == "lock" then
+        S.cinematic = if step.look then "look" else "none"
+    elseif k == "wait" then
+        self.wait = step.t
+    elseif k == "line" then
+        self.wait = Voice.say(step.id, { position = self:where(step.at), volume = step.volume or 1 })
+    elseif k == "sound" then
+        audio.play(step.clip, { volume = step.volume or 1, bus = "Music", position = self:where(step.at) })
+    elseif k == "fade" then
+        Ui.fade(step.to, step.t)
+        self.wait = step.t
+    elseif k == "card" then
+        Ui.card(step.text, step.sub, step.t)
+        self.wait = step.t + 1.5
+    elseif k == "note" then
+        Ui.card("", nil, 0)
+        Voice.show(step.text, step.t)
+        self.wait = step.t + 0.5
+    elseif k == "mary_dies" then
+        if S.mary.alive then events.emit("mary_died", { how = "end", clock = S.clock }) end
+    elseif k == "free" then
+        S.cinematic = nil
+        self.wait = step.t
+    elseif k == "credits" then
+        Ui.fade(1, 0.5)
+        Ui.card("MARY", "An Evil Banana production.\n\nFor everyone who did the nights.", 1e9)
+        S.over = true
+        self.wait = 1e9
+    end
+end
+
+function Epi:update(dt)
+    Ui.update(dt)
+    if not self.steps then return end
+    self.wait -= dt
+    while self.wait <= 0 do
+        self.i += 1
+        local step = self.steps[self.i]
+        if not step then self.steps = nil return end
+        self:run(step)
+    end
+end
+
+function Epi:on_event(name, p)
+    if name == "ending" and p and not self.steps then
+        self.steps = Endings.script(p.ending)
+        self.i = 0
+        self.wait = 0
+        log.info("epilogue: " .. tostring(p.ending))
+    end
+end
+
+return Epi

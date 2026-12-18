@@ -118,17 +118,12 @@ end
 -- Ending logic. design/GAME_DESIGN.md section 14. Nothing is shown to the player except
 -- what happens; the name of the ending is only written to the telemetry file.
 function Night.resolve_ending()
-    if S.mary.enough then return "ENOUGH" end
-    if S.looking_at_mirror and S.gaze >= 40 then return "SWEETHEART" end
-    -- Section 22: six lost minutes or more, and not holding her hand at 3:10.
-    if require("scripts/lost").alone(S.lost_seconds, S.holding_hand) then return "ALONE" end
-    if S.holding_hand and S.looking_at_face and S.tenderness >= 55 and S.gaze < 60 then
-        if S.mic and S.answer == "SPOKE_NAME" and S.hummed_stage5 >= 20 then return "VIGIL" end
-        return "PALKO"
-    end
-    if S.room ~= "marys_room" then return "ALONE" end
-    if S.gaze >= 40 then return "SWEETHEART" end
-    return "PALKO"
+    return require("scripts/endings").resolve({
+        enough = S.mary.enough, looking_at_mirror = S.looking_at_mirror, gaze = S.gaze,
+        lost_alone = require("scripts/lost").alone(S.lost_seconds, S.holding_hand),
+        holding_hand = S.holding_hand, looking_at_face = S.looking_at_face, tenderness = S.tenderness,
+        mic = S.mic, answer = S.answer, hummed = S.hummed_stage5, room = S.room,
+    })
 end
 
 function Night:finish()

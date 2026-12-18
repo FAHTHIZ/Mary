@@ -34,6 +34,7 @@ L["sweetheart_1"] = { speaker = "sweetheart", text = "[whisper]Don't turn around
 L["sweetheart_2"] = { speaker = "sweetheart", text = "[whisper]She's not looking at you.[/whisper]", clip = "audio/vo/sweetheart_2.wav" }
 L["sweetheart_3"] = { speaker = "sweetheart", text = "[whisper]Who's that?[/whisper]", clip = "audio/vo/sweetheart_3.wav" }
 L["kayla_daddy"] = { speaker = "kayla", text = "Who's that, Daddy?", clip = "audio/vo/kayla_daddy.wav" }
+L["kayla_dad_2006"] = { speaker = "kayla", text = "[pause 400] Who's that, Dad?", clip = "audio/vo/kayla_dad_2006.wav" }
 L["young_mary_q"] = { speaker = "young_mary", text = "[shaky] Who's that?", clip = "audio/vo/young_mary_q.wav" }
 L["young_mary_palko"] = { speaker = "young_mary", text = "[breath] Palko.", clip = "audio/vo/young_mary_palko.wav" }
 return L

@@ -465,6 +465,7 @@ box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.
 box("Fuse Box", 7.24, CELLAR + 1.4, 7.0, 7.3, CELLAR + 1.8, 7.35, [0.3, 0.3, 0.3, 1], "metal",
     tags=["fuse_box", "interactable"])
 box("Canning Shelves", 0.0, CELLAR, 7.5, 0.4, CELLAR + 1.8, 9.8, [0.4, 0.3, 0.2, 1], "planks")
+box("Canning Shelf Board", 0.4, CELLAR + 1.06, 7.5, 0.62, CELLAR + 1.1, 9.8, [0.4, 0.3, 0.2, 1], "planks", solid=False)
 
 # --- lights (60 W bulbs; the upstairs hall bulb is dead, as written in the story)
 bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450, shade=True)   # 40 W bedside lamp
@@ -655,6 +656,109 @@ ent("Subtitle", {"UiRect": {"anchor_min": [0.5, 0], "anchor_max": [0.5, 0], "piv
                  "UiText": {"text": "", "key": "", "font_size": 26, "color": [0.92, 0.9, 0.85, 1], "align": "center",
                             "vertical_align": "bottom", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0.8],
                             "shadow_offset": [0, 2], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
+
+# --- the storm (scripts/storm.luau + scripts/atmosphere.luau; design/AUDIO_DESIGN.md section 12)
+# Rain is six beds, not one: the roof over the upstairs, one per side of the house (heard through
+# the glass of that side) and the open street. atmosphere.luau sets each one's level from the
+# storm's band and from where Paul is. They start silent and are faded in on the first frame.
+for name, clip, x, y, z, mx in (
+        ("Rain Roof", "audio/amb/rain_roof.wav", 3.65, UP + CEIL + 0.6, 5.0, 9),
+        ("Rain Front", "audio/amb/rain_window.wav", 3.65, 1.6, -0.15, 7),
+        ("Rain Back", "audio/amb/rain_window.wav", 3.65, 1.6, D + 0.15, 7),
+        ("Rain West", "audio/amb/rain_window.wav", -0.15, UP + 1.4, 5.0, 7),
+        ("Rain East", "audio/amb/rain_window.wav", W + 0.15, UP + 1.4, 5.0, 7),
+        ("Rain Outside", "audio/amb/rain_open.wav", 3.65, 1.0, -6.0, 30)):
+    audio(name, clip, x, y, z, 0.0, max_d=mx, min_d=1.0)
+audio("Wind Bed", "audio/amb/wind_bed.wav", 3.65, UP + 3.5, 5.0, 0.0, min_d=4, max_d=40)
+audio("Wind Eaves", "audio/amb/wind_eaves.wav", 6.9, UP + CEIL + 0.2, 9.8, 0.0, min_d=1, max_d=10)
+audio("Gutter Drip", "audio/amb/gutter_drip.wav", 7.35, 1.9, 9.9, 0.0, min_d=0.5, max_d=8)
+# Lightning: a second moonless directional light, off except for the strobe (atmosphere.luau).
+ent("Lightning", {"Light": {"type": "directional", "color": [0.78, 0.84, 1.0, 1], "intensity": 0,
+                            "range": 10, "shadows": True}}, (0, 30, 0), rot=quat_mul(quat_y(35), quat_x(-62)))
+ent("Atmosphere", {"Script": {"script": "scripts/atmosphere.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+
+# --- directed sequences: the opening take and the endings (scripts/opening.luau, epilogue.luau)
+ent("Opening", {"Script": {"script": "scripts/opening.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+ent("Epilogue", {"Script": {"script": "scripts/epilogue.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+ent("Beats", {"Script": {"script": "scripts/beats.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
+
+# --- the night's objects that had no behaviour until the overhaul
+def scripted(eid, script, props=None):
+    next(e for e in entities if e["uuid"] == eid)["components"]["Script"] = {
+        "script": script, "enabled": True, "properties": props or {}}
+def find(name):
+    return next(e for e in entities if e["name"] == name)
+for name, script in (("Wall Phone", "scripts/telephone.luau"), ("Answering Machine", "scripts/answering_machine.luau"),
+                     ("Fuse Box", "scripts/fuse_box.luau"), ("Oxygen Cylinder Cart", "scripts/oxygen.luau"),
+                     ("Claw-foot Tub", "scripts/tub.luau")):
+    scripted(find(name)["uuid"], script)
+# The cylinder's hiss at 2 L/min, played by oxygen.luau when the valve is open.
+find("Oxygen Cylinder Cart")["components"]["AudioSource"] = {
+    "clip": "audio/sfx/o2_hiss.wav", "bus": "sfx", "volume": 0.18, "pitch": 1, "loop": True, "play_on_start": False,
+    "stream": False, "spatial": True, "attenuation": "inverse", "min_distance": 0.3, "max_distance": 4, "rolloff": 1,
+    "priority": 120, "occlusion": True, "occlusion_radius": 0.2}
+led = box("Machine LED", 2.42, 0.97, 9.52, 2.432, 0.976, 9.532, [0.25, 0.02, 0.02, 1], solid=False, rough=0.3)
+next(e for e in entities if e["uuid"] == led)["parent"] = find("Answering Machine")["uuid"]
+# A child keeps its world box: re-express it in the machine's local space (unit-box scale).
+_m = find("Answering Machine")["components"]["Transform"]; _l = find("Machine LED")["components"]["Transform"]
+_l["position"] = [(_l["position"][i] - _m["position"][i]) / _m["scale"][i] for i in range(3)]
+_l["scale"] = [_l["scale"][i] / _m["scale"][i] for i in range(3)]
+box("Folgers Can", 0.41, CELLAR + 1.1, 8.1, 0.55, CELLAR + 1.26, 8.24, [0.55, 0.12, 0.08, 1], "metal", solid=False,
+    rough=0.4, tags=["interactable", "fuse_can"])
+# (fuse_box.luau answers Interact on the can by name)
+box("Dressing Supplies", 2.6, UP + 1.02, 5.5, 2.9, UP + 1.12, 5.75, [0.86, 0.86, 0.82, 1], solid=False,
+    tags=["interactable", "dressing"])
+# The tub's water (hidden until it runs) and the bracelet on the mat.
+box("Tub Water", 0.18, UP + 0.44, 8.28, 0.77, UP + 0.45, 9.82, [0.55, 0.6, 0.62, 1], solid=False, rough=0.02)
+find("Tub Water")["components"]["AudioSource"] = {
+    "clip": "audio/sfx/tap_running.wav", "bus": "sfx", "volume": 0.5, "pitch": 1, "loop": True, "play_on_start": False,
+    "stream": False, "spatial": True, "attenuation": "inverse", "min_distance": 0.5, "max_distance": 9, "rolloff": 1,
+    "priority": 150, "occlusion": True, "occlusion_radius": 0.2}
+box("Hospital Bracelet", 1.0, UP + 0.005, 8.9, 1.09, UP + 0.012, 8.94, [0.9, 0.9, 0.86, 1], solid=False,
+    tags=["interactable", "bracelet"])
+# Lorraine's notes (scripts/notes.luau): the door note is real paper now, the others wait.
+NOTE = [0.93, 0.92, 0.84, 1]
+for name, (x0, y0, z0, x1, y1, z1), nid in (
+        ("Lorraine's Note", (1.62, UP + 1.10, 4.13, 1.78, UP + 1.30, 4.135), "door"),
+        ("Note on the Fridge", (4.65, 1.30, 9.245, 4.80, 1.45, 9.25), "fridge"),
+        ("Note on the Nightstand", (1.35, UP + 0.70, 0.75, 1.50, UP + 0.705, 0.86), "nightstand"),
+        ("Note on the Fuse Box", (7.235, CELLAR + 1.48, 7.05, 7.24, CELLAR + 1.62, 7.18), "fuse_box")):
+    entities[:] = [e for e in entities if e["name"] != name]
+    nb = box(name, x0, y0, z0, x1, y1, z1, NOTE, solid=False, rough=0.95, tags=["note", "interactable"])
+    scripted(nb, "scripts/notes.luau", {"id": nid})
+# 1943: the girl, her candle, her mother's mirror (scripts/cellar_1943.luau); the fallback mirror.
+marker("1943", 6.7, -1.0, 7.0, ["scene_1943"], "scripts/cellar_1943.luau")
+ymr = renderer([0.20, 0.16, 0.13, 1], None, 0.95, shadows=True, lightmapped=False)   # dark wool coat
+del ymr["primitive"]
+ymr["mesh"] = asset_uuid("models/young_mary.glb")
+ymr["mesh_index"] = 0
+ym = ent("Young Mary", {"MeshRenderer": ymr}, (0, -50, 0), tags=["young_mary"])
+ent("Young Mary Mirror", {"Mirror": {"size": [0.09, 0.09], "tint": [0.9, 0.88, 0.82, 1], "reflectance": 0.85,
+                                    "haze": 0.12, "fallback_color": [0.03, 0.02, 0.01, 1], "planar_reflection": True,
+                                    "visible": True}}, (0.135, 1.465, -0.012), rot=quat_y(180), parent=ym,
+    tags=["mirror", "young_mary_mirror"])
+ent("Candle 1943", {"Light": {"type": "point", "color": kelvin_rgb(1850) + [1], "intensity": 0, "range": 5,
+                              "shadows": True, "radius": 0.02}}, (0, -50, 0))
+box("Hand Mirror On Bed", 0.62, BED_TOP + 0.105, 2.05, 0.74, BED_TOP + 0.112, 2.2, [0.32, 0.20, 0.10, 1], solid=False,
+    rough=0.3, tags=["hand_mirror_bed"])
+# Paul's body, for mirrors only (tools/make_figures.py): the camera is his eyes.
+pb = renderer([0.24, 0.21, 0.17, 1], None, 0.9, shadows=False, lightmapped=False)
+pb["layer"] = "reflection_only"
+del pb["primitive"]
+pb["mesh"] = asset_uuid("models/paul_body.glb")
+pb["mesh_index"] = 0
+ent("Paul Body", {"MeshRenderer": pb}, (0, 0, 0), parent=player, tags=["paul_body"])
+
+# --- HUD additions: the fade and the title cards (scripts/ui_fx.luau)
+ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
+             "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
+                        "size": [0, 0], "visible": True, "opacity": 1, "clip_children": False}}, parent=hud)
+for name, y, size, col in (("Card Title", 20, 44, [0.86, 0.84, 0.78, 1]), ("Card Sub", -40, 20, [0.62, 0.60, 0.56, 1])):
+    ent(name, {"UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, y],
+                          "size": [1100, 120], "visible": False, "opacity": 0, "clip_children": False},
+               "UiText": {"text": "", "key": "", "font_size": size, "color": col, "align": "center",
+                          "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
+                          "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
 
 # --- environment: a night in an ice storm
 env = {

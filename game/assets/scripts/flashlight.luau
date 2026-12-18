@@ -19,7 +19,9 @@ function Torch:start()
 end
 
 function Torch:update(dt)
-    if input.action_pressed("flashlight") then
+    -- A directed scene can hold the torch dead (cellar_1943.luau: the batteries "die" on the stair).
+    local held_dead = (S.torch_dead_until or 0) > time.now()
+    if input.action_pressed("flashlight") and not S.cinematic then
         self.on = not self.on
         audio.play("audio/sfx/torch_click.wav", { volume = 0.45, bus = "Sfx" })
     end
@@ -29,6 +31,7 @@ function Torch:update(dt)
     if self.on and self.dip <= 0 and math.random() < dt * 0.02 * (1 + 4 * Nerve.stress()) then
         self.dip = 0.12 + math.random() * 0.3
     end
+    if held_dead then out = 0 end
     if self.dip > 0 then
         self.dip -= dt
         out *= 0.35

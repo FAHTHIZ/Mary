@@ -48,7 +48,7 @@ function Eyes:doors(eye, fwd)
         local normal = m.world_forward * -1          -- a Mirror faces its local +Z
         local front = m.world_position + normal * 0.3
         door.covered = m:has_tag("covered")
-        door.refl = if door.kind == "mirror" then 1 else Glass.reflectance(door.kind, lux_at(front, S.paul), Glass.L_OUT)
+        door.refl = if door.kind == "mirror" then 1 else Glass.reflectance(door.kind, lux_at(front, S.paul), Glass.L_OUT + (S.outside_lux or 0))
         local looking, d = Glass.in_view(eye, fwd, m.world_position)
         if looking and vector.dot(m.world_position - eye, normal) < 0 and visible_from(eye, m.world_position, S.paul) then
             door.seen_at = S.clock

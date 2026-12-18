@@ -215,6 +215,11 @@ end
 
 function Sweet:update(dt)
     if not S.mary.alive and S.ending ~= "SWEETHEART" then return end
+    if S.scene_1943 or S.cinematic == "camera" then
+        -- 1943 and the opening: nothing behind him but himself.
+        self:show(false)
+        return
+    end
     self:set_edge(Sweet.edge_mode())
     if self.edge then
         S.sweetheart_where = "front"
@@ -316,7 +321,21 @@ end
 function Sweet:whisper()
     local id
     if S.stage == 3 and (S.mirror_time or 0) > 90 then id = "sweetheart_1"
-    elseif S.stage == 4 and S.holding_hand then id = "sweetheart_2" end
+    elseif S.stage == 4 and S.holding_hand then id = "sweetheart_2"
+    elseif S.stage == 4 and not self.whispered.kayla_daddy then
+        -- Kayla (STORY_BIBLE.md section 5, Stage IV): the first time it is held in a mirror after
+        -- the rattle starts, it speaks in his daughter's voice, close behind his left ear.
+        self.whispered.kayla_daddy = true
+        local Voice = require("scripts/voice")
+        local p = S.paul_script
+        local at = self.pos
+        if p and p.eyes and p.eyes.valid then
+            at = p.eyes.world_position - p.eyes.world_forward * 0.3 - p.eyes.world_right * 0.18
+        end
+        Voice.say("kayla_daddy", { position = at, volume = 0.55 })
+        events.emit("scare", { nerve = 16, id = "kayla_daddy" })
+        return
+    end
     if id and not self.whispered[id] then
         self.whispered[id] = true
         local Voice = require("scripts/voice")

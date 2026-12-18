@@ -1,10 +1,490 @@
 [
  {
+  "file": "paul_wake__steady.wav",
+  "id": "paul_wake",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 3.24,
+  "text": "[exhale] Okay. [pause 300] Okay. I'm up."
+ },
+ {
+  "file": "paul_wake__shaken.wav",
+  "id": "paul_wake",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.63,
+  "text": "[shaky] Okay. Okay, I'm-- I'm up."
+ },
+ {
+  "file": "paul_wake__breaking.wav",
+  "id": "paul_wake",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.14,
+  "text": "[shaky] No, no, no. [pause 400] I'm up. I'm up, Mom."
+ },
+ {
+  "file": "paul_its_me__steady.wav",
+  "id": "paul_its_me",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.41,
+  "text": "It's me, Mom."
+ },
+ {
+  "file": "paul_its_me__shaken.wav",
+  "id": "paul_its_me",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 2.96,
+  "text": "[breath] It's-- it's me, Mom."
+ },
+ {
+  "file": "paul_its_me__breaking.wav",
+  "id": "paul_its_me",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.6,
+  "text": "[shaky] It's me. [pause 300] Mom, it's me."
+ },
+ {
+  "file": "paul_palko__steady.wav",
+  "id": "paul_palko",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.37,
+  "text": "It's Palko."
+ },
+ {
+  "file": "paul_palko__shaken.wav",
+  "id": "paul_palko",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 2.51,
+  "text": "It's, uh-- it's Palko."
+ },
+ {
+  "file": "paul_palko__breaking.wav",
+  "id": "paul_palko",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.0,
+  "text": "[whisper]It's Palko.[/whisper] [pause 300] It's Palko, Mama."
+ },
+ {
+  "file": "paul_here__steady.wav",
+  "id": "paul_here",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.2,
+  "text": "I'm here."
+ },
+ {
+  "file": "paul_here__shaken.wav",
+  "id": "paul_here",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.46,
+  "text": "I'm here. [breath] I'm right here."
+ },
+ {
+  "file": "paul_here__breaking.wav",
+  "id": "paul_here",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.96,
+  "text": "[shaky] I'm here. I'm-- I'm not going anywhere."
+ },
+ {
+  "file": "paul_okay__steady.wav",
+  "id": "paul_okay",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.91,
+  "text": "You're okay. You're okay."
+ },
+ {
+  "file": "paul_okay__shaken.wav",
+  "id": "paul_okay",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.56,
+  "text": "You're okay. [pause 300] You're okay, you're okay."
+ },
+ {
+  "file": "paul_okay__breaking.wav",
+  "id": "paul_okay",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.13,
+  "text": "[shaky] You're o-- [pause 400] you're okay."
+ },
+ {
+  "file": "paul_tess_coming__steady.wav",
+  "id": "paul_tess_coming",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 2.41,
+  "text": "Tess is coming. The twenty-eighth."
+ },
+ {
+  "file": "paul_tess_coming__shaken.wav",
+  "id": "paul_tess_coming",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.76,
+  "text": "Tess is, um, she's coming. The twenty-eighth."
+ },
+ {
+  "file": "paul_tess_coming__breaking.wav",
+  "id": "paul_tess_coming",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.7,
+  "text": "[breath] Tess is coming. [pause 500] She's coming, Mom."
+ },
+ {
+  "file": "paul_sorry__steady.wav",
+  "id": "paul_sorry",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.28,
+  "text": "I'm sorry."
+ },
+ {
+  "file": "paul_sorry__shaken.wav",
+  "id": "paul_sorry",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 4.16,
+  "text": "I'm sorry. [pause 400] I'm sorry I wasn't-- I'm sorry."
+ },
+ {
+  "file": "paul_sorry__breaking.wav",
+  "id": "paul_sorry",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.36,
+  "text": "[shaky] I'm so-- [pause 600] [whisper]I'm sorry.[/whisper]"
+ },
+ {
+  "file": "paul_morphine__steady.wav",
+  "id": "paul_morphine",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 2.35,
+  "text": "Little bit under your tongue. There."
+ },
+ {
+  "file": "paul_morphine__shaken.wav",
+  "id": "paul_morphine",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.7,
+  "text": "Under your tongue. [breath] There. There we go."
+ },
+ {
+  "file": "paul_morphine__breaking.wav",
+  "id": "paul_morphine",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.06,
+  "text": "Hold-- hold still. [shaky] Please hold still."
+ },
+ {
+  "file": "paul_turn__steady.wav",
+  "id": "paul_turn",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 3.72,
+  "text": "[breath] On three. One, two. [exhale] There."
+ },
+ {
+  "file": "paul_turn__shaken.wav",
+  "id": "paul_turn",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.93,
+  "text": "On three, okay? One, two-- [exhale] sorry. Sorry."
+ },
+ {
+  "file": "paul_turn__breaking.wav",
+  "id": "paul_turn",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 6.35,
+  "text": "[shaky] Okay. [pause 300] Okay, I got you. I got-- [exhale] I got you."
+ },
+ {
+  "file": "paul_sober__steady.wav",
+  "id": "paul_sober",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 2.26,
+  "text": "Four hundred thirty-two days."
+ },
+ {
+  "file": "paul_sober__shaken.wav",
+  "id": "paul_sober",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 4.38,
+  "text": "Four hundred and thirty-two. [breath] Four thirty-two."
+ },
+ {
+  "file": "paul_sober__breaking.wav",
+  "id": "paul_sober",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 7.62,
+  "text": "[shaky] Four hundred-- [pause 400] four hundred thirty-two days. Four hundred thirty-two days."
+ },
+ {
+  "file": "paul_dark__steady.wav",
+  "id": "paul_dark",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 2.81,
+  "text": "[exhale] Fuse. It's just the fuse."
+ },
+ {
+  "file": "paul_dark__shaken.wav",
+  "id": "paul_dark",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.77,
+  "text": "No-- [breath] okay. Fuse. It's the fuse."
+ },
+ {
+  "file": "paul_dark__breaking.wav",
+  "id": "paul_dark",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 6.3,
+  "text": "[shaky] No. No no no. [pause 500] Mom? [pause 300] Okay. Okay."
+ },
+ {
+  "file": "paul_who_there__steady.wav",
+  "id": "paul_who_there",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.55,
+  "text": "[pause 400] Hello?"
+ },
+ {
+  "file": "paul_who_there__shaken.wav",
+  "id": "paul_who_there",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.54,
+  "text": "[breath] Earl? [pause 600] Is somebody--"
+ },
+ {
+  "file": "paul_who_there__breaking.wav",
+  "id": "paul_who_there",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 3.69,
+  "text": "[whisper]Don't.[/whisper] [pause 500] [whisper]Don't, don't, don't.[/whisper]"
+ },
+ {
+  "file": "mary_recognition.wav",
+  "id": "mary_recognition",
+  "speaker": "mary",
+  "variant": null,
+  "seconds": 1.46,
+  "text": "Who's that?"
+ },
+ {
+  "file": "mary_pain.wav",
+  "id": "mary_pain",
+  "speaker": "mary",
+  "variant": null,
+  "seconds": 2.75,
+  "text": "Who's that. Who's that. Who's that."
+ },
+ {
+  "file": "mary_fear.wav",
+  "id": "mary_fear",
+  "speaker": "mary",
+  "variant": null,
+  "seconds": 1.78,
+  "text": "[whisper]Who's that?[/whisper]"
+ },
+ {
+  "file": "mary_question.wav",
+  "id": "mary_question",
+  "speaker": "mary",
+  "variant": null,
+  "seconds": 2.76,
+  "text": "[pause 600] Who's... that?"
+ },
+ {
+  "file": "mary_palko.wav",
+  "id": "mary_palko",
+  "speaker": "mary",
+  "variant": null,
+  "seconds": 1.92,
+  "text": "[breath] Palko."
+ },
+ {
+  "file": "tess_msg_1.wav",
+  "id": "tess_msg_1",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 6.3,
+  "text": "Hey. It's me. [pause 300] Lorraine called. I-- I can't get off till the twenty-eighth. [pause 400] Kiss her for me."
+ },
+ {
+  "file": "tess_msg_2.wav",
+  "id": "tess_msg_2",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 5.81,
+  "text": "Paulie, you sounded weird last night. [pause 300] Are you drinking? [pause 600] Call me back."
+ },
+ {
+  "file": "tess_msg_3.wav",
+  "id": "tess_msg_3",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 15.47,
+  "text": "You asked me about the scar. [pause 400] Don't ask me that on the phone. You don't remember the tub, and that's-- [exhale] Mom made sure of that. I remember it for both of us. [pause 500] Don't look in the bathroom mirror, okay? [pause 300] I know how that sounds. Just don't."
+ },
+ {
+  "file": "tess_call_open.wav",
+  "id": "tess_call_open",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 3.69,
+  "text": "[breath] Hello? [pause 300] Paul? What-- is she okay?"
+ },
+ {
+  "file": "tess_call_mottling.wav",
+  "id": "tess_call_mottling",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 8.21,
+  "text": "Okay. Okay. Listen to me. Is she mottling? [pause 300] Lift the blanket. Her knees. Are her knees purple, like lace?"
+ },
+ {
+  "file": "tess_call_ear.wav",
+  "id": "tess_call_ear",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 6.69,
+  "text": "Put the phone by her ear. [pause 500] Mama? [pause 400] Mama, it's Tessie. [shaky] It's Tessie."
+ },
+ {
+  "file": "tess_call_break.wav",
+  "id": "tess_call_break",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 5.1,
+  "text": "[shaky] She knows me. [pause 600] Oh God. Paulie, she knows me."
+ },
+ {
+  "file": "tess_call_end.wav",
+  "id": "tess_call_end",
+  "speaker": "tess",
+  "variant": null,
+  "seconds": 6.74,
+  "text": "Stay with her. [pause 300] Don't leave the room. They go when you leave the room. [pause 400] I love you. Stay with her."
+ },
+ {
+  "file": "earl_1.wav",
+  "id": "earl_1",
+  "speaker": "earl",
+  "variant": null,
+  "seconds": 4.68,
+  "text": "...no, she doesn't know me, June. [pause 300] She called me Daddy tonight."
+ },
+ {
+  "file": "earl_2.wav",
+  "id": "earl_2",
+  "speaker": "earl",
+  "variant": null,
+  "seconds": 2.59,
+  "text": "...she keeps looking over my shoulder..."
+ },
+ {
+  "file": "earl_3.wav",
+  "id": "earl_3",
+  "speaker": "earl",
+  "variant": null,
+  "seconds": 3.9,
+  "text": "...forty-one years, June. [pause 400] Forty-one."
+ },
+ {
   "file": "earl_4.wav",
   "id": "earl_4",
   "speaker": "earl",
   "variant": null,
   "seconds": 9.84,
   "text": "I gave her the whole little bottle, June. [pause 500] All of it-- she didn't even-- [pause 400] she looked at me like she knew me, June. First time in a year."
+ },
+ {
+  "file": "earl_5.wav",
+  "id": "earl_5",
+  "speaker": "earl",
+  "variant": null,
+  "seconds": 2.36,
+  "text": "She stopped asking who's there."
+ },
+ {
+  "file": "sweetheart_1.wav",
+  "id": "sweetheart_1",
+  "speaker": "sweetheart",
+  "variant": null,
+  "seconds": 2.44,
+  "text": "[whisper]Don't turn around, Palko.[/whisper]"
+ },
+ {
+  "file": "sweetheart_2.wav",
+  "id": "sweetheart_2",
+  "speaker": "sweetheart",
+  "variant": null,
+  "seconds": 2.29,
+  "text": "[whisper]She's not looking at you.[/whisper]"
+ },
+ {
+  "file": "sweetheart_3.wav",
+  "id": "sweetheart_3",
+  "speaker": "sweetheart",
+  "variant": null,
+  "seconds": 1.53,
+  "text": "[whisper]Who's that?[/whisper]"
+ },
+ {
+  "file": "kayla_daddy.wav",
+  "id": "kayla_daddy",
+  "speaker": "kayla",
+  "variant": null,
+  "seconds": 1.79,
+  "text": "Who's that, Daddy?"
+ },
+ {
+  "file": "kayla_dad_2006.wav",
+  "id": "kayla_dad_2006",
+  "speaker": "kayla",
+  "variant": null,
+  "seconds": 2.12,
+  "text": "[pause 400] Who's that, Dad?"
+ },
+ {
+  "file": "young_mary_q.wav",
+  "id": "young_mary_q",
+  "speaker": "young_mary",
+  "variant": null,
+  "seconds": 2.23,
+  "text": "[shaky] Who's that?"
+ },
+ {
+  "file": "young_mary_palko.wav",
+  "id": "young_mary_palko",
+  "speaker": "young_mary",
+  "variant": null,
+  "seconds": 1.79,
+  "text": "[breath] Palko."
  }
 ]

@@ -14383,6 +14383,28 @@
     },
     "Tags": {
      "tags": "interactable oxygen_cylinder"
+    },
+    "Script": {
+     "script": "scripts/oxygen.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "AudioSource": {
+     "clip": "audio/sfx/o2_hiss.wav",
+     "bus": "sfx",
+     "volume": 0.18,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": false,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 0.3,
+     "max_distance": 4,
+     "rolloff": 1,
+     "priority": 120,
+     "occlusion": true,
+     "occlusion_radius": 0.2
     }
    }
   },
@@ -14716,6 +14738,11 @@
     },
     "Tags": {
      "tags": "tub interactable"
+    },
+    "Script": {
+     "script": "scripts/tub.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },
@@ -16574,6 +16601,11 @@
     },
     "Tags": {
      "tags": "phone interactable"
+    },
+    "Script": {
+     "script": "scripts/telephone.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },
@@ -16616,6 +16648,11 @@
     },
     "Tags": {
      "tags": "answering_machine interactable"
+    },
+    "Script": {
+     "script": "scripts/answering_machine.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },
@@ -17126,6 +17163,11 @@
     },
     "Tags": {
      "tags": "fuse_box interactable"
+    },
+    "Script": {
+     "script": "scripts/fuse_box.luau",
+     "enabled": true,
+     "properties": {}
     }
    }
   },
@@ -17205,6 +17247,45 @@
      "scale": [
       0.4,
       1.8,
+      2.3000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f470040f-3796-5178-8a8e-e9e749591454",
+   "name": "Canning Shelf Board",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.51,
+      -1.08,
+      8.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.21999999999999997,
+      0.040000000000000036,
       2.3000000000000007
      ]
     }
@@ -20732,33 +20813,6 @@
    }
   },
   {
-   "uuid": "570c9625-3ac4-5532-9c25-fe069673fdb8",
-   "name": "Lorraine's Note",
-   "components": {
-    "Transform": {
-     "position": [
-      1.7,
-      3.958,
-      4.14
-     ],
-     "rotation": [
-      0,
-      0.0,
-      0,
-      1.0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    "Tags": {
-     "tags": "note interactable"
-    }
-   }
-  },
-  {
    "uuid": "ae20d75e-4900-5e1d-ad36-c133b6039643",
    "name": "Sweetheart",
    "components": {
@@ -21343,6 +21397,1416 @@
      "shadow_offset": [
       0,
       2
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "3917bccd-b878-53b7-866d-d5b7a66c3d85",
+   "name": "Rain Roof",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_roof.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 9,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      5.898,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fd9d404d-ccf9-5753-8c36-31a5b38a9cc7",
+   "name": "Rain Front",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_window.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 7,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      1.6,
+      -0.15
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6c98b05d-473f-5a6c-b5c3-43c1eb5e8e3d",
+   "name": "Rain Back",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_window.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 7,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      1.6,
+      10.15
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f751046a-abfe-5b0b-ac35-89cd2b7b33fa",
+   "name": "Rain West",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_window.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 7,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      -0.15,
+      4.1579999999999995,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a042a99e-9c4a-5170-8f11-e4cf6a8ba426",
+   "name": "Rain East",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_window.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 7,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      7.45,
+      4.1579999999999995,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e5c5e677-c78c-5ac5-8708-c55548651205",
+   "name": "Rain Outside",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/rain_open.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1.0,
+     "max_distance": 30,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      1.0,
+      -6.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "95e27762-151a-524d-b506-e1c743040ebf",
+   "name": "Wind Bed",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/wind_bed.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 4,
+     "max_distance": 40,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      6.258,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eeb87b18-d0bd-521d-839f-fe00faa1a90d",
+   "name": "Wind Eaves",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/wind_eaves.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 1,
+     "max_distance": 10,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      6.9,
+      5.498,
+      9.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7df89875-43e3-5475-9a72-3122e03e87ab",
+   "name": "Gutter Drip",
+   "components": {
+    "AudioSource": {
+     "clip": "audio/amb/gutter_drip.wav",
+     "bus": "ambient",
+     "volume": 0.0,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": true,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 0.5,
+     "max_distance": 8,
+     "rolloff": 1,
+     "priority": 160,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      7.35,
+      1.9,
+      9.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7e2f1418-7e6e-55f4-9958-31cdec2c590d",
+   "name": "Lightning",
+   "components": {
+    "Light": {
+     "type": "directional",
+     "color": [
+      0.78,
+      0.84,
+      1.0,
+      1
+     ],
+     "intensity": 0,
+     "range": 10,
+     "shadows": true
+    },
+    "Transform": {
+     "position": [
+      0,
+      30,
+      0
+     ],
+     "rotation": [
+      -0.49120054232245375,
+      0.2577551784665484,
+      0.15487493609096956,
+      0.8174949843067071
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ad335e4c-0306-52e9-8faf-7da891cc3232",
+   "name": "Atmosphere",
+   "components": {
+    "Script": {
+     "script": "scripts/atmosphere.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "09dec293-99ad-53e2-aa42-d76f09dcd23d",
+   "name": "Opening",
+   "components": {
+    "Script": {
+     "script": "scripts/opening.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4a4b270c-a85f-5165-ae37-7f3614b96f64",
+   "name": "Epilogue",
+   "components": {
+    "Script": {
+     "script": "scripts/epilogue.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9b97d88f-30dc-5126-ba83-2b742579ed2b",
+   "name": "Beats",
+   "components": {
+    "Script": {
+     "script": "scripts/beats.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cf314172-618b-5aa9-9abb-20acc12f0858",
+   "name": "Machine LED",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.25,
+      0.02,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.4039999999999999,
+      0.5535714285714297,
+      -0.37000000000000055
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04800000000000004,
+      0.10714285714285736,
+      0.06000000000000249
+     ]
+    }
+   },
+   "parent": "756877bc-db21-5aa9-9f24-63a02ad2a47b"
+  },
+  {
+   "uuid": "1b2dbe2e-fe22-589b-98e9-2dab4128a9e5",
+   "name": "Folgers Can",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.55,
+      0.12,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.48,
+      -0.9800000000000001,
+      8.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.14000000000000007,
+      0.15999999999999992,
+      0.14000000000000057
+     ]
+    },
+    "Tags": {
+     "tags": "interactable fuse_can"
+    }
+   }
+  },
+  {
+   "uuid": "88c4db13-5447-560c-a1a7-ea006fced135",
+   "name": "Dressing Supplies",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.86,
+      0.82,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.8280000000000003,
+      5.625
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.2999999999999998,
+      0.10000000000000009,
+      0.25
+     ]
+    },
+    "Tags": {
+     "tags": "interactable dressing"
+    }
+   }
+  },
+  {
+   "uuid": "c298ecc1-8905-54fe-b356-9a00d1b3f98c",
+   "name": "Tub Water",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.6,
+      0.62,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.02,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.475,
+      3.2030000000000003,
+      9.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5900000000000001,
+      0.010000000000000231,
+      1.540000000000001
+     ]
+    },
+    "AudioSource": {
+     "clip": "audio/sfx/tap_running.wav",
+     "bus": "sfx",
+     "volume": 0.5,
+     "pitch": 1,
+     "loop": true,
+     "play_on_start": false,
+     "stream": false,
+     "spatial": true,
+     "attenuation": "inverse",
+     "min_distance": 0.5,
+     "max_distance": 9,
+     "rolloff": 1,
+     "priority": 150,
+     "occlusion": true,
+     "occlusion_radius": 0.2
+    }
+   }
+  },
+  {
+   "uuid": "ec1f91f1-bde3-5645-acf5-f305535390ea",
+   "name": "Hospital Bracelet",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.9,
+      0.9,
+      0.86,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.045,
+      2.7664999999999997,
+      8.92
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.09000000000000008,
+      0.007000000000000117,
+      0.03999999999999915
+     ]
+    },
+    "Tags": {
+     "tags": "interactable bracelet"
+    }
+   }
+  },
+  {
+   "uuid": "91eed02a-6f66-572d-9212-f058d26b4a69",
+   "name": "Lorraine's Note",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.7000000000000002,
+      3.958,
+      4.1325
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.15999999999999992,
+      0.19999999999999973,
+      0.004999999999999893
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "door"
+     }
+    }
+   }
+  },
+  {
+   "uuid": "f0b8e04a-9441-5df9-b221-61118fc12366",
+   "name": "Note on the Fridge",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.725,
+      1.375,
+      9.247499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.14999999999999947,
+      0.1499999999999999,
+      0.005000000000000782
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "fridge"
+     }
+    }
+   }
+  },
+  {
+   "uuid": "706d5220-67c1-5e60-80a3-0eae5571d595",
+   "name": "Note on the Nightstand",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.425,
+      3.4605,
+      0.8049999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.1499999999999999,
+      0.004999999999999893,
+      0.10999999999999999
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "nightstand"
+     }
+    }
+   }
+  },
+  {
+   "uuid": "3cf16fc8-fb71-5f30-91c6-247af797b808",
+   "name": "Note on the Fuse Box",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.237500000000001,
+      -0.6100000000000001,
+      7.115
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004999999999999893,
+      0.14000000000000012,
+      0.1299999999999999
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "fuse_box"
+     }
+    }
+   }
+  },
+  {
+   "uuid": "d86ca37c-6409-5b3e-873d-59a71fa31005",
+   "name": "1943",
+   "components": {
+    "Script": {
+     "script": "scripts/cellar_1943.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      6.7,
+      -1.0,
+      7.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "scene_1943"
+    }
+   }
+  },
+  {
+   "uuid": "d952d510-91cd-5af9-a00e-f119155e8cab",
+   "name": "Young Mary",
+   "components": {
+    "MeshRenderer": {
+     "material": null,
+     "base_color": [
+      0.2,
+      0.16,
+      0.13,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "295647ab-397d-45b9-a15e-b620ccd452fa",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0,
+      -50,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "young_mary"
+    }
+   }
+  },
+  {
+   "uuid": "41aebd7f-297e-5801-a777-04c22f50bc79",
+   "name": "Young Mary Mirror",
+   "components": {
+    "Mirror": {
+     "size": [
+      0.09,
+      0.09
+     ],
+     "tint": [
+      0.9,
+      0.88,
+      0.82,
+      1
+     ],
+     "reflectance": 0.85,
+     "haze": 0.12,
+     "fallback_color": [
+      0.03,
+      0.02,
+      0.01,
+      1
+     ],
+     "planar_reflection": true,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      0.135,
+      1.465,
+      -0.012
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "mirror young_mary_mirror"
+    }
+   },
+   "parent": "d952d510-91cd-5af9-a00e-f119155e8cab"
+  },
+  {
+   "uuid": "6758734b-6657-5c2b-a339-8cd1681b4bb3",
+   "name": "Candle 1943",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.2237,
+      0.0,
+      1
+     ],
+     "intensity": 0,
+     "range": 5,
+     "shadows": true,
+     "radius": 0.02
+    },
+    "Transform": {
+     "position": [
+      0,
+      -50,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "079a3995-ee3a-5409-b9a3-f18413a3a023",
+   "name": "Hand Mirror On Bed",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.32,
+      0.2,
+      0.1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.6799999999999999,
+      3.5265000000000004,
+      2.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.12,
+      0.007000000000000117,
+      0.15000000000000036
+     ]
+    },
+    "Tags": {
+     "tags": "hand_mirror_bed"
+    }
+   }
+  },
+  {
+   "uuid": "98b55fc0-c922-5475-b7d0-ff57919dfb59",
+   "name": "Paul Body",
+   "components": {
+    "MeshRenderer": {
+     "material": null,
+     "base_color": [
+      0.24,
+      0.21,
+      0.17,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false,
+     "layer": "reflection_only",
+     "mesh": "e300600d-9b4e-41f4-a403-732294708bd8",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "paul_body"
+    }
+   },
+   "parent": "f7fda299-6f95-596f-8555-4677b937b2ac"
+  },
+  {
+   "uuid": "b3bae171-68a1-54c5-96a0-5a6bffb36ac7",
+   "name": "Fade",
+   "components": {
+    "UiPanel": {
+     "color": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "corner_radius": 0,
+     "border_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "border_width": 0
+    },
+    "UiRect": {
+     "anchor_min": [
+      0,
+      0
+     ],
+     "anchor_max": [
+      1,
+      1
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "visible": true,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "f8d4d573-ca16-5cf3-a7b5-790a879a0913",
+   "name": "Card Title",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      20
+     ],
+     "size": [
+      1100,
+      120
+     ],
+     "visible": false,
+     "opacity": 0,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 44,
+     "color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "b599c02b-eef4-5af7-82cb-def50dd402ba",
+   "name": "Card Sub",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -40
+     ],
+     "size": [
+      1100,
+      120
+     ],
+     "visible": false,
+     "opacity": 0,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 20,
+     "color": [
+      0.62,
+      0.6,
+      0.56,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
      ],
      "font": "",
      "rich": false,

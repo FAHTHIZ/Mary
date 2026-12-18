@@ -59,6 +59,10 @@ end
 
 function Monitor:update(dt)
     self:show_leds(dt)
+    if self.dial_tone_at and time.now() >= self.dial_tone_at then
+        self.dial_tone_at = nil
+        audio.play("audio/sfx/monitor_dial_tone.wav", { volume = 0.3, bus = "Sfx", position = self.entity.world_position })
+    end
     for _, c in CROSSTALK do
         if not self.done[c.id] and S.clock >= c.at then
             self.done[c.id] = true
@@ -73,6 +77,13 @@ function Monitor:on_event(name, p)
     elseif name == "fuse_blown" then
         -- The receiver is on the upstairs circuit; it has a 9 V battery for about an hour.
         audio.play("audio/sfx/monitor_squeal.wav", { volume = 0.4, bus = "Sfx", position = self.entity.world_position })
+    elseif name == "shotgun" then
+        -- 2:52 (STORY_BIBLE.md section 5, Stage IV). Earl's channel: one shot through the receiver's
+        -- little speaker, clipped, then the open carrier, then the dial tone of a phone left off
+        -- the hook in the Pruitt kitchen. Outside, the real shot two doors down (beats.luau).
+        audio.play("audio/sfx/shotgun_monitor.wav", { volume = 0.55, bus = "Sfx", position = self.entity.world_position })
+        self.dial_tone_at = time.now() + 2.2
+        events.emit("scare", { nerve = 14, id = "shotgun" })
     elseif name == "pause_bleed" then
         -- FW1: during the first pause after 2:28, the monitor keeps playing her breathing.
         audio.play("audio/amb/mary_breath_normal.wav", { volume = 0.5, bus = "Ui" })

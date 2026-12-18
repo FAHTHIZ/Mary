@@ -311,7 +311,10 @@ function Paul:speak(dt)
     end
     if not input.action_released("speak") or (self.speak_cooldown or 0) > time.now() then return end
     local id
-    if S.room == "marys_room" then
+    if S.answer_window then
+        -- 1943 (cellar_1943.luau): the girl has asked who he is. Whatever he says is his name.
+        id = "paul_palko"
+    elseif S.room == "marys_room" then
         local n = if S.stage >= 4 then 6 else 5
         id = BEDSIDE[math.min(self.bedside_i, n)]
         self.bedside_i = (self.bedside_i % n) + 1
@@ -358,6 +361,18 @@ function Paul:update(dt)
     if not self.woke and S.clock > 3 then
         self.woke = true
         Voice.say("paul_wake")
+    end
+    -- Directed sequences (opening.luau, epilogue.luau): "camera" hands the eyes to the shot list,
+    -- "look" leaves only the eyes, "none" leaves nothing.
+    local cine = S.cinematic
+    if cine == "camera" or cine == "none" then
+        if self.dot then self.dot:set_visible(false) end
+        return
+    elseif cine == "look" then
+        self:look(dt)
+        self:body(dt)
+        if self.dot then self.dot:set_visible(false) end
+        return
     end
     self:look(dt)
     self:move(dt)

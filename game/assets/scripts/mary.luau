@@ -141,6 +141,14 @@ function Mary:pain(dt)
         self.pain_ignored_since = S.clock
         S.add("tenderness", -4)
     end
+    -- The sacral dressing (Stage II): unchanged, it strikes through by 2:40 and soaks by 3:00.
+    if not S.mary.dressing_changed then
+        if S.mary.dressing == "clean" and S.clock >= S.at(2, 40) then S.mary.dressing = "strike_through"
+        elseif S.mary.dressing == "strike_through" and S.clock >= S.at(3, 0) then
+            S.mary.dressing = "soaked"
+            S.add("neglect", 6)
+        end
+    end
     -- Neglect never decreases (GAME_DESIGN.md 4.2).
     if not self.turn_overdue and S.clock - S.mary.last_turn_t > 2.5 * 3600 then
         self.turn_overdue = true
@@ -187,8 +195,25 @@ function Mary:care(what)
     elseif what == "turn" then
         S.mary.side = if S.mary.side == "left" then "right" else "left"
         S.mary.last_turn_t = S.clock
+        S.turns = (S.turns or 0) + 1
         S.add("tenderness", 5)
+        -- What the blanket shows when it is lifted (STORY_BIBLE.md section 5, Stage II).
+        local seen = {}
+        if S.fired["mottling_feet"] then table.insert(seen, "Her knees are mottled, a purple lace under the skin.") end
+        if S.mary.dressing == "strike_through" then table.insert(seen, "The dressing has soaked through at the edge.")
+        elseif S.mary.dressing == "soaked" then table.insert(seen, "The dressing is soaked. It smells.") end
+        if #seen > 0 then Voice.show(table.concat(seen, " "), 4) end
         Voice.say("paul_turn")
+    elseif what == "dressing" then
+        -- Gauze, saline, a new foam pad (linen closet). Only after a turn: she is on her side.
+        S.has_dressing = false
+        S.mary.dressing_changed = true
+        S.mary.dressing = "clean"
+        S.add("tenderness", 8)
+        audio.play("audio/sfx/cloth_take.wav", { volume = 0.3, bus = "Sfx", position = self.entity.world_position })
+        Voice.show("Under the old pad: an open crater, yellow at the bottom. Saline. Gauze. The new pad.", 4.5)
+        -- She knows him (Stage II): the recognition whisper, into his neck.
+        Voice.say("mary_recognition", { position = self.entity.world_position, volume = 0.45 })
     elseif what == "swab" then
         S.mary.mouth_dry = 0
         S.add("tenderness", 3)
@@ -211,14 +236,21 @@ function Mary:on_event(name, p)
             -- At the bed: a filled dropper goes under her tongue; otherwise turn her if she has
             -- been on one side 2 h, else wet her mouth.
             if (S.dropper_ml or 0) > 0 then self:care("morphine")
+            elseif S.has_dressing and S.stage >= 2 and not S.mary.dressing_changed
+                and S.clock - S.mary.last_turn_t < 600 then self:care("dressing")
             elseif S.clock - S.mary.last_turn_t > 2 * 3600 then self:care("turn") else self:care("swab") end
         end
     elseif name == "hand" and p and p.held and S.mary.alive and S.stage <= 2 and math.random() < 0.35 then
         Voice.say("mary_recognition", { position = self.entity.world_position })
-    elseif name == "hum" and p and p.on and S.stage >= 4 and not self.palko_said then
-        self.palko_said = true
-        Voice.say("mary_palko", { position = self.entity.world_position, volume = 0.6 })
-    elseif name == "night_end" or name == "mary_died" then
+    elseif name == "hum" and p and p.on and S.mary.alive then
+        -- Humming the lullaby to her settles her a little. She does not say his name: "Palko" is
+        -- spoken once in the game, at 3:10, in the PALKO ending (epilogue.luau). Before the overhaul
+        -- humming in Stage IV made her say it early, which spent the ending's one word.
+        S.mary.pain = math.max(0, S.mary.pain - 0.05)
+        if S.stage <= 3 and math.random() < 0.5 then
+            Voice.say("mary_recognition", { position = self.entity.world_position, volume = 0.6 })
+        end
+    elseif name == "mary_died" then
         S.mary.alive = false
         S.mary.breathing = "none"
     end
