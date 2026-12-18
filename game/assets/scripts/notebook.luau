@@ -13,7 +13,7 @@ local Notebook = {}
 Notebook.PAGES = {
     { text = "Overtime Sat. Slab yard, 6 to 2. Owe Stan $5 (Steelers)." },
     { rule = 1, text = "Oct 3. Asked M. what the rags say. The one with the back on it: \"It only stands behind you.\" So I walk backwards. Problem solved, Mary." },
-    { rule = 2, text = "The face one: \"It wears the face of somebody you'd cry over.\" She says it wore Paulie's once. When he was a baby? Before? She won't say." },
+    { rule = 2, text = "The face one: \"It wears the face of whoever's standing behind you at the end.\" Your deathbed, she means. She says it wore Paulie's. Grown. In 1943. I said then he's the one who'll bury you, Mary, congratulations. She didn't laugh." },
     { rule = 3, text = "The window: \"It comes in through glass when you look at it.\" Sixteen years of towels on every mirror. I shave by feel. I'm done." },
     { text = "The other two she keeps in the bathroom. Halloween's a Wednesday. I'll take them all down and show her nothing happens." },
 }

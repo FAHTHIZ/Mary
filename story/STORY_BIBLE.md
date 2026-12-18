@@ -78,14 +78,14 @@ Mary's name for it since she was twelve. It is the face over the shoulder from t
 The rules, which are game mechanics and lore at once:
 
 1. **It only stands behind.** It is never in front of you. If you see it ahead of you, you are looking at a reflection, so turn around. *(Scientific basis: felt presence is located behind the body ([Blanke et al. 2014](https://www.cell.com/current-biology/fulltext/S0960-9822(14)01212-3)).)*
-2. **It wears the face of whoever you would grieve.** *(Basis: in Caputo's studies, mirror gazers see relatives, the dead and the archetypal ([Caputo 2010](https://pubmed.ncbi.nlm.nih.gov/20866001/)).)*
+2. **It wears the face of whoever will be standing behind you at the end.** Not the one you love most: the one who will be in the room when you die, standing where it stands now. It shows you that face early, as it will look then. *(Basis: in Caputo's studies, mirror gazers see relatives, the dead and the archetypal ([Caputo 2010](https://pubmed.ncbi.nlm.nih.gov/20866001/)). The divination custom itself is a glimpse of the future spouse, the person expected to be there at the end ([06 §1](../research/06_GENRE_STUDY.md)).)* This replaced "the face of whoever you would grieve" in the December 2026 overhaul, because that rule could not explain 1943 (`research/10 C19`).
 3. **It comes in through looking.** Mirrors, windows at night, the black glass of the dead TV.
 4. **It answers to a question.** Its only words are the ones it gave Mary in 1943: *"Who's that?"* If you answer with a name, you give it that face.
 5. **When the one it stands behind dies, it needs a new back.** It goes to whoever is looking at it in that moment.
 
 Physically, it is a tall figure in a bad overcoat, the kind of figure that sleep-paralysis sufferers describe as "shadowy" with unclear features ([Cheyne review](https://arxiv.org/pdf/1704.02342)). When it wears a face, the face is fully rendered, but the upper face never moves ([Tinwell et al.](https://dl.acm.org/doi/10.1016/j.chb.2010.10.018)). It does not flinch at loud sounds ([Tinwell et al. 2013](https://dl.acm.org/doi/10.1016/j.chb.2013.01.008)), and its lip sync drifts.
 
-**The truth (the 1943 reveal, Stage IV).** The face Mary saw over her shoulder on Halloween 1943 was **Paul's, at 38**, seventeen years before he was born. She did not know whose face it was until her son grew into it. The Sweetheart is not a demon that borrows Paul's face. It is the shape his life casts backwards. Mary was afraid of her son before he existed, and she loved him anyway. That is what the bathtub was.
+**The truth (the 1943 reveal, Stage IV).** The face Mary saw over her shoulder on Halloween 1943 was **Paul's, at 38**, seventeen years before he was born: the face of the man who would be standing at her bed on the night she died. The girl was looking for a husband and was shown her son, tonight. She did not know whose face it was until her son grew into it, and in August 1966, in the bathroom mirror, she saw it behind her own shoulder, over six-year-old Palko's head, wearing his face grown and grey. Then she knew what it meant: one day he would be standing behind her, and that would be the end. The bathtub was a mother trying to make the mirror wrong. The Sweetheart is not a demon that borrows Paul's face. It is the shape his life casts backwards. Mary was afraid of her son before he existed, and she loved him anyway. That is what the bathtub was.
 
 Whether this is supernatural or the story a schizophrenic woman told herself to survive is never resolved. Both readings fit every scene.
 
@@ -117,7 +117,7 @@ Earl is the road the player might take. He is never judged, and the game never s
 
 ### Kayla Orris (7)
 
-Paul's daughter. She is never in the house. She appears only through her drawing, one 1997 Christmas photo, and in Stage IV, as **the face the Sweetheart wears.** Because she is the person Paul would grieve most, she is the face that would come next.
+Paul's daughter. She is never in the house. She appears only through her drawing, one 1997 Christmas photo, and in Stage IV, as **the face the Sweetheart wears** when it stands behind Paul: by rule 2, the face of whoever will be standing behind him at his own end. It wears her as she will look then, a woman in her forties (the 2006 epilogue voice is her at fifteen, on the way there). The horror is not that it threatens her. The horror is that it is promising Paul she will be there, and that it will be there too.
 
 ### Young Mary (12)
 
@@ -133,7 +133,7 @@ Mary Kostelnik on October 31, 1943, in a wool coat, holding a church candle and 
 | 1955 | Terézia is born. |
 | Mar 1960 | Pavol (Paul) is born. In her diary Mary writes: *"He has its ears."* |
 | 1960–66 | Mary covers the mirrors at night. Walter tolerates it. |
-| Aug 9, 1966 | **The bathtub.** Mary sees the Sweetheart standing behind six-year-old Palko in the bathroom mirror, wearing "his face, but grown and grey." She holds him under the water "to wash it off him." Tess, eleven, pulls her away and breaks the mirror with her fist. Paul is hospitalised with aspiration and has no memory of it afterwards. Mary is committed to Westcliff State Hospital (fictional) for 19 months and given electroconvulsive therapy. |
+| Aug 9, 1966 | **The bathtub.** Bathing six-year-old Palko, Mary sees the Sweetheart in the mirror standing behind her own shoulder, wearing "his face, but grown and grey": the 1943 face, and her son's. She understands that her son will be the one at her end, and holds him under the water "to wash it off him." Tess, eleven, pulls her away and breaks the mirror with her fist. Paul is hospitalised with aspiration and has no memory of it afterwards. Mary is committed to Westcliff State Hospital (fictional) for 19 months and given electroconvulsive therapy. |
 | 1968–84 | Mary comes home medicated and quiet. Every mirror in the house is covered at night with dish towels she embroidered. The house rule is "Never look over your shoulder in a glass." |
 | Oct 31, 1984 | Walter, drunk, uncovers every mirror and does the cellar ritual "to prove it." |
 | Nov 19, 1984 | Walter dies at the Calder Works slab yard. |
@@ -287,6 +287,8 @@ These systems came out of `research/06_GENRE_STUDY.md`. They are story and mecha
 **Her eyes are where it is.** When the Sweetheart is "backstage" it stands behind Mary, where only she can see it, and she looks at it. When it comes "frontstage" it stands behind Paul, and she looks past his shoulder. The whisper intonation of "Who's that?" means it is near. Players learn to read her face and her one phrase as the only reliable sense in the house.
 
 **The house remembers what moved.** It can only act where Paul is not looking. Towels slip off glass, doors behind him stand open, the hallway photos change order. Each change is evidence of where it stood. A player who knows the house as it was at 1:58 can follow it.
+
+**Rule 2 is the one that hurts.** The face it wears is not a threat; it is a prophecy about who will be at your deathbed. Mary has known since 1968 that her son would be the last thing she saw, and covered every mirror for sixteen years so she would not have to look at it. Tonight Paul stands where the face told her he would. In Stage IV, when it stands behind him, it wears Kayla, grown: his daughter will be at his end. Every ending is read through this rule: in ENOUGH and VIGIL he is the face she was promised; in SWEETHEART the rule closes on itself: Paul looks into it at the moment of her death, it takes his back, and he becomes the face in someone else's glass (`endings.luau`).
 
 **The five rules are found, not told.** Mary embroidered a rule on each of the five dish towels in 1968, in Slovak, with a picture: a cellar stair, a face, a window, a mouth, a back. Walter's 1984 notebook translates three of them, mocking each. Tess's third message gives the fourth. The fifth ("when the one it stands behind dies, it needs a new back") is stitched on the towel over the bathroom mirror, which the player must uncover to read. Knowing the rules changes what the player does at 3:10.
 

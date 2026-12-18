@@ -25,7 +25,8 @@ Towels.SLIP_STAGE = 2           -- never in Stage I
 -- index in STORY_BIBLE.md.
 Towels.RULES = {
     [1] = { sk = "Stojí len za tebou.", picture = "a back", en = "It only stands behind you." },
-    [2] = { sk = "Má tvár toho, koho by si oplakal.", picture = "a face", en = "It wears the face of the one you would grieve." },
+    [2] = { sk = "Má tvár toho, kto bude stáť za tebou na konci.", picture = "a face",
+            en = "It wears the face of the one who will stand behind you at the end." },
     [3] = { sk = "Prichádza cez sklo, keď sa pozeráš.", picture = "a window", en = "It comes in through the glass when you look." },
     [4] = { sk = "Spýta sa: Kto je to? Neodpovedaj menom.", picture = "a mouth", en = "It asks: Who's that? Do not answer with a name." },
     [5] = { sk = "Keď zomrie ten, za kým stojí, hľadá si nový chrbát.", picture = "a cellar stair",
