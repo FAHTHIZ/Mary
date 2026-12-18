@@ -24,6 +24,7 @@ function Kit:on_event(name, p)
 end
 
 function Kit:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     if not S.has_kit then return end
     self.d.ml = S.dropper_ml or self.d.ml
     local before = self.d.ml

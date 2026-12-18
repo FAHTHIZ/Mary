@@ -122,6 +122,7 @@ function Eyes:sample()
 end
 
 function Eyes:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     self.t -= dt
     if self.t <= 0 then
         self.t = self.interval

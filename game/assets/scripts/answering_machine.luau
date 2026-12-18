@@ -41,6 +41,12 @@ function Machine:on_event(name, p)
 end
 
 function Machine:update(dt)
+    if S.paused then
+        -- Pausing truly stops the clock: a message waiting to play waits with it.
+        if self.pending then self.pending.at += dt end
+        self.busy_until += dt
+        return
+    end
     if self.pending and time.now() >= self.pending.at then
         local id = self.pending.id
         self.pending = nil

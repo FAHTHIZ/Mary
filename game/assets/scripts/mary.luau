@@ -292,6 +292,7 @@ function Mary:chest_motion(dt)
 end
 
 function Mary:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     self:look(dt)
     self:chest_motion(dt)
     if not S.mary.alive then return end

@@ -63,6 +63,7 @@ function Epi:run(step)
 end
 
 function Epi:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     Ui.update(dt)
     if not self.steps then return end
     self.wait -= dt

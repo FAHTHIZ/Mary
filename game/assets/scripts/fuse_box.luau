@@ -48,6 +48,7 @@ function Fuse:on_event(name, p)
 end
 
 function Fuse:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     if not self.swap_t then return end
     self.swap_t += dt
     if self.swap_t >= Fuse.SWAP then

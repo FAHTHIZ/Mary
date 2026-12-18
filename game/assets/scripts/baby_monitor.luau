@@ -58,6 +58,10 @@ function Monitor:show_leds(dt)
 end
 
 function Monitor:update(dt)
+    if S.paused then
+        if self.dial_tone_at then self.dial_tone_at += dt end
+        return
+    end
     self:show_leds(dt)
     if self.dial_tone_at and time.now() >= self.dial_tone_at then
         self.dial_tone_at = nil

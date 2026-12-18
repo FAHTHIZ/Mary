@@ -20,6 +20,7 @@ function Torch:start()
 end
 
 function Torch:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     -- A directed scene can hold the torch dead (cellar_1943.luau: the batteries "die" on the stair).
     local held_dead = (S.torch_dead_until or 0) > time.now()
     if Controls.pressed("flashlight") and not S.cinematic then

@@ -153,6 +153,7 @@ function Towel:on_event(name, p)
 end
 
 function Towel:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     if self.state == "carried" then
         self:follow_hand()
     elseif self.state == "covering" then

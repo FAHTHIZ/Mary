@@ -41,6 +41,7 @@ function Hand:place()
 end
 
 function Hand:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     local want = S.hand_mirror_wanted == true
     local nr = math.clamp(self.r + (if want then dt else -dt) / Hand.raise_seconds, 0, 1)
     if nr ~= self.r then

@@ -214,6 +214,7 @@ function Sweet:update_edge(dt)
 end
 
 function Sweet:update(dt)
+    if S.paused then return end  -- pausing truly stops the clock (hud.luau)
     if not S.mary.alive and S.ending ~= "SWEETHEART" then return end
     if S.scene_1943 or S.cinematic == "camera" then
         -- 1943 and the opening: nothing behind him but himself.
