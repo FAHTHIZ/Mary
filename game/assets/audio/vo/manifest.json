@@ -168,6 +168,294 @@
   "text": "I'm sorry."
  },
  {
+  "file": "paul_mem_radio__breaking.wav",
+  "id": "paul_mem_radio",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.09,
+  "text": "[shaky] Dad's radio. [pause 400] It's still in the kitchen, Mom."
+ },
+ {
+  "file": "paul_mem_radio__shaken.wav",
+  "id": "paul_mem_radio",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 6.72,
+  "text": "[breath] Dad's radio's still-- it's still in the kitchen. [pause 300] You'd turn it down when they lost."
+ },
+ {
+  "file": "paul_mem_radio__steady.wav",
+  "id": "paul_mem_radio",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 6.09,
+  "text": "Dad's radio's still in the kitchen. [pause 300] Sox lost. You'd turn it down every time they lost."
+ },
+ {
+  "file": "paul_mem_kolache__breaking.wav",
+  "id": "paul_mem_kolache",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.58,
+  "text": "[shaky] The dough. [pause 400] You laughed, Mom. You laughed."
+ },
+ {
+  "file": "paul_mem_kolache__shaken.wav",
+  "id": "paul_mem_kolache",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 6.01,
+  "text": "[breath] You let me punch the dough. [pause 300] Christmas. I put my fist through it."
+ },
+ {
+  "file": "paul_mem_kolache__steady.wav",
+  "id": "paul_mem_kolache",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 5.52,
+  "text": "Christmas you let me punch the dough. [pause 300] I put my whole fist through it. [pause 200] You laughed."
+ },
+ {
+  "file": "paul_mem_rain__breaking.wav",
+  "id": "paul_mem_rain",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.31,
+  "text": "[shaky] It's raining. [pause 400] It's only rain."
+ },
+ {
+  "file": "paul_mem_rain__shaken.wav",
+  "id": "paul_mem_rain",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.55,
+  "text": "[breath] It's still raining. [pause 300] You said snow by-- by Thanksgiving."
+ },
+ {
+  "file": "paul_mem_rain__steady.wav",
+  "id": "paul_mem_rain",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 5.42,
+  "text": "Still raining. [pause 300] Not snow yet. [pause 200] You always said snow by Thanksgiving."
+ },
+ {
+  "file": "paul_mem_feet__breaking.wav",
+  "id": "paul_mem_feet",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.05,
+  "text": "[shaky] Your feet. [pause 400] Mom, your feet are so cold."
+ },
+ {
+  "file": "paul_mem_feet__shaken.wav",
+  "id": "paul_mem_feet",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.36,
+  "text": "[breath] Your feet are-- they're cold. [pause 300] I'll get the blanket."
+ },
+ {
+  "file": "paul_mem_feet__steady.wav",
+  "id": "paul_mem_feet",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 4.83,
+  "text": "Your feet are cold. [pause 300] I'll get the other blanket. [pause 300] In a minute."
+ },
+ {
+  "file": "paul_mem_kayla__breaking.wav",
+  "id": "paul_mem_kayla",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.55,
+  "text": "[shaky] Kayla drew you. [pause 400] She wanted to come."
+ },
+ {
+  "file": "paul_mem_kayla__shaken.wav",
+  "id": "paul_mem_kayla",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.33,
+  "text": "[breath] Kayla drew you a-- a picture. [pause 300] Purple hair."
+ },
+ {
+  "file": "paul_mem_kayla__steady.wav",
+  "id": "paul_mem_kayla",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 5.09,
+  "text": "Kayla drew you. [pause 300] It's on the door. [pause 200] Purple hair. She says that's you."
+ },
+ {
+  "file": "paul_mem_plate__breaking.wav",
+  "id": "paul_mem_plate",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.64,
+  "text": "[shaky] You kept his plate warm. [pause 400] Every night."
+ },
+ {
+  "file": "paul_mem_plate__shaken.wav",
+  "id": "paul_mem_plate",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 6.27,
+  "text": "[breath] Dad's plate. In the oven. [pause 300] Every night, you-- foil on it."
+ },
+ {
+  "file": "paul_mem_plate__steady.wav",
+  "id": "paul_mem_plate",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 6.21,
+  "text": "Dad'd come in off second shift and his plate'd be in the oven. [pause 400] Every night. Foil on it."
+ },
+ {
+  "file": "paul_mem_breathe__breaking.wav",
+  "id": "paul_mem_breathe",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.78,
+  "text": "[shaky] Mom. [pause 900] Breathe. Please."
+ },
+ {
+  "file": "paul_mem_breathe__shaken.wav",
+  "id": "paul_mem_breathe",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.28,
+  "text": "[shaky] Breathe. [pause 700] Come on. [pause 300] There."
+ },
+ {
+  "file": "paul_mem_breathe__steady.wav",
+  "id": "paul_mem_breathe",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 4.89,
+  "text": "[breath] Breathe, Mom. [pause 700] There. [pause 300] There you go."
+ },
+ {
+  "file": "paul_mem_song__breaking.wav",
+  "id": "paul_mem_song",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 6.1,
+  "text": "[shaky] Hajaj, b\u00favaj. [pause 600] I don't-- I don't know the rest, Mom."
+ },
+ {
+  "file": "paul_mem_song__shaken.wav",
+  "id": "paul_mem_song",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.06,
+  "text": "[breath] That song. Hajaj-- [pause 400] I don't know the rest."
+ },
+ {
+  "file": "paul_mem_song__steady.wav",
+  "id": "paul_mem_song",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 5.53,
+  "text": "You used to sing that one. [pause 300] Hajaj, b\u00favaj. [pause 500] I don't know the rest."
+ },
+ {
+  "file": "paul_mem_cans__breaking.wav",
+  "id": "paul_mem_cans",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.07,
+  "text": "[shaky] I'm not drinking. [pause 400] I swear to God I'm not."
+ },
+ {
+  "file": "paul_mem_cans__shaken.wav",
+  "id": "paul_mem_cans",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.04,
+  "text": "[breath] I'm not drinking, Mom. [pause 300] I'm not."
+ },
+ {
+  "file": "paul_mem_cans__steady.wav",
+  "id": "paul_mem_cans",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 4.05,
+  "text": "I'm not drinking. [pause 300] You can stop listening for the cans."
+ },
+ {
+  "file": "paul_mem_lights__breaking.wav",
+  "id": "paul_mem_lights",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.79,
+  "text": "[shaky] I'm sorry about the lights. [pause 400] I didn't know."
+ },
+ {
+  "file": "paul_mem_lights__shaken.wav",
+  "id": "paul_mem_lights",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 4.67,
+  "text": "[breath] The lights. I left them-- [pause 300] I know you hate it."
+ },
+ {
+  "file": "paul_mem_lights__steady.wav",
+  "id": "paul_mem_lights",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 4.5,
+  "text": "I left the lights on. [pause 400] I know. [pause 200] I know you hate it."
+ },
+ {
+  "file": "paul_mem_go__breaking.wav",
+  "id": "paul_mem_go",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 5.55,
+  "text": "[shaky] You can-- [pause 600] you can go. [pause 500] I'm here."
+ },
+ {
+  "file": "paul_mem_go__shaken.wav",
+  "id": "paul_mem_go",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 5.18,
+  "text": "[breath] You can go, Mom. [pause 700] I'm right here."
+ },
+ {
+  "file": "paul_mem_go__steady.wav",
+  "id": "paul_mem_go",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 5.72,
+  "text": "[exhale] You can go. [pause 800] If you want. [pause 500] I'm right here."
+ },
+ {
+  "file": "paul_mem_thanks__breaking.wav",
+  "id": "paul_mem_thanks",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 4.09,
+  "text": "[shaky] Thank you. [pause 700] Thank you."
+ },
+ {
+  "file": "paul_mem_thanks__shaken.wav",
+  "id": "paul_mem_thanks",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 4.73,
+  "text": "[breath] Thank you. [pause 600] For all of it."
+ },
+ {
+  "file": "paul_mem_thanks__steady.wav",
+  "id": "paul_mem_thanks",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 4.1,
+  "text": "Thank you. [pause 600] For-- [pause 500] Thanks, Mom."
+ },
+ {
   "file": "paul_morphine__breaking.wav",
   "id": "paul_morphine",
   "speaker": "paul",

@@ -11,7 +11,7 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 - **Tess:** Tess Orris-Vance, 43. ICU nurse in Phoenix. Precise, warm, angry when frightened.
 - **Earl (crosstalk):** Earl Pruitt, 71. Two doors down, on a cordless phone to his sister June in Kokomo. Caring for his wife Bev, who has advanced Alzheimer's. Heard only through the baby monitor.
 - **The Sweetheart:** Paul's own voice, whispered, close, behind the left ear.
-- **Kayla (borrowed):** Kayla Orris, 7. Heard only as the Sweetheart's borrowed voice.
+- **Kayla (borrowed):** Kayla Orris, 7. Heard as the Sweetheart's borrowed voice; once, in the ENOUGH ending, herself at 15 (2006).
 - **Young Mary, 1943:** Mary Kostelnik, 12, in 1943.
 
 ## Paul
@@ -71,6 +71,102 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 | steady | I'm sorry. |
 | shaken | I'm sorry. [pause 400] I'm sorry I wasn't-- I'm sorry. |
 | breaking | [shaky] I'm so-- [pause 600] [whisper]I'm sorry.[/whisper] |
+
+**`paul_mem_radio`**: Speak at bedside, Stage I
+
+| Nerve | Line |
+|---|---|
+| steady | Dad's radio's still in the kitchen. [pause 300] Sox lost. You'd turn it down every time they lost. |
+| shaken | [breath] Dad's radio's still-- it's still in the kitchen. [pause 300] You'd turn it down when they lost. |
+| breaking | [shaky] Dad's radio. [pause 400] It's still in the kitchen, Mom. |
+
+**`paul_mem_kolache`**: Speak at bedside, Stage I
+
+| Nerve | Line |
+|---|---|
+| steady | Christmas you let me punch the dough. [pause 300] I put my whole fist through it. [pause 200] You laughed. |
+| shaken | [breath] You let me punch the dough. [pause 300] Christmas. I put my fist through it. |
+| breaking | [shaky] The dough. [pause 400] You laughed, Mom. You laughed. |
+
+**`paul_mem_rain`**: Speak at bedside, Stage I
+
+| Nerve | Line |
+|---|---|
+| steady | Still raining. [pause 300] Not snow yet. [pause 200] You always said snow by Thanksgiving. |
+| shaken | [breath] It's still raining. [pause 300] You said snow by-- by Thanksgiving. |
+| breaking | [shaky] It's raining. [pause 400] It's only rain. |
+
+**`paul_mem_feet`**: Speak at bedside, Stage II
+
+| Nerve | Line |
+|---|---|
+| steady | Your feet are cold. [pause 300] I'll get the other blanket. [pause 300] In a minute. |
+| shaken | [breath] Your feet are-- they're cold. [pause 300] I'll get the blanket. |
+| breaking | [shaky] Your feet. [pause 400] Mom, your feet are so cold. |
+
+**`paul_mem_kayla`**: Speak at bedside, Stage II
+
+| Nerve | Line |
+|---|---|
+| steady | Kayla drew you. [pause 300] It's on the door. [pause 200] Purple hair. She says that's you. |
+| shaken | [breath] Kayla drew you a-- a picture. [pause 300] Purple hair. |
+| breaking | [shaky] Kayla drew you. [pause 400] She wanted to come. |
+
+**`paul_mem_plate`**: Speak at bedside, Stage II
+
+| Nerve | Line |
+|---|---|
+| steady | Dad'd come in off second shift and his plate'd be in the oven. [pause 400] Every night. Foil on it. |
+| shaken | [breath] Dad's plate. In the oven. [pause 300] Every night, you-- foil on it. |
+| breaking | [shaky] You kept his plate warm. [pause 400] Every night. |
+
+**`paul_mem_breathe`**: Speak at bedside, Stage III and IV
+
+| Nerve | Line |
+|---|---|
+| steady | [breath] Breathe, Mom. [pause 700] There. [pause 300] There you go. |
+| shaken | [shaky] Breathe. [pause 700] Come on. [pause 300] There. |
+| breaking | [shaky] Mom. [pause 900] Breathe. Please. |
+
+**`paul_mem_song`**: Speak at bedside, Stage III
+
+| Nerve | Line |
+|---|---|
+| steady | You used to sing that one. [pause 300] Hajaj, búvaj. [pause 500] I don't know the rest. |
+| shaken | [breath] That song. Hajaj-- [pause 400] I don't know the rest. |
+| breaking | [shaky] Hajaj, búvaj. [pause 600] I don't-- I don't know the rest, Mom. |
+
+**`paul_mem_cans`**: Speak at bedside, Stage III
+
+| Nerve | Line |
+|---|---|
+| steady | I'm not drinking. [pause 300] You can stop listening for the cans. |
+| shaken | [breath] I'm not drinking, Mom. [pause 300] I'm not. |
+| breaking | [shaky] I'm not drinking. [pause 400] I swear to God I'm not. |
+
+**`paul_mem_lights`**: Speak at bedside, Stage IV
+
+| Nerve | Line |
+|---|---|
+| steady | I left the lights on. [pause 400] I know. [pause 200] I know you hate it. |
+| shaken | [breath] The lights. I left them-- [pause 300] I know you hate it. |
+| breaking | [shaky] I'm sorry about the lights. [pause 400] I didn't know. |
+
+**`paul_mem_go`**: Speak at bedside, Stage V
+
+| Nerve | Line |
+|---|---|
+| steady | [exhale] You can go. [pause 800] If you want. [pause 500] I'm right here. |
+| shaken | [breath] You can go, Mom. [pause 700] I'm right here. |
+| breaking | [shaky] You can-- [pause 600] you can go. [pause 500] I'm here. |
+
+**`paul_mem_thanks`**: Speak at bedside, Stage V
+
+| Nerve | Line |
+|---|---|
+| steady | Thank you. [pause 600] For-- [pause 500] Thanks, Mom. |
+| shaken | [breath] Thank you. [pause 600] For all of it. |
+| breaking | [shaky] Thank you. [pause 700] Thank you. |
 
 **`paul_morphine`**: Giving morphine
 
@@ -149,6 +245,7 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 ## Kayla (borrowed)
 
 - **`kayla_daddy`**, Stage IV, the Sweetheart in glass: "Who's that, Daddy?"
+- **`kayla_dad_2006`**, ENOUGH ending, 2006: Kayla at 15 at the bathroom mirror, to her father in the hall: "[pause 400] Who's that, Dad?"
 
 ## Young Mary, 1943
 

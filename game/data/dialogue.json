@@ -38,6 +38,54 @@
       "steady": "I'm sorry.",
       "shaken": "I'm sorry. [pause 400] I'm sorry I wasn't-- I'm sorry.",
       "breaking": "[shaky] I'm so-- [pause 600] [whisper]I'm sorry.[/whisper]"}},
+    {"id": "paul_mem_radio", "speaker": "paul", "when": "Speak at bedside, Stage I", "variants": {
+      "steady": "Dad's radio's still in the kitchen. [pause 300] Sox lost. You'd turn it down every time they lost.",
+      "shaken": "[breath] Dad's radio's still-- it's still in the kitchen. [pause 300] You'd turn it down when they lost.",
+      "breaking": "[shaky] Dad's radio. [pause 400] It's still in the kitchen, Mom."}},
+    {"id": "paul_mem_kolache", "speaker": "paul", "when": "Speak at bedside, Stage I", "variants": {
+      "steady": "Christmas you let me punch the dough. [pause 300] I put my whole fist through it. [pause 200] You laughed.",
+      "shaken": "[breath] You let me punch the dough. [pause 300] Christmas. I put my fist through it.",
+      "breaking": "[shaky] The dough. [pause 400] You laughed, Mom. You laughed."}},
+    {"id": "paul_mem_rain", "speaker": "paul", "when": "Speak at bedside, Stage I", "variants": {
+      "steady": "Still raining. [pause 300] Not snow yet. [pause 200] You always said snow by Thanksgiving.",
+      "shaken": "[breath] It's still raining. [pause 300] You said snow by-- by Thanksgiving.",
+      "breaking": "[shaky] It's raining. [pause 400] It's only rain."}},
+    {"id": "paul_mem_feet", "speaker": "paul", "when": "Speak at bedside, Stage II", "variants": {
+      "steady": "Your feet are cold. [pause 300] I'll get the other blanket. [pause 300] In a minute.",
+      "shaken": "[breath] Your feet are-- they're cold. [pause 300] I'll get the blanket.",
+      "breaking": "[shaky] Your feet. [pause 400] Mom, your feet are so cold."}},
+    {"id": "paul_mem_kayla", "speaker": "paul", "when": "Speak at bedside, Stage II", "variants": {
+      "steady": "Kayla drew you. [pause 300] It's on the door. [pause 200] Purple hair. She says that's you.",
+      "shaken": "[breath] Kayla drew you a-- a picture. [pause 300] Purple hair.",
+      "breaking": "[shaky] Kayla drew you. [pause 400] She wanted to come."}},
+    {"id": "paul_mem_plate", "speaker": "paul", "when": "Speak at bedside, Stage II", "variants": {
+      "steady": "Dad'd come in off second shift and his plate'd be in the oven. [pause 400] Every night. Foil on it.",
+      "shaken": "[breath] Dad's plate. In the oven. [pause 300] Every night, you-- foil on it.",
+      "breaking": "[shaky] You kept his plate warm. [pause 400] Every night."}},
+    {"id": "paul_mem_breathe", "speaker": "paul", "when": "Speak at bedside, Stage III and IV", "variants": {
+      "steady": "[breath] Breathe, Mom. [pause 700] There. [pause 300] There you go.",
+      "shaken": "[shaky] Breathe. [pause 700] Come on. [pause 300] There.",
+      "breaking": "[shaky] Mom. [pause 900] Breathe. Please."}},
+    {"id": "paul_mem_song", "speaker": "paul", "when": "Speak at bedside, Stage III", "variants": {
+      "steady": "You used to sing that one. [pause 300] Hajaj, búvaj. [pause 500] I don't know the rest.",
+      "shaken": "[breath] That song. Hajaj-- [pause 400] I don't know the rest.",
+      "breaking": "[shaky] Hajaj, búvaj. [pause 600] I don't-- I don't know the rest, Mom."}},
+    {"id": "paul_mem_cans", "speaker": "paul", "when": "Speak at bedside, Stage III", "variants": {
+      "steady": "I'm not drinking. [pause 300] You can stop listening for the cans.",
+      "shaken": "[breath] I'm not drinking, Mom. [pause 300] I'm not.",
+      "breaking": "[shaky] I'm not drinking. [pause 400] I swear to God I'm not."}},
+    {"id": "paul_mem_lights", "speaker": "paul", "when": "Speak at bedside, Stage IV", "variants": {
+      "steady": "I left the lights on. [pause 400] I know. [pause 200] I know you hate it.",
+      "shaken": "[breath] The lights. I left them-- [pause 300] I know you hate it.",
+      "breaking": "[shaky] I'm sorry about the lights. [pause 400] I didn't know."}},
+    {"id": "paul_mem_go", "speaker": "paul", "when": "Speak at bedside, Stage V", "variants": {
+      "steady": "[exhale] You can go. [pause 800] If you want. [pause 500] I'm right here.",
+      "shaken": "[breath] You can go, Mom. [pause 700] I'm right here.",
+      "breaking": "[shaky] You can-- [pause 600] you can go. [pause 500] I'm here."}},
+    {"id": "paul_mem_thanks", "speaker": "paul", "when": "Speak at bedside, Stage V", "variants": {
+      "steady": "Thank you. [pause 600] For-- [pause 500] Thanks, Mom.",
+      "shaken": "[breath] Thank you. [pause 600] For all of it.",
+      "breaking": "[shaky] Thank you. [pause 700] Thank you."}},
     {"id": "paul_morphine", "speaker": "paul", "when": "Giving morphine", "variants": {
       "steady": "Little bit under your tongue. There.",
       "shaken": "Under your tongue. [breath] There. There we go.",
