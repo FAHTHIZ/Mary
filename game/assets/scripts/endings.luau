@@ -40,7 +40,8 @@ end
 --   card       { text, sub, t }          centred title card, held t seconds (fades in and out)
 --   note       { text, t }               a note in someone's hand, shown as read text
 --   mary_dies  {}                        her last breath; breathing stops
---   free       { t }                     give the body back for t seconds (ALONE: walk the house)
+--   free       { t, until_room, after }  give the body back for t seconds, or until he enters
+--                                        until_room, plus `after` seconds (ALONE: walk back to her)
 --   credits    {}
 local function lorraine(text) return { kind = "note", text = "Lorraine: " .. text, t = 7 } end
 
@@ -92,7 +93,9 @@ local SCRIPTS = {
         -- He is somewhere else. Over the monitor, or not at all, the breathing stops.
         { kind = "mary_dies" },
         { kind = "wait", t = 1 },
-        { kind = "free", t = 75 },      -- the house is his, and it is silent, for as long as it takes to walk back
+        -- the house is his, and it is silent, for as long as it takes to walk back. It ends when he
+        -- steps into her room and sees the bed (four seconds later), or after 75 s wherever he is.
+        { kind = "free", t = 75, until_room = "marys_room", after = 4 },
         { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 5 },
         lorraine("They do that too, sometimes. They wait till you step out."),

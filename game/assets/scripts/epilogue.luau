@@ -52,6 +52,8 @@ function Epi:run(step)
     elseif k == "free" then
         S.cinematic = nil
         self.wait = step.t
+        self.free_room = step.until_room
+        self.free_after = step.after or 0
     elseif k == "credits" then
         Ui.fade(1, 0.5)
         Ui.card("MARY", "An Evil Banana production.\n\nFor everyone who did the nights.", 1e9)
@@ -64,7 +66,12 @@ function Epi:update(dt)
     Ui.update(dt)
     if not self.steps then return end
     self.wait -= dt
+    if self.free_room and S.room == self.free_room then
+        self.wait = math.min(self.wait, self.free_after)
+        self.free_room = nil
+    end
     while self.wait <= 0 do
+        self.free_room = nil
         self.i += 1
         local step = self.steps[self.i]
         if not step then self.steps = nil return end
