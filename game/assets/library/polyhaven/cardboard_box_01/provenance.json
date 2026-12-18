@@ -1,0 +1,73 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "cardboard_box_01",
+    "name": "Cardboard Box 01",
+    "type": "model",
+    "category": "industrial",
+    "tags": [
+      "industrial",
+      "containers",
+      "collection: the_shed",
+      "warehouse",
+      "shed",
+      "storage",
+      "box",
+      "paper",
+      "worn",
+      "old",
+      "broken",
+      "damaged",
+      "garage"
+    ],
+    "author": "Rahul Chaudhary",
+    "page_url": "https://polyhaven.com/a/cardboard_box_01",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/cardboard_box_01.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 37649
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:31:42Z",
+  "files": [
+    "cardboard_box_01.gltf",
+    "textures/cardboard_box_01_arm_1k.jpg",
+    "cardboard_box_01.bin",
+    "textures/cardboard_box_01_diff_1k.jpg",
+    "textures/cardboard_box_01_nor_gl_1k.jpg"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cardboard_box_01/cardboard_box_01_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/cardboard_box_01/cardboard_box_01.bin",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_nor_gl_1k.jpg"
+  ],
+  "primary": "cardboard_box_01.gltf"
+}

@@ -1,0 +1,75 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "bleach_bottle",
+    "name": "Bleach Bottle",
+    "type": "model",
+    "category": "props",
+    "tags": [
+      "props",
+      "containers",
+      "collection: the_shed",
+      "shed",
+      "cleaning",
+      "garage",
+      "plastic",
+      "storage",
+      "clutter",
+      "workshop",
+      "household",
+      "janitorial",
+      "sanitation",
+      "plastic containers",
+      "supplies"
+    ],
+    "author": "James Ray Cock",
+    "page_url": "https://polyhaven.com/a/bleach_bottle",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/bleach_bottle.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 3590
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:32:08Z",
+  "files": [
+    "bleach_bottle.gltf",
+    "textures/bleach_bottle_01_nor_gl_1k.jpg",
+    "bleach_bottle.bin",
+    "textures/bleach_bottle_01_diff_1k.jpg",
+    "textures/bleach_bottle_01_arm_1k.jpg"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bleach_bottle/bleach_bottle_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bleach_bottle/bleach_bottle_01_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/bleach_bottle/bleach_bottle.bin",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bleach_bottle/bleach_bottle_01_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bleach_bottle/bleach_bottle_01_arm_1k.jpg"
+  ],
+  "primary": "bleach_bottle.gltf"
+}

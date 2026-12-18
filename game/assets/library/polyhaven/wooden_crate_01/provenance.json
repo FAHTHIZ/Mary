@@ -1,0 +1,77 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "wooden_crate_01",
+    "name": "Wooden Crate 01",
+    "type": "model",
+    "category": "containers",
+    "tags": [
+      "containers",
+      "collection: smugglers_cove",
+      "vintage",
+      "wood",
+      "old",
+      "wooden",
+      "fancy",
+      "colonial",
+      "chest",
+      "box",
+      "prop",
+      "antique",
+      "farmhouse",
+      "crate",
+      "maritime",
+      "commercial",
+      "container"
+    ],
+    "author": "James Ray Cock",
+    "page_url": "https://polyhaven.com/a/wooden_crate_01",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_crate_01.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 28179
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:32:23Z",
+  "files": [
+    "wooden_crate_01.gltf",
+    "textures/wooden_crate_01_diff_1k.jpg",
+    "textures/wooden_crate_01_nor_gl_1k.jpg",
+    "wooden_crate_01.bin",
+    "textures/wooden_crate_01_arm_1k.jpg"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_01/wooden_crate_01_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_01/wooden_crate_01.bin",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_arm_1k.jpg"
+  ],
+  "primary": "wooden_crate_01.gltf"
+}

@@ -1,0 +1,79 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "hanging_picture_frame_03",
+    "name": "Hanging Picture Frame 03",
+    "type": "model",
+    "category": "wall decoration",
+    "tags": [
+      "wall decoration",
+      "decorative",
+      "vintage",
+      "photo",
+      "photograph",
+      "old",
+      "antique",
+      "picture",
+      "fancy",
+      "wooden",
+      "varnished"
+    ],
+    "author": "James Ray Cock",
+    "page_url": "https://polyhaven.com/a/hanging_picture_frame_03",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/hanging_picture_frame_03.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 16501
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:23:46Z",
+  "files": [
+    "hanging_picture_frame_03.gltf",
+    "textures/hanging_picture_frame_03_nor_gl_1k.jpg",
+    "textures/hanging_picture_frame_03_diff_1k.jpg",
+    "textures/hanging_picture_frame_03_artwork_rough_1k.jpg",
+    "textures/hanging_picture_frame_03_arm_1k.jpg",
+    "textures/hanging_picture_frame_03_rough_1k.jpg",
+    "textures/hanging_picture_frame_03_artwork_nor_gl_1k.jpg",
+    "textures/hanging_picture_frame_03_artwork_diff_1k.jpg",
+    "hanging_picture_frame_03.bin"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_picture_frame_03/hanging_picture_frame_03_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_artwork_rough_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_rough_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_artwork_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_03/hanging_picture_frame_03_artwork_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/hanging_picture_frame_03/hanging_picture_frame_03.bin"
+  ],
+  "primary": "hanging_picture_frame_03.gltf"
+}

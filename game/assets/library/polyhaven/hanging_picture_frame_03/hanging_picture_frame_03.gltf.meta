@@ -1,0 +1,12 @@
+{
+  "victus_meta": 1,
+  "uuid": "a3cabd84-2d75-4cac-8c48-56504de19d9c",
+  "importer": "gltf",
+  "settings": {
+    "scale": 1,
+    "generate_tangents": true,
+    "import_textures": true,
+    "max_texture_size": 4096
+  }
+}
+

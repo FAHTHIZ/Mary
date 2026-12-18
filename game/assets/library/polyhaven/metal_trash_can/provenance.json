@@ -1,0 +1,78 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "metal_trash_can",
+    "name": "Metal Trash Can",
+    "type": "model",
+    "category": "industrial",
+    "tags": [
+      "industrial",
+      "containers",
+      "collection: hidden_alley",
+      "bin",
+      "rubbish",
+      "garbage",
+      "disposal",
+      "litter",
+      "dumpster",
+      "outdoor trash can",
+      " urban",
+      "utility"
+    ],
+    "author": "GurJas Studios",
+    "page_url": "https://polyhaven.com/a/metal_trash_can",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/metal_trash_can.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 28871
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:32:17Z",
+  "files": [
+    "metal_trash_can.gltf",
+    "textures/metal_trash_can_diff_1k.jpg",
+    "textures/metal_trash_can_rust_diff_1k.jpg",
+    "textures/metal_trash_can_arm_1k.jpg",
+    "textures/metal_trash_can_rust_nor_gl_1k.jpg",
+    "textures/metal_trash_can_nor_gl_1k.jpg",
+    "metal_trash_can.bin",
+    "textures/metal_trash_can_rust_arm_1k.jpg"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_trash_can/metal_trash_can_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_trash_can/metal_trash_can.bin",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_arm_1k.jpg"
+  ],
+  "primary": "metal_trash_can.gltf"
+}

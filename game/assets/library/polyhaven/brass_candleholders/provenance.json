@@ -1,0 +1,92 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "brass_candleholders",
+    "name": "Brass Candleholders",
+    "type": "model",
+    "category": "decorative",
+    "tags": [
+      "decorative",
+      "lighting",
+      "vintage",
+      "antique",
+      "ornate",
+      "fancy",
+      "brass",
+      "pattern",
+      "candleholders",
+      "elegant",
+      "classic",
+      "ornamental"
+    ],
+    "author": "Tina",
+    "page_url": "https://polyhaven.com/a/brass_candleholders",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/brass_candleholders.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 30824
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:32:41Z",
+  "files": [
+    "brass_candleholders.gltf",
+    "textures/brass_candleholders_03_arm_1k.jpg",
+    "textures/brass_candleholders_03_nor_gl_1k.jpg",
+    "textures/brass_candleholders_flame_diff_1k.jpg",
+    "textures/brass_candleholders_candles_nor_gl_1k.jpg",
+    "textures/brass_candleholders_candles_arm_1k.jpg",
+    "textures/brass_candleholders_02_arm_1k.jpg",
+    "textures/brass_candleholders_01_diff_1k.jpg",
+    "textures/brass_candleholders_03_diff_1k.jpg",
+    "textures/brass_candleholders_01_nor_gl_1k.jpg",
+    "textures/brass_candleholders_02_nor_gl_1k.jpg",
+    "textures/brass_candleholders_02_diff_1k.jpg",
+    "textures/brass_candleholders_candles_diff_1k.jpg",
+    "textures/brass_candleholders_01_arm_1k.jpg",
+    "brass_candleholders.bin"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_candleholders/brass_candleholders_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_03_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_03_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_flame_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_candles_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_candles_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_02_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_01_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_03_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_01_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_02_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_02_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_candles_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_candleholders/brass_candleholders_01_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/brass_candleholders/brass_candleholders.bin"
+  ],
+  "primary": "brass_candleholders.gltf"
+}

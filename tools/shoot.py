@@ -44,6 +44,9 @@ SHOTS = {
     "kitchen_clock": (2.9, 1.66, 9.35, 180, 6),     # the wall clock (glass casts no shadow)
     "pill_box":      (0.6, 1.25, 9.15, 180, -38),
     "sacred_heart": (1.7, 1.55, 3.5, 90, -4),
+    "dining":       (6.9, 1.6, 0.4, 163, -12),      # the dining room and the china hutch (R16-4)
+    "front_room_wide": (0.4, 1.6, 0.4, -144, -12),  # the sofa, the rug, the Zenith
+    "tess_room":    (3.7, UP + 1.6, 5.6, -140, -14),
 }
 
 
@@ -61,6 +64,8 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--frames", type=int, default=90)
     ap.add_argument("--size", default="960x540")
+    ap.add_argument("--quality", default="", help="low, medium, high, ultra (default: project setting)")
+    ap.add_argument("--report", action="store_true", help="also write <shot>.json, the rendering path")
     ap.add_argument("--lights-on", action="store_true", help="switch every house lamp on (art review)")
     a = ap.parse_args()
     w, h = a.size.split("x")
@@ -100,7 +105,9 @@ def main():
             scene_p.write_text(json.dumps(s))
             png = os.path.join(a.out, f"{n}.png")
             r = subprocess.run([a.victus, "run", str(game), "--frames", str(a.frames), "--screenshot", png,
-                                "--width", w, "--height", h, "--sync-assets", "--no-hot-reload"],
+                                "--width", w, "--height", h, "--sync-assets", "--no-hot-reload"]
+                               + (["--quality", a.quality] if a.quality else [])
+                               + (["--render-report", png[:-4] + ".json"] if a.report else []),
                                capture_output=True, text=True, env=dict(os.environ, VICTUS_NO_AUDIO="1"))
             print(f"{n:12s} {'ok' if os.path.exists(png) else 'FAILED ' + r.stderr[-300:]}")
 

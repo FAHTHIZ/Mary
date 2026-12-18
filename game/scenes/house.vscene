@@ -18163,6 +18163,24 @@
     },
     "Tags": {
      "tags": "lampshade interactable light_switch"
+    },
+    "MaterialOverrides": {
+     "uv_offset": [
+      0,
+      0
+     ],
+     "uv_scroll": [
+      0,
+      0
+     ],
+     "override_emissive": true,
+     "emissive": [
+      0.85,
+      0.282672,
+      0.049244,
+      1
+     ],
+     "emissive_strength": 1.2
     }
    }
   },
@@ -21947,6 +21965,396 @@
     },
     "Tags": {
      "tags": "room_zone"
+    }
+   }
+  },
+  {
+   "uuid": "25d50fa2-e233-5c6f-9792-2cb2f10c898b",
+   "name": "Reflection Probe Mary's Room",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      3.0,
+      2.54,
+      4.2
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999954,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.0280000000000005,
+      2.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "02fe5b95-c80b-5806-9e01-63e34a8c27eb",
+   "name": "Reflection Probe Paul's Room",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      3.3,
+      2.54,
+      4.2
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999954,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      4.0280000000000005,
+      2.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b3b2f4fb-d3f4-5f31-a509-bd9f753303db",
+   "name": "Reflection Probe Upstairs Hall",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      7.3,
+      2.54,
+      1.0999999999999996
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999954,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      4.0280000000000005,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8e174f9d-8907-59f9-802d-db52aa877138",
+   "name": "Reflection Probe Bathroom",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      2.4,
+      2.54,
+      4.7
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999954,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      4.0280000000000005,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6f6d44de-3f51-578a-a43b-544d130704fc",
+   "name": "Reflection Probe Back Bedroom",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      3.9,
+      2.54,
+      4.7
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999954,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      4.0280000000000005,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cf58bf42-8818-5a9e-9163-9efe44dfc168",
+   "name": "Reflection Probe Stairs",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      1.0,
+      2.758,
+      3.3000000000000003
+     ],
+     "capture_offset": [
+      0,
+      0.121,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      1.379,
+      2.5500000000000003
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e1d23669-c7c2-5998-853e-15839c953c76",
+   "name": "Reflection Probe Front Room",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      3.0,
+      2.54,
+      5.0
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999998,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      1.27,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "80c04004-eae4-54f5-a5c9-2896e73612ab",
+   "name": "Reflection Probe Dining",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      3.3,
+      2.54,
+      5.0
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999998,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      1.27,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7080837d-3fdd-5fe5-81d1-6118e3504b90",
+   "name": "Reflection Probe Kitchen",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      7.3,
+      2.54,
+      5.0
+     ],
+     "capture_offset": [
+      0,
+      0.22999999999999998,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      1.27,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ea8dc4d5-a64f-5405-b30e-6c07eb920f40",
+   "name": "Reflection Probe Cellar",
+   "components": {
+    "ReflectionProbe": {
+     "size": [
+      7.3,
+      1.9420000000000002,
+      10.0
+     ],
+     "capture_offset": [
+      0,
+      0.19419999999999993,
+      0
+     ],
+     "intensity": 1.0,
+     "resolution": 128,
+     "revision": 1
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      -1.189,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -33663,7 +34071,7 @@
      "position": [
       2.86,
       3.6929999999999996,
-      0.42
+      0.5
      ],
      "rotation": [
       0,
@@ -33674,7 +34082,7 @@
      "scale": [
       0.008000000000000007,
       0.1499999999999999,
-      0.10999999999999999
+      0.11000000000000004
      ]
     }
    }
@@ -33702,7 +34110,7 @@
      "position": [
       2.87,
       3.6929999999999996,
-      0.6
+      0.66
      ],
      "rotation": [
       0,
@@ -33744,7 +34152,7 @@
      "position": [
       2.85,
       3.6929999999999996,
-      0.78
+      0.82
      ],
      "rotation": [
       0,
@@ -33759,6 +34167,279 @@
      ]
     }
    }
+  },
+  {
+   "uuid": "94d447e9-ff1a-536d-a33a-f7476acd44aa",
+   "name": "Mary's Wedding Portrait",
+   "components": {
+    "Transform": {
+     "position": [
+      2.9449310033679033,
+      4.211412291248309,
+      0.8298709251941726
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9156137117599505,
+      0.9156137117599505,
+      0.9156137117599505
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2c1b1391-302d-5362-8ec8-3d5c4ff03f26",
+   "name": "Mary's Wedding Portrait / hanging_picture_frame_03",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      1,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "94d447e9-ff1a-536d-a33a-f7476acd44aa"
+  },
+  {
+   "uuid": "c2c73e42-e9fe-59fa-a591-4487744ff8f2",
+   "name": "Mary's Wedding Portrait / hanging_picture_frame_03[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a3cabd84-2d75-4cac-8c48-56504de19d9c",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2c1b1391-302d-5362-8ec8-3d5c4ff03f26"
+  },
+  {
+   "uuid": "3d90d2f1-f34f-52bb-945c-ad8eceea809f",
+   "name": "Mary's Wedding Portrait / hanging_picture_frame_03[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a3cabd84-2d75-4cac-8c48-56504de19d9c",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2c1b1391-302d-5362-8ec8-3d5c4ff03f26"
+  },
+  {
+   "uuid": "c8c75bf7-e137-517a-bbe9-820337a825cd",
+   "name": "Mary's Wedding Portrait / hanging_picture_frame_03_glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a3cabd84-2d75-4cac-8c48-56504de19d9c",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      1,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "94d447e9-ff1a-536d-a33a-f7476acd44aa"
+  },
+  {
+   "uuid": "00fb48ba-93df-55f7-8d77-c75ff9d1f7ec",
+   "name": "Mary's Room Print",
+   "components": {
+    "Transform": {
+     "position": [
+      0.0012353793308064777,
+      4.268000006742223,
+      3.55
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9049257965430313,
+      0.9049257965430313,
+      0.9049257965430313
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ae0e26c1-0a26-50fc-992e-d629b2ef1bf0",
+   "name": "Mary's Room Print / fancy_picture_frame_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "d3b07f98-5b29-4b06-af2a-2e2603196694",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "00fb48ba-93df-55f7-8d77-c75ff9d1f7ec"
+  },
+  {
+   "uuid": "a5fdbedc-e585-528f-85ae-01a99a0870a0",
+   "name": "Mary's Room Print / fancy_picture_frame_01_canvas",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "d3b07f98-5b29-4b06-af2a-2e2603196694",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "00fb48ba-93df-55f7-8d77-c75ff9d1f7ec"
   },
   {
    "uuid": "a3d2f3c2-b280-555f-b936-4a608a628467",
@@ -34830,6 +35511,8256 @@
       6.6,
       0.0029999999999996696,
       0.5999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c8dab54a-e26d-5f42-a3ff-45af744bb281",
+   "name": "Mary's Front Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.6,
+      0.5,
+      0.47,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0.88,
+      4.9399999999999995,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "29eb289b-0271-529d-82b9-91088b0facd5",
+   "name": "Mary's Front Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.6,
+      0.5,
+      0.47,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 1
+    },
+    "Transform": {
+     "position": [
+      1.78,
+      4.9399999999999995,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5bfaf7ed-1edc-5440-a9eb-6f8866373ca3",
+   "name": "Mary's Front Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.97,
+      0.075
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.70710678,
+      0.70710678
+     ],
+     "scale": [
+      0.022,
+      1.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a17e5f06-71e9-56e0-bde6-ce41a9d77cbf",
+   "name": "Mary's Front Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.84,
+      4.97,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aee8c48d-2df6-54de-8f49-e5fcaca8c8c5",
+   "name": "Mary's Front Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.16,
+      4.97,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86504fc4-c4ac-508e-9148-f3bed4e3f5cb",
+   "name": "Mary's West Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.6,
+      0.5,
+      0.47,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      4.9399999999999995,
+      1.7799999999999998
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15a09c1e-804e-5859-a70d-08b8ff85b809",
+   "name": "Mary's West Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.6,
+      0.5,
+      0.47,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 1
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      4.9399999999999995,
+      2.6799999999999997
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "724cabfe-9660-5004-a9bb-78f08d9e548d",
+   "name": "Mary's West Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      4.97,
+      2.4
+     ],
+     "rotation": [
+      -0.4999999991609842,
+      -0.4999999991609842,
+      0.49999999916098425,
+      0.49999999916098425
+     ],
+     "scale": [
+      0.022,
+      1.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f480e991-a38e-5f63-a9f2-95bc1dfca5bc",
+   "name": "Mary's West Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      4.97,
+      1.7399999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2438c208-c3ea-5c66-aa6d-2be2ec566a7e",
+   "name": "Mary's West Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      4.97,
+      3.06
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "00a4ceae-da0d-5a8d-b4f3-f17186107b5a",
+   "name": "Front Room Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.58,
+      0.52,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0.88,
+      2.18,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "56a8b3c8-9601-598f-a706-a8edfbc6797d",
+   "name": "Front Room Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.58,
+      0.52,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 1
+    },
+    "Transform": {
+     "position": [
+      1.78,
+      2.18,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0500ffd0-40cb-5b8b-bb7e-0c8d3c07212b",
+   "name": "Front Room Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      2.21,
+      0.075
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.70710678,
+      0.70710678
+     ],
+     "scale": [
+      0.022,
+      1.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71efbfd9-b2cf-5688-803e-2d393101c806",
+   "name": "Front Room Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.84,
+      2.21,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3b37bc2a-56ee-5256-93e7-8efdeca77fa1",
+   "name": "Front Room Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.16,
+      2.21,
+      0.075
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "82ca0623-0868-5c66-97ff-f86fb8cf7ca6",
+   "name": "Front Room West Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.58,
+      0.52,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 0
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.18,
+      1.7799999999999998
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a6320aff-a587-51c5-9fb9-133119d05df2",
+   "name": "Front Room West Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "base_color": [
+      0.58,
+      0.52,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 1
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.18,
+      2.6799999999999997
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "38e83d87-5d61-5e52-adc6-80b4b4eb2101",
+   "name": "Front Room West Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      2.4
+     ],
+     "rotation": [
+      -0.4999999991609842,
+      -0.4999999991609842,
+      0.49999999916098425,
+      0.49999999916098425
+     ],
+     "scale": [
+      0.022,
+      1.3,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c45615b5-c69f-5f67-9566-2bf1cfd0cef1",
+   "name": "Front Room West Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      1.7399999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "39eb606a-880d-57da-89c8-af3b8e27ba86",
+   "name": "Front Room West Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      3.06
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5e586f25-ec27-535d-ad5b-23cfac29f262",
+   "name": "Kitchen Back Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "87067d55-aea5-5b75-a3b1-a8e551e064d0",
+     "base_color": [
+      0.93,
+      0.91,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 2
+    },
+    "Transform": {
+     "position": [
+      1.96,
+      2.18,
+      9.925
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ee6d16e5-2a16-56d5-a52f-def1f41b09c1",
+   "name": "Kitchen Back Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "87067d55-aea5-5b75-a3b1-a8e551e064d0",
+     "base_color": [
+      0.93,
+      0.91,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 3
+    },
+    "Transform": {
+     "position": [
+      1.14,
+      2.18,
+      9.925
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "44fcc75b-e1fd-5162-b750-09de1312a322",
+   "name": "Kitchen Back Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      2.21,
+      9.925
+     ],
+     "rotation": [
+      0.70710678,
+      0.70710678,
+      4.329780273911959e-17,
+      4.329780273911959e-17
+     ],
+     "scale": [
+      0.022,
+      1.1800000000000002,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "61743f96-edba-5183-ade9-9771822dda9a",
+   "name": "Kitchen Back Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.0,
+      2.21,
+      9.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7d44650c-78f1-5c12-8ac9-7b3dadedcc7c",
+   "name": "Kitchen Back Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7999999999999998,
+      2.21,
+      9.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a0b69233-316f-5cdb-8b69-24876b4b6cc2",
+   "name": "Kitchen West Window Curtain Left",
+   "components": {
+    "MeshRenderer": {
+     "material": "87067d55-aea5-5b75-a3b1-a8e551e064d0",
+     "base_color": [
+      0.93,
+      0.91,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 2
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.18,
+      6.84
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "90f56219-add4-52b9-8c4a-059d3ce827a9",
+   "name": "Kitchen West Window Curtain Right",
+   "components": {
+    "MeshRenderer": {
+     "material": "87067d55-aea5-5b75-a3b1-a8e551e064d0",
+     "base_color": [
+      0.93,
+      0.91,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "mesh": "adb2e592-2831-465c-9226-ec1ef5a1310b",
+     "mesh_index": 3
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.18,
+      7.66
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b97088ec-cbb9-5038-ac51-d456ff156c2d",
+   "name": "Kitchen West Window Curtain Rod",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      7.4
+     ],
+     "rotation": [
+      -0.4999999991609842,
+      -0.4999999991609842,
+      0.49999999916098425,
+      0.49999999916098425
+     ],
+     "scale": [
+      0.022,
+      1.1800000000000002,
+      0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bcb85933-1aa8-510d-9578-3551e5390338",
+   "name": "Kitchen West Window Curtain Finial L",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      6.800000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8598989f-eebd-5520-80ba-717bcf8156af",
+   "name": "Kitchen West Window Curtain Finial R",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "d2db09c1-abda-4fb5-9ab7-65355bad2577",
+     "base_color": [
+      0.3,
+      0.2,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.075,
+      2.21,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.045,
+      0.045
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f789cfa2-818d-5945-81c9-59781c1a11a2",
+   "name": "Front Room Sofa",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.5250000000000004,
+      0.525,
+      3.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8900000000000001,
+      1.05,
+      2.3000000000000003
+     ]
+    },
+    "Tags": {
+     "tags": "seat"
+    }
+   }
+  },
+  {
+   "uuid": "eb2005a4-b1ee-5759-9bdc-932d520a7f19",
+   "name": "Front Room Sofa Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.5238703301669054,
+      -0.000529188478870025,
+      3.3
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.8421276695298319,
+      0.8421276695298319,
+      0.8421276695298319
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8623f672-7939-5de1-a600-f952bde2c36f",
+   "name": "Front Room Sofa Model / sofa_03",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "eb2005a4-b1ee-5759-9bdc-932d520a7f19"
+  },
+  {
+   "uuid": "e7e24420-de57-5207-b407-d7fe0cb6505a",
+   "name": "Front Room Sofa Model / sofa_03[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "d97d8fac-c5ef-4ad9-aef7-4701abce5415",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8623f672-7939-5de1-a600-f952bde2c36f"
+  },
+  {
+   "uuid": "65d9d6b8-e1e7-594b-8433-a51fe352fdac",
+   "name": "Front Room Sofa Model / sofa_03[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "d97d8fac-c5ef-4ad9-aef7-4701abce5415",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8623f672-7939-5de1-a600-f952bde2c36f"
+  },
+  {
+   "uuid": "f9b4c038-2148-5282-a113-b94392f71233",
+   "name": "Front Room Lamp Table",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      0.32,
+      4.71
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3799999999999999,
+      0.64,
+      0.3800000000000008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1992ad5b-1d1c-58e9-9903-18f69c887186",
+   "name": "Front Room Lamp Table Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.750000012529363,
+      1.7795341254447584e-05,
+      4.71
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.8408312965021417,
+      0.8408312965021417,
+      0.8408312965021417
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b37a3a7e-fc4a-5f69-967f-a90794e5f668",
+   "name": "Front Room Lamp Table Model / side_table_tall_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f4a1798-921c-4e3b-8e89-25f6adff4ae9",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "1992ad5b-1d1c-58e9-9903-18f69c887186"
+  },
+  {
+   "uuid": "ba04376e-0fc1-510c-b037-182fd8ab5fae",
+   "name": "Front Room Vase",
+   "components": {
+    "Transform": {
+     "position": [
+      2.75,
+      0.6389730490834232,
+      4.710000221506204
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8494302672070543,
+      0.8494302672070543,
+      0.8494302672070543
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "66f0def9-f148-5af4-a05c-f8c3876f439a",
+   "name": "Front Room Vase / ceramic_vase_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "755a09a4-a518-4104-b8b7-6ba17ec3ef96",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ba04376e-0fc1-510c-b037-182fd8ab5fae"
+  },
+  {
+   "uuid": "5ae088f3-b190-5147-a2f9-1a9c34d17e05",
+   "name": "Front Room Rug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "base_color": [
+      0.62,
+      0.42,
+      0.36,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.2999999999999998,
+      0.004999999999999999,
+      3.025
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4999999999999998,
+      0.008,
+      2.1499999999999995
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f9a80db5-b42d-5486-956b-66c426cd2f99",
+   "name": "Front Room Ottoman",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.05,
+      0.21,
+      0.51
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5399999999999998,
+      0.42,
+      0.42
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c0523a72-6631-54a3-8929-3ebacffc188c",
+   "name": "Front Room Ottoman Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.048730417076555,
+      2.0204033714173297e-05,
+      0.5094380373543412
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.6104745331617027,
+      0.6104745331617027,
+      0.6104745331617027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "27500b25-c24e-5827-81b9-6898dc1b414a",
+   "name": "Front Room Ottoman Model / Ottoman_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6f143d94-9e66-4fd3-ab09-2562d1027920",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c0523a72-6631-54a3-8929-3ebacffc188c"
+  },
+  {
+   "uuid": "c38858e5-233b-5534-a0cf-06dba19de22a",
+   "name": "Mantel Clock",
+   "components": {
+    "Transform": {
+     "position": [
+      0.56,
+      0.8495524772607718,
+      4.475
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9511083259291243,
+      0.9511083259291243,
+      0.9511083259291243
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake"
+    }
+   }
+  },
+  {
+   "uuid": "ba73c19d-5783-5268-9b07-90fc908bcdeb",
+   "name": "Mantel Clock / mantel_clock_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "5e60ba26-a5c0-4e01-bfb3-9b16010ff780",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c38858e5-233b-5534-a0cf-06dba19de22a"
+  },
+  {
+   "uuid": "0586bf0b-2014-5664-959b-ee57bb8bf864",
+   "name": "Mantel Clock / mantel_clock_01_glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "5e60ba26-a5c0-4e01-bfb3-9b16010ff780",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.09149909764528275,
+      0.05647554621100426
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c38858e5-233b-5534-a0cf-06dba19de22a"
+  },
+  {
+   "uuid": "41b1db1d-d99e-5bf2-a7fd-2089aaffaac6",
+   "name": "Photo of Paul",
+   "components": {
+    "Transform": {
+     "position": [
+      0.36011974348632564,
+      0.8504180181502957,
+      4.65
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8812050824647866,
+      0.8812050824647866,
+      0.8812050824647866
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3a682a1e-41b8-5f34-857c-4971aa010536",
+   "name": "Photo of Paul / standing_picture_frame_01",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "41b1db1d-d99e-5bf2-a7fd-2089aaffaac6"
+  },
+  {
+   "uuid": "4c26a29d-fa28-57ad-8ee7-5efd49c71350",
+   "name": "Photo of Paul / standing_picture_frame_01[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "fa3a65d0-700e-4f48-80ff-326d9af0e26f",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3a682a1e-41b8-5f34-857c-4971aa010536"
+  },
+  {
+   "uuid": "a3c45174-2899-5d04-9be8-8a1fa6a3992b",
+   "name": "Photo of Paul / standing_picture_frame_01[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "fa3a65d0-700e-4f48-80ff-326d9af0e26f",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3a682a1e-41b8-5f34-857c-4971aa010536"
+  },
+  {
+   "uuid": "51c07cd4-4e1d-5213-84bd-60b8b1e25a1e",
+   "name": "Photo of Paul / standing_picture_frame_01[2]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "fa3a65d0-700e-4f48-80ff-326d9af0e26f",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "3a682a1e-41b8-5f34-857c-4971aa010536"
+  },
+  {
+   "uuid": "118216fa-7514-584f-ac56-1c2902220236",
+   "name": "Photo of Tess",
+   "components": {
+    "Transform": {
+     "position": [
+      0.756587676970236,
+      0.8500200835696665,
+      4.3497624397979555
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8258489861444405,
+      0.8258489861444405,
+      0.8258489861444405
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9b649e36-2bb8-5ecf-9ecb-4efdc93a623a",
+   "name": "Photo of Tess / standing_picture_frame_02",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "118216fa-7514-584f-ac56-1c2902220236"
+  },
+  {
+   "uuid": "7c5a4f48-e96f-5e13-94ce-a33b95d543c4",
+   "name": "Photo of Tess / standing_picture_frame_02[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e424d001-ac3c-4fd2-84cd-c1e6239a56ed",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9b649e36-2bb8-5ecf-9ecb-4efdc93a623a"
+  },
+  {
+   "uuid": "3f66fc53-4840-5bdf-8677-54f9405dbff5",
+   "name": "Photo of Tess / standing_picture_frame_02[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e424d001-ac3c-4fd2-84cd-c1e6239a56ed",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9b649e36-2bb8-5ecf-9ecb-4efdc93a623a"
+  },
+  {
+   "uuid": "b1f6bfaf-4bc2-57c1-a3c6-0d173119b71f",
+   "name": "Photo of Tess / standing_picture_frame_02[2]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e424d001-ac3c-4fd2-84cd-c1e6239a56ed",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9b649e36-2bb8-5ecf-9ecb-4efdc93a623a"
+  },
+  {
+   "uuid": "68e8724d-9312-5432-9e4b-99a1347f760d",
+   "name": "Dining Table",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      0.38,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.2999999999999998,
+      0.76,
+      1.2999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5351388e-45de-50fa-b035-9e4a4b166080",
+   "name": "Dining Table Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.65,
+      0.000996974105624655,
+      2.3999999774634
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.7562028082857114,
+      0.7562028082857114,
+      0.7562028082857114
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "984bcd85-3365-59c4-b834-2b391224166e",
+   "name": "Dining Table Model / round_wooden_table_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c86694a6-1a35-41c7-aa1e-ced5d3bc44f2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "5351388e-45de-50fa-b035-9e4a4b166080"
+  },
+  {
+   "uuid": "3b80e312-613f-5cfb-8029-b00942a65cd3",
+   "name": "Dining Table Model / round_wooden_table_01_bolts",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c86694a6-1a35-41c7-aa1e-ced5d3bc44f2",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "5351388e-45de-50fa-b035-9e4a4b166080"
+  },
+  {
+   "uuid": "96bb465d-65fa-583a-a927-2dc28ef2cdbe",
+   "name": "Dining Chair 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      0.48,
+      1.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4800000000000004,
+      0.96,
+      0.48
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "533774ea-dc5c-565c-a1f4-8e5251aee49c",
+   "name": "Dining Chair 1 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.65135549997575,
+      0.0006593831899406926,
+      1.3272863608557897
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8891784105589571,
+      0.8891784105589571,
+      0.8891784105589571
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e7e55278-b4c6-5e90-8017-48f0647ca19a",
+   "name": "Dining Chair 1 Model / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "533774ea-dc5c-565c-a1f4-8e5251aee49c"
+  },
+  {
+   "uuid": "ac1ef30a-9d22-5333-984a-bacd7ef021f6",
+   "name": "Dining Chair 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      0.48,
+      3.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4800000000000004,
+      0.96,
+      0.4800000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e3820a3b-5776-5517-870c-44b034ad9c22",
+   "name": "Dining Chair 2 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.6486445000242504,
+      0.0006593831899406931,
+      3.47271363914421
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.8891784105589579,
+      0.8891784105589579,
+      0.8891784105589579
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "de8be0fc-a6d6-5869-b7ee-99f607d4e85a",
+   "name": "Dining Chair 2 Model / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "e3820a3b-5776-5517-870c-44b034ad9c22"
+  },
+  {
+   "uuid": "ea521090-696d-577d-8274-fb5433f8a8c6",
+   "name": "Dining Chair 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.72,
+      0.48,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4800000000000004,
+      0.96,
+      0.47999999999999954
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a3bf14ae-63e7-5436-8d11-9a2b8588fb6f",
+   "name": "Dining Chair 3 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.74728636085579,
+      0.0006593831899406931,
+      2.39864450002425
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.8891784105589579,
+      0.8891784105589579,
+      0.8891784105589579
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d311aba3-b5e9-5c03-b7a2-47b70ed7ea93",
+   "name": "Dining Chair 3 Model / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "a3bf14ae-63e7-5436-8d11-9a2b8588fb6f"
+  },
+  {
+   "uuid": "afbedc6a-6a5a-5fe5-980f-dcbec3e356a3",
+   "name": "Dining Chair 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      6.58,
+      0.48,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4800000000000004,
+      0.96,
+      0.47999999999999954
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2aefcf31-b681-5aca-838c-9d4eb6fe3aa7",
+   "name": "Dining Chair 4 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      6.55271363914421,
+      0.0006593831899406931,
+      2.40135549997575
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.8891784105589579,
+      0.8891784105589579,
+      0.8891784105589579
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fe4204ce-1686-5bfe-a189-4d53db6839e4",
+   "name": "Dining Chair 4 Model / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2aefcf31-b681-5aca-838c-9d4eb6fe3aa7"
+  },
+  {
+   "uuid": "8425eb44-008f-5494-a8af-97faa87a4748",
+   "name": "Dining Candlesticks",
+   "components": {
+    "Transform": {
+     "position": [
+      5.627842954897207,
+      0.7601325557332248,
+      2.3999795957064287
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.28491655478187333,
+      0.28491655478187333,
+      0.28491655478187333
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f2c1f369-1baf-55ee-9eff-2d673312161c",
+   "name": "Dining Candlesticks / brass_candleholder_03",
+   "components": {
+    "Transform": {
+     "position": [
+      0.4000000059604645,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8425eb44-008f-5494-a8af-97faa87a4748"
+  },
+  {
+   "uuid": "f7ded23f-c47b-5c72-9fdc-6f008584df1b",
+   "name": "Dining Candlesticks / brass_candleholder_03[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f2c1f369-1baf-55ee-9eff-2d673312161c"
+  },
+  {
+   "uuid": "a7840d33-e09c-5032-9042-f3706b52df91",
+   "name": "Dining Candlesticks / brass_candleholder_03[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f2c1f369-1baf-55ee-9eff-2d673312161c"
+  },
+  {
+   "uuid": "622709db-6925-59c4-9d29-17166d74f3b9",
+   "name": "Dining Candlesticks / brass_candleholder_02",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8425eb44-008f-5494-a8af-97faa87a4748"
+  },
+  {
+   "uuid": "c982bae6-f486-5015-b344-940b947c11c8",
+   "name": "Dining Candlesticks / brass_candleholder_02[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "622709db-6925-59c4-9d29-17166d74f3b9"
+  },
+  {
+   "uuid": "3ea0b0af-4fc9-5e87-9108-ff16a47d7cb1",
+   "name": "Dining Candlesticks / brass_candleholder_02[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "622709db-6925-59c4-9d29-17166d74f3b9"
+  },
+  {
+   "uuid": "8b627216-9017-5515-83c5-0858eff99997",
+   "name": "Dining Candlesticks / brass_candleholder_02[2]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "622709db-6925-59c4-9d29-17166d74f3b9"
+  },
+  {
+   "uuid": "54ea3a4d-bfa9-5c0e-8afe-c783fe4a17ca",
+   "name": "Dining Candlesticks / brass_candleholder_01",
+   "components": {
+    "Transform": {
+     "position": [
+      -0.4000000059604645,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8425eb44-008f-5494-a8af-97faa87a4748"
+  },
+  {
+   "uuid": "e4037c61-83e6-5a81-8c9b-0fe7edcc5a15",
+   "name": "Dining Candlesticks / brass_candleholder_01[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "54ea3a4d-bfa9-5c0e-8afe-c783fe4a17ca"
+  },
+  {
+   "uuid": "0ae21887-c4fd-53ec-ac35-72014a863318",
+   "name": "Dining Candlesticks / brass_candleholder_01[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f69b7854-16f1-4427-a4a0-f3ede4648261",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "54ea3a4d-bfa9-5c0e-8afe-c783fe4a17ca"
+  },
+  {
+   "uuid": "a1d22e5c-db48-5ed1-b881-374859d94528",
+   "name": "China Hutch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      1.05,
+      4.710000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.7999999999999998,
+      2.1,
+      0.45999999999999996
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake"
+    }
+   }
+  },
+  {
+   "uuid": "ef56d951-dca5-522e-8913-414570bca7a4",
+   "name": "China Hutch Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.65,
+      0.00040140452318367705,
+      4.749235548514018
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.6867682763774641,
+      0.6867682763774641,
+      0.6867682763774641
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ac1f40c4-f961-596f-9be2-52668ae96303",
+   "name": "China Hutch Model / vintage_cabinet_01_body",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "0033499b-d5c1-55f8-8690-6ec9ef3e9cfa",
+   "name": "China Hutch Model / vintage_cabinet_01_body[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ac1f40c4-f961-596f-9be2-52668ae96303"
+  },
+  {
+   "uuid": "88da8cd8-d34c-541f-ba5a-d01fece667d6",
+   "name": "China Hutch Model / vintage_cabinet_01_body[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ac1f40c4-f961-596f-9be2-52668ae96303"
+  },
+  {
+   "uuid": "18e38813-5162-5dcf-820f-5d063174ac30",
+   "name": "China Hutch Model / vintage_cabinet_01_door_02",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.8850762844085693,
+      0.4841410517692566,
+      0.3436530530452728
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "c2db9e73-a3ab-519d-976a-020d1a10430d",
+   "name": "China Hutch Model / vintage_cabinet_01_door_01",
+   "components": {
+    "Transform": {
+     "position": [
+      -0.8983953595161438,
+      1.6197700500488281,
+      0.11083947122097015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "f6f5c0be-3c90-5b8c-b8b6-080ea7a61154",
+   "name": "China Hutch Model / vintage_cabinet_01_door_01[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c2db9e73-a3ab-519d-976a-020d1a10430d"
+  },
+  {
+   "uuid": "cb838274-b273-58f0-a4d3-3b6d5b711de6",
+   "name": "China Hutch Model / vintage_cabinet_01_door_01[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c2db9e73-a3ab-519d-976a-020d1a10430d"
+  },
+  {
+   "uuid": "162fe183-5b06-564f-97e6-789ce7759ef3",
+   "name": "China Hutch Model / vintage_cabinet_01_door_03",
+   "components": {
+    "Transform": {
+     "position": [
+      0.2929959297180176,
+      1.6607823371887207,
+      0.11083947122097015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "621f8073-ea97-5e6e-9586-77cc3bb2a65c",
+   "name": "China Hutch Model / vintage_cabinet_01_door_03[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "162fe183-5b06-564f-97e6-789ce7759ef3"
+  },
+  {
+   "uuid": "2c990880-55e8-59c9-b159-ce28c23cd124",
+   "name": "China Hutch Model / vintage_cabinet_01_door_03[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "162fe183-5b06-564f-97e6-789ce7759ef3"
+  },
+  {
+   "uuid": "41c864ac-05da-59dc-935f-f82a0b9a957d",
+   "name": "China Hutch Model / vintage_cabinet_01_door_04",
+   "components": {
+    "Transform": {
+     "position": [
+      0.898395299911499,
+      1.5163350105285645,
+      0.11083947122097015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "07533226-a1b3-5f09-91fe-8b1b43a1a468",
+   "name": "China Hutch Model / vintage_cabinet_01_door_04[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 7,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "41c864ac-05da-59dc-935f-f82a0b9a957d"
+  },
+  {
+   "uuid": "66596883-b4ca-5743-afba-13a6ab47aada",
+   "name": "China Hutch Model / vintage_cabinet_01_door_04[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 8,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "41c864ac-05da-59dc-935f-f82a0b9a957d"
+  },
+  {
+   "uuid": "806552c5-5d8e-5b47-8c7a-60b986c3026b",
+   "name": "China Hutch Model / vintage_cabinet_01_door_05",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 9,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.8850762248039246,
+      0.4841410517692566,
+      0.3436530530452728
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "ae9aa3a0-f29b-5a32-a3d6-0fcddcc205dd",
+   "name": "China Hutch Model / vintage_cabinet_01_door_06",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 10,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.449847936630249,
+      0.4841410517692566,
+      0.3436530530452728
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "260bb2bf-7a3f-5d0c-92c4-edb3d0a580e5",
+   "name": "China Hutch Model / vintage_cabinet_01_door_07",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0674bfd9-32b3-4a5d-9ebd-ae85e08cde6a",
+     "mesh_index": 11,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.449847936630249,
+      0.4841410517692566,
+      0.3436530530452728
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ef56d951-dca5-522e-8913-414570bca7a4"
+  },
+  {
+   "uuid": "ecf8e68f-64a8-5898-be22-35fac7fbb528",
+   "name": "Dining Rug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "base_color": [
+      0.5,
+      0.44,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      0.004999999999999999,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.2,
+      0.008,
+      2.9000000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4cd00633-7151-5961-8612-d5b2ca2ac216",
+   "name": "Kitchen Kettle",
+   "components": {
+    "Transform": {
+     "position": [
+      2.4160694494983237,
+      0.914,
+      9.685
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.8725711854014373,
+      0.8725711854014373,
+      0.8725711854014373
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0685a0b7-1ba2-53ad-82cf-d77cf0f02905",
+   "name": "Kitchen Kettle / vintage_electric_kettle",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "4cd00633-7151-5961-8612-d5b2ca2ac216"
+  },
+  {
+   "uuid": "205b5540-65d2-54d8-92b6-9f18ad35d8fb",
+   "name": "Kitchen Kettle / vintage_electric_kettle[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "9fe2b242-fdd0-40df-b4a1-4935fd0765c8",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "0685a0b7-1ba2-53ad-82cf-d77cf0f02905"
+  },
+  {
+   "uuid": "5436e254-5fd8-54f4-8fbc-75a340188641",
+   "name": "Kitchen Kettle / vintage_electric_kettle[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "9fe2b242-fdd0-40df-b4a1-4935fd0765c8",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "0685a0b7-1ba2-53ad-82cf-d77cf0f02905"
+  },
+  {
+   "uuid": "bdfd9de8-4e01-55b8-8449-8292e6104fcb",
+   "name": "Kitchen Cutting Board",
+   "components": {
+    "Transform": {
+     "position": [
+      2.0443764137426257,
+      0.9139342367189464,
+      9.739973725787992
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8668793118187487,
+      0.8668793118187487,
+      0.8668793118187487
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "21de6310-30c3-5d00-bc36-a098907a7cb1",
+   "name": "Kitchen Cutting Board / wooden_cutting_board",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "49cd21d3-7f9a-4c08-bf2a-23a815f64887",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "bdfd9de8-4e01-55b8-8449-8292e6104fcb"
+  },
+  {
+   "uuid": "dfefa6b0-0770-5c5d-88b2-b6ad6d7d4881",
+   "name": "Kitchen Trash Can",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.275,
+      0.21,
+      9.74
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.25,
+      0.42,
+      0.28000000000000114
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fa0fbe4d-c834-59a5-9331-32ad9be399b9",
+   "name": "Kitchen Trash Can Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.261957942538449,
+      -8.356506109232024e-06,
+      9.739999989428046
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.13535938053825375,
+      0.13535938053825375,
+      0.13535938053825375
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5aef3095-26e3-557c-a60f-e9175e4d0c70",
+   "name": "Kitchen Trash Can Model / metal_trash_can_handle_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.22699838876724243,
+      0.6497123837471008,
+      -0.00019631585746537894
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.793353259563446,
+      0.6087616086006165
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "a791501b-1db2-5b97-a71c-de6661a3441f",
+   "name": "Kitchen Trash Can Model / metal_trash_can_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.12573447823524475,
+      0.2858511209487915,
+      -7.379671842500102e-06
+     ],
+     "rotation": [
+      0,
+      0,
+      0.6117722392082214,
+      0.7910341024398804
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "7661f1ce-856b-56f5-b659-5834bb425d70",
+   "name": "Kitchen Trash Can Model / metal_trash_can",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "d5a42def-5972-5148-aaa9-18e8340f2a0f",
+   "name": "Kitchen Trash Can Model / metal_trash_can_handle_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.7945746779441833,
+      0.6497123837471008,
+      -0.00019631585746537894
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.793353259563446,
+      0.6087616086006165
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "e6fe3fa3-2e7e-535b-969c-718c984f940c",
+   "name": "Kitchen Trash Can Model / metal_trash_can_rust",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.5,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "9191a5f0-0559-5772-b82c-1d9d98213ce6",
+   "name": "Kitchen Trash Can Model / metal_trash_can_rust_handle_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.7730016112327576,
+      0.6497123837471008,
+      -0.00019631585746537894
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.793353259563446,
+      0.6087616086006165
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "914a87c6-e5f3-57a8-a747-60879787cfd0",
+   "name": "Kitchen Trash Can Model / metal_trash_can_rust_handle_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.22699832916259766,
+      0.6497123837471008,
+      -0.00019631585746537894
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.32344791293144226,
+      0.9462459683418274
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "c7c7e8aa-7e7f-5eac-a3f9-8adff9abc64f",
+   "name": "Kitchen Trash Can Model / metal_trash_can_rust_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3a55a57f-df90-4c1a-a08a-4bcede34bed6",
+     "mesh_index": 7,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.8742655515670776,
+      0.2858511209487915,
+      -7.379671842500102e-06
+     ],
+     "rotation": [
+      0,
+      0,
+      0.6117722392082214,
+      0.7910341024398804
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fa0fbe4d-c834-59a5-9331-32ad9be399b9"
+  },
+  {
+   "uuid": "ed21ee1f-1eca-5084-83f5-23b8e0151390",
+   "name": "Kitchen Basket",
+   "components": {
+    "Transform": {
+     "position": [
+      4.725317206076971,
+      1.6210763797282772,
+      9.600511324962591
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1.1742471511401957,
+      1.1742471511401957,
+      1.1742471511401957
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ac05cba8-539c-569e-af8d-f1dbc493b90d",
+   "name": "Kitchen Basket / wicker_basket_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "129689a8-c294-4bc9-9075-6ce35dfe61fb",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ed21ee1f-1eca-5084-83f5-23b8e0151390"
+  },
+  {
+   "uuid": "e8fb99e4-a7af-5632-a05a-e63d96a8c675",
+   "name": "Kitchen Jug",
+   "components": {
+    "Transform": {
+     "position": [
+      2.186418926030401,
+      0.7597832261476847,
+      6.943407279982491
+     ],
+     "rotation": [
+      0,
+      0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      0.8991382169756741,
+      0.8991382169756741,
+      0.8991382169756741
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ca6e02ae-5d38-5538-bbd0-499ff99570f0",
+   "name": "Kitchen Jug / jug_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "d9dab80d-53f4-4534-b1c0-245834c9558d",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "e8fb99e4-a7af-5632-a05a-e63d96a8c675"
+  },
+  {
+   "uuid": "c359ce7a-726a-574c-9354-4c3bfd97a328",
+   "name": "Kitchen Broom",
+   "components": {
+    "Transform": {
+     "position": [
+      7.189999990709634,
+      0.12198127201630937,
+      9.65
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9975454550570945,
+      0.9975454550570945,
+      0.9975454550570945
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "157e5370-ef14-5172-865e-1b1513479fcc",
+   "name": "Kitchen Broom / wooden_broom_bristles",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "be97a25f-79a7-4760-b258-df3db82b9dae",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c359ce7a-726a-574c-9354-4c3bfd97a328"
+  },
+  {
+   "uuid": "0fe0c4a1-63d6-5109-9d58-7e09c21a36c1",
+   "name": "Kitchen Broom / wooden_broom_handle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "be97a25f-79a7-4760-b258-df3db82b9dae",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c359ce7a-726a-574c-9354-4c3bfd97a328"
+  },
+  {
+   "uuid": "68c7ed26-1687-5356-bd04-71e08e905650",
+   "name": "Kitchen Broom / wooden_broom",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c359ce7a-726a-574c-9354-4c3bfd97a328"
+  },
+  {
+   "uuid": "3c93d8e4-487c-5bd3-8c57-360d1210590f",
+   "name": "Kitchen Broom / wooden_broom[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "be97a25f-79a7-4760-b258-df3db82b9dae",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "68c7ed26-1687-5356-bd04-71e08e905650"
+  },
+  {
+   "uuid": "0c9a3f2f-459b-5136-b68e-efe7eb5cb434",
+   "name": "Kitchen Broom / wooden_broom[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "be97a25f-79a7-4760-b258-df3db82b9dae",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "68c7ed26-1687-5356-bd04-71e08e905650"
+  },
+  {
+   "uuid": "fdb1eb8b-f714-5a9e-98ed-98abd250a2cc",
+   "name": "Kitchen Bleach",
+   "components": {
+    "Transform": {
+     "position": [
+      2.5400000252873114,
+      0.0,
+      9.25
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.9050681242272891,
+      0.9050681242272891,
+      0.9050681242272891
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7803cee3-9754-5d2c-96d8-bbbabff006da",
+   "name": "Kitchen Bleach / bleach_bottle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "58f8d368-a4d5-4510-bc68-5f57aafe399c",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fdb1eb8b-f714-5a9e-98ed-98abd250a2cc"
+  },
+  {
+   "uuid": "e997566a-4609-5348-a8fc-40643be8faba",
+   "name": "Wheelchair",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.59,
+      3.233,
+      1.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7799999999999998,
+      0.9500000000000002,
+      1.0500000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5db421ff-590c-5d27-8716-8419aebf6eef",
+   "name": "Wheelchair Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.6327326876213393,
+      2.7538680912345237,
+      1.926176837606345
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.7150276579354512,
+      0.7150276579354512,
+      0.7150276579354512
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a08a144c-df1e-5e95-8e78-e7f86794ca53",
+   "name": "Wheelchair Model / wheelchair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "089b18ed-18d8-4d8d-85c8-0225d8b6827f",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "5db421ff-590c-5d27-8716-8419aebf6eef"
+  },
+  {
+   "uuid": "016e1f86-497e-54c9-8864-9986365a6381",
+   "name": "Mary's Glasses",
+   "components": {
+    "Transform": {
+     "position": [
+      1.3885877202651309,
+      3.475080536099048,
+      1.0260693417075857
+     ],
+     "rotation": [
+      0,
+      0.17364817766693033,
+      0,
+      0.984807753012208
+     ],
+     "scale": [
+      0.7381004195759057,
+      0.7381004195759057,
+      0.7381004195759057
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake"
+    }
+   }
+  },
+  {
+   "uuid": "1734dda2-3099-544e-aa87-7ecbe1d5bc1a",
+   "name": "Mary's Glasses / round_spectacles",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "016e1f86-497e-54c9-8864-9986365a6381"
+  },
+  {
+   "uuid": "2b27160b-bd39-53f2-9eda-935336ab12eb",
+   "name": "Mary's Glasses / round_spectacles[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "15235f8e-fe4f-4637-92e9-6963b901e0fa",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "1734dda2-3099-544e-aa87-7ecbe1d5bc1a"
+  },
+  {
+   "uuid": "ab522e4a-8ced-5ad0-b728-58c8b1e47579",
+   "name": "Mary's Glasses / round_spectacles[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "15235f8e-fe4f-4637-92e9-6963b901e0fa",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "1734dda2-3099-544e-aa87-7ecbe1d5bc1a"
+  },
+  {
+   "uuid": "3e175f04-16da-56b7-8d37-478445f527d2",
+   "name": "Paul's Suitcase",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      6.65,
+      2.8680000000000003,
+      2.615
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6000000000000005,
+      0.2200000000000002,
+      0.3299999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c",
+   "name": "Paul's Suitcase Model",
+   "components": {
+    "Transform": {
+     "position": [
+      6.649730867705291,
+      2.758039417280638,
+      2.6184446289024845
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.3730918965320891,
+      0.3730918965320891,
+      0.3730918965320891
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b057181d-213a-56af-99c9-084d372463eb",
+   "name": "Paul's Suitcase Model / vintage_suitcase_01_bottom",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.45851653814315796,
+      0.014374256134033203,
+      0.005942255258560181
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "512af1d4-e939-5ded-a963-70490c5676b1",
+   "name": "Paul's Suitcase Model / vintage_suitcase_01_clasp",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.45719999074935913,
+      0.5425642132759094,
+      -0.030266910791397095
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "689a2799-cc8d-5414-972e-7048ac8b33c5",
+   "name": "Paul's Suitcase Model / vintage_suitcase_01_handle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.45888400077819824,
+      0.5479232668876648,
+      -0.014395028352737427
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "ada0dba8-bb5e-5c51-9f51-122c1518bb3d",
+   "name": "Paul's Suitcase Model / vintage_suitcase_01_top",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.45851653814315796,
+      0.014374300837516785,
+      0.005942255258560181
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "a56daf11-f195-50d7-855c-fbca5ef05043",
+   "name": "Paul's Suitcase Model / vintage_suitcase_02_bottom",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.4558834433555603,
+      0.014374256134033203,
+      0.005942255258560181
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "d4bdd671-c08b-532d-b2d5-31e3e2bb3d43",
+   "name": "Paul's Suitcase Model / vintage_suitcase_02_clasp",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.45719999074935913,
+      0.5425642132759094,
+      -0.030266910791397095
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "fb34aa5e-02f3-5d76-819d-9ee0a0141695",
+   "name": "Paul's Suitcase Model / vintage_suitcase_02_handle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.45551598072052,
+      0.5479232668876648,
+      -0.014395028352737427
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "7528545b-ba24-52a2-9151-e5c4d6094509",
+   "name": "Paul's Suitcase Model / vintage_suitcase_02_top",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56f1c83e-af86-4b9e-8244-54a251d7e263",
+     "mesh_index": 7,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.4558834433555603,
+      0.014374300837516785,
+      0.005942255258560181
+     ],
+     "rotation": [
+      1,
+      0,
+      0,
+      7.549790126404332e-08
+     ],
+     "scale": [
+      1.5871644020080566,
+      1.5871644020080566,
+      1.5871644020080566
+     ]
+    }
+   },
+   "parent": "807bd8b8-0276-5d5d-8b49-18c44e6f3c7c"
+  },
+  {
+   "uuid": "38beefaa-6e87-599c-aaa1-02e32083559a",
+   "name": "Paul's Walkman",
+   "components": {
+    "Transform": {
+     "position": [
+      6.608211455314111,
+      2.99526103364544,
+      2.609005958006153
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.30697064792212353,
+      0.30697064792212353,
+      0.30697064792212353
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "01396277-336e-56fd-abc3-e610f9d421d0",
+   "name": "Paul's Walkman / portable_cassette_player_lid",
+   "components": {
+    "Transform": {
+     "position": [
+      0.032901033759117126,
+      0.018969427794218063,
+      0.013709161430597305
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "38beefaa-6e87-599c-aaa1-02e32083559a"
+  },
+  {
+   "uuid": "df864015-bf42-51f1-9eca-bbaedfd1f541",
+   "name": "Paul's Walkman / portable_cassette_player_lid[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e52f600b-9857-4d4c-b47d-47ee4963da76",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "01396277-336e-56fd-abc3-e610f9d421d0"
+  },
+  {
+   "uuid": "051a9010-d22e-5ce4-bb9f-5dc8c0d164ee",
+   "name": "Paul's Walkman / portable_cassette_player_lid[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e52f600b-9857-4d4c-b47d-47ee4963da76",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "01396277-336e-56fd-abc3-e610f9d421d0"
+  },
+  {
+   "uuid": "840015d8-046e-56e4-9fab-b7c82f197346",
+   "name": "Paul's Walkman / portable_cassette_player",
+   "components": {
+    "Transform": {
+     "position": [
+      -0.04876481741666794,
+      -0.012309113517403603,
+      0.0036038532853126526
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "38beefaa-6e87-599c-aaa1-02e32083559a"
+  },
+  {
+   "uuid": "f3089603-c541-55fd-9ac3-cab1f8776ef6",
+   "name": "Paul's Walkman / portable_cassette_player[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e52f600b-9857-4d4c-b47d-47ee4963da76",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "840015d8-046e-56e4-9fab-b7c82f197346"
+  },
+  {
+   "uuid": "2ef547fc-2ead-5047-962b-4278644f21be",
+   "name": "Paul's Walkman / portable_cassette_player[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e52f600b-9857-4d4c-b47d-47ee4963da76",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "840015d8-046e-56e4-9fab-b7c82f197346"
+  },
+  {
+   "uuid": "7cb755c6-f056-55d6-8901-d261ba13969c",
+   "name": "Paul's Walkman / portable_cassette_player_casette",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e52f600b-9857-4d4c-b47d-47ee4963da76",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.07704649865627289,
+      0.01813104748725891,
+      0.01363680511713028
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "38beefaa-6e87-599c-aaa1-02e32083559a"
+  },
+  {
+   "uuid": "fa31b403-517e-5b04-bec0-27f55bd3ae76",
+   "name": "Paul's Box 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.4,
+      2.928,
+      0.35000000000000003
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5,
+      0.33999999999999986,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "56cd17e6-bc44-52d8-845a-d717259c818e",
+   "name": "Paul's Box 1 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.399219849588721,
+      2.7632384729775534,
+      0.3245273224512513
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.7753885139458198,
+      0.7753885139458198,
+      0.7753885139458198
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8f83e155-2cfe-5798-aa0e-307937a656d3",
+   "name": "Paul's Box 1 Model / cardboard_box_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6c135338-6b91-4768-be4d-a92788100ec6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.17664676904678345,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "56cd17e6-bc44-52d8-845a-d717259c818e"
+  },
+  {
+   "uuid": "bfd83050-4f65-5546-b246-1a503c56820a",
+   "name": "Paul's Box 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.41,
+      3.238,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41999999999999993,
+      0.28000000000000025,
+      0.34
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6c4562cf-cc9d-5c71-bcbf-3072e60a0fea",
+   "name": "Paul's Box 2 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.4037555757164855,
+      3.10245270203092,
+      0.32925762057410163
+     ],
+     "rotation": [
+      0,
+      0.13052619222005157,
+      0,
+      0.9914448613738104
+     ],
+     "scale": [
+      0.6590802368539468,
+      0.6590802368539468,
+      0.6590802368539468
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d4773ca5-b9a9-53b7-a767-60484d201257",
+   "name": "Paul's Box 2 Model / cardboard_box_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6c135338-6b91-4768-be4d-a92788100ec6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.17664676904678345,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6c4562cf-cc9d-5c71-bcbf-3072e60a0fea"
+  },
+  {
+   "uuid": "a28de46d-ebe5-53da-a534-3e5abf24fe88",
+   "name": "Paul's Chest of Drawers",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.31,
+      3.158,
+      2.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5,
+      0.7999999999999998,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8013f705-ac1e-51f5-bbc0-a08218f93efe",
+   "name": "Paul's Chest of Drawers Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.2786531946540185,
+      2.758316118418039,
+      2.2
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.49656729376188596,
+      0.49656729376188596,
+      0.49656729376188596
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d3e54b63-ac5d-56be-94f6-7d0d9ab2a99a",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "ea31318d-81cb-597b-921c-89989b214063",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "02f8c6b9-7659-5e4d-b4c2-f8b7dcaf731f",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer02",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0.028249116614460945
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "45a8180d-8a05-5a28-a306-7247321e861e",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer03",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0.09542723000049591
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "966b1e9f-7d95-5423-b77a-259ad2a623eb",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer04",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0.0359339602291584
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "8a1f9adb-ff40-512a-a91f-0ec9a21bd7b7",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer05",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "ae020e14-0899-56ba-ae89-24462a95acc0",
+   "name": "Paul's Chest of Drawers Model / vintage_wooden_drawer_01_drawer06",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ba258068-5625-4127-ae98-a7205f420e6b",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0.03935064375400543
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
+  },
+  {
+   "uuid": "63494c4d-07d0-52d3-a796-2268cc8622e0",
+   "name": "Tess's Bed",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      6.675000000000001,
+      3.308,
+      8.825
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0499999999999998,
+      1.1,
+      2.1500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9d6124ad-0e52-5938-bdef-c7736c575fc8",
+   "name": "Tess's Bed Model",
+   "components": {
+    "Transform": {
+     "position": [
+      6.679323562950768,
+      2.7579999538999442,
+      8.827207852295231
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.915534611661246,
+      0.915534611661246,
+      0.915534611661246
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6318f449-8ce7-574e-a83f-a5df305d6088",
+   "name": "Tess's Bed Model / old_bed_frame",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3be889aa-e9dc-4500-8891-921fdadbf6f8",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d6124ad-0e52-5938-bdef-c7736c575fc8"
+  },
+  {
+   "uuid": "06a5be05-fe6c-550e-80c2-b3749157f964",
+   "name": "Tess's Nightstand",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.8,
+      3.068,
+      9.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5,
+      0.6200000000000001,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e644575f-9459-566b-8734-4560b7f3daba",
+   "name": "Tess's Nightstand Model",
+   "components": {
+    "Transform": {
+     "position": [
+      5.7988896977631645,
+      2.7580000164369647,
+      9.655023081427466
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.9828666641690602,
+      0.9828666641690602,
+      0.9828666641690602
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0aadf4cf-a90d-5105-ac76-a52e3ee0207b",
+   "name": "Tess's Nightstand Model / painted_wooden_nightstand",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "e644575f-9459-566b-8734-4560b7f3daba"
+  },
+  {
+   "uuid": "b6a0259c-1bfb-5ecd-9dd6-5fe4b7fdfe22",
+   "name": "Tess's Nightstand Model / painted_wooden_nightstand_drawer",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f549d95a-7718-4ff9-925f-0f6b09045e4e",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.000606271147262305,
+      0.5120623707771301,
+      0.2108605057001114
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "e644575f-9459-566b-8734-4560b7f3daba"
+  },
+  {
+   "uuid": "4632f435-0a0e-525c-a7d9-fae4cddce1ce",
+   "name": "Back Bedroom Box 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.8,
+      2.928,
+      9.575
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5,
+      0.33999999999999986,
+      0.5499999999999989
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e2bda284-011f-5e5d-a9ad-69409e6ca800",
+   "name": "Back Bedroom Box 1 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      3.7989991559776053,
+      2.764720363522538,
+      9.542321459182187
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.9947350510816648,
+      0.9947350510816648,
+      0.9947350510816648
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7eb9e42c-1975-5e13-8b29-2e1abf0f4d2a",
+   "name": "Back Bedroom Box 1 Model / cardboard_box_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6c135338-6b91-4768-be4d-a92788100ec6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.17664676904678345,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "e2bda284-011f-5e5d-a9ad-69409e6ca800"
+  },
+  {
+   "uuid": "3b26ede7-ebdc-5de8-abce-0f1e99f8270a",
+   "name": "Back Bedroom Box 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.8,
+      3.238,
+      9.575
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3999999999999999,
+      0.28000000000000025,
+      0.45000000000000107
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1f303a98-185a-5b5c-b8ae-02557377fcd0",
+   "name": "Back Bedroom Box 2 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      3.8038614718544848,
+      3.1035344170185604,
+      9.548353985215778
+     ],
+     "rotation": [
+      0,
+      -0.08715574274765817,
+      0,
+      0.9961946980917455
+     ],
+     "scale": [
+      0.8191935714790192,
+      0.8191935714790192,
+      0.8191935714790192
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "132df3c6-8df3-5c92-aea7-f1aac9fc1745",
+   "name": "Back Bedroom Box 2 Model / cardboard_box_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6c135338-6b91-4768-be4d-a92788100ec6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.17664676904678345,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "1f303a98-185a-5b5c-b8ae-02557377fcd0"
+  },
+  {
+   "uuid": "4a4ac62c-6244-5223-bbfe-285f12b08f07",
+   "name": "Back Bedroom Box 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.324999999999999,
+      2.908,
+      9.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4500000000000002,
+      0.2999999999999998,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "64612762-3876-5a0f-97fa-0e7397af8a79",
+   "name": "Back Bedroom Box 3 Model",
+   "components": {
+    "Transform": {
+     "position": [
+      4.321607213524459,
+      2.7639297325198866,
+      9.57135268252947
+     ],
+     "rotation": [
+      0,
+      0.043619387365336,
+      0,
+      0.9990482215818578
+     ],
+     "scale": [
+      0.8777073980132335,
+      0.8777073980132335,
+      0.8777073980132335
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a96ac567-95fe-57ee-947f-d0bc4a8cf228",
+   "name": "Back Bedroom Box 3 Model / cardboard_box_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6c135338-6b91-4768-be4d-a92788100ec6",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.17664676904678345,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "64612762-3876-5a0f-97fa-0e7397af8a79"
+  },
+  {
+   "uuid": "c60bfbad-1d06-5431-b4cc-bb87069c9377",
+   "name": "Back Bedroom Crate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.71,
+      2.9379999999999997,
+      8.024999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41999999999999993,
+      0.3599999999999999,
+      0.8499999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2e3b0cc7-e634-5124-80b1-e79122b41cfb",
+   "name": "Back Bedroom Crate Model",
+   "components": {
+    "Transform": {
+     "position": [
+      3.701437550458798,
+      2.766147633402432,
+      8.024999999999999
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1.0270110227503066,
+      1.0270110227503066,
+      1.0270110227503066
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "88292bd3-5949-5969-86c7-bf669f991437",
+   "name": "Back Bedroom Crate Model / wooden_crate_01_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "01a1f009-88ae-4329-9229-11a2e1aa044c",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2e3b0cc7-e634-5124-80b1-e79122b41cfb"
+  },
+  {
+   "uuid": "7671e3e7-4608-5e7b-a8bd-8ee26bd8aeac",
+   "name": "Back Bedroom Crate Model / wooden_crate_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "01a1f009-88ae-4329-9229-11a2e1aa044c",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2e3b0cc7-e634-5124-80b1-e79122b41cfb"
+  },
+  {
+   "uuid": "c2f4c82b-8f97-5910-bde0-63852a007e24",
+   "name": "Back Bedroom Crate Model / wooden_crate_01_latch",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "01a1f009-88ae-4329-9229-11a2e1aa044c",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "2e3b0cc7-e634-5124-80b1-e79122b41cfb"
+  },
+  {
+   "uuid": "6b22209f-6040-5ed6-ad12-4626d378b9cf",
+   "name": "Back Bedroom Chair",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.8,
+      3.238,
+      6.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5,
+      0.96,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6a7b5e2f-ab7c-5dab-aac6-0b19395ff442",
+   "name": "Back Bedroom Chair Model",
+   "components": {
+    "Transform": {
+     "position": [
+      3.828423292558114,
+      2.7586868574895216,
+      6.648588020858594
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9262275109989137,
+      0.9262275109989137,
+      0.9262275109989137
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "29a37912-2f23-5f7a-823d-7e548fc2a198",
+   "name": "Back Bedroom Chair Model / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6a7b5e2f-ab7c-5dab-aac6-0b19395ff442"
+  },
+  {
+   "uuid": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26",
+   "name": "Back Bedroom Medical Box",
+   "components": {
+    "Transform": {
+     "position": [
+      3.71,
+      3.118,
+      7.9977358720098515
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.7992670150891843,
+      0.7992670150891843,
+      0.7992670150891843
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "12d3f25e-f11e-559f-9a09-879aa14da760",
+   "name": "Back Bedroom Medical Box / medical_box_latch",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c067919a-40a5-4f1f-b39d-d661e3e9b71f",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.05740829184651375,
+      0.16993090510368347
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26"
+  },
+  {
+   "uuid": "77e610ff-9923-53b9-aa2d-a3bf12387a60",
+   "name": "Back Bedroom Medical Box / medical_box_latch_rings",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c067919a-40a5-4f1f-b39d-d661e3e9b71f",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.03510414808988571,
+      0.17115692794322968
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26"
+  },
+  {
+   "uuid": "d4ac815a-1f34-5808-b220-0d60543f3a3c",
+   "name": "Back Bedroom Medical Box / medical_box_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c067919a-40a5-4f1f-b39d-d661e3e9b71f",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.06554923951625824,
+      -0.16924864053726196
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26"
+  },
+  {
+   "uuid": "ffb979de-45ea-5797-8ccb-e3de00f19597",
+   "name": "Back Bedroom Medical Box / medical_box",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c067919a-40a5-4f1f-b39d-d661e3e9b71f",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26"
+  },
+  {
+   "uuid": "321f0db2-b3c5-5540-9b45-0578551c478e",
+   "name": "Back Bedroom Medical Box / medical_box_handle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c067919a-40a5-4f1f-b39d-d661e3e9b71f",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.04422575235366821,
+      0.1691111922264099
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6dcb9c6a-2be2-5320-bdb3-cc0fccb7aa26"
+  },
+  {
+   "uuid": "a9c8dacd-a7e5-51bb-8a27-9fdddee2a2f0",
+   "name": "Back Bedroom Rug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "base_color": [
+      0.55,
+      0.5,
+      0.55,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.175,
+      2.763,
+      8.25
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.75,
+      0.008000000000000007,
+      1.8999999999999995
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e4a1653c-3f8f-556c-b277-3777d549bf4c",
+   "name": "Mary's Bedside Rug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "base_color": [
+      0.6,
+      0.52,
+      0.46,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.575,
+      2.763,
+      1.825
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.75,
+      0.008000000000000007,
+      1.35
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6c9d34d5-0e25-5037-8b59-dade5023f792",
+   "name": "Paul's Bedside Rug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "base_color": [
+      0.45,
+      0.48,
+      0.55,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.725,
+      2.763,
+      1.4500000000000002
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8500000000000005,
+      0.008000000000000007,
+      1.3
      ]
     }
    }
@@ -50952,7 +59883,7 @@
      "position": [
       2.9354999999999998,
       0.085,
-      3.2699999999999916
+      1.870000000000001
      ],
      "rotation": [
       0,
@@ -50963,7 +59894,7 @@
      "scale": [
       0.019000000000000128,
       0.17,
-      3.3599999999999817
+      0.5600000000000003
      ]
     }
    }
@@ -50991,7 +59922,7 @@
      "position": [
       2.932,
       0.18,
-      3.2699999999999916
+      1.870000000000001
      ],
      "rotation": [
       0,
@@ -51002,7 +59933,7 @@
      "scale": [
       0.0259999999999998,
       0.01999999999999999,
-      3.3599999999999817
+      0.5600000000000003
      ]
     }
    }
@@ -51030,7 +59961,7 @@
      "position": [
       2.9194999999999998,
       0.008,
-      3.2699999999999916
+      1.870000000000001
      ],
      "rotation": [
       0,
@@ -51041,7 +59972,124 @@
      "scale": [
       0.0129999999999999,
       0.016,
-      3.3599999999999817
+      0.5600000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8104e568-9064-580d-9da4-a5f357f76a3e",
+   "name": "Trim Baseboard Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.9354999999999998,
+      0.085,
+      4.489999999999992
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.019000000000000128,
+      0.17,
+      0.0799999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a8126bd2-5941-5203-b5b1-03587849e7c8",
+   "name": "Trim Base Cap Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.932,
+      0.18,
+      4.489999999999992
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0259999999999998,
+      0.01999999999999999,
+      0.0799999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e64d83a9-612b-56d3-9612-107c1c9de1b9",
+   "name": "Trim Base Shoe Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.9194999999999998,
+      0.008,
+      4.489999999999992
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0129999999999999,
+      0.016,
+      0.0799999999999983
      ]
     }
    }
@@ -53602,7 +62650,7 @@
     },
     "Transform": {
      "position": [
-      5.674999999999999,
+      4.3999999999999915,
       0.085,
       4.9355
      ],
@@ -53613,7 +62661,7 @@
       1
      ],
      "scale": [
-      3.250000000000001,
+      0.6999999999999851,
       0.17,
       0.019000000000000128
      ]
@@ -53641,7 +62689,7 @@
     },
     "Transform": {
      "position": [
-      5.674999999999999,
+      4.3999999999999915,
       0.18,
       4.932
      ],
@@ -53652,7 +62700,7 @@
       1
      ],
      "scale": [
-      3.250000000000001,
+      0.6999999999999851,
       0.01999999999999999,
       0.0259999999999998
      ]
@@ -53680,7 +62728,7 @@
     },
     "Transform": {
      "position": [
-      5.674999999999999,
+      4.3999999999999915,
       0.008,
       4.9195
      ],
@@ -53691,7 +62739,124 @@
       1
      ],
      "scale": [
-      3.250000000000001,
+      0.6999999999999851,
+      0.016,
+      0.0129999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8408e5f8-63d6-5a2a-adc7-d189b2209432",
+   "name": "Trim Baseboard Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.924999999999972,
+      0.085,
+      4.9355
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7500000000000542,
+      0.17,
+      0.019000000000000128
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9717fc5b-3c18-59d6-9efb-379e4fcf1bc4",
+   "name": "Trim Base Cap Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.924999999999972,
+      0.18,
+      4.932
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7500000000000542,
+      0.01999999999999999,
+      0.0259999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e6456170-5d40-5f3e-929d-138c7f67386f",
+   "name": "Trim Base Shoe Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.924999999999972,
+      0.008,
+      4.9195
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7500000000000542,
       0.016,
       0.0129999999999999
      ]
@@ -54033,7 +63198,7 @@
      "position": [
       2.9354999999999998,
       2.843,
-      2.75
+      3.3000000000000007
      ],
      "rotation": [
       0,
@@ -54044,7 +63209,7 @@
      "scale": [
       0.019000000000000128,
       0.16999999999999993,
-      2.799999999999999
+      1.6999999999999975
      ]
     }
    }
@@ -54072,7 +63237,7 @@
      "position": [
       2.932,
       2.9379999999999997,
-      2.75
+      3.3000000000000007
      ],
      "rotation": [
       0,
@@ -54083,7 +63248,7 @@
      "scale": [
       0.0259999999999998,
       0.020000000000000018,
-      2.799999999999999
+      1.6999999999999975
      ]
     }
    }
@@ -54111,7 +63276,7 @@
      "position": [
       2.9194999999999998,
       2.766,
-      2.75
+      3.3000000000000007
      ],
      "rotation": [
       0,
@@ -54122,7 +63287,7 @@
      "scale": [
       0.0129999999999999,
       0.016000000000000014,
-      2.799999999999999
+      1.6999999999999975
      ]
     }
    }
@@ -54189,7 +63354,7 @@
      "position": [
       4.0645,
       2.843,
-      2.0799999999999996
+      0.7800000000000005
      ],
      "rotation": [
       0,
@@ -54200,7 +63365,7 @@
      "scale": [
       0.019000000000000128,
       0.16999999999999993,
-      4.14
+      1.540000000000001
      ]
     }
    }
@@ -54228,7 +63393,7 @@
      "position": [
       4.068,
       2.9379999999999997,
-      2.0799999999999996
+      0.7800000000000005
      ],
      "rotation": [
       0,
@@ -54239,7 +63404,7 @@
      "scale": [
       0.0259999999999998,
       0.020000000000000018,
-      4.14
+      1.540000000000001
      ]
     }
    }
@@ -54267,7 +63432,7 @@
      "position": [
       4.0805,
       2.766,
-      2.0799999999999996
+      0.7800000000000005
      ],
      "rotation": [
       0,
@@ -54278,7 +63443,124 @@
      "scale": [
       0.0129999999999999,
       0.016000000000000014,
-      4.14
+      1.540000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7992ec21-f00f-5c32-8898-380d97b3d6c3",
+   "name": "Trim Baseboard Stairwell E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0645,
+      2.843,
+      3.500000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.019000000000000128,
+      0.16999999999999993,
+      1.2999999999999972
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "640ea873-c2ec-57fd-aca8-67c2257deb96",
+   "name": "Trim Base Cap Stairwell E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.068,
+      2.9379999999999997,
+      3.500000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0259999999999998,
+      0.020000000000000018,
+      1.2999999999999972
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "00667779-f80b-5c67-959f-8d0b2c7f1370",
+   "name": "Trim Base Shoe Stairwell E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.586,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0805,
+      2.766,
+      3.500000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0129999999999999,
+      0.016000000000000014,
+      1.2999999999999972
      ]
     }
    }

@@ -198,6 +198,9 @@ def fixture(name, x, y, z, kind, drop, kelvin, on):
                                                 "emissive_strength": 3.0 if kind == "bare" else 2.5}
 
 
+SHADE_GLOW = 1.2   # emissive strength of a lit lampshade; scripts/lamp.luau SHADE_GLOW matches
+
+
 def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False, switch=None,
          fixture_kind=None, drop=0.25):
     """A 60 W incandescent bulb: about 800 lm at about 2700 K (PHYSICAL_REALISM.md section 6).
@@ -228,6 +231,16 @@ def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=Fa
         # Interact on the shade: the switch under it (lamp.luau).
         ent(name + " Shade", {"MeshRenderer": sr}, (x, y + 0.04, z), scale=(0.30, 0.22, 0.30),
             tags=["lampshade", "interactable", "light_switch"])
+        shade = entities[-1]
+        # A lit linen shade is the brightest surface in a lamp-lit room: the bulb shines through
+        # the cloth (about 10-20 % transmission), so it reads several stops above the wall it
+        # lights. lamp.luau drives it with the filament (SHADE_GLOW); lit in the saved scene too.
+        if on:
+            m = max(r, g, b)
+            shade["components"]["MaterialOverrides"] = {"uv_offset": [0, 0], "uv_scroll": [0, 0],
+                                                         "override_emissive": True,
+                                                         "emissive": [r / m * 0.85, g / m * 0.72, b / m * 0.52, 1],
+                                                         "emissive_strength": SHADE_GLOW}
         br = renderer([0.42, 0.36, 0.30, 1], None, 0.4, shadows=True, lightmapped=False)
         br["primitive"] = "cylinder"   # a turned-wood base from the table top up into the shade
         ent(name + " Base", {"MeshRenderer": br}, (x, y - 0.17, z), scale=(0.10, 0.20, 0.10))
@@ -693,6 +706,23 @@ trigger("Zone Front Room", 0, 0, 0, 3.0, CEIL, 5.0, "front_room")
 trigger("Zone Dining", 4.0, 0, 0, W, CEIL, 5.0, "dining")
 trigger("Zone Kitchen", 0, 0, 5.0, W, CEIL, D, "kitchen")
 trigger("Zone Cellar", 0, CELLAR, 0, W, -JOIST, D, "cellar")
+# Box-projected reflection probes, one per room (VICTUS ADR-0044, Lagarde and Zanuttini 2012):
+# varnished floors, glass, the mirror-backed dresser and the kettle reflect the room they are in
+# instead of the sky. Captured once at load with the lamps as they start; the box is the room.
+def room_probe(name, x0, y0, z0, x1, y1, z1, res=128):
+    eye = min(1.5, (y1 - y0) * 0.6)
+    ent(name, {"ReflectionProbe": {"size": [x1 - x0, y1 - y0, z1 - z0],
+                                   "capture_offset": [0, y0 + eye - (y0 + y1) / 2, 0],
+                                   "intensity": 1.0, "resolution": res, "revision": 1}},
+        ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+
+
+for _n, _b in (("Mary's Room", (0, UP, 0, 3.0, UP + CEIL, 4.2)), ("Paul's Room", (4.0, UP, 0, W, UP + CEIL, 4.2)),
+               ("Upstairs Hall", (0, UP, 4.2, W, UP + CEIL, 5.3)), ("Bathroom", (0, UP, 5.3, 2.4, UP + CEIL, D)),
+               ("Back Bedroom", (3.4, UP, 5.3, W, UP + CEIL, D)), ("Stairs", (3.0, 0, 0.9, 4.0, UP, 4.2)),
+               ("Front Room", (0, 0, 0, 3.0, CEIL, 5.0)), ("Dining", (4.0, 0, 0, W, CEIL, 5.0)),
+               ("Kitchen", (0, 0, 5.0, W, CEIL, D)), ("Cellar", (0, CELLAR, 0, W, -JOIST, D))):
+    room_probe("Reflection Probe " + _n, *_b)
 trigger("Zone Outside", -15, -1, -17, 22, 6, -EXT - 0.01, "outside")
 
 # --- ambience emitters (placeholders until the field recordings exist: AUDIO_DESIGN.md)
@@ -1364,10 +1394,16 @@ def devotion_and_care():
             (2.69 - (0.035 if nm == "Orb" else 0), top + dy, 0.57), scale=sc)
     box("Chux Pads", 2.50, top, 0.95, 2.88, top + 0.11, 1.28, [0.80, 0.86, 0.92, 1], solid=False, rough=0.35, tags=K)
     # Get-well cards from the parish, standing open on her dresser behind the Infant.
-    for k, (cx, cz, cw) in enumerate(((2.86, 0.42, 0.11), (2.87, 0.60, 0.13), (2.85, 0.78, 0.10))):
+    for k, (cx, cz, cw) in enumerate(((2.86, 0.50, 0.11), (2.87, 0.66, 0.13), (2.85, 0.82, 0.10))):
         box(f"Get-well Card {k + 1}", cx - 0.004, top, cz - cw / 2, cx + 0.004, top + 0.15, cz + cw / 2,
             [(0.92, 0.88, 0.80, 1), (0.80, 0.86, 0.90, 1), (0.92, 0.84, 0.86, 1)][k], solid=False, rough=0.9,
             tags=K if k == 1 else None)
+    # Her wedding portrait in an oval walnut frame over the dresser, and a framed print of the
+    # Tatra foothills beside the west window (scanned Poly Haven frames).
+    model_in("Mary's Wedding Portrait", PH + "hanging_picture_frame_03/hanging_picture_frame_03.gltf", -90,
+             at=(2.93, UP + 1.22, 0.83), size=(0.035, 0.46, 0.36))
+    model_in("Mary's Room Print", PH + "fancy_picture_frame_01/fancy_picture_frame_01.gltf", 90,
+             at=(0.012, UP + 1.30, 3.55), size=(0.025, 0.42, 0.55))
     # The rented bedside commode in the corner by the cylinder cart: grey steel, a plastic seat.
     GREY = [0.62, 0.63, 0.62, 1]
     box("Commode", 0.28, UP, 3.45, 0.74, UP + 0.47, 3.92, GREY, "metal", rough=0.5, tags=K)
@@ -1404,6 +1440,153 @@ def devotion_and_care():
 
 
 devotion_and_care()
+
+
+def drapes():
+    """Curtains at the windows people lived by (research/16 R16-4): a bare black pane in a lit room
+    is the first thing that reads as a game set. tools/make_curtains.py makes the pleated panels;
+    each hangs from a wooden rod 7.5 cm off the wall, above the casing head, drawn back to cover
+    the casing and the edge of the glass, so the pane stays a window (and a mirror) in the middle.
+    Mary's room and the front room have the damask she chose in the 1960s (Poly Haven quatrefoil
+    jacquard, tinted); the kitchen has plain cotton to the sill. Paul's windows are bare: the
+    opening is shot through them. Cloth casts shadows; nothing is solid or lightmapped."""
+    mesh = asset_uuid("models/curtains.glb")
+    damask = asset_uuid("library/polyhaven/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric.vmat")
+    cotton = lib_mat("mary_flat/mary_cotton.vmat")
+    ROD = [0.30, 0.20, 0.12, 1]
+    # (name, wall, centre along the wall, window centre height, kind, material, tint)
+    WINDOWS = [
+        ("Mary's Front Window", "front", 1.5, 4.18, "drape", damask, [0.60, 0.50, 0.47, 1]),
+        ("Mary's West Window", "west", 2.4, 4.18, "drape", damask, [0.60, 0.50, 0.47, 1]),
+        ("Front Room Window", "front", 1.5, 1.42, "drape", damask, [0.58, 0.52, 0.40, 1]),
+        ("Front Room West Window", "west", 2.4, 1.42, "drape", damask, [0.58, 0.52, 0.40, 1]),
+        ("Kitchen Back Window", "back", 1.4, 1.42, "cafe", cotton, [0.93, 0.91, 0.84, 1]),
+        ("Kitchen West Window", "west", 7.4, 1.42, "cafe", cotton, [0.93, 0.91, 0.84, 1]),
+    ]
+    IDX = {"drape_left": 0, "drape_right": 1, "cafe_left": 2, "cafe_right": 3}
+    OFF = 0.075
+    for name, wall, c, yc, kind, mat, tint in WINDOWS:
+        rod_y = yc + 0.66 + 0.13
+        w = 0.34 if kind == "drape" else 0.30
+        outer = 0.62 if kind == "drape" else 0.56
+        # wall -> (yaw, point at distance u along the wall's +local-x from the rod's centre)
+        if wall == "front":
+            yaw, at = 0, (lambda u: (c + u, OFF))
+        elif wall == "back":
+            yaw, at = 180, (lambda u: (c - u, D - OFF))
+        elif wall == "west":
+            yaw, at = -90, (lambda u: (OFF, c + u))
+        else:
+            yaw, at = 90, (lambda u: (W - OFF, c - u))
+        for side, u0 in (("left", -outer), ("right", outer - w)):
+            x, z = at(u0)
+            r = renderer(tint, None, 0.9, shadows=True, lightmapped=False)
+            del r["primitive"]
+            r["mesh"], r["mesh_index"], r["material"] = mesh, IDX[f"{kind}_{side}"], mat
+            ent(f"{name} Curtain {side.title()}", {"MeshRenderer": r}, (x, rod_y - 0.03, z), rot=quat_y(yaw))
+        # The rod and its two finials.
+        x, z = at(0)
+        rr = renderer(ROD, "planks", 0.45, shadows=True, lightmapped=False)
+        rr["primitive"] = "cylinder"
+        ent(f"{name} Curtain Rod", {"MeshRenderer": rr}, (x, rod_y, z),
+            rot=quat_mul(quat_y(yaw), (0, 0, 0.70710678, 0.70710678)), scale=(0.022, outer * 2 + 0.06, 0.022))
+        for u in (-outer - 0.04, outer + 0.04):
+            fx, fz = at(u)
+            fr = renderer(ROD, "planks", 0.4, shadows=False, lightmapped=False)
+            fr["primitive"] = "sphere"
+            ent(f"{name} Curtain Finial {'L' if u < 0 else 'R'}", {"MeshRenderer": fr}, (fx, rod_y, fz), scale=(0.045, 0.045, 0.045))
+
+
+drapes()
+
+
+def dress_rooms():
+    """Every room the player walks into is furnished (R16-4, the lived-in pass). A 1922 Foursquare
+    downstairs is front room, dining room and kitchen around the stair hall; upstairs, a bedroom in
+    each corner and the bath over the kitchen (research/16 §R16-4 sources). Mary stopped buying in
+    1984, so nothing here is newer: an overstuffed tapestry sofa, a china hutch with the good tea
+    set, a stove beside the counter, Paul's suitcase at the foot of his bed, Tess's room kept as she
+    left it in 1987 and filled since with boxes. Scanned Poly Haven CC0 models; each solid piece
+    keeps an invisible box collider sized to the model, as everywhere else in the house."""
+    def piece(name, rel, yaw, x0, y0, z0, x1, y1, z1, solid=True, tags=None):
+        if solid:
+            box(name, x0, y0, z0, x1, y1, z1, [0.4, 0.3, 0.2, 1], tags=tags)
+            return model_in(name + " Model", PH + rel, yaw, name)
+        return model_in(name, PH + rel, yaw, at=((x0 + x1) / 2, y0, (z0 + z1) / 2),
+                        size=(x1 - x0, y1 - y0, z1 - z0), tags=tags)
+
+    def rug(name, x0, y, z0, x1, z1, tint):
+        box(name, x0, y + 0.001, z0, x1, y + 0.009, z1, tint, solid=False, rough=0.95)
+        mr = entities[-1]["components"]["MeshRenderer"]
+        mr["material"] = asset_uuid("library/polyhaven/dirty_carpet/dirty_carpet.vmat")
+        mr["lightmapped"] = False
+
+    # --- Front room: the sofa on the hall wall facing the window, a lamp table at its end, the
+    # good rug, and the photographs and the mantel clock on top of the Zenith console.
+    piece("Front Room Sofa", "sofa_03/sofa_03.gltf", -90, 2.08, 0, 2.15, 2.97, 1.05, 4.45, tags=["seat"])
+    piece("Front Room Lamp Table", "side_table_tall_01/side_table_tall_01.gltf", -90, 2.56, 0, 4.52, 2.94, 0.64, 4.90)
+    piece("Front Room Vase", "ceramic_vase_01/ceramic_vase_01.gltf", 0, 2.66, 0.64, 4.62, 2.84, 0.98, 4.80, solid=False)
+    rug("Front Room Rug", 0.55, 0, 1.95, 2.05, 4.10, [0.62, 0.42, 0.36, 1])
+    piece("Front Room Ottoman", "ottoman_01/Ottoman_01.gltf", 0, 1.78, 0, 0.30, 2.32, 0.42, 0.72)
+    top = 0.85
+    piece("Mantel Clock", "mantel_clock_01/mantel_clock_01.gltf", 90, 0.50, top, 4.30, 0.62, top + 0.20, 4.65, solid=False,
+          tags=["keepsake"])
+    piece("Photo of Paul", "standing_picture_frame_01/standing_picture_frame_01.gltf", 0, 0.30, top, 4.56, 0.40, top + 0.22, 4.74,
+          solid=False)
+    piece("Photo of Tess", "standing_picture_frame_02/standing_picture_frame_02.gltf", 0, 0.70, top, 4.26, 0.80, top + 0.22, 4.44,
+          solid=False)
+
+    # --- Dining room: the table and four chairs under a cloth-less top, the china hutch against
+    # the kitchen wall with the tea set, brass candlesticks on the table.
+    piece("Dining Table", "round_wooden_table_01/round_wooden_table_01.gltf", 0, 5.00, 0, 1.75, 6.30, 0.76, 3.05)
+    for k, (cx, cz, yaw) in enumerate(((5.65, 1.30, 0), (5.65, 3.50, 180), (4.72, 2.40, 90), (6.58, 2.40, -90))):
+        piece(f"Dining Chair {k + 1}", "painted_wooden_chair_01/painted_wooden_chair_01.gltf", yaw,
+              cx - 0.24, 0, cz - 0.24, cx + 0.24, 0.96, cz + 0.24)
+    piece("Dining Candlesticks", "brass_candleholders/brass_candleholders.gltf", 0, 5.50, 0.76, 2.25, 5.80, 1.10, 2.55, solid=False)
+    piece("China Hutch", "vintage_cabinet_01/vintage_cabinet_01.gltf", 180, 4.75, 0, 4.48, 6.55, 2.10, 4.94, tags=["keepsake"])
+    rug("Dining Rug", 4.55, 0, 0.95, 6.75, 3.85, [0.50, 0.44, 0.40, 1])
+
+    # --- Kitchen: the range on the west wall beside the counter, the kettle, a cutting board, the
+    # enamel pot on the back burner, the trash can by the back door, a basket on the Kelvinator.
+    piece("Kitchen Kettle", "vintage_electric_kettle/vintage_electric_kettle.gltf", 180, 2.28, 0.914, 9.55, 2.56, 1.18, 9.82, solid=False)
+    piece("Kitchen Cutting Board", "wooden_cutting_board/wooden_cutting_board.gltf", 0, 1.85, 0.914, 9.62, 2.24, 0.95, 9.86, solid=False)
+    piece("Kitchen Trash Can", "metal_trash_can/metal_trash_can.gltf", 180, 4.15, 0, 9.60, 4.40, 0.42, 9.88)
+    piece("Kitchen Basket", "wicker_basket_01/wicker_basket_01.gltf", 0, 4.50, 1.62, 9.40, 4.95, 1.76, 9.80, solid=False)
+    piece("Kitchen Jug", "jug_01/jug_01.gltf", 30, 2.05, 0.76, 6.85, 2.30, 0.95, 7.05, solid=False)
+    piece("Kitchen Broom", "wooden_broom/wooden_broom.gltf", 90, 7.12, 0, 9.40, 7.26, 1.45, 9.90, solid=False)
+    piece("Kitchen Bleach", "bleach_bottle/bleach_bottle.gltf", 0, 2.50, 0, 9.20, 2.58, 0.28, 9.30, solid=False)
+
+    # --- Mary's room: the hospice wheelchair folded against the wall between the dresser and the
+    # recliner, her glasses on the nightstand.
+    piece("Wheelchair", "wheelchair_01/wheelchair_01.gltf", -90, 2.20, UP, 1.40, 2.98, UP + 0.95, 2.45)
+    piece("Mary's Glasses", "round_spectacles/round_spectacles.gltf", 20, 1.30, UP + 0.70, 0.92, 1.44, UP + 0.735, 1.03, solid=False,
+          tags=["keepsake"])
+
+    # --- Paul's room: his suitcase at the foot of the bed with the Walkman on it, his boxes from
+    # the basement stacked by the window, the old chest of drawers on the stairwell wall.
+    piece("Paul's Suitcase", "vintage_suitcase/vintage_suitcase.gltf", 0, 6.35, UP, 2.45, 6.95, UP + 0.22, 2.78)
+    piece("Paul's Walkman", "portable_cassette_player/portable_cassette_player.gltf", 0, 6.55, UP + 0.22, 2.55, 6.68, UP + 0.26, 2.67,
+          solid=False)
+    piece("Paul's Box 1", "cardboard_box_01/cardboard_box_01.gltf", 0, 4.15, UP, 0.15, 4.65, UP + 0.34, 0.55)
+    piece("Paul's Box 2", "cardboard_box_01/cardboard_box_01.gltf", 15, 4.20, UP + 0.34, 0.18, 4.62, UP + 0.62, 0.52)
+    piece("Paul's Chest of Drawers", "vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf", 90, 4.06, UP, 1.55, 4.56, UP + 0.80, 2.85)
+
+    # --- Tess's room (the back bedroom): her bed made up since 1987, and twelve years of storage.
+    piece("Tess's Bed", "old_bed_frame/old_bed_frame.gltf", 180, 6.15, UP, 7.75, 7.20, UP + 1.10, 9.90)
+    piece("Tess's Nightstand", "painted_wooden_nightstand/painted_wooden_nightstand.gltf", 180, 5.55, UP, 9.40, 6.05, UP + 0.62, 9.90)
+    piece("Back Bedroom Box 1", "cardboard_box_01/cardboard_box_01.gltf", 0, 3.55, UP, 9.30, 4.05, UP + 0.34, 9.85)
+    piece("Back Bedroom Box 2", "cardboard_box_01/cardboard_box_01.gltf", -10, 3.60, UP + 0.34, 9.35, 4.00, UP + 0.62, 9.80)
+    piece("Back Bedroom Box 3", "cardboard_box_01/cardboard_box_01.gltf", 5, 4.10, UP, 9.35, 4.55, UP + 0.30, 9.85)
+    piece("Back Bedroom Crate", "wooden_crate_01/wooden_crate_01.gltf", 90, 3.50, UP, 7.60, 3.92, UP + 0.36, 8.45)
+    piece("Back Bedroom Chair", "painted_wooden_chair_01/painted_wooden_chair_01.gltf", 90, 3.55, UP, 6.40, 4.05, UP + 0.96, 6.90)
+    piece("Back Bedroom Medical Box", "medical_box/medical_box.gltf", 0, 3.50, UP + 0.36, 7.70, 3.92, UP + 0.46, 8.30, solid=False)
+    rug("Back Bedroom Rug", 4.30, UP, 7.30, 6.05, 9.20, [0.55, 0.50, 0.55, 1])
+    # Paul's room and Mary's room rugs at the bedsides.
+    rug("Mary's Bedside Rug", 1.20, UP, 1.15, 1.95, 2.50, [0.60, 0.52, 0.46, 1])
+    rug("Paul's Bedside Rug", 5.30, UP, 0.80, 6.15, 2.10, [0.45, 0.48, 0.55, 1])
+
+
+dress_rooms()
 model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
 
 # --- architectural trim (research/15 P2). A 1920s Foursquare has stained fir trim: baseboards with a

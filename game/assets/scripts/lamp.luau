@@ -9,6 +9,7 @@ local Lamp = {}
 Lamp.lumens = 800
 Lamp.on = true
 Lamp.switch = nil   -- property: the entity whose interact flips it (a wall plate, the shade)
+Lamp.SHADE_GLOW = 1.2   -- emissive strength of a lit lampshade (build_house.py SHADE_GLOW)
 Lamp.glow = 0       -- property: emissive strength of "<name> Glass" at full brightness (build_house.py fixture())
 Lamp.LUMEN_TO_INTENSITY = 0.015
 
@@ -43,7 +44,9 @@ function Lamp:apply()
     local l = self.level
     self.entity:set("Light", { intensity = self.lumens * self.LUMEN_TO_INTENSITY * l })
     if self.shade then
-        self.shade:set_emissive(vector.create(1.0, 0.62, 0.30), 0.05 * l)
+        -- The fabric (0.85, 0.72, 0.52) lit from inside by a 2700 K bulb; strength as in the
+        -- saved scene (build_house.py SHADE_GLOW), dimming with the filament.
+        self.shade:set_emissive(vector.create(0.85, 0.283, 0.049), self.SHADE_GLOW * l * l)
     end
     if self.glass then
         -- A filament dims redder as it cools: colour follows the level, as in the fuse blow.

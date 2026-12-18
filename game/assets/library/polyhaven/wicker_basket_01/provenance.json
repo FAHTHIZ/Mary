@@ -1,0 +1,74 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "polyhaven",
+    "id": "wicker_basket_01",
+    "name": "Wicker Basket 01",
+    "type": "model",
+    "category": "containers",
+    "tags": [
+      "containers",
+      "decorative",
+      "collection: the_shed",
+      "wood",
+      "wicker",
+      "twine",
+      "basket",
+      "picnic",
+      "outdoor",
+      "kitchen",
+      "dining",
+      "table",
+      "shed",
+      "farm"
+    ],
+    "author": "Kuutti Siitonen",
+    "page_url": "https://polyhaven.com/a/wicker_basket_01",
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/wicker_basket_01.png?width=256&height=256",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "Poly Haven assets are CC0: no attribution is required (credit is appreciated)."
+    },
+    "variants": [
+      {
+        "id": "1k",
+        "label": "1K"
+      },
+      {
+        "id": "2k",
+        "label": "2K"
+      },
+      {
+        "id": "4k",
+        "label": "4K"
+      }
+    ],
+    "extra": {
+      "downloads": 17378
+    }
+  },
+  "variant": "1k",
+  "installed_at": "2026-12-18T15:31:37Z",
+  "files": [
+    "wicker_basket_01.gltf",
+    "textures/wicker_basket_01_arm_1k.jpg",
+    "textures/wicker_basket_01_nor_gl_1k.jpg",
+    "textures/wicker_basket_01_diff_1k.jpg",
+    "wicker_basket_01.bin"
+  ],
+  "source_urls": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_01/wicker_basket_01_1k.gltf",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_arm_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_nor_gl_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_diff_1k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wicker_basket_01/wicker_basket_01.bin"
+  ],
+  "primary": "wicker_basket_01.gltf"
+}
