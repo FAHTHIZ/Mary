@@ -126,6 +126,10 @@ local function glass_near(name)
 end
 
 function Towel:on_event(name, p)
+    if (name == "act_done" or name == "act_abort") and p and p.kind == "towel" and p.name == self.entity.name then
+        if name == "act_done" and self.pending_fall then self:fall() else self.pending_fall = nil end
+        return
+    end
     if name == "interact" and p then
         if p.name == self.entity.name then
             if self.state ~= "carried" and self.state ~= "covering" and not S.carrying then self:take() end
@@ -194,9 +198,23 @@ function Towel:slip(dt)
     local d = vector.magnitude(to)
     if d > 0.01 and d < 6 and vector.dot(to / d, fwd) > 0.75 then self.unseen = 0 else self.unseen += dt end
     local forced = self.forced_stage > 0 and S.stage >= self.forced_stage and not self.forced_done
+    if self.pending_fall or S.act_busy then return end
     local chance = Towels.slip_chance(dt, S.stage, S.director_state, self.unseen, d, forced)
     if chance <= 0 or math.random() >= chance then return end
-    if forced then self.forced_done = true end
+    -- It does not slip: it is taken off (acts.luau, research/08 C11). The fall happens when the
+    -- Sweetheart has been at the glass and drawn the cloth off.
+    self.pending_fall = { forced = forced }
+    events.emit("act_request", { kind = "towel", name = self.entity.name, at = self.entity.world_position })
+end
+
+function Towel:fall()
+    local m = self.on
+    local pending = self.pending_fall
+    self.pending_fall = nil
+    if not m or not m.valid or self.state ~= "hung" then return end
+    local door = S.doors and S.doors[m.id]
+    if pending and pending.forced then self.forced_done = true end
+    table.insert(S.events_log, { id = "consequence", t = S.clock, kind = "towel", name = self.entity.name })
     local n = m.world_forward * -1
     local hit = physics.raycast(m.world_position + n * 0.25, vector.create(0, -1, 0), 3.0, nil, S.paul)
     local floor_y = if hit then hit.point.y else m.world_position.y - 1.5

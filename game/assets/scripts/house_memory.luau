@@ -4,6 +4,9 @@
 -- he left shut stands open (or one he left open is shut), or the bathroom tap is running.
 -- Rules are in anomalies.luau. Restoring: interact on any photo puts the row back; a door is
 -- restored by setting it back; the tap by turning it off at the sink (fixtures.luau).
+--
+-- Nothing changes by itself (acts.luau, research/08 C11): a change is asked of the Sweetheart
+-- ("act_request"), and made only when its body has been there and done it ("act_done").
 local S = require("scripts/state")
 local A = require("scripts/anomalies")
 local Voice = require("scripts/voice")
@@ -130,8 +133,29 @@ function Memory:is_open(kind, name)
     return false
 end
 
--- Try one change. Returns true if the house moved something.
+-- Where the work is done, for each kind of change (the act's target).
+function Memory:act_at(o)
+    if o.kind == "photos" then
+        local a, b
+        for _, e in self.photos do
+            if e.name == self.order[o.i] then a = e end
+            if e.name == self.order[o.i + 1] then b = e end
+        end
+        if a and b then return (a.world_position + b.world_position) * 0.5 end
+    elseif o.kind == "door" then
+        local e = self.doors[o.name]
+        return e and e.valid and e.world_position or nil
+    elseif o.kind == "tap" then
+        return self.sink and self.sink.world_position or nil
+    elseif o.kind == "tv" then
+        return self.tv[2] and self.tv[2].e.world_position or nil
+    end
+    return nil
+end
+
+-- Try one change: choose it and send the Sweetheart to make it. Returns true if it was sent.
 function Memory:change()
+    if S.act_busy or self.pending then return false end
     local options = {}
     -- Photos: two neighbours, both out of sight, trade places.
     if #self.photos >= 2 and not self:is_open("photos") then
@@ -162,6 +186,17 @@ function Memory:change()
     end
     if #options == 0 then return false end
     local o = options[math.random(1, #options)]
+    local at = self:act_at(o)
+    if not at then return false end
+    o.name = o.name or "Hall Photos"
+    self.pending = o
+    events.emit("act_request", { kind = o.kind, name = o.name, at = at })
+    return true
+end
+
+-- The act is done: the change is made now, by its hands.
+function Memory:apply(o)
+    table.insert(S.events_log, { id = "consequence", t = S.clock, kind = o.kind, name = o.name })
     if o.kind == "photos" then
         self.order = A.swapped(self.order, o.i, o.i + 1)
         self:place_photos()
@@ -182,7 +217,6 @@ function Memory:change()
         table.insert(self.open, { kind = "door", name = o.name })
         events.emit("anomaly", { kind = "door", name = o.name })
     end
-    return true
 end
 
 function Memory:update(dt)
@@ -231,6 +265,19 @@ function Memory:update(dt)
 end
 
 function Memory:on_event(name, p)
+    local o = self.pending
+    if o and p and p.kind == o.kind and p.name == o.name then
+        if name == "act_done" then
+            self.pending = nil
+            self:apply(o)
+            return
+        elseif name == "act_abort" then
+            -- Seen, or nowhere to stand: nothing moved. It may try again a little sooner.
+            self.pending = nil
+            self.since = math.max(0, A.GAP - 20)
+            return
+        end
+    end
     if name == "tv_restore" then self:turn_tv(0) return end   -- fixtures.luau: he set it back
     if name ~= "interact" or not p or not CAPTIONS[p.name] then return end
     if not A.same(self.order, self.baseline.photos) then

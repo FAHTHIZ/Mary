@@ -24,10 +24,15 @@
 -- view (peripheral, so it is gone at the centre of his gaze). Her eyes go between it and him
 -- (mary_eyes.luau): she is looking at it, and he can only see it by looking at her.
 -- It always faces Paul when it is placed (the mesh faces local +Z).
+--
+-- The backstage is real (acts.luau, research/08 C11): when the house changes, it is because the
+-- body went there and did it. S.sweetheart_where is "act" while it is away doing so.
 local S = require("scripts/state")
 local Regard = require("scripts/regard")
 local Lost = require("scripts/lost")
 local Silence = require("scripts/silence")
+local Acts = require("scripts/acts")
+local A = require("scripts/anomalies")
 
 local Sweet = {}
 Sweet.min_distance = 0.9
@@ -54,7 +59,92 @@ function Sweet:start()
     self.edge = false
     self.edge_side = 1
     self.close = 0          -- metres gained on Paul by steps taken while frontstage (section 22)
+    self.act = nil          -- the act it is doing (acts.luau), if any
     S.sweetheart = self
+    S.act_busy = false
+end
+
+-- ---------------------------------------------------------------- the backstage, for real (C11)
+
+-- A floor spot `stand` metres from `at`, with nothing solid between the spot and the thing,
+-- preferring the side away from Paul. nil if there is none.
+function Sweet:act_spot(at, stand)
+    local away = nil
+    if S.paul and S.paul.valid then
+        local d = at - S.paul.position
+        d = vector.create(d.x, 0, d.z)
+        if vector.magnitude(d) > 1e-3 then away = d / vector.magnitude(d) end
+    end
+    for _, dir in Acts.directions(away) do
+        local chest = vector.create(at.x, at.y, at.z)
+        local hit = physics.raycast(chest, dir, stand + 0.25, nil, S.paul)
+        if not hit then
+            local p = chest + dir * stand
+            local floor = physics.raycast(p, vector.create(0, -1, 0), 2.6, nil, S.paul)
+            if floor and at.y - floor.point.y < 2.4 then return floor.point end
+        end
+    end
+    return nil
+end
+
+-- Can Paul see the spot (a 1.4 m-high point above it) right now?
+function Sweet:spot_seen(spot)
+    local eye, fwd = Sweet.view()
+    if not eye then return false end
+    local p = spot + vector.create(0, 1.4, 0)
+    local to = p - eye
+    local d = vector.magnitude(to)
+    if d < 0.05 then return true end
+    local hit = physics.raycast(eye, to / d, d, nil, S.paul)
+    local blocked = hit ~= nil and hit.distance < d - 0.3
+    return not A.unseen(eye, fwd, p, blocked)
+end
+
+function Sweet:act_log(id, a)
+    table.insert(S.events_log, { id = id, t = S.clock, kind = a.kind, name = a.name,
+        pos = if a.spot then { a.spot.x, a.spot.y, a.spot.z } else nil })
+end
+
+function Sweet:act_end(a, how)
+    self:act_log(if how == "done" then "act_done" else "act_abort", a)
+    events.emit(if how == "done" then "act_done" else "act_abort", { id = a.id, kind = a.kind, name = a.name })
+    self.act = nil
+    S.act_busy = false
+    self.pos = nil   -- it goes back to its places from here, by the usual rules
+end
+
+-- Returns true while the act owns the body this frame.
+function Sweet:update_act(dt)
+    local a = self.act
+    if not a then return false end
+    -- The Hag, the edge of vision and the endings take the body back: the act is left undone.
+    if S.paralysis == true or self.edge or not S.mary.alive then self:act_end(a, "abort") return false end
+    for _, what in Acts.step(a, dt, self:spot_seen(a.spot)) do
+        if what == "step" then
+            -- Steps are heard from the spot's side of the house: where it is going, not where it was.
+            local at = if self.pos then self.pos + (a.spot - self.pos) * (a.stepped / a.steps) else a.spot
+            local vol = 0.08 + 0.04 * S.stage
+            audio.play(self.step_clip, { volume = vol, pitch = 0.9, bus = "Sfx", position = at })
+            events.emit("sound", { kind = "sweetheart_step", position = at, volume = vol, source = "sweetheart" })
+            self:show(false)   -- between places it is nowhere a reflection could find it
+        elseif what == "arrive" then
+            self.pos = a.spot
+            self.entity.position = a.spot
+            if a.at then
+                local yaw = Sweet.facing_yaw(a.spot, a.at)
+                if yaw then self.entity.rotation = vector.create(0, yaw, 0) end
+            end
+            S.sweetheart_pos = a.spot
+            self:show(true)
+            self:act_log("act", a)
+        elseif what == "done" then
+            self:act_end(a, "done")
+        elseif what == "abort" then
+            self:act_end(a, "abort")
+        end
+    end
+    S.sweetheart_where = "act"
+    return true
 end
 
 -- Body on or off (off while it has no place to stand, so it never lingers in a stale spot).
@@ -226,6 +316,7 @@ function Sweet:update(dt)
         return
     end
     self:set_edge(Sweet.edge_mode())
+    if self:update_act(dt) then return end
     if self.edge then
         S.sweetheart_where = "front"
         return self:update_edge(dt)
@@ -350,6 +441,19 @@ function Sweet:whisper()
 end
 
 function Sweet:on_event(name, p)
+    if name == "act_request" and p and p.at and Acts.KINDS[p.kind] then
+        if self.act or self.edge or S.paralysis == true or S.scene_1943 then
+            events.emit("act_abort", { kind = p.kind, name = p.name })
+            return
+        end
+        local spot = self:act_spot(p.at, Acts.KINDS[p.kind].stand)
+        if not spot then events.emit("act_abort", { kind = p.kind, name = p.name }) return end
+        self.act = Acts.new(p.kind, p.name, spot, self.pos)
+        self.act.at = p.at
+        S.act_busy = true
+        self:act_log("act_begin", self.act)
+        return
+    end
     if name == "sound" and p and p.source == "paul" then
         -- Section 26: in the dark after the fuse it comes to sound.
         self.close = Silence.apply(self.close, Silence.gain(p.kind, Silence.active(S.power.upstairs)))

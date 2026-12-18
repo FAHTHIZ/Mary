@@ -13,7 +13,8 @@ Everything else is the shipping game: the real scene, all 65 scripts, the schedu
 dies at 2:23, the fuse at 2:47, the shotgun at 2:52...), the epilogue and the credits. A probe
 entity writes what happened into its own name, read back from the saved scene (simulate does
 not print script logs). Reported per ending: the ending resolved, whether the credits came,
-the scheduled events that fired, script errors, and the wall time.
+the scheduled events that fired, the Sweetheart's acts and the house changes they made (an
+ending fails if any change had no act: research/08 C11), script errors, and the wall time.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
@@ -58,7 +59,15 @@ function Probe:update(dt)
     table.sort(fired)
     self.entity.name = "PROBE|" .. tostring(S.ending or S.__probe_ending or "none") .. "|" .. tostring(S.over == true)
         .. "|" .. string.format("%.1f", self.credits_at) .. "|" .. S.clock_text() .. "|" .. tostring(S.mary.alive)
-        .. "|" .. table.concat(fired, ",")
+        .. "|" .. table.concat(fired, ",") .. "|" .. self:backstage()
+end
+-- research/08 C11: every consequence in the night's log has its act (scripts/acts.luau).
+function Probe:backstage()
+    local acts, cons = 0, 0
+    for _, e in S.events_log do
+        if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1 end
+    end
+    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log)
 end
 return Probe
 '''
@@ -100,8 +109,10 @@ def run(victus, name, sc, scale, frames):
         probe = next((e["name"] for e in json.loads(out.read_text())["entities"] if e["name"].startswith("PROBE|")), None)
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
-        _, ending, over, cat, clock, alive, fired = probe.split("|")
+        _, ending, over, cat, clock, alive, fired, backstage = probe.split("|")
+        acts, cons, missing = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
+                "acts": acts, "consequences": cons, "unacted": missing,
                 "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": r.stdout.strip()}
 
 
@@ -118,10 +129,11 @@ def main():
     for name, sc in SCENARIOS.items():
         if a.k and a.k not in name: continue
         r = run(a.victus, name, sc, a.scale, frames)
-        ok = r["ending"] == name and r["credits"] and r["errors"] == 0
+        ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
+              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))

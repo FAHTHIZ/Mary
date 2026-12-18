@@ -7,6 +7,7 @@
 --   the Hag at her bedside                        between it and Paul, 1.5 s each (G-23)
 --   Paul in her room otherwise                    at him (his face), if he is in front of her
 --   just after Continue, he is not in her room     the door he left by (research/08 C18)
+--   away in the house, doing something (C11)        towards it, as far as her eyes turn
 --   alone                                         the ceiling, drifting
 --   agonal breathing or dead                      half closed, fixed
 local MaryEyes = {}
@@ -25,6 +26,8 @@ function MaryEyes.target(s)
     -- Quitting was stepping out: when he comes back she is waiting for him at the door.
     if s.watching_door and not s.paul_in_room then return "door" end
     if s.where == "back" then return "sweetheart" end
+    -- Away doing something in the house (acts.luau): her eyes follow it there.
+    if s.where == "act" then return "sweetheart" end
     if s.where == "front" and s.paul_in_room then return "sweetheart" end
     if s.paul_in_room then return "paul" end
     return "ceiling"
