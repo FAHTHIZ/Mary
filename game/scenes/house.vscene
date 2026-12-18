@@ -14229,13 +14229,13 @@
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.88,
-      0.88,
-      0.86,
+      0.74,
+      0.68,
+      0.56,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.4,
+     "roughness": 0.45,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -14489,6 +14489,708 @@
     },
     "Tags": {
      "tags": "interactable seat pillow_spot"
+    }
+   }
+  },
+  {
+   "uuid": "69215385-8785-5306-b6d1-4ba2f34d1aeb",
+   "name": "Oxygen Concentrator Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.21,
+      0.13,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.49,
+      3.4480000000000004,
+      2.8499999999999996
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3900000000000001,
+      0.020000000000000018,
+      0.31000000000000005
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b2680663-8f5c-5ff4-998c-e522201b6c87",
+   "name": "Oxygen Concentrator Plinth",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.49,
+      2.7805,
+      2.8499999999999996
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3900000000000001,
+      0.04499999999999993,
+      0.31000000000000005
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ec47c2d2-686c-58e1-9385-27707c549790",
+   "name": "Oxygen Concentrator Panel",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.11,
+      0.11,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.6829999999999998,
+      3.2729999999999997,
+      2.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006000000000000005,
+      0.22999999999999998,
+      0.20000000000000018
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "62f17b0f-0d92-5489-8e29-8c119c24ab5f",
+   "name": "Oxygen Concentrator Flowmeter",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.76,
+      0.76,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.697,
+      3.293,
+      2.7960000000000003
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000002,
+      0.13000000000000034,
+      0.021999999999999797
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "01733b64-f46e-5d70-be53-21c1aeec97b8",
+   "name": "Oxygen Concentrator Flowmeter Ball",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.2,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.697,
+      3.281,
+      2.796
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.016000000000000014,
+      0.016000000000000014,
+      0.016000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "95def69b-e696-5781-b8cb-dc68888b31c2",
+   "name": "Oxygen Concentrator Flow Knob",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.8,
+      0.82,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.698,
+      3.37,
+      2.7960000000000003
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.020000000000000018,
+      0.028000000000000025
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5a30d1b9-77e1-5a24-8b77-e3fa7f4fd3ce",
+   "name": "Oxygen Concentrator Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.12,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.692,
+      3.318,
+      2.905
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.01200000000000001,
+      0.03000000000000025,
+      0.040000000000000036
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6ec6ff5d-5a5e-51be-87fa-aad010870bd9",
+   "name": "Oxygen Concentrator Hour Meter",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.688,
+      3.2104999999999997,
+      2.9025
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0040000000000000036,
+      0.02499999999999991,
+      0.06499999999999995
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "35ebd765-64a4-59f7-b9fb-cccd51101657",
+   "name": "Oxygen Concentrator Label",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.82,
+      0.8,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.6869999999999998,
+      3.113,
+      2.8499999999999996
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0020000000000000018,
+      0.04999999999999982,
+      0.18000000000000016
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "49b17efa-c0ff-54dd-b6a6-803b20de2d0d",
+   "name": "Oxygen Concentrator Humidifier",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.84,
+      0.86,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.725,
+      3.228,
+      2.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07000000000000006,
+      0.1200000000000001,
+      0.06999999999999984
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "91e919d7-3745-59ed-8380-aa64d36fb4d0",
+   "name": "Oxygen Concentrator Humidifier Cap",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.9,
+      0.9,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.725,
+      3.303,
+      2.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07000000000000006,
+      0.029999999999999805,
+      0.06999999999999984
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b263329b-593f-5491-ab88-6bfde2ead5b6",
+   "name": "Oxygen Concentrator Grille",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      2.9779999999999998,
+      3.002
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.23999999999999977,
+      0.0040000000000000036
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f329dbe1-e3be-5543-ad16-a58b059db3db",
+   "name": "Oxygen Concentrator Louvre 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      2.879,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.011999999999999567,
+      0.008000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "01155516-8179-5f6a-bc48-133cb367276d",
+   "name": "Oxygen Concentrator Louvre 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      2.9189999999999996,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.01200000000000001,
+      0.008000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4c49bc64-8b80-5cca-b6dc-26f728d3773c",
+   "name": "Oxygen Concentrator Louvre 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      2.9589999999999996,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.01200000000000001,
+      0.008000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "407eebfe-86a7-5c17-af3d-6cfcf2da2a5f",
+   "name": "Oxygen Concentrator Louvre 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      2.9989999999999997,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.01200000000000001,
+      0.008000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dfb72269-3aa3-5381-9330-0e00d839a54a",
+   "name": "Oxygen Concentrator Louvre 5",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      3.0389999999999997,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.01200000000000001,
+      0.008000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ce2c1463-6c5f-5ad4-b46a-642b2785042b",
+   "name": "Oxygen Concentrator Louvre 6",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.74,
+      0.68,
+      0.56,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4900000000000002,
+      3.0789999999999997,
+      3.008
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26,
+      0.01200000000000001,
+      0.008000000000000007
+     ]
     }
    }
   },

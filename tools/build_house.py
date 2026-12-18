@@ -436,6 +436,48 @@ for e in entities[-5:]:
     p = e["components"]["Transform"]["position"]
     p[1] += UP
 
+# The oxygen concentrator, a rented 1979 floor unit (research/16 R16-4: it was a plain white box,
+# the nearest thing to the camera in Mary's room). Beige enamel cabinet with a
+# woodgrain vinyl lid, its controls on the side facing the room: a flowmeter (a glass tube and
+# its ball), the flow knob, a rocker switch, an hour meter, and a bubble humidifier bottle; the
+# intake louvres face the door. The box above stays as its collider. The parts are probe-lit, not
+# lightmapped, and occupy the same volume, so the bake still holds.
+# The original lightmapped box stays as the cabinet so its baked bounce is kept; it is lifted
+# A dark kick band wraps its foot.
+_oc = next(e for e in entities if e["name"] == "Oxygen Concentrator")["components"]["MeshRenderer"]
+_oc["base_color"] = [0.74, 0.68, 0.56, 1]   # beige enamel
+_oc["roughness"] = 0.45
+
+
+def concentrator_part(name, x0, y0, z0, x1, y1, z1, col, rough, prim="cube", metal=0.0, shadows=True):
+    box("Oxygen Concentrator " + name, x0, UP + y0, z0, x1, UP + y1, z1, col, solid=False, rough=rough)
+    m = entities[-1]["components"]["MeshRenderer"]
+    m["lightmapped"] = False
+    m["primitive"] = prim
+    m["metallic"] = metal
+    m["cast_shadows"] = shadows
+
+
+BEIGE, DARK, CHROME = [0.74, 0.68, 0.56, 1], [0.08, 0.08, 0.08, 1], [0.80, 0.80, 0.82, 1]
+concentrator_part("Lid", 1.295, 0.68, 2.695, 1.685, 0.70, 3.005, [0.30, 0.21, 0.13, 1], 0.55)
+concentrator_part("Plinth", 1.295, 0.0, 2.695, 1.685, 0.045, 3.005, DARK, 0.7)
+# The control panel on the room side (+x): a black fascia with the instruments.
+concentrator_part("Panel", 1.680, 0.40, 2.75, 1.686, 0.63, 2.95, [0.11, 0.11, 0.11, 1], 0.35)
+concentrator_part("Flowmeter", 1.686, 0.47, 2.785, 1.708, 0.60, 2.807, [0.70, 0.76, 0.76, 1], 0.08, "cylinder", shadows=False)
+concentrator_part("Flowmeter Ball", 1.689, 0.515, 2.788, 1.705, 0.531, 2.804, CHROME, 0.2, "sphere", metal=1.0, shadows=False)
+concentrator_part("Flow Knob", 1.686, 0.602, 2.782, 1.710, 0.622, 2.810, CHROME, 0.25, "cylinder", metal=1.0)
+concentrator_part("Switch", 1.686, 0.545, 2.885, 1.698, 0.575, 2.925, [0.62, 0.12, 0.06, 1], 0.4)
+concentrator_part("Hour Meter", 1.686, 0.44, 2.87, 1.690, 0.465, 2.935, [0.86, 0.84, 0.78, 1], 0.3)
+concentrator_part("Label", 1.686, 0.33, 2.76, 1.688, 0.38, 2.94, [0.82, 0.80, 0.74, 1], 0.6)
+# The bubble humidifier hangs on the panel: a water bottle with a white cap, the tubing up and away.
+concentrator_part("Humidifier", 1.690, 0.41, 2.835, 1.760, 0.53, 2.905, [0.78, 0.84, 0.86, 1], 0.12, "cylinder", shadows=False)
+concentrator_part("Humidifier Cap", 1.690, 0.53, 2.835, 1.760, 0.56, 2.905, [0.90, 0.90, 0.88, 1], 0.4, "cylinder")
+# Intake louvres on the door side (+z): six slats over a dark grille.
+concentrator_part("Grille", 1.36, 0.10, 3.000, 1.62, 0.34, 3.004, DARK, 0.8)
+for k in range(6):
+    y = 0.115 + k * 0.04
+    concentrator_part(f"Louvre {k + 1}", 1.36, y, 3.004, 1.62, y + 0.012, 3.012, BEIGE, 0.45)
+
 # Paul's room
 box("Paul's Bed", 6.2, UP, 0.3, 7.2, UP + 0.55, 2.3, [0.3, 0.35, 0.5, 1], rough=0.9, tags=["seat", "bed"])
 box("Paul's Nightstand", 5.6, UP, 0.3, 6.05, UP + 0.6, 0.75, [0.35, 0.25, 0.15, 1], "planks")

@@ -23,6 +23,7 @@ SHOTS = {
     "kitchen":      (5.3, 1.6, 7.2, 90, -12),
     "kitchen_light": (3.6, 1.5, 5.7, 180, 28),    # the ceiling fixture over the table (R16-3)
     "front_room":   (2.7, 1.6, 3.6, 17, -10),
+    "concentrator": (2.40, UP + 1.10, 3.30, 70, -30),  # the oxygen concentrator by the bed (R16-4)
     "mary_bed":     (1.9, UP + 1.5, 2.9, 30, -25),
     # Bedside, from the chair: her face (tools/make_mary.py), the first close look the player gets.
     "mary_face":    (1.45, UP + 1.42, 1.25, 64, -31),
