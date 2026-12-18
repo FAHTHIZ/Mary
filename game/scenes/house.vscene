@@ -18109,6 +18109,48 @@
    }
   },
   {
+   "uuid": "cc356dbf-99dd-5eef-862c-0beb4e1940e0",
+   "name": "Stair Light Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.94,
+      3.9555,
+      3.965
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.009999999999999787,
+      0.11500000000000021,
+      0.06999999999999984
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
+    }
+   }
+  },
+  {
    "uuid": "5e42f4ff-4686-5ef5-9e24-30ac24c9503f",
    "name": "Stair Light",
    "components": {
@@ -18132,7 +18174,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": false
+      "on": false,
+      "switch": "Stair Light Switch"
      }
     },
     "Transform": {

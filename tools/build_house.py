@@ -553,7 +553,9 @@ bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True,
 # by the front door, with nothing to see and nothing to switch). Off at 1:58; the shade is its switch.
 bulb("Front Room Lamp", 2.84, 0.82, 1.33, lumens=800, on=False, shade=True)
 bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True, switch=(3.494, -0.95, 6.494, 3.506, -0.38, 6.506))   # its pull chain
-bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False)
+# Its plate is at the top of the flight, on the stairwell's east wall, where a hand coming up finds it.
+bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False,
+     switch=(3.935, UP + 1.14, 3.93, 3.945, UP + 1.255, 4.00))
 # Paul's room at 1:58: his bulb is off and the hall bulb is dead, so the only light that reaches
 # him is Mary's lamp, down the hall and through his open door, bounced off the hall walls. VICTUS
 # has no real-time bounce, so the bounce is a dim, warm, shadowless lamp just inside his door on
