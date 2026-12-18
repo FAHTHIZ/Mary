@@ -37,6 +37,14 @@ function Door:is_open() return math.abs(self:angle()) > 20 end
 
 function Door:fixed_update(dt)
     if not self.driving then return end
+    -- Physics runs on under the pause screen (only the game's clock stops): hold a swinging
+    -- door where it is, and pick the swing up again on resume (the stall timer does not count).
+    -- Not under the boot screen: the doors settle to their authored angles behind it.
+    if S.paused and not S.booting then
+        self.entity:set_motor(true, 0)
+        self.last = nil
+        return
+    end
     local a = self:angle()
     local err = self.goal - math.abs(a)
     if math.abs(err) < 2 then
