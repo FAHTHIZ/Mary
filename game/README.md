@@ -38,6 +38,24 @@ python3 ../tools/validate_scene.py                            # 0 errors: physic
 | Pause | Escape | Start |
 | Help | H | Back |
 
+### On a phone
+
+Nothing is drawn on the screen: no sticks, no buttons (`scripts/controls.luau`, PRODUCTION_BIBLE §9.3).
+
+| Action | Touch |
+|---|---|
+| Move | Left part of the screen: a floating stick where the thumb lands; push past its edge to hurry |
+| Look | Drag on the right part |
+| Interact | Tap the right part |
+| Hold (her hand, his breath, the hand mirror) | Long press on the right part |
+| Speak (keep holding at her hand to hum) | Two-finger press on the right part |
+| Look back over the shoulder | A fast flick down on the right part |
+| Crouch | Double tap on the left part |
+| Flashlight | Two-finger tap on the left part |
+| Pause | Android back button |
+
+Phones render at `rendering.mobile_quality = medium` with a 30 fps target (`victus.project`).
+
 There is no run and no jump. There is no HUD beyond a small dot when something is in reach, and the subtitles.
 
 ## Layout

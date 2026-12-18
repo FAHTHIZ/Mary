@@ -2,6 +2,7 @@
 -- No loops, no chapters, no time skips: one second of play is one second of the night.
 -- It advances the clock, changes stage, fires the scheduled events once each, autosaves every
 -- 60 seconds so a crash costs at most a minute, and resolves the ending at 3:10.
+local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Paralysis = require("scripts/paralysis")
 
@@ -76,7 +77,7 @@ function Night:paralysis(dt)
         Paralysis.begin(hag)
         events.emit("paralysis", { phase = "DROWSY" })
     end
-    local struggling = vector.magnitude(input.vector("move_x", "move_y")) > 0.3
+    local struggling = vector.magnitude(Controls.move()) > 0.3
     local bedside = S.room == "marys_room" and S.mary.alive
     for _, what in Paralysis.step(hag, dt, struggling, bedside) do
         if what == "enter:ASLEEP" then

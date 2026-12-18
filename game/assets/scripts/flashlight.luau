@@ -3,6 +3,7 @@
 -- browns out for a moment when he is shaking. It moves with his hand, so Nerve tremor
 -- (9 Hz physiological tremor, scaled by stress) shows up in the beam.
 -- F (gamepad Y) toggles it.
+local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Nerve = require("scripts/nerve")
 
@@ -21,7 +22,7 @@ end
 function Torch:update(dt)
     -- A directed scene can hold the torch dead (cellar_1943.luau: the batteries "die" on the stair).
     local held_dead = (S.torch_dead_until or 0) > time.now()
-    if input.action_pressed("flashlight") and not S.cinematic then
+    if Controls.pressed("flashlight") and not S.cinematic then
         self.on = not self.on
         audio.play("audio/sfx/torch_click.wav", { volume = 0.45, bus = "Sfx" })
     end

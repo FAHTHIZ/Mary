@@ -5,6 +5,7 @@
 -- the plug instead, a small hand closes on his wrist for 0.4 s and lets go, and the water is
 -- pink. On the bath mat, where nothing was: a 1966 hospital bracelet, ORRIS, PAVOL, 6Y.
 -- (Tess, message 3: "You don't remember the tub." Walter, notebook: "He has its ears.")
+local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
 
@@ -52,7 +53,7 @@ function Tub:on_event(name, p)
         Voice.show("Walter's tub. Rust under the cold tap.", 2.5)
     elseif self.phase == "running" then
         -- Close the tap, or reach in? Holding Hold while interacting reaches for the plug.
-        if input.action("hold") then self:grip() else self:close() end
+        if Controls.action("hold") then self:grip() else self:close() end
     elseif self.phase == "gripped" then
         self:close()
     end
