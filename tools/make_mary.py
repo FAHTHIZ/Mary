@@ -554,9 +554,14 @@ def hairness(P, M):
 
 
 def gown_flag(P, M, B, src=None):
-    """Covered by the nightgown: the torso and the arms to 4 cm above the wrist; a scoop neck."""
+    """Covered by the nightgown: the torso and the arms to 4 cm above the wrist; a round neck that
+    covers her shoulders, with a shallow scoop at the front (research/16 R16-6: the old line sat
+    below the shoulder tops, an off-the-shoulder neckline that left her shoulders and upper chest
+    bare - from the bedside chair it read as a gown open down the front)."""
     y, z = P[:, 1], P[:, 2]
-    line = M.clav[1] + 0.030 - 0.035 * smooth01((z - (M.neck[2] + 0.01)) / 0.04) + 0.012 * smooth01(((M.neck[2] - 0.02) - z) / 0.03)
+    sh = smooth01((np.abs(P[:, 0]) - 0.055) / 0.03)          # 0 round the neck, 1 out on the shoulders
+    front = smooth01((z - (M.neck[2] + 0.01)) / 0.04) * (1 - sh)
+    line = M.clav[1] + 0.035 + 0.035 * sh - 0.045 * front + 0.012 * smooth01(((M.neck[2] - 0.02) - z) / 0.03)
     g = y < line
     for t in ("L", "R"):
         e, w = M.fingers[t + "e"], M.fingers[t + "w"]
@@ -569,7 +574,7 @@ def gown_flag(P, M, B, src=None):
 
 # ---- textures --------------------------------------------------------------------------------
 
-SKIN = np.array([0.60, 0.45, 0.385])
+SKIN = np.array([0.52, 0.45, 0.40])   # R16-6: ashen (was 0.60/0.45/0.385, which read salmon under 2700 K)
 LIPS = np.array([0.36, 0.25, 0.285])   # mauve: a little cyanosis, she is on oxygen
 BROW = np.array([0.42, 0.40, 0.38])
 NAIL = np.array([0.52, 0.46, 0.50])   # pale, faintly blue nail beds
@@ -650,7 +655,7 @@ def skin_maps(tx, P, N, M):
     col *= (1 - 0.22 * veins[:, None] * np.array([0.6, 0.35, 0.0]))
     col = col * (1 - nails[:, None]) + NAIL * nails[:, None]
     # She is dying: grey under the colour.
-    col = col * 0.84 + np.array([0.50, 0.46, 0.43]) * 0.16
+    col = col * 0.70 + np.array([0.50, 0.48, 0.45]) * 0.30   # R16-6: more pallor (was 0.16)
     # Height (metres).
     H = 0.00006 * f2 - 0.00003 * (f3 > 0.5)
     fh = bake.band(rel[:, 1], 0.030, 0.078, 0.008) * bake.band(rel[:, 0], -0.050, 0.050, 0.012) * front * (1 - hair)
@@ -948,7 +953,8 @@ def assemble(B, size):
     r_r = meshops.renderable(meshops.Quads(rest_d, qd.f, qd.uv, qd.fuv))
     col, nrm, orm = bake_maps(r_h, r_r, size, lambda tx, P, N: skin_maps(tx, P, N, M))
     save_vmat(os.path.join(LIB, "mary_skin"), "mary_skin", tex=(col, nrm, orm), note="aged skin, procedural",
-              sss=((0.80, 0.24, 0.16), 0.55))   # blood under thin old skin: the shadow edge softens and reddens
+              sss=((0.72, 0.32, 0.22), 0.45))   # blood under thin old skin: the shadow edge softens and reddens
+    # (R16-6: less saturated and thinner than D-48's 0.80/0.24/0.16 at 0.55, which read orange under 2700 K)
     parts["Skin"] = r_h
     # Lids: the faces the closing moves, at their closed positions, over the open ones.
     moved = np.linalg.norm(closed_d - qd.v, axis=1) > 0.0004

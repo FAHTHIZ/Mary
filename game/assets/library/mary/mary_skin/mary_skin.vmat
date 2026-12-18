@@ -38,9 +38,9 @@
   "blend": "opaque",
   "occlusion_strength": 1,
   "subsurface_color": [
-    0.8,
-    0.24,
-    0.16
+    0.72,
+    0.32,
+    0.22
   ],
-  "subsurface_thickness": 0.55
+  "subsurface_thickness": 0.45
 }
