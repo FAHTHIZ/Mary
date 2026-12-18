@@ -21,6 +21,7 @@ local Silence = require("scripts/silence")
 local Bedside = require("scripts/bedside")
 local Breath = require("scripts/breath")
 local Posture = require("scripts/posture")
+local Interp = require("scripts/interp")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -56,6 +57,7 @@ function Paul:start()
     self.vel = vector.create(0, 0, 0)
     self.crouched = false
     self.eye_y = self.eye_height
+    self.smooth = Interp.new()   -- the eyes are drawn between physics steps (interp.luau)
     self.stride_t = 0
     self.side = 1
     self.echoes = {}
@@ -234,7 +236,12 @@ function Paul:body(dt)
     back = 150 * (self.look_back * self.look_back * (3 - 2 * self.look_back))
     S.looking_back = self.look_back > 0.6
     if self.eyes then
-        self.eyes.position = vector.create(bob_x, self.eye_y + bob_y - 0.015, 0)
+        -- Between physics steps (interp.luau), in the body's frame (it faces self.yaw).
+        local o = Interp.frame(self.smooth, self.entity.position, dt, time.fixed_delta())
+        local r = math.rad(self.yaw)
+        local c, sn = math.cos(r), math.sin(r)
+        local lx, lz = o.x * c - o.z * sn, o.x * sn + o.z * c
+        self.eyes.position = vector.create(bob_x + lx, self.eye_y + bob_y - 0.015 + o.y, lz)
         self.eyes.rotation = vector.create(self.pitch + sway_p, back, sway_r)
     end
 end
@@ -484,6 +491,10 @@ function Paul:load_state(d)
 end
 
 -- A hard cut (lost minutes): stand at `pos` (feet) facing `yaw` degrees, at rest, upright.
+function Paul:fixed_update(dt)
+    Interp.step(self.smooth, self.entity.position, dt)
+end
+
 function Paul:teleport(pos, yaw)
     self.yaw = yaw
     self.pitch = 0
