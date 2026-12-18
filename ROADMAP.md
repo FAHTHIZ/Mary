@@ -102,7 +102,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-16 | Regard profile (§24) | none | Done (D-43): `glass` and `away` effects live; `her`/`him` recorded, effects wait on Strange Face / Walter reflection |
 | G-17 | Silence after the fuse (§26) | G-14 | Done (D-18) |
 | G-18 | Vigil mode (§27) | G-15 | Done (D-43): the pre-night screen (content warning, subtitles, photosensitivity, pause-menu bleed, Vigil) |
-| G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
+| G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | Design decision | Planned, needs a decision (D-43 audit): §25 tapes shut Paul's childhood bedroom, where STORY_BIBLE §2 starts the night and the baby-monitor receiver sits; the linen closet holds the pads the Stage II dressing change needs and the towels for the mirrors, so locking it gates care; the cellar holds the fuse box. Not built until those are reconciled |
 | G-21 | Edge-of-vision Sweetheart (§6.3) with R-03 | R-03 | Done (D-13) |
 | G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III) | G-21 | Done (D-16) |
 | G-23 | The Hag at Mary's bedside: figure behind her bed, her eyes moving between it and Paul; fatigue-limit trigger | G-22, G-02 | Done (D-22) |
