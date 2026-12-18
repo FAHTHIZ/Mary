@@ -6,12 +6,12 @@
     1,
     1
   ],
-  "base_color_texture": "acd7e8b3-6860-4cd4-8c7a-3ee1b6fb5d56",
+  "base_color_texture": "4ce685e6-1766-5a66-8718-d5be3b3824bd",
   "metallic": 0,
-  "roughness": 0.55,
-  "metallic_roughness_texture": "4526ad54-3907-423f-a6bb-dbeb42c73cec",
-  "normal_texture": "e6ef7d6c-726f-41ee-bff0-1b05879ce281",
-  "normal_scale": 0.7,
+  "roughness": 0.45,
+  "metallic_roughness_texture": "3bb55c40-db02-51e4-99af-f219ecaf621d",
+  "normal_texture": "c695a652-f0e7-5a3b-bedf-bbf83421be4b",
+  "normal_scale": 1.0,
   "emissive": [
     0,
     0,
@@ -21,8 +21,8 @@
   "emissive_texture": null,
   "alpha_cutoff": 0,
   "uv_scale": [
-    0.8,
-    0.8
+    0.8202099737532808,
+    0.8202099737532808
   ],
   "uv_offset": [
     0,
@@ -39,5 +39,5 @@
   "occlusion_strength": 1,
   "triplanar": true,
   "triplanar_sharpness": 8,
-  "anti_tiling": 0.3
+  "anti_tiling": 0.0
 }

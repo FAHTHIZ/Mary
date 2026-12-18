@@ -1,0 +1,40 @@
+{
+  "victus_material": 1,
+  "base_color": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "base_color_texture": "4ce685e6-1766-5a66-8718-d5be3b3824bd",
+  "metallic": 1,
+  "roughness": 1,
+  "metallic_roughness_texture": "3bb55c40-db02-51e4-99af-f219ecaf621d",
+  "normal_texture": "c695a652-f0e7-5a3b-bedf-bbf83421be4b",
+  "normal_scale": 1,
+  "emissive": [
+    0,
+    0,
+    0
+  ],
+  "emissive_strength": 1,
+  "emissive_texture": null,
+  "alpha_cutoff": 0,
+  "uv_scale": [
+    1,
+    1
+  ],
+  "uv_offset": [
+    0,
+    0
+  ],
+  "filter": "linear",
+  "unlit": false,
+  "double_sided": false,
+  "shader": null,
+  "shader_params": [],
+  "vertex_alpha": "opacity",
+  "coverage_response": 1,
+  "blend": "opaque",
+  "occlusion_strength": 1
+}

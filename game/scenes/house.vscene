@@ -11,13 +11,13 @@
      "primitive": "cube",
      "material": "cc3fd288-bbc5-54e7-9467-6503100961d4",
      "base_color": [
-      1.6,
-      1.6,
-      1.6,
+      0.778,
+      0.803,
+      0.857,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.55,
+     "roughness": 0.45,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -16248,7 +16248,7 @@
      "metallic": 0.0,
      "roughness": 0.5,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -16363,9 +16363,9 @@
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.86,
-      0.84,
-      0.74,
+      0.62,
+      0.45,
+      0.14,
       1
      ],
      "metallic": 0.0,
@@ -17804,6 +17804,56 @@
       3.5,
       5.048,
       2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "1404ccf9-4941-583d-80dc-35b471702f38",
+   "name": "Paul's Room Door Spill",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 2.4,
+     "range": 9,
+     "shadows": false,
+     "radius": 0.03,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 160,
+      "on": true
+     }
+    },
+    "Transform": {
+     "position": [
+      4.85,
+      4.808,
+      3.7
      ],
      "rotation": [
       0,
@@ -20528,6 +20578,45 @@
     },
     "Tags": {
      "tags": "monitor interactable"
+    }
+   }
+  },
+  {
+   "uuid": "e00a9202-cc38-594a-8414-ed0021e09351",
+   "name": "Baby Monitor LED",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      0.25,
+      1.0,
+      0.35,
+      1
+     ],
+     "intensity": 0.02,
+     "range": 1.6,
+     "shadows": false,
+     "radius": 0.005,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Transform": {
+     "position": [
+      5.8,
+      3.458,
+      0.46
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -24047,53 +24136,68 @@
    "parent": "2d36312c-8633-5dac-a8d2-79448c90d7b5"
   },
   {
-   "uuid": "7137d5bd-84cb-5be5-bb69-37e9c8b2988a",
-   "name": "Kitchen Stool 1",
+   "uuid": "d2c1a62f-881e-557a-ac67-e67249576421",
+   "name": "Counter Toe Kick",
    "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
     "Transform": {
      "position": [
-      1.45,
-      -5.216476405095094e-05,
-      7.05
+      1.3,
+      0.05,
+      9.735
      ],
      "rotation": [
       0,
-      0.7071067811865475,
       0,
-      0.7071067811865476
+      0,
+      1
      ],
      "scale": [
-      1.4176202605502621,
-      1.4176202605502621,
-      1.4176202605502621
+      2.6,
+      0.1,
+      0.5299999999999994
      ]
     }
    }
   },
   {
-   "uuid": "4de37a61-bcce-5eb8-9203-8d75e3abb4a6",
-   "name": "Kitchen Stool 1 / wooden_stool_01",
+   "uuid": "1bdaf1fa-a458-56d3-b079-1b143f7ddd63",
+   "name": "Counter Carcass",
    "components": {
     "MeshRenderer": {
-     "mesh": "18e2edaf-3369-45e7-a84e-15d896748745",
-     "mesh_index": 0,
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      1,
-      1,
-      1,
+      1.036,
+      1.6,
+      1.6,
       1
      ],
-     "metallic": 0,
-     "roughness": 0.5,
+     "metallic": 0.0,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": true
     },
     "Transform": {
      "position": [
-      0,
-      0,
-      0
+      1.3,
+      0.488,
+      9.7
      ],
      "rotation": [
       0,
@@ -24102,62 +24206,37 @@
       1
      ],
      "scale": [
-      1,
-      1,
-      1
-     ]
-    }
-   },
-   "parent": "7137d5bd-84cb-5be5-bb69-37e9c8b2988a"
-  },
-  {
-   "uuid": "fda2232e-50a6-5d23-8825-ed6d7102e413",
-   "name": "Kitchen Stool 2",
-   "components": {
-    "Transform": {
-     "position": [
-      2.95,
-      -5.216476405095094e-05,
-      7.05
-     ],
-     "rotation": [
-      0,
-      0.7071067811865476,
-      0,
-      -0.7071067811865475
-     ],
-     "scale": [
-      1.4176202605502621,
-      1.4176202605502621,
-      1.4176202605502621
+      2.6,
+      0.776,
+      0.5999999999999996
      ]
     }
    }
   },
   {
-   "uuid": "698964bf-4ee5-5937-a617-416741d9ede5",
-   "name": "Kitchen Stool 2 / wooden_stool_01",
+   "uuid": "4d95d494-074b-506f-a428-35348ec3b645",
+   "name": "Counter Drawer 1",
    "components": {
     "MeshRenderer": {
-     "mesh": "18e2edaf-3369-45e7-a84e-15d896748745",
-     "mesh_index": 0,
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
      "base_color": [
-      1,
-      1,
-      1,
+      1.036,
+      1.6,
+      1.6,
       1
      ],
-     "metallic": 0,
-     "roughness": 0.5,
+     "metallic": 0.0,
+     "roughness": 0.55,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": true
     },
     "Transform": {
      "position": [
-      0,
-      0,
-      0
+      0.3,
+      0.7849999999999999,
+      9.391
      ],
      "rotation": [
       0,
@@ -24166,13 +24245,2007 @@
       1
      ],
      "scale": [
+      0.592,
+      0.16200000000000003,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b88a88e9-a5db-5b6b-8e87-187a0ec6d261",
+   "name": "Counter Drawer Pull 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.3,
+      0.7825,
+      9.373999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.09999999999999998,
+      0.015000000000000013,
+      0.016000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3e4438a2-1935-5dea-b47a-054a48956455",
+   "name": "Counter Door 1a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.15,
+      0.413,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.292,
+      0.566,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a3916de2-e9f6-5eed-8c4e-f3eeda5bc90a",
+   "name": "Counter Knob 1a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.25,
+      0.6219999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "532b921c-2fd4-5c5b-8ab8-4bf113f3c171",
+   "name": "Counter Door 1b",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.44999999999999996,
+      0.413,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.292,
+      0.566,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bc7063b7-3f18-5b36-a7c0-166a4b1b77d6",
+   "name": "Counter Knob 1b",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.35,
+      0.6219999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "11613fc5-a0c9-5ab1-8e6d-79414c04abed",
+   "name": "Counter Drawer 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.75,
+      0.7849999999999999,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.29200000000000004,
+      0.16200000000000003,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fa6fa4b0-0389-57e5-b3a3-88718dccf7cf",
+   "name": "Counter Drawer Pull 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.75,
+      0.7825,
+      9.373999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.10000000000000009,
+      0.015000000000000013,
+      0.016000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "523e2920-b13b-57f1-8b1b-c40d45d8db75",
+   "name": "Counter Door 2a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.75,
+      0.413,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.29200000000000004,
+      0.566,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "468ec30e-2d76-5fbb-ab93-f37e8f2d195a",
+   "name": "Counter Knob 2a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.65,
+      0.6219999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9e089e15-6736-5eae-8270-24118b8e3793",
+   "name": "Counter Drawer 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.25,
+      0.7949999999999999,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6920000000000001,
+      0.14200000000000002,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9aa5ec75-83f5-5511-b95b-217a8c8973fa",
+   "name": "Counter Door 3a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.075,
+      0.423,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.34199999999999997,
+      0.586,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "07b62193-0e10-5e35-b134-e43218cf8c83",
+   "name": "Counter Knob 3a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      0.6419999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8175a507-e8bb-529f-af21-72839cdb2e2b",
+   "name": "Counter Door 3b",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.425,
+      0.423,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3420000000000001,
+      0.586,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "171a7027-180c-5f44-926f-efd79b4b25be",
+   "name": "Counter Knob 3b",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.3,
+      0.6419999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d94eb20b-2d25-5b43-bd66-0cb9970088da",
+   "name": "Counter Drawer 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.85,
+      0.7849999999999999,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.492,
+      0.16200000000000003,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "910ee632-84d4-5b85-9468-a7b6d23d5c27",
+   "name": "Counter Drawer Pull 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.85,
+      0.7825,
+      9.373999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.10000000000000009,
+      0.015000000000000013,
+      0.016000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8d27f0bf-a3f6-5dde-b42a-fe4aad9e655e",
+   "name": "Counter Door 4a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.85,
+      0.413,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.492,
+      0.566,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "14df9b3b-6aac-504b-96d3-3ac73aa243c9",
+   "name": "Counter Knob 4a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.6500000000000001,
+      0.6219999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d998c23-420e-5c18-99e1-337d69e4e24c",
+   "name": "Counter Drawer 5",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.35,
+      0.7849999999999999,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.492,
+      0.16200000000000003,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "74eb5525-fb3c-5af0-8817-cd9afe1b9b3d",
+   "name": "Counter Drawer Pull 5",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.35,
+      0.7825,
+      9.373999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.09999999999999964,
+      0.015000000000000013,
+      0.016000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e5b41d8c-bc11-5877-83df-3b3f48e3bbab",
+   "name": "Counter Door 5a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.036,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.35,
+      0.413,
+      9.391
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.492,
+      0.566,
+      0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "92d7b805-2464-501b-a118-2d1c326c72b7",
+   "name": "Counter Knob 5a",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.5500000000000003,
+      0.6219999999999999,
+      9.371
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.02399999999999991,
+      0.021999999999998465
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ba075485-7c11-5ef6-aa9e-8842a226bdfd",
+   "name": "Counter Laminate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.6,
+      0.44,
+      0.13,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.3,
+      0.895,
+      9.682500000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.6,
+      0.038000000000000034,
+      0.6349999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0ff03c1d-0997-5b98-8e9b-262d312de76b",
+   "name": "Counter Edge Band",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.3,
+      0.895,
+      9.362
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.6,
+      0.04200000000000004,
+      0.006000000000000227
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fb4aa1d4-4a27-5cea-8a9f-de2a546c6e59",
+   "name": "Counter Backsplash",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.6,
+      0.44,
+      0.13,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.3,
+      0.9670000000000001,
+      9.99
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.6,
+      0.10599999999999998,
+      0.019999999999999574
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cfa09492-e471-574f-91d2-1b084c0d1dfe",
+   "name": "Fridge Door Seam",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.775,
+      1.1749999999999998,
+      9.248999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.75,
+      0.010000000000000009,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7deada08-f429-5e3e-9239-350515fbc5be",
+   "name": "Fridge Gasket",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.1,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.775,
+      0.8640000000000001,
+      9.249500000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7459999999999996,
+      1.508,
+      0.0009999999999994458
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f3889e61-caff-5daf-86df-53bd2757c396",
+   "name": "Fridge Freezer Handle",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.4725,
+      1.38,
+      9.2265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.025000000000000355,
+      0.28,
+      0.04299999999999926
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "347b7bad-b57b-5d60-a43c-1dc082d6cbe8",
+   "name": "Fridge Door Handle",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.4725,
+      0.8600000000000001,
+      9.2265
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.025000000000000355,
+      0.4800000000000001,
+      0.04299999999999926
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e814e546-8a00-5b96-9ec1-ffbe6f312521",
+   "name": "Fridge Kick Grille",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.08,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.775,
+      0.060000000000000005,
+      9.247
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.71,
+      0.08,
+      0.006000000000000227
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d18bae1f-dfeb-53ff-a203-75c18d5f9052",
+   "name": "Fridge Badge",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.04,
+      1.51,
+      9.248000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.11999999999999922,
+      0.020000000000000018,
+      0.0039999999999995595
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fd3b6725-b500-539c-9e0b-2f08612f35dc",
+   "name": "Dinette Chair 1 Seat",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
       1,
       1,
       1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      1.36,
+      0.44499999999999995,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41999999999999993,
+      0.04999999999999999,
+      0.41999999999999993
      ]
     }
-   },
-   "parent": "fda2232e-50a6-5d23-8825-ed6d7102e413"
+   }
+  },
+  {
+   "uuid": "21a58930-994f-5773-a706-95ac67d5df95",
+   "name": "Dinette Chair 1 Seat Band",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.36,
+      0.4225,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.42600000000000016,
+      0.015000000000000013,
+      0.42600000000000016
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "004fe8c0-d879-5e01-b373-8611f2d5f20b",
+   "name": "Dinette Chair 1 Leg 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.1800000000000002,
+      0.2075,
+      6.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "20cac15f-c95c-542d-b85a-6f1c68ec3899",
+   "name": "Dinette Chair 1 Leg 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.1800000000000002,
+      0.2075,
+      7.2299999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7f954ad5-bdcb-58ad-abe4-4a7670ce0e60",
+   "name": "Dinette Chair 1 Leg 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.54,
+      0.2075,
+      6.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fec207e4-6780-5a76-bd85-27d2aaa6e9c2",
+   "name": "Dinette Chair 1 Leg 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.54,
+      0.2075,
+      7.2299999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e1177b52-a2fe-5e23-855e-c9dbfe2e9bdc",
+   "name": "Dinette Chair 1 Back Post -15",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.1700000000000002,
+      0.685,
+      6.8999999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.43000000000000005,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "df737692-df6e-5b76-a9e7-d9380d9b6704",
+   "name": "Dinette Chair 1 Back Post 15",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.1700000000000002,
+      0.685,
+      7.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.021999999999999797,
+      0.43000000000000005,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f5521eb8-0e4e-5289-8eab-58dc4645ed94",
+   "name": "Dinette Chair 1 Back",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.1700000000000002,
+      0.785,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.20999999999999996,
+      0.3800000000000008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1fdc4000-de10-5a2d-98a0-9e1e34bcfe3c",
+   "name": "Dinette Chair 2 Seat",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.04,
+      0.44499999999999995,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41999999999999993,
+      0.04999999999999999,
+      0.41999999999999993
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c6f76448-bf68-538a-9281-90b5495fa6b0",
+   "name": "Dinette Chair 2 Seat Band",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.04,
+      0.4225,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.42600000000000016,
+      0.015000000000000013,
+      0.42600000000000016
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "149878c9-9eb2-5062-9b83-e8c5ee0dfc6f",
+   "name": "Dinette Chair 2 Leg 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.86,
+      0.2075,
+      6.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cfbeee9c-c4f8-579f-b54d-7d66647301e6",
+   "name": "Dinette Chair 2 Leg 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.86,
+      0.2075,
+      7.2299999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b1a6cb88-05a9-5cd0-8386-f67ba2323e5f",
+   "name": "Dinette Chair 2 Leg 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.22,
+      0.2075,
+      6.87
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f3fef63c-1b07-58df-b58f-3d2c6b102ad9",
+   "name": "Dinette Chair 2 Leg 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.22,
+      0.2075,
+      7.2299999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.415,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1e7d0424-ab29-56c6-8944-35958011a28e",
+   "name": "Dinette Chair 2 Back Post -15",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.23,
+      0.685,
+      6.8999999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.43000000000000005,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "687a1593-a630-5951-9096-e40cff8c3738",
+   "name": "Dinette Chair 2 Back Post 15",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.8,
+      0.8,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.23,
+      0.685,
+      7.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02200000000000024,
+      0.43000000000000005,
+      0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f1c354c5-e332-5822-a46f-716f281870c3",
+   "name": "Dinette Chair 2 Back",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.07,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.23,
+      0.785,
+      7.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.20999999999999996,
+      0.3800000000000008
+     ]
+    }
+   }
   },
   {
    "uuid": "940e666c-1437-526e-8086-910ade95aa36",

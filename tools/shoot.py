@@ -25,6 +25,9 @@ SHOTS = {
     "mary_bed":     (1.9, UP + 1.5, 2.9, 30, -25),
     "cellar":       (6.7, CELLAR + 1.6, 6.3, 140, -10),
     "exterior":     (3.6, 1.7, -9.0, 180, 4),
+    # The opening (opening.luau): sitting on the edge of his bed, toward the door; standing, the pane.
+    "pauls_room":   (6.30, UP + 1.22, 1.05, 126, -14),
+    "pauls_window": (5.9, UP + 1.68, 1.4, 11, -8),
 }
 
 

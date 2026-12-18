@@ -444,8 +444,66 @@ box("Radiator", 5.6, UP, 5.12, 6.6, UP + 0.65, 5.24, [0.55, 0.52, 0.48, 1], "met
 # Kitchen
 box("Counter", 0.0, 0, 9.35, 2.6, 0.914, 10.0, [0.75, 0.72, 0.64, 1], rough=0.5)
 box("Kitchen Sink", 0.9, 0.914, 9.45, 1.6, 0.93, 9.95, [0.8, 0.8, 0.8, 1], "metal", solid=False, tags=["sink", "interactable"])
-box("Kelvinator Fridge", 4.4, 0, 9.25, 5.15, 1.62, 9.95, [0.86, 0.84, 0.74, 1], rough=0.3, tags=["fridge", "interactable"])
+box("Kelvinator Fridge", 4.4, 0, 9.25, 5.15, 1.62, 9.95, [0.62, 0.45, 0.14, 1], rough=0.3, tags=["fridge", "interactable"])
 box("Kitchen Table", 1.6, 0, 6.6, 2.8, 0.76, 7.5, [0.5, 0.36, 0.22, 1], "planks")
+
+
+def kitchen_1979():
+    """The kitchen as it was done in 1979 (PRODUCTION_BIBLE §3.2): painted wood base cabinets
+    with drawers and doors, a harvest-gold laminate top with a steel edge band, a top-freezer
+    Kelvinator with chrome handles, and two chrome-and-vinyl dinette chairs. The "Counter" box
+    stays as the collider; everything here is the look of it."""
+    find("Counter")["components"]["MeshRenderer"]["visible"] = False
+    PAINT = [0.64, 0.60, 0.48, 1]          # cream enamel over pine, gone ivory
+    GOLD = [0.60, 0.44, 0.13, 1]           # harvest gold laminate
+    CHROME = [0.80, 0.80, 0.78, 1]
+    DARK = [0.08, 0.07, 0.06, 1]
+    F = 9.40                               # cabinet face (z); the room is on the -z side
+    box("Counter Toe Kick", 0.0, 0, F + 0.07, 2.6, 0.10, 10.0, DARK, solid=False, rough=0.9)
+    box("Counter Carcass", 0.0, 0.10, F, 2.6, 0.876, 10.0, PAINT, "planks", solid=False, rough=0.6)
+    # Bays: (x0, x1, drawer?) ; the sink bay has a false front instead of a drawer.
+    bays = ((0.0, 0.6, True), (0.6, 0.9, True), (0.9, 1.6, False), (1.6, 2.1, True), (2.1, 2.6, True))
+    g = 0.004
+    for i, (x0, x1, drawer) in enumerate(bays):
+        top = 0.70 if drawer else 0.72
+        box(f"Counter Drawer {i + 1}", x0 + g, top + g, F - 0.018, x1 - g, 0.866, F, PAINT, "planks", solid=False, rough=0.55)
+        if drawer:
+            mx = (x0 + x1) / 2
+            box(f"Counter Drawer Pull {i + 1}", mx - 0.05, 0.775, F - 0.034, mx + 0.05, 0.79, F - 0.018, CHROME, "metal", solid=False, rough=0.25)
+        doors = 2 if x1 - x0 > 0.55 else 1
+        w = (x1 - x0) / doors
+        for d in range(doors):
+            a, b = x0 + d * w, x0 + (d + 1) * w
+            box(f"Counter Door {i + 1}{'ab'[d]}", a + g, 0.13, F - 0.018, b - g, top - g, F, PAINT, "planks", solid=False, rough=0.55)
+            kx = b - 0.05 if (doors == 2 and d == 0) or (doors == 1 and i % 2 == 0) else a + 0.05
+            box(f"Counter Knob {i + 1}{'ab'[d]}", kx - 0.012, top - 0.09, F - 0.04, kx + 0.012, top - 0.066, F - 0.018, CHROME, "metal", solid=False, rough=0.25)
+    box("Counter Laminate", 0.0, 0.876, F - 0.035, 2.6, 0.914, 10.0, GOLD, solid=False, rough=0.35)
+    box("Counter Edge Band", 0.0, 0.874, F - 0.041, 2.6, 0.916, F - 0.035, CHROME, "metal", solid=False, rough=0.3)
+    box("Counter Backsplash", 0.0, 0.914, 9.98, 2.6, 1.02, 10.0, GOLD, solid=False, rough=0.35)
+
+    # The Kelvinator: top freezer, a door seam, chrome handles, the kick grille, the badge.
+    FZ = 9.25
+    box("Fridge Door Seam", 4.40, 1.17, FZ - 0.002, 5.15, 1.18, FZ, DARK, solid=False, rough=0.9)
+    box("Fridge Gasket", 4.402, 0.11, FZ - 0.001, 5.148, 1.618, FZ, [0.12, 0.10, 0.08, 1], solid=False, rough=0.9)
+    box("Fridge Freezer Handle", 4.46, 1.24, FZ - 0.045, 4.485, 1.52, FZ - 0.002, CHROME, "metal", solid=False, rough=0.2)
+    box("Fridge Door Handle", 4.46, 0.62, FZ - 0.045, 4.485, 1.10, FZ - 0.002, CHROME, "metal", solid=False, rough=0.2)
+    box("Fridge Kick Grille", 4.42, 0.02, FZ - 0.006, 5.13, 0.10, FZ, DARK, "metal", solid=False, rough=0.6)
+    box("Fridge Badge", 4.98, 1.50, FZ - 0.004, 5.10, 1.52, FZ, CHROME, "metal", solid=False, rough=0.3)
+
+    # Two dinette chairs, chrome tube and red vinyl, facing the table from its two ends.
+    VINYL = [0.30, 0.07, 0.06, 1]
+    for i, (cx, cz, face) in enumerate(((1.36, 7.05, 1), (3.04, 7.05, -1))):
+        n = f"Dinette Chair {i + 1}"
+        box(n + " Seat", cx - 0.21, 0.42, cz - 0.21, cx + 0.21, 0.47, cz + 0.21, VINYL, rough=0.45)
+        box(n + " Seat Band", cx - 0.213, 0.415, cz - 0.213, cx + 0.213, 0.43, cz + 0.213, CHROME, "metal", solid=False, rough=0.25)
+        for k, (lx, lz) in enumerate(((-0.18, -0.18), (-0.18, 0.18), (0.18, -0.18), (0.18, 0.18))):
+            box(f"{n} Leg {k + 1}",
+                cx + lx - 0.011, 0.0, cz + lz - 0.011, cx + lx + 0.011, 0.415, cz + lz + 0.011, CHROME, "metal", solid=False, rough=0.25)
+        bx = cx - face * 0.19                      # the back is on the side away from the table
+        for lz in (-0.15, 0.15):
+            box(f"{n} Back Post {int(lz * 100)}", bx - 0.011, 0.47, cz + lz - 0.011, bx + 0.011, 0.90, cz + lz + 0.011, CHROME, "metal", solid=False, rough=0.25)
+        box(n + " Back", bx - 0.025, 0.68, cz - 0.19, bx + 0.025, 0.89, cz + 0.19, VINYL, solid=False, rough=0.45)
+
 box("Wall Phone", 3.0 + 0.0, 1.45, 5.06, 3.18, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
 box("Answering Machine", 2.2, 0.914, 9.5, 2.45, 0.97, 9.7, [0.15, 0.15, 0.15, 1], solid=False,
     tags=["answering_machine", "interactable"])
@@ -476,6 +534,12 @@ bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True)
 bulb("Front Room Lamp", 2.6, 1.2, 0.5, lumens=800, on=False)
 bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True)
 bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False)
+# Paul's room at 1:58: his bulb is off and the hall bulb is dead, so the only light that reaches
+# him is Mary's lamp, down the hall and through his open door, bounced off the hall walls. VICTUS
+# has no real-time bounce, so the bounce is a dim, warm, shadowless lamp just inside his door on
+# the upstairs circuit (it goes out with her lamp when the fuse blows). PRODUCTION_BIBLE §8: every
+# lit surface has a visible source; this one's source is the lit doorway.
+bulb("Paul's Room Door Spill", 4.85, UP + 2.05, 3.7, lumens=160, kelvin=2700, on=True, shadows=False)
 # Calder Works floodlights: low-pressure sodium through the back windows (589 nm, orange).
 ent("Mill Floodlight", {"Light": {"type": "spot", "color": [1.0, 0.42, 0.04, 1], "intensity": 6, "range": 60,
                                   "shadows": True, "radius": 0.5, "inner_angle_degrees": 25,
@@ -559,6 +623,10 @@ for side, dx in (("L", -0.033), ("R", 0.033)):
 # Backstage (section 3.4): the head of her bed, against the front wall, facing into the room.
 marker("Backstage", 0.95, UP, 0.30, ["backstage"])  # beside the front window: seen in it when her lamp is on
 marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")
+# The receiver's power LED, green, on its own battery: the one light in his room he can always see.
+ent("Baby Monitor LED", {"Light": {"type": "point", "color": [0.25, 1.0, 0.35, 1], "intensity": 0.02, "range": 1.6,
+                                   "shadows": False, "radius": 0.005, "inner_angle_degrees": 20, "outer_angle_degrees": 30}},
+    (5.8, UP + 0.70, 0.46))
 # The receiver: a 1986 Fisher-Price style unit on Paul's nightstand, five sound-level LEDs on its
 # face (baby_monitor.luau lights them from sound picked up at Mary's bedside; GAME_DESIGN.md s26).
 box("Monitor Receiver Body", 5.72, UP + 0.6, 0.46, 5.88, UP + 0.74, 0.54, [0.86, 0.84, 0.78, 1], solid=False, rough=0.6)
@@ -933,8 +1001,8 @@ model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Sh
 # Set dressing with no gameplay box of its own.
 model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12))
 model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(3.2, 1.85, 9.875), size=(0.3, 0.3, 0.05))
-for i, (x, z, yw) in enumerate(((1.45, 7.05, 90), (2.95, 7.05, 270))):
-    model_in(f"Kitchen Stool {i + 1}", PH + "wooden_stool_01/wooden_stool_01.gltf", yw, at=(x, 0.0, z), size=(0.4, 0.62, 0.4), fit="height")
+# (The Poly Haven "wooden stool" was a carved gothic chair; kitchen_1979() builds dinette chairs.)
+kitchen_1979()
 model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
 
 # --- surfaces: photoscanned CC0 materials (ambientCG, Poly Haven) in world-space triplanar
@@ -951,7 +1019,7 @@ HOUSE_MATS = {
     "stone":    ("polyhaven/rustic_stone_wall_02/rustic_stone_wall_02.vmat", 0.5, 0.95, 1.4, 0.6),
     "concrete": ("polyhaven/concrete_floor/concrete_floor.vmat", 0.35, 0.9, 1.0, 0.6),
     "tile":     ("polyhaven/square_tiles_02/square_tiles_02.vmat", 1.0, 0.35, 1.0, 0.0),
-    "lino":     ("polyhaven/dirty_tiles/dirty_tiles.vmat", 0.8, 0.55, 0.7, 0.3),
+    "lino":     ("mary/lino_1979/lino_1979.vmat", 1 / 1.2192, 0.45, 1.0, 0.0),   # tools/make_lino.py
     "siding":   ("ambientcg/woodsiding008/woodsiding008.vmat", 0.6, 0.8, 1.2, 0.4),
     "brick":    ("ambientcg/bricks085/bricks085.vmat", 0.8, 0.9, 1.0, 0.3),
 }
@@ -1021,7 +1089,7 @@ for e in entities:
     # The tint: the colour the greybox asked for, divided by the scan's own mean albedo.
     alb = HOUSE_ALBEDO[key]
     want = {"plaster": [0.62, 0.56, 0.45], "ceiling": [0.60, 0.57, 0.50], "stone": [0.30, 0.28, 0.25],
-            "concrete": [0.30, 0.29, 0.27], "tile": [0.78, 0.55, 0.56], "lino": [0.42, 0.40, 0.33],
+            "concrete": [0.30, 0.29, 0.27], "tile": [0.78, 0.55, 0.56], "lino": [0.40, 0.36, 0.27],
             "floor": [0.22, 0.15, 0.09]}.get(key, mr["base_color"][:3])
     mr["base_color"] = [round(min(1.6, max(0.05, w / max(a, 1e-3))), 3) for w, a in zip(want, alb)] + [1]
     mr["material"] = HOUSE_UUID[key]
