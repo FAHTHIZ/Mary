@@ -44,7 +44,7 @@ local LINES = {
         "The Kelvinator hums. It has hummed in this kitchen since 1979.",
     },
     cabinet = {
-        "Her pills in the weekly box, Sunday still full. Walter's razor, rusted to its stand.",
+        "Walter's razor, rusted to its stand. Lorraine's gloves in their box.",
         "Iodine, cotton balls, a bottle of Walter's aftershave nobody has opened since 1984.",
     },
     recliner = {
@@ -70,6 +70,7 @@ Fixtures.KEEPSAKES = {
     ["Commode"] = "The commode from the rental place. She used it until Thursday. Now it holds the clean sheets.",
     ["Sacred Heart"] = "The Sacred Heart, where Dad could see it from his recliner. The glass is dusty at the bottom edge where she couldn't reach.",
     ["Parish Calendar"] = "St. John the Baptist, Calder. November, in her hand: 'Lorraine 10' on the Mondays, and on Thanksgiving, the 26th, 'Tess?'",
+    ["Pill Organiser"] = "Her weekly box, S M T W T F S in raised letters. Monday through Saturday open and empty. Sunday still shut on her pills. That was the day she stopped swallowing.",
     ["Walter's Lunch Pail"] = "Dad's lunch pail. CALDER WORKS on the lid in label tape. It has been by the back door since 1984. Nobody moves it.",
 }
 

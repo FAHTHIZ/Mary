@@ -1150,6 +1150,17 @@ def devotion_and_care():
     box("Walter's Lunch Pail", 2.70, 0.0, 9.68, 2.98, 0.17, 9.86, [0.20, 0.22, 0.22, 1], "metal", rough=0.45, tags=K)
     box("Walter's Lunch Pail Lid", 2.71, 0.17, 9.69, 2.97, 0.23, 9.85, [0.22, 0.24, 0.24, 1], "metal", solid=False, rough=0.45)
     box("Walter's Lunch Pail Handle", 2.80, 0.23, 9.765, 2.88, 0.25, 9.775, [0.6, 0.6, 0.58, 1], "metal", solid=False, rough=0.3)
+    # Her weekly pill box on the counter left of the sink, S M T W T F S. She stopped swallowing
+    # on Sunday: six lids stand open on empty wells, Sunday's is shut on her pills.
+    x0, z0, z1, top = 0.40, 9.60, 9.66, 0.914
+    WELL = 0.034
+    box("Pill Organiser", x0, top, z0, x0 + 7 * WELL, top + 0.02, z1, [0.80, 0.74, 0.86, 1], solid=False, rough=0.35, tags=K)
+    for k in range(7):
+        a, b = x0 + k * WELL + 0.002, x0 + (k + 1) * WELL - 0.002
+        if k == 0:   # Sunday, shut
+            box("Pill Organiser Lid Sunday", a, top + 0.02, z0 + 0.002, b, top + 0.024, z1 - 0.002, [0.70, 0.62, 0.80, 1], solid=False, rough=0.3)
+        else:        # open, standing up off the back hinge
+            box(f"Pill Organiser Lid {k + 1}", a, top + 0.02, z1 - 0.004, b, top + 0.075, z1, [0.70, 0.62, 0.80, 1], solid=False, rough=0.3)
     # The plastic runner on the upstairs hall carpet, from her door to the bathroom's.
     box("Hall Runner", 0.4, UP + 0.003, 4.45, 7.0, UP + 0.006, 5.05, [0.58, 0.55, 0.48, 1], solid=False, rough=0.12)
 
