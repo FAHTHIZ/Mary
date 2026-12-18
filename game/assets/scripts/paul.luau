@@ -82,7 +82,9 @@ function Paul:look(dt)
         -- Holding her hand pins the body. He can still turn his head a little.
         local m = Controls.mouse_delta()
         local tl = Controls.touch_look()
-        self.pitch = math.clamp(self.pitch - m.y * self.mouse_sensitivity * 0.5 + tl.y * 0.5, -40, 30)
+        local stick = input.vector("look_x", "look_y")   -- a gamepad nods too, not only a mouse
+        self.pitch = math.clamp(self.pitch - (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * 0.5 * scale
+            + tl.y * 0.5 * scale, -40, 30)
         return
     end
     local m = Controls.mouse_delta()
@@ -274,7 +276,7 @@ function Paul:interact(dt)
     end
     -- The comfort kit (section 5.1): holding Interact with nothing in reach draws the dropper.
     S.drawing = S.has_kit and not S.carrying and self.target == nil and Controls.action("interact")
-        and S.body_control == "free"
+        and (S.body_control == nil or S.body_control == "free")
     -- Hold Mary's hand: right mouse / LT, only at her bedside.
     local at_mary = self.target and self.target:has_tag("mary")
     local hold = Controls.action("hold")
@@ -319,12 +321,17 @@ function Paul:speak(dt)
         if S.stage == 5 then S.hummed_stage5 += dt end
         if not self.humming then
             self.humming = true
+            self.hummed = true   -- this press was a hum: letting go is not also a spoken line
             events.emit("hum", { on = true })
         end
         return
     elseif self.humming then
         self.humming = false
         events.emit("hum", { on = false })
+    end
+    if self.hummed then
+        if not Controls.action("speak") then self.hummed = false end
+        return
     end
     if not Controls.released("speak") or (self.speak_cooldown or 0) > time.now() then return end
     local id
@@ -375,7 +382,7 @@ function Paul:breathe(dt)
     local exert = Breath.exert(b, dt, hurrying, climbing)
     if b.catch > 0 then b.catch -= dt end
     local muted = S.holding_breath or b.catch > 0 or (self.speak_cooldown or 0) > time.now()
-        or S.body_control == "paralysed"
+        or self.humming
     -- The heart, under everything. It stops with his breath when it catches with hers.
     local near = 0
     local sw = S.sweetheart
