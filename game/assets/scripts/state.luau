@@ -109,6 +109,7 @@ State.fired = {}               -- event id -> clock time it fired
 State.fourth_wall = 0
 State.events_log = {}
 State.relax_log = {}           -- RELAX windows (pacing.luau, telemetry only)
+State.grip_done = false       -- her hand has closed on his (grip.luau, X03)
 State.the_look = nil           -- { verdict, t, held, broken } once the Look began (the_look.luau)
 State.lost_seconds = 0         -- hidden: time the Sweetheart took (section 22)
 State.lost_stages = {}         -- stage -> true once lost minutes happened in it
@@ -188,6 +189,7 @@ function State.snapshot()
         sober_spoken_stage = State.sober_spoken_stage, tap_running = State.tap_running,
         tv_turn = State.tv_turn, regard = State.regard, vigil = State.vigil,
         events_log = State.events_log, relax_log = State.relax_log, the_look = State.the_look,
+        grip_done = State.grip_done,
     }
 end
 

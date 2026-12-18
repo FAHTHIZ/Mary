@@ -13,7 +13,7 @@ Estimated against the finished game described in the production bible. Percentag
 | Area | Done | Evidence |
 |---|---|---|
 | Story, design, research | ~90 % | Story bible, five Stages, six endings, scare catalogue, production bible |
-| Gameplay systems | ~75 % | ~45 systems implemented and unit tested; `tools/play_night.py` reaches every ending headless. Not built: G-19 locked spaces (needs a decision), G-29 last offices, G-45 collectibles, X02 posture beat, X03 her hand closes, X04 reflection lag |
+| Gameplay systems | ~75 % | ~45 systems implemented and unit tested; `tools/play_night.py` reaches every ending headless. Not built: G-19 locked spaces (needs a decision), G-29 last offices, G-45 collectibles, X04 reflection lag (X02 built in D-60, X03 in D-61) |
 | Gameplay verified by people | ~10 % | No human playtest has ever happened (research/11 §4) |
 | Characters | ~20 % | Mary is a MakeHuman mesh with SSS, but reads as a mannequin: no expression shapes, shrink-wrapped gown, stiff pose (`mary_skin_sss.jpg`). Paul has no body in his own view. The Sweetheart is a lofted shape |
 | Lighting and image | ~30 % | Motivated sources and baked bounce exist, but every frame is one uniform orange: ADR-0403 white balance exists in VICTUS and MARY never set it; global orange fog indoors; bulbs with no fixture; black windows |

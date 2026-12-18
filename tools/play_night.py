@@ -61,6 +61,8 @@ function Probe:update(dt)
         local m = scene.find("Mary")
         S.posture = { until_t = time.now() + 4, at = if m and m.valid then m.world_position else nil }
     end
+    -- In Stage IV he sits holding her hand between tasks, so her hand can close (X03).
+    S.__probe_hold = not S.over and S.stage == 4
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
     local fired = {}
     for k, v in S.fired do if v then table.insert(fired, k) end end
@@ -71,12 +73,12 @@ function Probe:update(dt)
 end
 -- research/08 C11: every consequence in the night's log has its act (scripts/acts.luau).
 function Probe:backstage()
-    local acts, cons, beats = 0, 0, 0
+    local acts, cons, beats, grips = 0, 0, 0, 0
     for _, e in S.events_log do
         if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1
-        elseif e.id == "posture_beat" then beats += 1 end
+        elseif e.id == "posture_beat" then beats += 1 elseif e.id == "grip" then grips += 1 end
     end
-    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log) .. "," .. beats
+    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log) .. "," .. beats .. "," .. grips
 end
 return Probe
 '''
@@ -97,6 +99,12 @@ def run(victus, name, sc, scale, frames):
         bsrc, n = re.subn(r"Boot\.disabled = false\b", "Boot.disabled = true", boot.read_text())
         assert n == 1, "Boot.disabled line not found"
         boot.write_text(bsrc)
+        # The probe's hand on hers (X03): Hold, as the player would press it, at her bedside.
+        paul = proj / "assets/scripts/paul.luau"
+        psrc = paul.read_text()
+        old = 'if hold and (at_mary or S.holding_hand) and S.room == "marys_room" then'
+        assert old in psrc, "hand-hold line not found"
+        paul.write_text(psrc.replace(old, "if S.__probe_hold or (" + old[3:-5] + ") then", 1))
         (proj / "assets/scripts/probe.luau").write_text(PROBE.replace("{EARLY}", sc.get("early", "")))
         scene_path = proj / "scenes/house.vscene"
         scene = json.loads(scene_path.read_text())
@@ -119,9 +127,9 @@ def run(victus, name, sc, scale, frames):
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
         _, ending, over, cat, clock, alive, fired, backstage = probe.split("|")
-        acts, cons, missing, beats = (int(x) for x in backstage.split(","))
+        acts, cons, missing, beats, grips = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
-                "acts": acts, "consequences": cons, "unacted": missing, "posture_beats": beats,
+                "acts": acts, "consequences": cons, "unacted": missing, "posture_beats": beats, "grips": grips,
                 "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": r.stdout.strip()}
 
 
@@ -142,7 +150,7 @@ def main():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
-              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('posture_beats')} "
+              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('posture_beats')} grips={r.get('grips')} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))

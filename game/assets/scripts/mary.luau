@@ -18,6 +18,7 @@ local S = require("scripts/state")
 local Voice = require("scripts/voice")
 local Dropper = require("scripts/dropper")
 local MaryEyes = require("scripts/mary_eyes")
+local Grip = require("scripts/grip")
 local Look = require("scripts/the_look")
 local Regard = require("scripts/regard")
 
@@ -114,6 +115,8 @@ function Mary:look(dt)
     if S.watch_door_until and S.room == "marys_room" then S.watch_door_until = nil end
     -- The Look: lucid, her eyes are open and on his face, whatever her breathing says.
     if Look.eyes_on_him(self.lucid.phase) and S.mary.alive then what = "paul" end
+    -- Her hand closes (grip.luau): for those seconds she looks past him.
+    if self.grip_until and time.now() < self.grip_until and S.mary.alive then what = "past" end
     S.mary_looking_at = what
     local closed = what == "closed"
     if closed ~= self.closed then
@@ -134,6 +137,10 @@ function Mary:look(dt)
         elseif what == "paul" and S.paul and S.paul.valid then
             local pe = S.paul:find_child("Paul's Eyes")
             point = if pe then pe.world_position else S.paul.position + vector.create(0, 1.68, 0)
+        end
+        if what == "past" and S.paul and S.paul.valid then
+            local pe = S.paul:find_child("Paul's Eyes")
+            point = Grip.past(e.centre, if pe then pe.world_position else S.paul.position + vector.create(0, 1.68, 0))
         end
         if what == "door" then
             self.door = self.door or scene.find("Mary's Door")
@@ -414,6 +421,31 @@ function Mary:update(dt)
     end
     self:breathe(dt)
     self:pain(dt)
+    self:grip_step(dt)
+end
+
+-- Her hand closes, once, in Stage IV (grip.luau, JUMPSCARE_CATALOGUE X03).
+function Mary:grip_step(dt)
+    self.held_for = if S.holding_hand then (self.held_for or 0) + dt else 0
+    if self.grip_until then
+        if time.now() >= self.grip_until then
+            self.grip_until = nil
+        elseif not S.holding_hand and not self.grip_let_go then
+            self.grip_let_go = true
+            Voice.show(Grip.LET_GO, 3)
+        end
+        return
+    end
+    if Grip.should({ stage = S.stage, held_for = self.held_for, done = S.grip_done, alive = S.mary.alive,
+                     lucid = self.lucid.phase ~= "NONE" and self.lucid.phase ~= "DONE",
+                     paralysis = S.paralysis == true }) then
+        S.grip_done = true
+        self.grip_until = time.now() + Grip.SECONDS
+        Voice.show(Grip.CAPTION, 4)
+        audio.play("audio/sfx/cloth_take.wav", { volume = 0.35, pitch = 0.6, bus = "Sfx", position = self.entity.world_position })
+        table.insert(S.events_log, { id = "grip", t = S.clock, stage = S.stage })
+        events.emit("unexplained", { kind = "grip", name = "Mary" })
+    end
 end
 
 function Mary:save_state() return { breath_t = self.breath_t, apnoea = self.apnoea } end
