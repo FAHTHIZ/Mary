@@ -643,6 +643,12 @@ bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False, fixture_kind="dom
      switch=(5.90, UP + 1.14, 4.135, 5.97, UP + 1.255, 4.145))
 bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True, fixture_kind="dome",
      switch=(3.96, 1.14, 5.055, 4.03, 1.255, 5.065))
+# The dining room's ceiling dome and Tess's room's, both off at 1:58 (nobody has eaten in the
+# dining room since the stroke; Tess's room has been shut since 1987). Switch plates by the doors.
+bulb("Dining Bulb", 5.65, CEIL - 0.25, 2.4, on=False, fixture_kind="dome",
+     switch=(4.055, 1.14, 3.73, 4.065, 1.255, 3.80))
+bulb("Back Bedroom Bulb", 5.35, UP + CEIL - 0.25, 7.65, on=False, fixture_kind="dome",
+     switch=(5.50, UP + 1.14, 5.355, 5.57, UP + 1.255, 5.365))
 # Walter's reading lamp on the side table by his recliner (it used to be a bare light in mid-air
 # by the front door, with nothing to see and nothing to switch). Off at 1:58; the shade is its switch.
 bulb("Front Room Lamp", 2.84, 0.82, 1.33, lumens=800, on=False, shade=True)
@@ -772,6 +778,20 @@ for k, mesh_name in enumerate(MARY["meshes"]):
 # The face and the hand as points (eyes.luau and the epilogue look at her face).
 ent("Mary Head", {}, tuple(MARY["face"]), tags=["mary_face"])
 ent("Mary Hand", {}, tuple(MARY["hand_L"]), tags=["mary_hand"])
+# Her hair as strands (VICTUS MIMIC Groom, ADR-0370) over the painted scalp and the alpha shell:
+# thin, short, white going yellow at the roots, a set gone soft (curl 5 mm). The groom grows on
+# the engine's procedural head, placed on the sphere fitted to her hair shell (centre and radius
+# from models/mary.glb, r = 0.095 m) and turned to her pose: lying on her back, the crown toward
+# the headboard, the chin flexed 21 degrees. Scalp only: brows and lashes on a sphere would not
+# meet her real eyes. No simulation: her head is on the pillow and does not move.
+_flex = math.radians(-90 + MARY["neck_flexion_deg"])
+ent("Mary Groom", {"Groom": {"enabled": False, "regions": "scalp", "seed": 1943, "head_radius": 0.091,
+                            "length_scale": 0.38, "density_scale": 0.45, "width_scale": 0.8,
+                            "root_color": [0.40, 0.37, 0.31, 1], "tip_color": [0.66, 0.64, 0.60, 1],
+                            "curl": 5.0, "simulate": False, "stiffness": 1.0, "wind": [0, 0, 0],
+                            "gravity": 1.0, "quality": 1.0, "roughness": 0.45, "shift": 0.05,
+                            "scatter": 0.8}},
+    (0.705, 3.5945, 0.7854), rot=(math.sin(_flex / 2), 0, 0, math.cos(_flex / 2)))
 
 
 def soft(name, prim, pos, scale, color, rough=0.9, tags=None):
@@ -1451,15 +1471,15 @@ def drapes():
     jacquard, tinted); the kitchen has plain cotton to the sill. Paul's windows are bare: the
     opening is shot through them. Cloth casts shadows; nothing is solid or lightmapped."""
     mesh = asset_uuid("models/curtains.glb")
-    damask = asset_uuid("library/polyhaven/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric.vmat")
+    damask = asset_uuid("materials/house/damask/damask.vmat")
     cotton = lib_mat("mary_flat/mary_cotton.vmat")
     ROD = [0.30, 0.20, 0.12, 1]
     # (name, wall, centre along the wall, window centre height, kind, material, tint)
     WINDOWS = [
-        ("Mary's Front Window", "front", 1.5, 4.18, "drape", damask, [0.60, 0.50, 0.47, 1]),
-        ("Mary's West Window", "west", 2.4, 4.18, "drape", damask, [0.60, 0.50, 0.47, 1]),
-        ("Front Room Window", "front", 1.5, 1.42, "drape", damask, [0.58, 0.52, 0.40, 1]),
-        ("Front Room West Window", "west", 2.4, 1.42, "drape", damask, [0.58, 0.52, 0.40, 1]),
+        ("Mary's Front Window", "front", 1.5, 4.18, "drape", damask, [0.52, 0.36, 0.32, 1]),
+        ("Mary's West Window", "west", 2.4, 4.18, "drape", damask, [0.52, 0.36, 0.32, 1]),
+        ("Front Room Window", "front", 1.5, 1.42, "drape", damask, [0.50, 0.43, 0.28, 1]),
+        ("Front Room West Window", "west", 2.4, 1.42, "drape", damask, [0.50, 0.43, 0.28, 1]),
         ("Kitchen Back Window", "back", 1.4, 1.42, "cafe", cotton, [0.93, 0.91, 0.84, 1]),
         ("Kitchen West Window", "west", 7.4, 1.42, "cafe", cotton, [0.93, 0.91, 0.84, 1]),
     ]
@@ -1500,6 +1520,32 @@ def drapes():
 drapes()
 
 
+def radiator(name, x_wall, z0, z1, h):
+    """A two-column cast-iron steam radiator against a west wall (x = x_wall), z0..z1, h tall:
+    one pair of round columns per 6.4 cm section, top and bottom headers, two feet. The box is
+    its collider."""
+    IRON = [0.52, 0.51, 0.48, 1]
+    d = 0.17
+    box(name, x_wall, 0, z0, x_wall + d, h, z1, IRON, "metal", rough=0.5)
+    find(name)["components"]["MeshRenderer"]["visible"] = False
+    n = max(2, int((z1 - z0) / 0.064))
+    pitch = (z1 - z0) / n
+
+    def part(label, prim, pos, scale):
+        r = renderer(IRON, "metal", 0.5, 0.55, shadows=True, lightmapped=False)
+        r["primitive"] = prim
+        ent(f"{name} {label}", {"MeshRenderer": r}, pos, scale=scale)
+    for i in range(n):
+        z = z0 + pitch * (i + 0.5)
+        for j, x in enumerate((x_wall + 0.05, x_wall + 0.12)):
+            part(f"Column {i}.{j}", "cylinder", (x, 0.06 + (h - 0.08) / 2, z), (0.045, h - 0.10, 0.05))
+    for label, y in (("Top Header", h - 0.035), ("Bottom Header", 0.085)):
+        part(label, "cube", (x_wall + 0.085, y, (z0 + z1) / 2), (0.13, 0.04, z1 - z0 - 0.01))
+    for k, z in enumerate((z0 + 0.04, z1 - 0.04)):
+        part(f"Foot {k}", "cube", (x_wall + 0.085, 0.03, z), (0.12, 0.06, 0.04))
+    part("Valve", "cylinder", (x_wall + 0.085, 0.10, z1 + 0.03), (0.04, 0.06, 0.04))
+
+
 def dress_rooms():
     """Every room the player walks into is furnished (R16-4, the lived-in pass). A 1922 Foursquare
     downstairs is front room, dining room and kitchen around the stair hall; upstairs, a bedroom in
@@ -1518,7 +1564,7 @@ def dress_rooms():
     def rug(name, x0, y, z0, x1, z1, tint):
         box(name, x0, y + 0.001, z0, x1, y + 0.009, z1, tint, solid=False, rough=0.95)
         mr = entities[-1]["components"]["MeshRenderer"]
-        mr["material"] = asset_uuid("library/polyhaven/dirty_carpet/dirty_carpet.vmat")
+        mr["material"] = asset_uuid("materials/house/wool_rug/wool_rug.vmat")
         mr["lightmapped"] = False
 
     # --- Front room: the sofa on the hall wall facing the window, a lamp table at its end, the
@@ -1556,6 +1602,16 @@ def dress_rooms():
     piece("Kitchen Broom", "wooden_broom/wooden_broom.gltf", 90, 7.12, 0, 9.40, 7.26, 1.45, 9.90, solid=False)
     piece("Kitchen Bleach", "bleach_bottle/bleach_bottle.gltf", 0, 2.50, 0, 9.20, 2.58, 0.28, 9.30, solid=False)
 
+    # The range: a white 1970s electric stove on the west wall beside the counter, the enamel pot
+    # on a back ring; a step stool; and the cast-iron radiator under the west window (every
+    # Foursquare of 1922 was steam-heated), two-column, painted with aluminium bronze.
+    piece("Kitchen Stove", "electric_stove/electric_stove.gltf", 90, 0.02, 0, 8.56, 0.63, 0.88, 9.29)
+    piece("Kitchen Pot", "pot_enamel_01/pot_enamel_01.gltf", 0, 0.12, 0.88, 8.66, 0.34, 1.04, 8.88, solid=False)
+    piece("Kitchen Stool", "wooden_stool_01/wooden_stool_01.gltf", 20, 0.85, 0, 8.00, 1.25, 0.44, 8.40)
+    radiator("Kitchen Radiator", 0.06, 6.98, 7.82, 0.62)
+    piece("Dining Tea Set", "tea_set_01/tea_set_01.gltf", 30, 5.15, 0.76, 1.95, 5.40, 0.92, 2.25, solid=False)
+    piece("Back Bedroom Shelves", "painted_wooden_shelves/painted_wooden_shelves.gltf", 90, 3.47, UP, 8.60, 3.85, UP + 1.13, 9.12)
+
     # --- Mary's room: the hospice wheelchair folded against the wall between the dresser and the
     # recliner, her glasses on the nightstand.
     piece("Wheelchair", "wheelchair_01/wheelchair_01.gltf", -90, 2.20, UP, 1.40, 2.98, UP + 0.95, 2.45)
@@ -1569,10 +1625,36 @@ def dress_rooms():
           solid=False)
     piece("Paul's Box 1", "cardboard_box_01/cardboard_box_01.gltf", 0, 4.15, UP, 0.15, 4.65, UP + 0.34, 0.55)
     piece("Paul's Box 2", "cardboard_box_01/cardboard_box_01.gltf", 15, 4.20, UP + 0.34, 0.18, 4.62, UP + 0.62, 0.52)
-    piece("Paul's Chest of Drawers", "vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf", 90, 4.06, UP, 1.55, 4.56, UP + 0.80, 2.85)
+    piece("Paul's Chest of Drawers", "vintage_wooden_drawer_01/vintage_wooden_drawer_01.gltf", 90, 4.06, UP, 1.71, 4.56, UP + 0.63, 2.69)
+    model_in("Paul's Room Picture", PH + "hanging_picture_frame_02/hanging_picture_frame_02.gltf", 90,
+             at=(4.065, UP + 1.45, 2.2), size=(0.03, 0.40, 0.50))
+
+    def bedding(who, x0, x1, zh, zf, ticking, blanket, vmat=None):
+        """A made bed on a bare scanned frame: a ticking mattress on the spring deck, a blanket
+        turned down from the pillow end and hanging a little over the sides, one pillow.
+        zh: headboard end, zf: foot end (either order)."""
+        d = 1 if zf > zh else -1
+        y0, y1 = UP + 0.40, UP + 0.56
+        box(f"{who} Mattress", x0 + 0.05, y0, min(zh, zf) + 0.07, x1 - 0.05, y1, max(zh, zf) - 0.07,
+            ticking, solid=False, rough=0.92)
+        bz0, bz1 = zh + d * 0.55, zf - d * 0.04
+        box(f"{who} Blanket", x0 + 0.02, y1 - 0.10, min(bz0, bz1), x1 - 0.02, y1 + 0.025, max(bz0, bz1),
+            blanket, solid=False, rough=0.95)
+        if vmat:
+            mr = entities[-1]["components"]["MeshRenderer"]
+            mr["material"] = asset_uuid(vmat)
+        box(f"{who} Turned Sheet", x0 + 0.04, y1, min(zh + d * 0.50, zh + d * 0.62), x1 - 0.04, y1 + 0.03,
+            max(zh + d * 0.50, zh + d * 0.62), [0.86, 0.84, 0.78, 1], solid=False, rough=0.9)
+        box(f"{who} Pillow", x0 + 0.18, y1, min(zh + d * 0.12, zh + d * 0.45), x1 - 0.18, y1 + 0.12,
+            max(zh + d * 0.12, zh + d * 0.45), [0.88, 0.86, 0.80, 1], solid=False, rough=0.9)
 
     # --- Tess's room (the back bedroom): her bed made up since 1987, and twelve years of storage.
     piece("Tess's Bed", "old_bed_frame/old_bed_frame.gltf", 180, 6.15, UP, 7.75, 7.20, UP + 1.10, 9.90)
+    bedding("Tess's", 6.15, 7.20, 9.90, 7.75, [0.80, 0.78, 0.72, 1], [0.42, 0.47, 0.40, 1],
+            "materials/house/damask/damask.vmat")
+    bedding("Paul's", 6.20, 7.20, 0.30, 2.30, [0.80, 0.78, 0.72, 1], [0.34, 0.38, 0.46, 1])
+    model_in("Tess's Room Picture", PH + "hanging_picture_frame_02/hanging_picture_frame_02.gltf", 180,
+             at=(4.4, UP + 1.35, 9.985), size=(0.50, 0.40, 0.03))
     piece("Tess's Nightstand", "painted_wooden_nightstand/painted_wooden_nightstand.gltf", 180, 5.55, UP, 9.40, 6.05, UP + 0.62, 9.90)
     piece("Back Bedroom Box 1", "cardboard_box_01/cardboard_box_01.gltf", 0, 3.55, UP, 9.30, 4.05, UP + 0.34, 9.85)
     piece("Back Bedroom Box 2", "cardboard_box_01/cardboard_box_01.gltf", -10, 3.60, UP + 0.34, 9.35, 4.00, UP + 0.62, 9.80)

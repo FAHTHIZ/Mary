@@ -19199,6 +19199,506 @@
    }
   },
   {
+   "uuid": "a7c9494b-48dc-540d-b745-760057b033d0",
+   "name": "Dining Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.528,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7fa7c576-7ab8-58f4-a6b7-eb25306de6ef",
+   "name": "Dining Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.421,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.19,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2dd59930-4bbe-58e3-9fa0-0810a3637395",
+   "name": "Dining Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.32,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ee88da26-9164-535d-8fd4-bcceaf381c6c",
+   "name": "Dining Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.2800000000000002,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7ff3ac65-3ed8-55c6-b4ba-efb8076b5f25",
+   "name": "Dining Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.0600000000000005,
+      1.1974999999999998,
+      3.7649999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.010000000000000675,
+      0.11499999999999999,
+      0.06999999999999984
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
+    }
+   }
+  },
+  {
+   "uuid": "08ceeecb-e2cf-5cef-8eea-c2a3a859abca",
+   "name": "Dining Bulb",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 0,
+     "range": 9,
+     "shadows": true,
+     "radius": 0.03,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 800,
+      "on": false,
+      "glow": 2.5,
+      "switch": "Dining Bulb Switch"
+     }
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      2.29,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "4a5d0612-e299-50a8-8ac7-e274c4f6f3c6",
+   "name": "Back Bedroom Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      5.2860000000000005,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6e66d7b2-7840-558b-8d8f-0fe2efaa5e3e",
+   "name": "Back Bedroom Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      5.179,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.19,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "58bac0a4-dfe8-519d-ae9e-9b2d254999c1",
+   "name": "Back Bedroom Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      5.078,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3091f256-4acf-5130-acb7-b991c7f7f2fe",
+   "name": "Back Bedroom Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      5.038,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d4b715f-7007-5706-9604-cf780a44532a",
+   "name": "Back Bedroom Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.535,
+      3.9555,
+      5.36
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07000000000000028,
+      0.11500000000000021,
+      0.009999999999999787
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
+    }
+   }
+  },
+  {
+   "uuid": "1220be86-db37-535b-9400-160a415a990d",
+   "name": "Back Bedroom Bulb",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 0,
+     "range": 9,
+     "shadows": true,
+     "radius": 0.03,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 800,
+      "on": false,
+      "glow": 2.5,
+      "switch": "Back Bedroom Bulb Switch"
+     }
+    },
+    "Transform": {
+     "position": [
+      5.35,
+      5.048,
+      7.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
    "uuid": "f5c2ccba-378a-5e55-824c-5e4b3fbd675f",
    "name": "Front Room Lamp",
    "components": {
@@ -22998,6 +23498,64 @@
     },
     "Tags": {
      "tags": "mary_hand"
+    }
+   }
+  },
+  {
+   "uuid": "3487e6bb-3ae5-5abd-9be8-de6031973fa0",
+   "name": "Mary Groom",
+   "components": {
+    "Groom": {
+     "enabled": false,
+     "regions": "scalp",
+     "seed": 1943,
+     "head_radius": 0.091,
+     "length_scale": 0.38,
+     "density_scale": 0.45,
+     "width_scale": 0.8,
+     "root_color": [
+      0.4,
+      0.37,
+      0.31,
+      1
+     ],
+     "tip_color": [
+      0.66,
+      0.64,
+      0.6,
+      1
+     ],
+     "curl": 5.0,
+     "simulate": false,
+     "stiffness": 1.0,
+     "wind": [
+      0,
+      0,
+      0
+     ],
+     "gravity": 1.0,
+     "quality": 1.0,
+     "roughness": 0.45,
+     "shift": 0.05,
+     "scatter": 0.8
+    },
+    "Transform": {
+     "position": [
+      0.705,
+      3.5945,
+      0.7854
+     ],
+     "rotation": [
+      -0.5661270283137733,
+      0,
+      0,
+      0.824318013762053
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -35520,11 +36078,11 @@
    "name": "Mary's Front Window Curtain Left",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.6,
-      0.5,
-      0.47,
+      0.52,
+      0.36,
+      0.32,
       1
      ],
      "metallic": 0.0,
@@ -35560,11 +36118,11 @@
    "name": "Mary's Front Window Curtain Right",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.6,
-      0.5,
-      0.47,
+      0.52,
+      0.36,
+      0.32,
       1
      ],
      "metallic": 0.0,
@@ -35717,11 +36275,11 @@
    "name": "Mary's West Window Curtain Left",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.6,
-      0.5,
-      0.47,
+      0.52,
+      0.36,
+      0.32,
       1
      ],
      "metallic": 0.0,
@@ -35757,11 +36315,11 @@
    "name": "Mary's West Window Curtain Right",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.6,
-      0.5,
-      0.47,
+      0.52,
+      0.36,
+      0.32,
       1
      ],
      "metallic": 0.0,
@@ -35914,11 +36472,11 @@
    "name": "Front Room Window Curtain Left",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.58,
-      0.52,
-      0.4,
+      0.5,
+      0.43,
+      0.28,
       1
      ],
      "metallic": 0.0,
@@ -35954,11 +36512,11 @@
    "name": "Front Room Window Curtain Right",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.58,
-      0.52,
-      0.4,
+      0.5,
+      0.43,
+      0.28,
       1
      ],
      "metallic": 0.0,
@@ -36111,11 +36669,11 @@
    "name": "Front Room West Window Curtain Left",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.58,
-      0.52,
-      0.4,
+      0.5,
+      0.43,
+      0.28,
       1
      ],
      "metallic": 0.0,
@@ -36151,11 +36709,11 @@
    "name": "Front Room West Window Curtain Right",
    "components": {
     "MeshRenderer": {
-     "material": "e2481dd9-5484-4f77-af57-47d23e0b7af7",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
      "base_color": [
-      0.58,
-      0.52,
-      0.4,
+      0.5,
+      0.43,
+      0.28,
       1
      ],
      "metallic": 0.0,
@@ -37125,7 +37683,7 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "material": "b93b4852-cbe9-489a-b064-7d9e8297a51b",
      "base_color": [
       0.62,
       0.42,
@@ -39586,7 +40144,7 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "material": "b93b4852-cbe9-489a-b064-7d9e8297a51b",
      "base_color": [
       0.5,
       0.44,
@@ -40637,6 +41195,3044 @@
     }
    },
    "parent": "fdb1eb8b-f714-5a9e-98ed-98abd250a2cc"
+  },
+  {
+   "uuid": "6ed5d7bd-6592-52a7-84a8-01be9204d6ee",
+   "name": "Kitchen Stove",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      0.325,
+      0.44,
+      8.925
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.61,
+      0.88,
+      0.7299999999999986
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fb50df51-e6db-5742-8327-f3bcc1a6db77",
+   "name": "Kitchen Stove Model",
+   "components": {
+    "Transform": {
+     "position": [
+      0.3025726362977928,
+      0.0,
+      8.924999957893403
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.9419086566610038,
+      0.9419086566610038,
+      0.9419086566610038
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bfc16c46-5561-5a5e-976d-7a842649c304",
+   "name": "Kitchen Stove Model / stovetop",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "d713b27e-be31-5b14-bba4-122da5cf9719",
+   "name": "Kitchen Stove Model / sheet",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.21902810037136078,
+      0.059457018971443176
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "6a20fe59-1092-5c66-9e43-5c817769e7ae",
+   "name": "Kitchen Stove Model / hinge_bottom_attachment_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596444725990295,
+      0.10002174228429794,
+      0.29190710186958313
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "28b0f719-9f7d-501a-96d0-220b89f2ad0d",
+   "name": "Kitchen Stove Model / hinge_bottom_rotator_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596440255641937,
+      0.13667944073677063,
+      0.2899847626686096
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "627d1c16-a407-56ee-ae01-7d27c3563762",
+   "name": "Kitchen Stove Model / hinge_top_rotator_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596440255641937,
+      0.3934735655784607,
+      0.2899847626686096
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "b05b7c55-3338-520f-9dfd-29e24c055f64",
+   "name": "Kitchen Stove Model / hinge_top_attachment_left",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596444725990295,
+      0.356815904378891,
+      0.29190710186958313
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "db7ca1fc-fd49-5df7-8448-1adf9e654f74",
+   "name": "Kitchen Stove Model / grid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.5269113183021545,
+      0.06747981905937195
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "8118b66a-836b-5c35-937e-276fbc4fd2bf",
+   "name": "Kitchen Stove Model / dial_1",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 7,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.10651382803916931,
+      0.7884785532951355,
+      0.3023669123649597
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "2299c8bd-2854-5ddc-b7e3-7f76e7eb3f93",
+   "name": "Kitchen Stove Model / handle_bottom_attachment",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 8,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.09972968697547913,
+      0.2880254089832306
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "c84fcb25-ba7c-574d-b15b-7b403f137bae",
+   "name": "Kitchen Stove Model / door_top",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0.3567461371421814,
+      0.28908273577690125
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "32dfedcc-1e3b-5699-8924-23868195d465",
+   "name": "Kitchen Stove Model / door_top[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 9,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c84fcb25-ba7c-574d-b15b-7b403f137bae"
+  },
+  {
+   "uuid": "0244ff92-e7d6-5124-8b6c-7e100688031f",
+   "name": "Kitchen Stove Model / door_top[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 10,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c84fcb25-ba7c-574d-b15b-7b403f137bae"
+  },
+  {
+   "uuid": "7892bd61-4b20-56be-a569-4480a40cb076",
+   "name": "Kitchen Stove Model / dial_2",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 11,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.04814925789833069,
+      0.7883960008621216,
+      0.30772265791893005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "e1778b62-28b4-5bb1-8537-9639cd92f3dc",
+   "name": "Kitchen Stove Model / dial_3",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 12,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.010215312242507935,
+      0.7883960008621216,
+      0.30772265791893005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "7283ac17-d575-53b5-ae5a-675111909eee",
+   "name": "Kitchen Stove Model / dial_4",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 13,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.06857985258102417,
+      0.7883960008621216,
+      0.30772265791893005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "47609368-9ffb-51ba-979f-36863daa2206",
+   "name": "Kitchen Stove Model / dial_5",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 14,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.126944437623024,
+      0.7883960008621216,
+      0.30772265791893005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "17a4bbb8-df8f-588b-a621-d121a7669d89",
+   "name": "Kitchen Stove Model / dial_6",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 15,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18530894815921783,
+      0.7883960008621216,
+      0.30772265791893005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "5bb218bd-51c5-5c54-bf8c-39fe422fcba8",
+   "name": "Kitchen Stove Model / hinge_top_attachment_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 16,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596444725990295,
+      0.356815904378891,
+      0.29190710186958313
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "a72e6ff4-3594-5bd7-9b2e-343e6421db78",
+   "name": "Kitchen Stove Model / hinge_bottom_attachment_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 17,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596444725990295,
+      0.10002174228429794,
+      0.29190710186958313
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "5eb01c70-cb46-51fe-ac7f-d219cd3667e3",
+   "name": "Kitchen Stove Model / hinge_bottom_rotator_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 18,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596440255641937,
+      0.13667944073677063,
+      0.2899847626686096
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "8606dedd-e3e6-56b5-b0e0-68f8d56ef839",
+   "name": "Kitchen Stove Model / hinge_top_rotator_right",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "00676569-d895-4cac-a214-271195cf4f6a",
+     "mesh_index": 19,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.23596440255641937,
+      0.3934735655784607,
+      0.2899847626686096
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "fb50df51-e6db-5742-8327-f3bcc1a6db77"
+  },
+  {
+   "uuid": "ab069ebe-abb2-5f98-8759-490cea87c191",
+   "name": "Kitchen Pot",
+   "components": {
+    "Transform": {
+     "position": [
+      0.23,
+      0.879879844320259,
+      8.77
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.8367242057242241,
+      0.8367242057242241,
+      0.8367242057242241
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9d846cf6-5e65-5352-ac1d-3cd35284ceaa",
+   "name": "Kitchen Pot / pot_enamel_01_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "84d5af2a-f1f1-4860-8c7f-dc4751a5166e",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ab069ebe-abb2-5f98-8759-490cea87c191"
+  },
+  {
+   "uuid": "ac79ebe0-1179-551a-88bf-1b479313bcd7",
+   "name": "Kitchen Pot / pot_enamel_01_base",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "84d5af2a-f1f1-4860-8c7f-dc4751a5166e",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "ab069ebe-abb2-5f98-8759-490cea87c191"
+  },
+  {
+   "uuid": "335d44f9-713a-522f-80f1-4e0c690b8e97",
+   "name": "Kitchen Stool",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      1.05,
+      0.22,
+      8.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4,
+      0.44,
+      0.40000000000000036
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "38df2bd6-064a-5ae7-b9d5-35942ce6dc60",
+   "name": "Kitchen Stool Model",
+   "components": {
+    "Transform": {
+     "position": [
+      1.05,
+      -3.3273517451732075e-05,
+      8.2
+     ],
+     "rotation": [
+      0,
+      0.17364817766693033,
+      0,
+      0.984807753012208
+     ],
+     "scale": [
+      0.9042351352970078,
+      0.9042351352970078,
+      0.9042351352970078
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2114e5ce-fb02-5d36-879d-7e53626010ab",
+   "name": "Kitchen Stool Model / wooden_stool_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "18e2edaf-3369-45e7-a84e-15d896748745",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "38df2bd6-064a-5ae7-b9d5-35942ce6dc60"
+  },
+  {
+   "uuid": "c647f24a-3ddd-5f53-899b-add5c1c1923e",
+   "name": "Kitchen Radiator",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.31,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.17,
+      0.62,
+      0.8399999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ee0f2d8e-a4f3-54a6-9480-8612af2ee4cf",
+   "name": "Kitchen Radiator Column 0.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.012307692307693
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2dea1677-5010-5b2f-a740-8bd6795892ab",
+   "name": "Kitchen Radiator Column 0.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.012307692307693
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fff77724-dd63-5222-b2e6-fffa5d5bba0a",
+   "name": "Kitchen Radiator Column 1.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.0769230769230775
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d3735c98-bfae-55a9-b792-974269aeaafb",
+   "name": "Kitchen Radiator Column 1.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.0769230769230775
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "651dd3a9-b115-55f3-bc2d-9b357b649ac9",
+   "name": "Kitchen Radiator Column 2.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.141538461538462
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "417e9f07-4c21-5177-a6de-55b72cd361fc",
+   "name": "Kitchen Radiator Column 2.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.141538461538462
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6fb18c96-e66e-5536-b624-a6d69693057d",
+   "name": "Kitchen Radiator Column 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.206153846153846
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "99ef653b-964e-5927-a9e2-6f28bdba5e2f",
+   "name": "Kitchen Radiator Column 3.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.206153846153846
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "04ab503f-a19c-584d-b511-c53866a18a12",
+   "name": "Kitchen Radiator Column 4.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.270769230769231
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "41f4f2e5-5db6-54c1-b571-38d0a6f20422",
+   "name": "Kitchen Radiator Column 4.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.270769230769231
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "548cefd1-3445-587a-a58c-5fa9773e18c3",
+   "name": "Kitchen Radiator Column 5.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.335384615384616
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cab4f1cc-070b-525f-ad15-7bfba8285776",
+   "name": "Kitchen Radiator Column 5.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.335384615384616
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "512a57b6-3fac-5d08-abaa-654c29c332a2",
+   "name": "Kitchen Radiator Column 6.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "034f250f-004e-5946-995b-214b4f2e0b55",
+   "name": "Kitchen Radiator Column 6.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aaf35937-b903-5257-891d-50be880a9285",
+   "name": "Kitchen Radiator Column 7.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.464615384615385
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3b5ba49b-435b-5d5c-9d33-f347f1d29c3b",
+   "name": "Kitchen Radiator Column 7.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.464615384615385
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d6081d8b-f222-57f5-810c-10e3d1d62fd7",
+   "name": "Kitchen Radiator Column 8.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.52923076923077
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fd50e18a-97ff-5e3b-9f6e-fb93d3a71b29",
+   "name": "Kitchen Radiator Column 8.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.52923076923077
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6e5840d5-709d-554d-8fe4-b4474ce1c2e1",
+   "name": "Kitchen Radiator Column 9.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.593846153846155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "29b1b769-0134-5071-bc49-a1f6040dd98f",
+   "name": "Kitchen Radiator Column 9.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.593846153846155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1c33ec77-7b59-5f43-83cf-f4f234ed0cc6",
+   "name": "Kitchen Radiator Column 10.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.658461538461538
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e7e2916b-6230-5383-8ab2-23a26ecc14e2",
+   "name": "Kitchen Radiator Column 10.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.658461538461538
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1b76d30e-f601-5604-a366-612b7c92cc8b",
+   "name": "Kitchen Radiator Column 11.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.723076923076923
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "33d439cf-d9a2-5c51-be55-ea1c7831942c",
+   "name": "Kitchen Radiator Column 11.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.723076923076923
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d1b4105-9645-515d-a183-92e79dfb9395",
+   "name": "Kitchen Radiator Column 12.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.11,
+      0.33,
+      7.787692307692308
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cbe19b3e-fa4e-50ca-ab2f-6d8b90764484",
+   "name": "Kitchen Radiator Column 12.1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.18,
+      0.33,
+      7.787692307692308
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.045,
+      0.52,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "99db0fb6-87cd-5adf-adb0-6f64e30e5479",
+   "name": "Kitchen Radiator Top Header",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.585,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.04,
+      0.8299999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "359faeb6-7b8d-530b-95d8-025fa8c42967",
+   "name": "Kitchen Radiator Bottom Header",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.085,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.04,
+      0.8299999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a1219978-79f2-5624-8f92-44526774c567",
+   "name": "Kitchen Radiator Foot 0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.03,
+      7.0200000000000005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.12,
+      0.06,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0e6873a5-3b3e-5b50-bd90-7a24cacdab22",
+   "name": "Kitchen Radiator Foot 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.03,
+      7.78
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.12,
+      0.06,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ce2eff5b-b4ab-5744-ad45-e5fb3ce51227",
+   "name": "Kitchen Radiator Valve",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.52,
+      0.51,
+      0.48,
+      1
+     ],
+     "metallic": 0.55,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.14500000000000002,
+      0.1,
+      7.8500000000000005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04,
+      0.06,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "882aa876-aace-5d4c-9852-0a73822028d3",
+   "name": "Dining Tea Set",
+   "components": {
+    "Transform": {
+     "position": [
+      5.2762854725403585,
+      0.7602266166676941,
+      2.112355972438167
+     ],
+     "rotation": [
+      0,
+      0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      0.27218815988798656,
+      0.27218815988798656,
+      0.27218815988798656
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3dacd1da-8ee5-52de-ae94-c3f49ec07da5",
+   "name": "Dining Tea Set / tea_set_01_plate_large_square_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.3466275632381439,
+      0,
+      -0.18865355849266052
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "c1e0c68d-90e5-5c31-a344-5c148e0928b2",
+   "name": "Dining Tea Set / tea_set_01_cup_small_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.15337243676185608,
+      0,
+      0.061346426606178284
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "f4b78f43-fce6-5ce0-a36c-310646dac20a",
+   "name": "Dining Tea Set / tea_set_01_saucer_circular_03",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.4033724367618561,
+      0,
+      -0.1886536180973053
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "ce13447d-370f-5e3b-b97a-15b052ede651",
+   "name": "Dining Tea Set / tea_set_01_plate_large_circular_03",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.09662759304046631,
+      0,
+      -0.18865357339382172
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "14e06e77-ee5a-5b12-b84e-d01ba2bff07b",
+   "name": "Dining Tea Set / tea_set_01_sugar_cup_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 4,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.09662757068872452,
+      0,
+      0.061346426606178284
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "ecbc8485-262b-5c1c-985c-f96a4869018c",
+   "name": "Dining Tea Set / tea_set_01_teapot_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 5,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.3466275632381439,
+      0,
+      0.06134644150733948
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "23dbc05f-42fb-5452-82c7-75abb2021ce9",
+   "name": "Dining Tea Set / tea_set_01_cup_small_02",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 6,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.40337246656417847,
+      0,
+      0.06134641170501709
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "84d91ee7-f370-5fdf-88c5-ae2604588c31",
+   "name": "Dining Tea Set / tea_set_01_saucer_circular_04",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 7,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.15337242186069489,
+      0,
+      -0.1886535882949829
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "26d28515-d999-5984-8b7d-a1ce89278c2a",
+   "name": "Dining Tea Set / tea_set_01_sugar_cup_01_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 8,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.09662757068872452,
+      0.0003039799630641937,
+      0.061346426606178284
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "84ab5063-5752-560a-8801-e63ed17cd988",
+   "name": "Dining Tea Set / tea_set_01_teapot_01_lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "069f230b-4b86-4112-9f17-a93c8bc3d1e2",
+     "mesh_index": 9,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.3466275632381439,
+      0.0015413056826218963,
+      0.06134644150733948
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "882aa876-aace-5d4c-9852-0a73822028d3"
+  },
+  {
+   "uuid": "31aa63f6-adc8-5fe2-a932-a56cdbc5c3ba",
+   "name": "Back Bedroom Shelves",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.4,
+      0.3,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.66,
+      3.323,
+      8.86
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3799999999999999,
+      1.13,
+      0.5199999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f425cc16-d65d-5f54-b6f7-5b74b87bcf0f",
+   "name": "Back Bedroom Shelves Model",
+   "components": {
+    "Transform": {
+     "position": [
+      3.475648600932864,
+      2.75896728238328,
+      8.859949248837644
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1.0043800803271106,
+      1.0043800803271106,
+      1.0043800803271106
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "545b7998-18a8-58ce-b6f6-13692a0abece",
+   "name": "Back Bedroom Shelves Model / painted_wooden_shelves",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0778fd48-ff95-413e-a7d4-728dae3b2b0c",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f425cc16-d65d-5f54-b6f7-5b74b87bcf0f"
   },
   {
    "uuid": "e997566a-4609-5348-a8fc-40643be8faba",
@@ -41968,7 +45564,7 @@
     "Transform": {
      "position": [
       4.31,
-      3.158,
+      3.073,
       2.2
      ],
      "rotation": [
@@ -41979,8 +45575,8 @@
      ],
      "scale": [
       0.5,
-      0.7999999999999998,
-      1.3
+      0.6299999999999999,
+      0.98
      ]
     }
    }
@@ -42290,6 +45886,175 @@
    "parent": "8013f705-ac1e-51f5-bbc0-a08218f93efe"
   },
   {
+   "uuid": "9ebbf957-30ed-5f56-b0f4-9ad38545e50e",
+   "name": "Paul's Room Picture",
+   "components": {
+    "Transform": {
+     "position": [
+      4.052648340647838,
+      4.393316212724524,
+      2.2001996200608778
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.6650586068166817,
+      0.6650586068166817,
+      0.6650586068166817
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c4c20fe7-ede5-5884-8fed-640168d9937d",
+   "name": "Paul's Room Picture / hanging_picture_frame_02",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9ebbf957-30ed-5f56-b0f4-9ad38545e50e"
+  },
+  {
+   "uuid": "9e0510e8-4dd6-5984-8c4e-64bdc9daf163",
+   "name": "Paul's Room Picture / hanging_picture_frame_02[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c4c20fe7-ede5-5884-8fed-640168d9937d"
+  },
+  {
+   "uuid": "5d82a197-5279-554d-aa87-787bd16badfb",
+   "name": "Paul's Room Picture / hanging_picture_frame_02[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c4c20fe7-ede5-5884-8fed-640168d9937d"
+  },
+  {
+   "uuid": "cba2fd44-9109-5a05-b50a-1ff94fad778b",
+   "name": "Paul's Room Picture / hanging_picture_frame_02[2]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "c4c20fe7-ede5-5884-8fed-640168d9937d"
+  },
+  {
    "uuid": "63494c4d-07d0-52d3-a796-2268cc8622e0",
    "name": "Tess's Bed",
    "components": {
@@ -42433,6 +46198,487 @@
     }
    },
    "parent": "9d6124ad-0e52-5938-bdef-c7736c575fc8"
+  },
+  {
+   "uuid": "37733a6a-a2e4-559d-939e-df3352543c88",
+   "name": "Tess's Mattress",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.675000000000001,
+      3.238,
+      8.825
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9500000000000002,
+      0.16000000000000014,
+      2.01
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1dab98e3-c085-51b4-bb25-36788ea6c220",
+   "name": "Tess's Blanket",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "eb772505-c309-47c8-9970-18c11a143e07",
+     "base_color": [
+      0.42,
+      0.47,
+      0.4,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.675000000000001,
+      3.2805,
+      8.57
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0100000000000007,
+      0.125,
+      1.5599999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "02a930a8-d6f5-5ab5-b051-0508855b420e",
+   "name": "Tess's Turned Sheet",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.675000000000001,
+      3.333,
+      9.34
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9699999999999998,
+      0.029999999999999805,
+      0.11999999999999922
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2dccbfa9-b51e-58f6-9621-7f68908a8ef1",
+   "name": "Tess's Pillow",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.675000000000001,
+      3.378,
+      9.615000000000002
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6900000000000004,
+      0.1200000000000001,
+      0.33000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f93667d4-36e5-5553-94df-73d8f9681a0b",
+   "name": "Paul's Mattress",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.7,
+      3.238,
+      1.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9000000000000004,
+      0.16000000000000014,
+      1.8599999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4a5178c2-510a-5e8f-bbeb-06976ee9c455",
+   "name": "Paul's Blanket",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.34,
+      0.38,
+      0.46,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.7,
+      3.2805,
+      1.555
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9600000000000009,
+      0.125,
+      1.4099999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a0b80aa5-4d9c-5d57-a1b7-ab619fb1c088",
+   "name": "Paul's Turned Sheet",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.7,
+      3.333,
+      0.86
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9199999999999999,
+      0.029999999999999805,
+      0.11999999999999988
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3a70f8d0-07cf-5962-a296-0b17986045ab",
+   "name": "Paul's Pillow",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.7,
+      3.378,
+      0.585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6400000000000006,
+      0.1200000000000001,
+      0.33
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9bda3d05-bf0b-5a9e-a14c-73502583889a",
+   "name": "Tess's Room Picture",
+   "components": {
+    "Transform": {
+     "position": [
+      4.400199620060878,
+      4.293316212724524,
+      9.99735165935216
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      0.6650586068166817,
+      0.6650586068166817,
+      0.6650586068166817
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dd32f3c0-de33-5032-b808-a03e2986e2fd",
+   "name": "Tess's Room Picture / hanging_picture_frame_02",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9bda3d05-bf0b-5a9e-a14c-73502583889a"
+  },
+  {
+   "uuid": "07b3d5d6-4be1-5db4-9a7d-f3f2327301f2",
+   "name": "Tess's Room Picture / hanging_picture_frame_02[0]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "dd32f3c0-de33-5032-b808-a03e2986e2fd"
+  },
+  {
+   "uuid": "475ed646-3812-591e-9b35-34e77e55ce63",
+   "name": "Tess's Room Picture / hanging_picture_frame_02[1]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "dd32f3c0-de33-5032-b808-a03e2986e2fd"
+  },
+  {
+   "uuid": "1c017e8f-3b24-5a93-91ca-e01981bdc858",
+   "name": "Tess's Room Picture / hanging_picture_frame_02[2]",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0feb3e16-985b-49ef-8086-04861ac8d070",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "dd32f3c0-de33-5032-b808-a03e2986e2fd"
   },
   {
    "uuid": "06a5be05-fe6c-550e-80c2-b3749157f964",
@@ -43654,7 +47900,7 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "material": "b93b4852-cbe9-489a-b064-7d9e8297a51b",
      "base_color": [
       0.55,
       0.5,
@@ -43693,7 +47939,7 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "material": "b93b4852-cbe9-489a-b064-7d9e8297a51b",
      "base_color": [
       0.6,
       0.52,
@@ -43732,7 +47978,7 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": "6b419e7e-a170-4af4-a5f7-32fdf4c30e25",
+     "material": "b93b4852-cbe9-489a-b064-7d9e8297a51b",
      "base_color": [
       0.45,
       0.48,
@@ -63354,7 +67600,7 @@
      "position": [
       4.0645,
       2.843,
-      0.7800000000000005
+      0.8600000000000005
      ],
      "rotation": [
       0,
@@ -63365,7 +67611,7 @@
      "scale": [
       0.019000000000000128,
       0.16999999999999993,
-      1.540000000000001
+      1.700000000000001
      ]
     }
    }
@@ -63393,7 +67639,7 @@
      "position": [
       4.068,
       2.9379999999999997,
-      0.7800000000000005
+      0.8600000000000005
      ],
      "rotation": [
       0,
@@ -63404,7 +67650,7 @@
      "scale": [
       0.0259999999999998,
       0.020000000000000018,
-      1.540000000000001
+      1.700000000000001
      ]
     }
    }
@@ -63432,7 +67678,7 @@
      "position": [
       4.0805,
       2.766,
-      0.7800000000000005
+      0.8600000000000005
      ],
      "rotation": [
       0,
@@ -63443,7 +67689,7 @@
      "scale": [
       0.0129999999999999,
       0.016000000000000014,
-      1.540000000000001
+      1.700000000000001
      ]
     }
    }
@@ -63471,7 +67717,7 @@
      "position": [
       4.0645,
       2.843,
-      3.500000000000001
+      3.420000000000001
      ],
      "rotation": [
       0,
@@ -63482,7 +67728,7 @@
      "scale": [
       0.019000000000000128,
       0.16999999999999993,
-      1.2999999999999972
+      1.4599999999999973
      ]
     }
    }
@@ -63510,7 +67756,7 @@
      "position": [
       4.068,
       2.9379999999999997,
-      3.500000000000001
+      3.420000000000001
      ],
      "rotation": [
       0,
@@ -63521,7 +67767,7 @@
      "scale": [
       0.0259999999999998,
       0.020000000000000018,
-      1.2999999999999972
+      1.4599999999999973
      ]
     }
    }
@@ -63549,7 +67795,7 @@
      "position": [
       4.0805,
       2.766,
-      3.500000000000001
+      3.420000000000001
      ],
      "rotation": [
       0,
@@ -63560,7 +67806,7 @@
      "scale": [
       0.0129999999999999,
       0.016000000000000014,
-      1.2999999999999972
+      1.4599999999999973
      ]
     }
    }
