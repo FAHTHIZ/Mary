@@ -12,12 +12,36 @@ Hud.pause_bleed = true
 function Hud:start()
     self.sub = scene.find("Subtitle")
     self.pause_ui = {}
-    for _, n in { "Pause Panel", "Pause Title", "Pause Hint" } do
+    for _, n in { "Pause Panel", "Pause Title", "Pause Hint", "Pause Controls" } do
         local e = scene.find(n)
         if e and e.valid then table.insert(self.pause_ui, e) end
     end
     self.pause_hint = scene.find("Pause Hint")
+    self.pause_controls = scene.find("Pause Controls")
 end
+
+-- Every control, on the pause screen (game/victus.project; touch: controls.luau). Help (H, Back)
+-- opens the same screen.
+Hud.CONTROLS_KEYS = table.concat({
+    "Keyboard and mouse",
+    "Move  W A S D     Look  mouse     Hurry  Shift     Crouch  C",
+    "Interact  E     Hold her hand, or your breath  right mouse     Speak  V (keep holding to hum)",
+    "Flashlight  F     Look back  Q     Pause  Escape     These controls  H",
+    "",
+    "Gamepad",
+    "Move  left stick (click to hurry)     Look  right stick     Crouch  B     Interact  X",
+    "Hold  left trigger     Speak  right bumper     Flashlight  Y     Look back  left bumper     Pause  Start",
+    "",
+    "With the comfort kit and nothing in reach, keep holding Interact to draw the dropper.  On a later night, hold it to skip the opening.",
+}, "\n")
+Hud.CONTROLS_TOUCH = table.concat({
+    "Left side: move where your thumb lands, push past the edge to hurry.  Double tap: crouch.  Two fingers: flashlight.",
+    "Right side: drag to look.  Tap: interact.  Long press: hold her hand, or your breath.",
+    "Two fingers: speak (keep holding at her side to hum).  A quick flick down: look back.",
+    "Three fingers anywhere: pause.",
+    "",
+    "With the comfort kit and nothing in reach, tap and then keep holding on the right to draw the dropper.",
+}, "\n")
 
 -- Windowed, a second Escape leaves the game (the engine quits once the cursor is free); full
 -- screen, it returns. Either is fine, so the hint names only the ways back.
@@ -29,6 +53,9 @@ function Hud:show_pause(on)
     for _, e in self.pause_ui do e:set_visible(on) end
     if on and self.pause_hint and self.pause_hint.valid then
         self.pause_hint:set_text(if Controls.used_touch then Hud.HINT_TOUCH else Hud.HINT_KEYS)
+    end
+    if on and self.pause_controls and self.pause_controls.valid then
+        self.pause_controls:set_text(if Controls.used_touch then Hud.CONTROLS_TOUCH else Hud.CONTROLS_KEYS)
     end
 end
 
@@ -47,7 +74,8 @@ function Hud:update(dt)
     end
     if S.booting then return end
     local resume = S.paused and (Controls.pressed("interact") or (input.mouse_pressed and input.mouse_pressed(0)))
-    if resume or Controls.pressed("pause") then
+    local help = not S.paused and Controls.pressed("help")
+    if resume or help or Controls.pressed("pause") then
         S.paused = not S.paused
         self:show_pause(S.paused)
         -- The press that brings him back is not also an Interact in the house (paul.luau).

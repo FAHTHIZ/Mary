@@ -11,7 +11,7 @@
 --
 -- Controls (game/victus.project): WASD / left stick move, mouse / right stick look,
 -- E interact, right mouse hold (hand), V speak (hold to hum), F flashlight, Q look back,
--- C crouch, Shift hurry.
+-- C crouch, Shift hurry, H the controls (the pause screen, hud.luau).
 local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Nerve = require("scripts/nerve")

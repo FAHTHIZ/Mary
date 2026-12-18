@@ -7,6 +7,7 @@
 --                double tap: crouch          two-finger tap: flashlight
 --   right half   drag to look              tap: Interact
 --                long press: Hold (her hand, his breath, the hand mirror)
+--                tap, then press and keep holding: Interact held (draw the dropper)
 --                two-finger press: Speak (keep holding at her hand to hum)
 --                a fast flick down: look back over the shoulder (held 1.2 s)
 --   anywhere     three fingers: pause (and again to return)
@@ -49,6 +50,11 @@ function Touch.step(t, touches, aspect, now)
         local s = t.fingers[f.id]
         if not s then
             s = { x0 = x, y0 = y, x = x, y = y, t0 = now, left = f.x < Touch.SPLIT, moved = 0, long = false }
+            -- Tap, then press and keep holding on the right: Interact held (the dropper).
+            if not s.left and now - (t.last_right_tap or -99) < Touch.DOUBLE_T then
+                s.ihold = true
+                t.last_right_tap = -99
+            end
             t.fingers[f.id] = s
         else
             if not s.left then
@@ -74,8 +80,11 @@ function Touch.step(t, touches, aspect, now)
             else
                 if dt < Touch.TAP_T and (s.y - s.y0) > Touch.FLICK_DY then
                     t.back_until = now + Touch.BACK_HOLD
+                elseif s.ihold then
+                    if t.ihold_on then t.released.interact = true end
                 elseif dt < Touch.TAP_T and s.moved < Touch.TAP_MOVE and not s.multi then
                     t.pressed.interact = true
+                    t.last_right_tap = now
                 end
             end
             t.fingers[id] = nil
@@ -125,12 +134,16 @@ function Touch.step(t, touches, aspect, now)
     t.held.speak = speak or nil
     local hold = false
     for _, s in t.fingers do
-        if not s.left and not s.multi and (s.long or (now - s.t0 >= Touch.LONG_T and s.moved < Touch.TAP_MOVE * 1.5)) then
+        if not s.left and not s.multi and not s.ihold and (s.long or (now - s.t0 >= Touch.LONG_T and s.moved < Touch.TAP_MOVE * 1.5)) then
             s.long = true
             hold = true
         end
     end
     t.held.hold = hold or nil
+    local ihold = false
+    for _, s in t.fingers do if s.ihold and not s.multi then ihold = true end end
+    t.ihold_on = ihold
+    t.held.interact = ihold or nil
     t.held.look_back = (now < t.back_until) or nil
     return t
 end

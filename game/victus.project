@@ -89,7 +89,7 @@
       {
         "name": "hold",
         "bindings": [
-          "Mouse1",
+          "Mouse2",
           "Pad.LeftTrigger+"
         ]
       },

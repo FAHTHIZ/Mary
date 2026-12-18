@@ -912,8 +912,9 @@ boot_text("Credits Resources", 250, 17, [0.58, 0.56, 0.52, 1], 70,
 ent("Pause Panel", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
                     "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
                                "size": [0, 0], "visible": False, "opacity": 0.6, "clip_children": False}}, parent=hud)
-boot_text("Pause Title", -20, 40, [0.86, 0.84, 0.78, 1], 60, "Paused")
-boot_text("Pause Hint", 40, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
+boot_text("Pause Title", -190, 40, [0.86, 0.84, 0.78, 1], 60, "Paused")
+boot_text("Pause Controls", 0, 19, [0.80, 0.78, 0.73, 1], 260, w=1100)   # hud.luau fills it in
+boot_text("Pause Hint", 190, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
 boot_text("Boot Title", -270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
 boot_text("Boot Warning", -180, 19, [0.70, 0.68, 0.64, 1], 100)
 for i, y in enumerate((-70, -32, 6, 44, 104), 1):      # boot.luau Boot.ROW_Y

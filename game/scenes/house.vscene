@@ -23866,7 +23866,7 @@
      ],
      "position": [
       0,
-      -20
+      -190
      ],
      "size": [
       1000,
@@ -23884,6 +23884,84 @@
       0.86,
       0.84,
       0.78,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "777ca240-368a-509f-9f6c-cda5d8731686",
+   "name": "Pause Controls",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "size": [
+      1100,
+      260
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 19,
+     "color": [
+      0.8,
+      0.78,
+      0.73,
       1
      ],
      "align": "center",
@@ -23944,7 +24022,7 @@
      ],
      "position": [
       0,
-      40
+      190
      ],
      "size": [
       900,

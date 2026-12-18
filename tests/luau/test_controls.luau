@@ -84,4 +84,22 @@ function T.three_fingers_pause_once_and_are_not_taps()
     assert(t.pressed.pause, "and again to return")
 end
 
+function T.tap_then_hold_is_interact_held()
+    local t = T0.new()
+    run(t, { { 0, { { x = 0.7, y = 0.5, id = 1 } } }, { 0.1, {} } })
+    assert(t.pressed.interact, "the first tap is a tap")
+    run(t, { { 0.2, { { x = 0.7, y = 0.5, id = 2 } } } })
+    run(t, { { 1.5, { { x = 0.7, y = 0.5, id = 2 } } } })
+    assert(t.held.interact, "the second press is Interact held")
+    assert(not t.held.hold, "and not Hold")
+    run(t, { { 1.6, {} } })
+    assert(t.released.interact and not t.pressed.interact and not t.held.interact)
+end
+
+function T.a_long_press_alone_is_still_hold()
+    local t = T0.new()
+    run(t, { { 0, { { x = 0.7, y = 0.5, id = 1 } } }, { 1.0, { { x = 0.7, y = 0.5, id = 1 } } } })
+    assert(t.held.hold and not t.held.interact)
+end
+
 return T
