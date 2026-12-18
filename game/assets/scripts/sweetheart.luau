@@ -33,6 +33,7 @@ local Lost = require("scripts/lost")
 local Silence = require("scripts/silence")
 local Acts = require("scripts/acts")
 local A = require("scripts/anomalies")
+local Leak = require("scripts/shadow_leak")
 
 local Sweet = {}
 Sweet.min_distance = 0.9
@@ -55,6 +56,9 @@ function Sweet:start()
             table.insert(self.parts, part)
         end
     end
+    self:make_shadow()
+    self.leak_st = {}
+    self.leaking = false
     self.shown = false
     self.edge = false
     self.edge_side = 1
@@ -149,11 +153,71 @@ end
 
 -- Body on or off (off while it has no place to stand, so it never lingers in a stale spot).
 function Sweet:show(on)
+    self:cast(on and self.leaking)
     if self.shown == on then return end
     self.shown = on
     for _, part in self.parts do
         if part.valid then part:set_visible(on) end
     end
+end
+
+-- The shadow twin (shadow_leak.luau): the body's mesh on the shadow_only layer, made at start so
+-- the generated house needs no second figure. Without an engine that has the layer, no leak.
+function Sweet:make_shadow()
+    self.shadow = nil
+    local body = self.parts[1]
+    if not (body and body.valid) then return end
+    local mr = body:get("MeshRenderer")
+    if not mr then return end
+    local sh = self.entity:find_descendant("Sweetheart Shadow") or scene.spawn("Sweetheart Shadow", self.entity)
+    sh:set("MeshRenderer", mr)
+    sh.position = body.position
+    sh.rotation = body.rotation
+    sh.scale = body.scale
+    if not pcall(sh.set_render_layer, sh, "shadow_only") then
+        scene.destroy(sh)
+        return
+    end
+    sh:set_cast_shadows(true)
+    sh:set_visible(false)
+    self.shadow = sh
+end
+
+function Sweet:cast(on)
+    on = on == true
+    if self.casting == on then return end
+    self.casting = on
+    if self.shadow and self.shadow.valid then self.shadow:set_visible(on) end
+end
+
+-- A frontstage step: does this one leak, and from which lamp?
+function Sweet:leak_now()
+    if not self.shadow or not self.pos then return false end
+    if not Leak.decide(self.leak_st, S.director_state, math.random()) then return false end
+    local eye, _, flat = Sweet.view()
+    if not eye then return false end
+    local chest = self.pos + vector.create(0, Leak.CHEST, 0)
+    local lights = {}
+    for name, lamp in S.lamps or {} do
+        local e = lamp.entity
+        if e and e.valid then
+            local l = e:get("Light")
+            table.insert(lights, { name = name, pos = e.world_position, range = (l and l.range) or 9,
+                lit = lamp:lit() and (lamp.level or 1) > 0.5 })
+        end
+    end
+    local function clear(p)
+        local to = chest - p
+        local d = vector.magnitude(to)
+        if d < 1e-3 then return true end
+        local hit = physics.raycast(p, to / d, d, nil, S.paul)
+        return hit == nil or hit.distance >= d - 0.3
+    end
+    local lamp = Leak.pick(lights, chest, eye, flat, clear)
+    if not lamp then return false end
+    table.insert(S.events_log, { id = "shadow_leak", t = S.clock, lamp = lamp.name })
+    events.emit("shadow_leak", { lamp = lamp.name })
+    return true
 end
 
 function Sweet.distance(t, tension, nerve)
@@ -212,6 +276,8 @@ end
 function Sweet:set_edge(on)
     if self.edge == on then return end
     self.edge = on
+    self.leaking = false
+    self:cast(false)
     self.pos = nil
     for _, part in self.parts do
         if part.valid then
@@ -344,6 +410,8 @@ function Sweet:update(dt)
         self.pos = a
         self.entity.position = a
         self:face_paul()
+        -- research/08 C10: now and then a lamp behind him gives it away.
+        self.leaking = front and S.ending ~= "SWEETHEART" and self:leak_now()
     end
     self:show(true)
     -- Bulbs within 3 m dim 10 % (AUDIO_DESIGN.md section 8).
@@ -461,6 +529,8 @@ function Sweet:on_event(name, p)
     if name == "ending" and p and p.ending == "SWEETHEART" then
         -- The one time the main camera is allowed to see it.
         self:set_edge(false)
+        self.leaking = false
+        self:cast(false)
         for _, part in self.parts do
             if part.valid then
                 part:set_render_layer("all")
