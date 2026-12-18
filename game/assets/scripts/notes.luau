@@ -75,6 +75,8 @@ function Notes:load_state(d)
     self.up, self.read = d.up, d.read
     if self.up and self.id ~= "door" then S.notes_shown = (S.notes_shown or 0) + 1 end
     self.entity:set_visible(self.up == true)
+    -- start() ran before the restore: a note that was up must be readable again.
+    if self.up then self.entity:add_tag("interactable") else self.entity:remove_tag("interactable") end
 end
 
 return Notes

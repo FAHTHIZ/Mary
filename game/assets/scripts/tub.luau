@@ -13,17 +13,24 @@ local Tub = {}
 Tub.KNOCK_EVERY = 9
 
 function Tub:start()
-    self.phase = self.phase or "dry"       -- dry | running | gripped | closed
+    self.phase = self.phase or "dry"       -- dry | running | gripped | closed | closed_after_grip
     self.knock_t = 4
     self.water = scene.find("Tub Water")
     self.bracelet = scene.find("Hospital Bracelet")
+    self:apply()
+end
+
+-- Show the tub as its phase says (at start and again after a restored night).
+function Tub:apply()
+    local gripped = self.phase == "gripped" or self.phase == "closed_after_grip"
     if self.water then
         self.water:set_visible(self.phase ~= "dry")
-        if self.phase == "running" then self.water:play_audio() end
+        if self.phase == "running" then self.water:play_audio() else self.water:stop_audio() end
+        if gripped then self.water:set_color(vector.create(0.62, 0.36, 0.38), 0.85) end
     end
     if self.bracelet then
-        self.bracelet:set_visible(self.phase == "gripped" or self.phase == "closed_after_grip")
-        if not self.bracelet:visible() then self.bracelet:remove_tag("interactable") end
+        self.bracelet:set_visible(gripped)
+        if gripped then self.bracelet:add_tag("interactable") else self.bracelet:remove_tag("interactable") end
     end
 end
 
@@ -94,6 +101,9 @@ function Tub:update(dt)
 end
 
 function Tub:save_state() return { phase = self.phase } end
-function Tub:load_state(d) self.phase = (d and d.phase) or "dry" end
+function Tub:load_state(d)
+    self.phase = (d and d.phase) or "dry"
+    self:apply()
+end
 
 return Tub
