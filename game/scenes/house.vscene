@@ -15375,7 +15375,7 @@
      "metallic": 0.0,
      "roughness": 0.15,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -15464,7 +15464,7 @@
      "metallic": 0.0,
      "roughness": 0.15,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -17591,7 +17591,7 @@
      "metallic": 0.0,
      "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -29151,6 +29151,462 @@
    "parent": "a8d35d59-d91b-51a5-8e3d-1d7721154c0a"
   },
   {
+   "uuid": "7276c186-9a71-563b-a69d-91af841366f2",
+   "name": "Side Table Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.7750000000000004,
+      0.0014995730182880576,
+      1.425
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.6363635536067851,
+      0.6363635536067851,
+      0.6363635536067851
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4951a7e7-a9d7-5a65-b999-fa19096bba9c",
+   "name": "Side Table Model / side_table_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "16ec0e98-a971-483e-9af1-0666f9514930",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "7276c186-9a71-563b-a69d-91af841366f2"
+  },
+  {
+   "uuid": "c0eb69c3-9a64-59af-8344-a80f077e23d8",
+   "name": "Claw-foot Tub Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "888de153-d302-49ef-b62d-816e28c7e665",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.88,
+      0.87,
+      0.82,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.475,
+      2.758,
+      9.05
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "61add9ae-0228-5aa3-8c4e-dae3d03b8b0e",
+   "name": "Claw-foot Tub Foot Ball -1-1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.215,
+      2.793,
+      8.410000000000002
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.07,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "18291cad-e5b7-534f-bc43-848b3612a915",
+   "name": "Claw-foot Tub Foot Leg -1-1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.235,
+      2.843,
+      8.430000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05,
+      0.09,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "767839a3-a305-59ca-8bd2-2b5b0487cfa6",
+   "name": "Claw-foot Tub Foot Ball -1+1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.215,
+      2.793,
+      9.69
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.07,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "79d6e629-4460-53ed-bec7-7a52d6c611f0",
+   "name": "Claw-foot Tub Foot Leg -1+1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.235,
+      2.843,
+      9.67
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05,
+      0.09,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5db0ebc1-8dae-5800-b592-d4e605a79a70",
+   "name": "Claw-foot Tub Foot Ball +1-1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.735,
+      2.793,
+      8.410000000000002
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.07,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f5b1a7fe-96a3-5811-8fc8-c8f687deae5a",
+   "name": "Claw-foot Tub Foot Leg +1-1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.715,
+      2.843,
+      8.430000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05,
+      0.09,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8c7827b0-ef63-5d36-b7ef-e3933f57213d",
+   "name": "Claw-foot Tub Foot Ball +1+1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.735,
+      2.793,
+      9.69
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.07,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0f0248ff-3e9e-5424-984d-8cded599676c",
+   "name": "Claw-foot Tub Foot Leg +1+1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.715,
+      2.843,
+      9.67
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05,
+      0.09,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "068812ff-e257-5535-bf04-507ff37a5f08",
+   "name": "Sink Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "10873f95-1704-4fe3-a621-c7524c1cc500",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.88,
+      0.87,
+      0.82,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.1,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.9,
+      2.758,
+      9.725
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "uuid": "712c5415-2df5-565f-9487-2d698709b8ca",
    "name": "Canning Shelves Model",
    "components": {
@@ -32173,7 +32629,7 @@
      "metallic": 0.0,
      "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -32237,6 +32693,190 @@
      ]
     }
    }
+  },
+  {
+   "uuid": "f42862c1-02d9-5fd6-8c25-b67a8f96ed8c",
+   "name": "Mary's Dresser Model",
+   "components": {
+    "Transform": {
+     "position": [
+      2.6958723197112886,
+      2.7580000177864403,
+      0.825763290320437
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      0.7095460204277932,
+      0.7095460204277932,
+      0.7095460204277932
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "22c0ddf5-e706-548e-a626-840c04ca56e7",
+   "name": "Mary's Dresser Model / GothicCommode_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "16672538-5b2a-407a-b26a-c5e5404c48be",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f42862c1-02d9-5fd6-8c25-b67a8f96ed8c"
+  },
+  {
+   "uuid": "66363ea3-d7e4-5024-a662-9935098f111e",
+   "name": "Mary's Dresser Model / GothicCommode_01_door03",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "16672538-5b2a-407a-b26a-c5e5404c48be",
+     "mesh_index": 1,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.0014149999478831887,
+      0.35649898648262024,
+      0.2807460129261017
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f42862c1-02d9-5fd6-8c25-b67a8f96ed8c"
+  },
+  {
+   "uuid": "d376d794-21ae-5122-8479-ab85af2ac966",
+   "name": "Mary's Dresser Model / GothicCommode_01_door02",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "16672538-5b2a-407a-b26a-c5e5404c48be",
+     "mesh_index": 2,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.001487000030465424,
+      0.6670479774475098,
+      0.261231005191803
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f42862c1-02d9-5fd6-8c25-b67a8f96ed8c"
+  },
+  {
+   "uuid": "db3c2b80-f730-52f4-9fa6-ad2df1f5f792",
+   "name": "Mary's Dresser Model / GothicCommode_01_door01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "16672538-5b2a-407a-b26a-c5e5404c48be",
+     "mesh_index": 3,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.0009110000100918114,
+      0.9869080185890198,
+      0.27112799882888794
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f42862c1-02d9-5fd6-8c25-b67a8f96ed8c"
   },
   {
    "uuid": "1f7a733f-6c55-5511-a5ca-be46def01610",

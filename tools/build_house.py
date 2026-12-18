@@ -1237,6 +1237,32 @@ model_in("Zenith TV Model", PH + "television_01/Television_01.gltf", 90, "Zenith
 model_in("Kitchen Table Model", PH + "round_wooden_table_01/round_wooden_table_01.gltf", 0, "Kitchen Table", fit="height")
 model_in("Walter's Recliner Model", PH + "armchair_01/ArmChair_01.gltf", 180, "Walter's Recliner")
 model_in("Recliner Model", PH + "rockingchair_01/Rockingchair_01.gltf", 225, "Recliner")
+model_in("Side Table Model", PH + "side_table_01/side_table_01.gltf", 90, "Side Table")
+
+
+def glb_in(name, rel, box_name, at, color, rough, yaw=0.0, metal=0.0):
+    """One of our own lofted meshes (tools/make_props.py, real size, scale 1) in place of the box
+    `box_name`, which stays hidden as its collider. at: the mesh origin (footprint centre, floor)."""
+    find(box_name)["components"]["MeshRenderer"]["visible"] = False
+    return ent(name, {"MeshRenderer": {"mesh": asset_uuid(rel), "mesh_index": 0, "material": None,
+                                       "base_color": color, "metallic": metal, "roughness": rough,
+                                       "cast_shadows": True, "visible": True, "lightmapped": False}},
+               at, rot=quat_y(yaw))
+
+
+# The bathroom's enamel (research/16 R16-4): the roll-rim tub on four iron claw feet, and the
+# pedestal basin under the medicine cabinet. Both were white boxes.
+ENAMEL = [0.88, 0.87, 0.82, 1]
+glb_in("Claw-foot Tub Model", "models/claw_tub.glb", "Claw-foot Tub", (0.475, UP, 9.05), ENAMEL, 0.12)
+for fx in (-1, 1):
+    for fz in (-1, 1):
+        x, z = 0.475 + fx * 0.24, 9.05 + fz * 0.62
+        for part, prim, pos, sc in (("Ball", "sphere", (x + fx * 0.02, UP + 0.035, z + fz * 0.02), (0.07, 0.07, 0.07)),
+                                    ("Leg", "cylinder", (x, UP + 0.085, z), (0.05, 0.09, 0.05))):
+            ent(f"Claw-foot Tub Foot {part} {fx:+d}{fz:+d}",
+                {"MeshRenderer": {**renderer([0.16, 0.15, 0.14, 1], "metal", 0.45, 0.6, lightmapped=False),
+                                  "primitive": prim}}, pos, scale=sc)
+glb_in("Sink Model", "models/pedestal_sink.glb", "Sink", (1.9, UP, 9.725), ENAMEL, 0.1)
 model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
 # Set dressing with no gameplay box of its own.
 clock_hands(model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12),
@@ -1269,6 +1295,9 @@ def devotion_and_care():
     # Her dresser on the stairwell wall, the Infant of Prague on it in green (ordinary time),
     # and the chux pads Lorraine brought, still in their sleeve.
     box("Mary's Dresser", 2.45, UP, 0.30, 2.94, UP + 0.86, 1.35, [0.33, 0.23, 0.14, 1], "planks", rough=0.6)
+    # The box is its collider; what you see is a dark-stained chest of drawers with turned
+    # pulls (Poly Haven "Gothic Commode 01", CC0), its front to the room (research/16 R16-4).
+    model_in("Mary's Dresser Model", PH + "gothiccommode_01/GothicCommode_01.gltf", -90, "Mary's Dresser")
     top = UP + 0.86
     box("Infant of Prague", 2.62, top, 0.50, 2.76, top + 0.04, 0.64, BRASS, "metal", solid=False, rough=0.35, tags=K)
     box("Infant of Prague Robe", 2.645, top + 0.04, 0.525, 2.735, top + 0.24, 0.615, [0.12, 0.36, 0.18, 1], solid=False, rough=0.6)
