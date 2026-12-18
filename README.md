@@ -1,6 +1,8 @@
-# MARY
+# MARY: THE HOUSE OF ORRIS
 
-**An Evil Banana production.** First-person psychological horror, built on the VICTUS engine.
+**An Evil Banana production.** First-person psychological survival horror, built on the proprietary VICTUS engine.
+
+**Official working title:** MARY: THE HOUSE OF ORRIS. The protagonist is Paul Orris; Mary Orris is his mother. See [`PUBLISHING_AND_PROJECT_IDENTITY.md`](PUBLISHING_AND_PROJECT_IDENTITY.md) for the locked naming decision, agent instructions, and the early itch.io publishing plan (announcement page first, genuine screenshots, playable demo later).
 
 > "Who's that?"
 > - the only words Mary Orris can still say
