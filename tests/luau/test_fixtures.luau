@@ -8,6 +8,8 @@ function T.every_dead_interactable_has_an_answer()
     assert(F.kind({ "interactable", "medicine_cabinet" }) == "cabinet")
     assert(F.kind({ "interactable", "seat", "pillow_spot" }) == "recliner")
     assert(F.kind({ "tv", "interactable", "coverable", "mirror" }) == "tv")
+    assert(F.kind({ "interactable", "hall_mirror", "coverable", "mirror" }) == "hall_mirror")
+    assert(F.kind({ "interactable", "hall_mirror" }) == "hall_mirror")
     assert(F.kind({ "interactable", "hat_boxes" }) == nil)
 end
 

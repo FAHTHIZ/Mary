@@ -21,6 +21,7 @@ function Fixtures.kind(tags, carrying)
     if has.medicine_cabinet then return "cabinet" end
     if has.pillow_spot then return "recliner" end
     if has.tv then return "tv" end
+    if has.hall_mirror then return "hall_mirror" end
     return nil
 end
 
@@ -51,6 +52,10 @@ local LINES = {
     },
     tv = {
         "The Zenith. Off, the screen is dark glass with the room in it.",
+    },
+    hall_mirror = {
+        "His own face, grey with no sleep. The hall behind him.",
+        "He does not look at the hall behind him in it. He looks at himself.",
     },
 }
 
