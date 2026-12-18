@@ -14,7 +14,7 @@ local Boot = {}
 Boot.disabled = false     -- testing only (tools/play_night.py): skip straight to the night
 
 -- Row centres, in reference pixels below the screen centre (UI +y is down; house.vscene "Boot Row n").
-Boot.ROW_Y = { -70, -32, 6, 44, 104 }
+Boot.ROW_Y = { -96, -58, -20, 18, 56, 116 }
 Boot.REF_H = 720
 Boot.TAP_BAND = 18
 
@@ -121,13 +121,55 @@ function Boot:touch()
     if not self.touch_down then return nil end
     self.touch_down = false
     if time.now() - self.t0 > 0.5 or vector.magnitude(self.p1 - self.p0) > 0.03 then return nil end
+    self.tap_any = true
     return Boot.row_at(self.p1.y)
+end
+
+-- Local time of day in seconds (the player's clock).
+local function local_now()
+    local t = os.date("*t")
+    return t.hour * 3600 + t.min * 60 + t.sec
+end
+
+-- Begin at the real hour: the rows go, one line says when the night begins, and it begins then.
+function Boot:wait()
+    self.waiting = true
+    self.wait_shown = -1
+    for _, e in self.rows do e:set_visible(false) end
+    local h = find("Boot Hint")
+    if h then h:set_visible(false) end
+end
+
+function Boot:update_wait()
+    local now = local_now()
+    self.tap_any = false
+    self:touch()
+    local back = input.action_pressed("interact") or self.tap_any
+    if back then
+        self.waiting = false
+        for _, e in self.rows do e:set_visible(true) end
+        local h = find("Boot Hint")
+        if h then h:set_visible(true) end
+        self:draw()
+        return
+    end
+    if Settings.wait_seconds(now) == 0 then
+        self.waiting = false
+        self:close()
+        return
+    end
+    local m = math.floor(now / 60)
+    if m ~= self.wait_shown and self.say then
+        self.wait_shown = m
+        self.say:set_text(Settings.waiting_text(now))
+    end
 end
 
 function Boot:update(dt)
     if not self.begun then self:open() end
     if not self.active then return end
     S.paused = true
+    if self.waiting then self:update_wait() return end
     local inp = {
         y = input.vector("move_x", "move_y").y,
         activate = input.action_pressed("interact"),
@@ -135,7 +177,7 @@ function Boot:update(dt)
     }
     local r = Settings.step(self.m, self.s, inp, dt)
     if r == "begin" then
-        self:close()
+        if self.s.real_hour and not self.resumed then self:wait() else self:close() end
     elseif r == "changed" then
         self:draw()
     end

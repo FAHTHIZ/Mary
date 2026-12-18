@@ -24256,7 +24256,7 @@
      ],
      "position": [
       0,
-      -70
+      -96
      ],
      "size": [
       900,
@@ -24334,7 +24334,7 @@
      ],
      "position": [
       0,
-      -32
+      -58
      ],
      "size": [
       900,
@@ -24412,7 +24412,7 @@
      ],
      "position": [
       0,
-      6
+      -20
      ],
      "size": [
       900,
@@ -24490,7 +24490,7 @@
      ],
      "position": [
       0,
-      44
+      18
      ],
      "size": [
       900,
@@ -24568,7 +24568,85 @@
      ],
      "position": [
       0,
-      104
+      56
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "64d1d101-9657-5e23-a738-23d526ab016e",
+   "name": "Boot Row 6",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      116
      ],
      "size": [
       900,

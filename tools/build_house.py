@@ -917,7 +917,7 @@ boot_text("Pause Controls", 0, 19, [0.80, 0.78, 0.73, 1], 260, w=1100)   # hud.l
 boot_text("Pause Hint", 190, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
 boot_text("Boot Title", -270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
 boot_text("Boot Warning", -180, 19, [0.70, 0.68, 0.64, 1], 100)
-for i, y in enumerate((-70, -32, 6, 44, 104), 1):      # boot.luau Boot.ROW_Y
+for i, y in enumerate((-96, -58, -20, 18, 56, 116), 1):      # boot.luau Boot.ROW_Y
     boot_text("Boot Row %d" % i, y, 24, [0.55, 0.53, 0.50, 1], 34, w=900)
 boot_text("Boot Say", 180, 18, [0.62, 0.60, 0.56, 1], 70, w=900)
 boot_text("Boot Hint", 300, 16, [0.45, 0.44, 0.41, 1], 30,

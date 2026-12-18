@@ -114,7 +114,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-28 | Lorraine's contradictory notes, cap 3 (08 C13) | G-03 | Done (D-43): lamps note on the bathroom cabinet (Stage II), mouth note by the swabs (Stage III); three notes besides the door note, the last place kept for the fuse box |
 | G-29 | Last offices after 3:10: eyes, jaw towel, washing, eyes reopening, rice bag (08 C14); advisor review required | none | Planned |
 | G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Done (D-34) |
-| G-31 | Begin at the real hour, optional (08 C16) | none | Planned |
+| G-31 | Begin at the real hour, optional (08 C16) | none | Done (D-43): a boot-screen row, off by default, that says what it does; Begin then waits on one line ("The night begins at 1:58 AM by your clock. It is ... now.") until the player's local clock reads 1:58, and Interact or a tap goes back; not offered on a resumed night |
 | G-32 | RELAX recovery metric in playtest telemetry, content note, aftercare card (08 C17) | G-14 | Done (D-43): every RELAX window (clock in and out, tension in and out) goes to the telemetry slot for lining up with playtest heart rate; the boot screen's content note names the morphine; the credits end on hospice and crisis resources |
 | G-33 | Quitting is stepping out: dose saved before animation ends, Mary's eyes on the door on Continue (08 C18) | none | Done (D-43): `care_done` writes the night slot at every dose, turn and dressing change; on Continue her eyes are on her door for 120 game seconds or until he is back in her room |
 | G-34 | The storm, the house and its Foley from real recordings | none | Done (9847a48) |

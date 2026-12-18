@@ -26,7 +26,10 @@ end
 function T.choose_and_toggle_vigil()
     local m = Settings.menu(false)
     local s = Settings.merge(nil)
-    Settings.step(m, s, { y = 1 }, 0.016)      -- up one row
+    Settings.step(m, s, { y = 1 }, 0.016)      -- up one row: the real hour
+    assert(m.sel == key_row("real_hour"))
+    Settings.step(m, s, { y = 0 }, 0.016)
+    Settings.step(m, s, { y = 1 }, 0.016)      -- and one more: Vigil
     assert(m.sel == key_row("vigil"))
     Settings.step(m, s, { y = 1 }, 0.016)      -- still held: no move until the repeat
     assert(m.sel == key_row("vigil"))
@@ -73,6 +76,26 @@ function T.every_row_but_begin_says_what_it_does()
             assert(Settings.DEFAULTS[r.key] ~= nil, r.key)
         end
     end
+end
+
+function T.real_hour_is_off_by_default_and_waits_for_1_58()
+    assert(Settings.DEFAULTS.real_hour == false)
+    local at = function(h, m, sec) return h * 3600 + m * 60 + (sec or 0) end
+    assert(Settings.wait_seconds(at(1, 58)) == 0)
+    assert(Settings.wait_seconds(at(1, 58, 59)) == 0)
+    assert(Settings.wait_seconds(at(1, 57)) == 60)
+    assert(Settings.wait_seconds(at(23, 58)) == 2 * 3600)
+    assert(Settings.wait_seconds(at(1, 59)) == 86400 - 60)   -- missed it: tomorrow night
+    assert(Settings.clock_text(at(23, 42)) == "11:42 PM")
+    assert(Settings.clock_text(at(0, 5)) == "12:05 AM")
+    assert(Settings.clock_text(at(12, 0)) == "12:00 PM")
+    assert(string.find(Settings.waiting_text(at(1, 0)), "1:58 AM", 1, true))
+end
+
+function T.real_hour_cannot_change_on_a_resumed_night()
+    local m = Settings.menu(true)
+    assert(Settings.locked(m, "real_hour"))
+    assert(not Settings.locked(Settings.menu(false), "real_hour"))
 end
 
 return T

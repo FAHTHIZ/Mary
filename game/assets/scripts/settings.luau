@@ -7,7 +7,7 @@
 local Settings = {}
 
 Settings.SLOT = "settings"
-Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, vigil = false }
+Settings.DEFAULTS = { subtitles = true, photosensitive = false, pause_bleed = true, vigil = false, real_hour = false }
 
 -- The rows, in order. `say` is the line under the row when it is selected: what it does,
 -- exactly (section 27: "The menu says exactly that").
@@ -20,6 +20,8 @@ Settings.ROWS = {
       say = "Twice a night, something of the house carries on while the game is paused. Off: pausing is always silent." },
     { key = "vigil", label = "Vigil mode",
       say = "No lost minutes and no fourth-wall events, and the sudden sounds are 6 dB softer. The story, everything you do for her, and the endings are unchanged." },
+    { key = "real_hour", label = "Begin at the real hour",
+      say = "The night waits until your own clock reads 1:58 AM, and runs to 3:10 AM by it. Off: it begins now." },
     { key = "begin", label = "Begin" },
 }
 Settings.CONTINUE_LABEL = "Continue the night"
@@ -69,7 +71,7 @@ end
 function Settings.row_text(row, s, resumed, locked)
     if row.key == "begin" then return if resumed then Settings.CONTINUE_LABEL else row.label end
     local v = if s[row.key] then "On" else "Off"
-    if locked then v ..= " (set for this night)" end
+    if locked then v ..= (if row.key == "vigil" then " (set for this night)" else " (already begun)") end
     return row.label .. ":  " .. v
 end
 
@@ -79,7 +81,29 @@ function Settings.menu(resumed)
 end
 
 function Settings.locked(m, key)
-    return key == "vigil" and m.resumed
+    return (key == "vigil" or key == "real_hour") and m.resumed
+end
+
+-- Begin at the real hour (research 08 C16): seconds from a local time of day (seconds after
+-- midnight) until 1:58 AM. 0 within the minute 1:58, so the night starts as soon as it is due.
+Settings.REAL_START = 1 * 3600 + 58 * 60
+function Settings.wait_seconds(now)
+    local d = (Settings.REAL_START - math.floor(now)) % 86400
+    if d > 86400 - 60 then return 0 end
+    return d
+end
+
+-- "11:42 PM" for a local time of day in seconds.
+function Settings.clock_text(now)
+    local m = math.floor(now / 60) % 1440
+    local h, mm = m // 60, m % 60
+    local h12 = if h % 12 == 0 then 12 else h % 12
+    return string.format("%d:%02d %s", h12, mm, if h < 12 then "AM" else "PM")
+end
+
+function Settings.waiting_text(now)
+    return "The night begins at 1:58 AM by your clock. It is " .. Settings.clock_text(now) .. " now.\n"
+        .. "Interact (or a tap) goes back."
 end
 
 -- One frame. inp = { y = -1..1 (move forward is +1, up the list), activate = bool, tap_row = n|nil }.

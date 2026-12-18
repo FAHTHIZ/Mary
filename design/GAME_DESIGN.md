@@ -397,6 +397,8 @@ C7. Chosen before the night. Disables lost minutes and fourth-wall events and so
 Implemented in `scripts/settings.luau` and `scripts/boot.luau`: the screen before the night (black, the house silent, the clock stopped) carries the section 16 content warning and four toggles (subtitles, photosensitivity mode, pause-menu bleed, Vigil mode), each explained in one line when selected, and Begin. Choices persist in the `settings` save slot. Vigil is saved with the night: a resumed night shows it as set and it cannot be changed. The softened sounds are the unexplained sounds behind him, the tub knock, the paralysis onset and the 2:52 shotgun. Photosensitivity mode removes the fuse flicker and turns each lightning strobe into one soft glow. Gore reduction is not offered yet because no wound is ever shown (G-39).
 
 
+Begin at the real hour (research 08 C16, `settings.luau`, `boot.luau`): an optional boot-screen row, off by default. With it on, Begin waits on one line until the player's local clock reads 1:58 AM (`os.date`); Interact or a tap returns to the menu. A resumed night ignores it. The game never mentions it again.
+
 ## 28. Ambiguity, hidden discoveries and the Evil Banana secret
 
 MARY's immediate events must be legible, but its larger meaning must remain open to interpretation. Keep dialogue natural, specific, restrained and human: interruption, avoidance, remembered detail, silence and contradictory recollection are stronger than explanatory monologues. Do not resolve the Sweetheart's supernatural-versus-psychological ambiguity with a final lore dump. The player should be able to understand what they observed while continuing to debate what it means.
