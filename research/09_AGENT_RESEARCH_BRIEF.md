@@ -348,3 +348,18 @@ These are starting points, not a closed bibliography. Verify all URLs and add be
 9. **Do not promise the title.** Build a game that earns the ambition through evidence, player response, originality, and craft.
 
 **Definition of done:** the team can point to exactly which design decisions are supported by which game studies, which current MARY systems work, which do not, what should change first, and how the next playable build will prove the improvement.
+
+
+---
+
+## Mandatory expanded gameplay assignment
+
+**Do not treat the horror/scare research above as the whole assignment.** The user has specifically requested a deeper investigation of MARY's actual gameplay. Read and execute the companion document:
+
+[`research/09A_GAMEPLAY_AND_PLAYER_EXPERIENCE_ADDENDUM.md`](09A_GAMEPLAY_AND_PLAYER_EXPERIENCE_ADDENDUM.md)
+
+This is a required part of the same research pass, not an optional follow-up. It expands the scope to cover the complete core loop, caregiving as gameplay, meaningful decisions, player agency, the house as a playable system, the Sweetheart's systemic threat and counterplay, pacing, repetition, interaction design, progression, puzzles, replayability, accessibility, session length, VICTUS feasibility, and structured playtesting.
+
+The agent must not stop after listing scare ideas or writing creature concepts. It must prove that MARY is interesting to play for the entire 72-minute experience. Research at least 12 games in deep, sequence-specific teardowns and consider at least 20 in the wider survey. Inspect actual code and tests, distinguish documented systems from implemented systems, and produce the gameplay report, current gameplay audit, redesign proposal, prioritized roadmap, and vertical-slice plan defined in the addendum.
+
+**The combined assignment is research and proposal first.** Do not make broad production-code changes, rewrite the story bible, or add mechanics before the evidence-backed audit and proposed vertical slice are complete.
