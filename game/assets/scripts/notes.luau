@@ -12,7 +12,7 @@ Notes.CAP = 3
 Notes.TEXT = {
     door = "Paul: 0.25 mL under the tongue if she's hurting. Turn her every 2 hrs, left-back-right, "
         .. "pillow behind her. I turned her at 11:50. Swab her mouth, she can't swallow now. Kit is in "
-        .. "the fridge, top shelf, if she gets agitated or rattly. You're doing good. -L",
+        .. "the fridge door, top shelf, if she gets agitated or rattly. You're doing good. -L",
     fridge = "Paul. Not more than the chart. Not tonight. I mean it. -L",
     nightstand = "Good turn. Pillow behind her back, not under. She likes the window side. -L",
     fuse_box = "Baby, it's not behind you. It's behind HER. Look where she looks.",
