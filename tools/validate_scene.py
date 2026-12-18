@@ -11,6 +11,8 @@ move through. Errors (exit 1):
               (1.05 m, 1.65 m for Mary) of it with nothing solid in between
   stairs      treads of one flight with uneven or too tall rises (> 5 mm spread, > 0.22 m)
   doors       a door leaf narrower than 0.70 m or lower than 1.95 m
+  doorway     a visible box (a phone, a picture, a shelf) standing in a door opening, within
+              0.25 m either side of the closed leaf
 Warnings:
   overlap     two pieces of furniture interpenetrating by more than 2 cm on every axis
 
@@ -226,6 +228,39 @@ def main():
         h = hi[1] - lo[1]
         if w < 0.70 or h < 1.95:
             errors.append(f"doors: {e['name']} leaf {w:.2f} x {h:.2f} m")
+
+    # Anything hung or stood in a doorway: the phone that hung 10 cm into the kitchen door.
+    HUNG = re.compile(r"Phone|Clock|Calendar|Picture|Photo|Mirror|Switch")   # "Wall Phone" is not a wall
+    DOOR_PART = re.compile(r"Door|Frame|Casing|Jamb|Trim|Hinge|Knob|Threshold|Lintel|Header|Zone")
+
+    def door_descendant(e):
+        while e:
+            if house.is_door(e):
+                return True
+            e = house.by_uuid.get(e.get("parent"))
+        return False
+    for d, (dlo, dhi) in house.solids:
+        if "Joint" not in d["components"]:
+            continue
+        thin = 0 if dhi[0] - dlo[0] < dhi[2] - dlo[2] else 2
+        vlo, vhi = list(dlo), list(dhi)
+        vlo[thin] -= 0.25
+        vhi[thin] += 0.25
+        for e in house.ents:
+            mr = e["components"].get("MeshRenderer")
+            if not mr or mr.get("primitive") != "cube" or not mr.get("visible", True):
+                continue
+            if (STRUCTURE.search(e["name"]) and not HUNG.search(e["name"])) or DOOR_PART.search(e["name"]) \
+                    or door_descendant(e):
+                continue
+            p, q, sc = house.world[e["uuid"]]
+            if abs(q[0]) > 1e-3 or abs(q[1]) > 1e-3 or abs(q[2]) > 1e-3:
+                continue
+            lo = [p[k] - abs(sc[k]) / 2 for k in range(3)]
+            hi = [p[k] + abs(sc[k]) / 2 for k in range(3)]
+            pen = [min(hi[k], vhi[k]) - max(lo[k], vlo[k]) for k in range(3)]
+            if min(pen) > 0.01:
+                errors.append(f"doorway: {e['name']} stands in the opening of {d['name']}")
 
     furniture = [(e, b) for e, b in house.solids if not STRUCTURE.search(e["name"]) and not house.is_door(e)]
     for i, (a, (alo, ahi)) in enumerate(furniture):
