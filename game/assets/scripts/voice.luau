@@ -28,6 +28,19 @@ function Voice.subtitle_text(text)
     return t
 end
 
+-- A positional line far from Paul is not captioned: a subtitle must not tell him what he could
+-- not hear (Mary from the cellar, a whisper two floors away). The sound itself still plays.
+Voice.CAPTION_RANGE = 14
+function Voice.audible(position, listener)
+    if position == nil then return true end
+    if listener == nil then
+        local S = require("scripts/state")
+        listener = S.paul and S.paul.valid and S.paul.world_position or nil
+    end
+    if listener == nil then return true end
+    return vector.magnitude(position - listener) <= Voice.CAPTION_RANGE
+end
+
 -- say(id, {position=vector, volume=, variant=, bus=}) -> seconds the subtitle stays up
 function Voice.say(id, opts)
     opts = opts or {}
@@ -40,7 +53,7 @@ function Voice.say(id, opts)
     text = Voice.subtitle_text(text)
     audio.play(clip, { volume = opts.volume or 1, bus = opts.bus or "Voice", position = opts.position })
     local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
-    if Voice.subtitles then
+    if Voice.subtitles and Voice.audible(opts.position) then
         local sub = scene.find("Subtitle")
         if sub then
             local who = if line.speaker == "paul" then "" else (string.upper(string.sub(line.speaker, 1, 1)) .. string.sub(line.speaker, 2) .. ": ")

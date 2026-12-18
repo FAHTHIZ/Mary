@@ -16,4 +16,11 @@ function T.plain_text_is_unchanged()
     assert(Voice.subtitle_text("Palko.") == "Palko.")
 end
 
+function T.far_lines_are_not_captioned()
+    local here = vector.create(0, 0, 0)
+    assert(Voice.audible(nil, here), "a line with no position is always captioned")
+    assert(Voice.audible(vector.create(5, 3, 0), here))
+    assert(not Voice.audible(vector.create(0, -2, 15), here), "Mary upstairs, Paul in the far yard")
+end
+
 return T
