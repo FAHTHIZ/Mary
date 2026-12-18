@@ -24922,7 +24922,13 @@
      "fog_end": 80,
      "fog_density": 0.03,
      "fog_max_opacity": 0.9,
-     "fog_from_sky": false
+     "fog_from_sky": false,
+     "lightmap": "lighting/night.vlightmap"
+    },
+    "Script": {
+     "script": "scripts/bounce.luau",
+     "enabled": true,
+     "properties": {}
     },
     "Transform": {
      "position": [

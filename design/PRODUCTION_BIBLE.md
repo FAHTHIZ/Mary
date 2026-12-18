@@ -216,7 +216,8 @@ All voices are rendered with Kokoro TTS and the humaniser (`tools/voice/`). The 
 1. **Every light has a visible source** in the room or through a window. No fill lights, no rim lights.
 2. **Light makes doors.** Switching a lamp on turns that room's windows into mirrors (`glass.luau`). Lighting is gameplay, so a light's position and power are design decisions recorded in `build_house.py`.
 3. 60 W bulbs only, in fittings of the era: a drum shade in Mary's room, a ceiling glass dome in the kitchen, a bare bulb on a pull chain in the cellar, the dead hall bulb.
-4. Shadows: every house bulb casts shadows on high; on medium, only the nearest two lights to Paul cast shadows (VICTUS local shadow tiles).
+4. **Bounce is baked, never faked.** `tools/bake_house.py` bakes the indirect light of every lamp state in `bounce.luau`; a change to the house or a lamp means a re-bake. A new lamp state that matters to the night gets its own bake rather than a fill light.
+5. Shadows: every house bulb casts shadows on high; on medium, only the nearest two lights to Paul cast shadows (VICTUS local shadow tiles).
 
 ### 8.2 Values
 

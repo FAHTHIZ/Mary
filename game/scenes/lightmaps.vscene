@@ -1,0 +1,142 @@
+{
+ "format": "victus.scene",
+ "version": 1,
+ "name": "Lightmap bakes (not loaded)",
+ "entities": [
+  {
+   "uuid": "b5990267-5151-59cc-89da-beab8afb7147",
+   "name": "Lightmap dark",
+   "components": {
+    "Environment": {
+     "lightmap": "lighting/dark.vlightmap"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a9a1bec5-4e43-5e51-870b-f0634e6b9f78",
+   "name": "Lightmap marys",
+   "components": {
+    "Environment": {
+     "lightmap": "lighting/marys.vlightmap"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "edff0cee-9210-52c7-89d6-ab7fe2693e2d",
+   "name": "Lightmap kitchen",
+   "components": {
+    "Environment": {
+     "lightmap": "lighting/kitchen.vlightmap"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "56556d52-151c-532c-8cc2-4a924c1df4b1",
+   "name": "Lightmap night_paul",
+   "components": {
+    "Environment": {
+     "lightmap": "lighting/night_paul.vlightmap"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8188b8fc-c573-5f73-852a-4477315aeef6",
+   "name": "Lightmap cellar",
+   "components": {
+    "Environment": {
+     "lightmap": "lighting/cellar.vlightmap"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

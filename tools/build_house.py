@@ -15,6 +15,7 @@ Art replaces the meshes later without moving the colliders.
 import json
 import math
 import os
+import re
 import uuid
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -934,8 +935,12 @@ env = {
     "contact_shadow_length": 0.3, "contact_shadow_thickness": 0.25, "shadow_distance": 25,
     "fog": "exponential_squared", "fog_color": [0.04, 0.03, 0.02, 1], "fog_start": 2, "fog_end": 80,
     "fog_density": 0.03, "fog_max_opacity": 0.9, "fog_from_sky": False,
+    # Bounce light baked by tools/bake_house.py (re-run it after any change to the house);
+    # scripts/bounce.luau swaps it for the bake that matches the lamps that are lit.
+    "lightmap": "lighting/night.vlightmap",
 }
-ent("Environment", {"Environment": env}, (0, 0, 0))
+ent("Environment", {"Environment": env, "Script": {"script": "scripts/bounce.luau", "enabled": True, "properties": {}}},
+    (0, 0, 0))
 
 # --- furniture: photoscanned CC0 models (Poly Haven) where the greybox had boxes. The box keeps
 # its collider and stops drawing; the model is fitted inside it (uniform scale, standing on its
@@ -1332,3 +1337,15 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as f:
     json.dump(scene, f, indent=1)
 print(f"wrote {OUT}: {len(entities)} entities")
+
+# --- the other lamp-state bakes (scripts/bounce.luau). `victus export` ships only lightmaps a
+# scene's Environment names, so this scene, never loaded, names the ones the script switches to.
+_states = re.findall(r'\{ name = "(\w+)", lamps = ', open(os.path.join(ROOT, "game", "assets", "scripts", "bounce.luau")).read())
+entities = []
+for _s in _states:
+    if "lighting/%s.vlightmap" % _s != env["lightmap"]:
+        ent("Lightmap " + _s, {"Environment": {"lightmap": "lighting/%s.vlightmap" % _s}})
+_refs = os.path.join(os.path.dirname(OUT), "lightmaps.vscene")
+with open(_refs, "w") as f:
+    json.dump({"format": "victus.scene", "version": 1, "name": "Lightmap bakes (not loaded)", "entities": entities}, f, indent=1)
+print(f"wrote {_refs}: {len(entities)} lightmaps")
