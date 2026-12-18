@@ -178,6 +178,10 @@ function State.snapshot()
         lost_seconds = State.lost_seconds, lost_stages = State.lost_stages,
         knows = State.knows, carrying = State.carrying, has_hand_mirror = State.has_hand_mirror,
         has_kit = State.has_kit, dropper_ml = State.dropper_ml,
+        -- Also lost on Continue before: the turns he gave her (Lorraine's nightstand note), the
+        -- fresh pad in his hand, the sobriety line already spoken this Stage, the running tap.
+        turns = State.turns, has_dressing = State.has_dressing,
+        sober_spoken_stage = State.sober_spoken_stage, tap_running = State.tap_running,
     }
 end
 

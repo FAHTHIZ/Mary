@@ -35,4 +35,14 @@ function T.a_failing_load_does_not_stop_the_others()
     S.savers = {}
 end
 
+function T.care_progress_survives_continue()
+    S.savers = {}
+    S.turns, S.has_dressing, S.sober_spoken_stage = 2, true, 3
+    local snap = S.snapshot()
+    S.turns, S.has_dressing, S.sober_spoken_stage = 0, false, 0
+    S.restore(snap)
+    assert(S.turns == 2 and S.has_dressing == true and S.sober_spoken_stage == 3)
+    S.pending_scripts = nil
+end
+
 return T
