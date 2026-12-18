@@ -1270,12 +1270,18 @@ def architectural_trim():
             def free(u, y, d=0.01):
                 return not inside(P(u, y, d), solids)
 
-            room = zone_at(P((a0 + a1) / 2, y0 + 1.2, 0.4))
-            painted = room in ("kitchen", "bathroom", "linen")
-            col, mat, rough = (ENAMEL, None, 0.35) if painted else (STAIN, "planks", 0.5)
+            def room_at(u):
+                # A long wall (the back wall, the hall) runs past several rooms: style each
+                # stretch by the room it faces, not by the wall's midpoint.
+                return zone_at(P(min(max(u, a0 + 0.3), a1 - 0.3), y0 + 1.2, 0.4))
+
+            def style(room):
+                return (ENAMEL, None, 0.35) if room in ("kitchen", "bathroom", "linen") else (STAIN, "planks", 0.5)
+
             blocked = []  # (u0, u1) spans the baseboard and picture rail must skip
             for (ou, ow, sill, top) in openings:
                 e0, e1 = ou, ou + ow
+                col, mat, rough = style(room_at((e0 + e1) / 2))
 
                 def leg(edge, sign, y):
                     w = 0.0
@@ -1329,29 +1335,41 @@ def architectural_trim():
                       [0.55, 0.42, 0.20, 1], "metal", 0.35)
 
             def runs(y, need_floor):
-                out, start, u = [], None, a0
+                # Runs of free wall, split where the room in front of the wall changes.
+                out, start, u, cur = [], None, a0, None
                 step = 0.02
                 while u <= a1 + 1e-6:
                     ok = free(u, y) and not any(b0 <= u <= b1 for b0, b1 in blocked)
                     if ok and need_floor:
                         ok = inside(P(u, y0 - 0.02, 0.05), solids)
+                    r = room_at(u) if ok else None
+                    if ok and start is not None and r is not None and cur is not None and r != cur:
+                        out.append((start, u - step, cur))
+                        start = None
                     if ok and start is None:
-                        start = u
+                        start, cur = u, r
+                    elif ok and cur is None:
+                        cur = r
                     if not ok and start is not None:
-                        out.append((start, u - step))
+                        out.append((start, u - step, cur))
                         start = None
                     u += step
                 if start is not None:
-                    out.append((start, a1))
-                return [(r0 - 0.01 if r0 > a0 else r0, r1 + 0.01 if r1 < a1 else r1) for r0, r1 in out if r1 - r0 >= 0.04]
+                    out.append((start, a1, cur))
+                return [(r0 - 0.01 if r0 > a0 else r0, r1 + 0.01 if r1 < a1 else r1, rm)
+                        for r0, r1, rm in out if r1 - r0 >= 0.04]
 
-            for (r0, r1) in runs(y0 + 0.08, True):
+            for (r0, r1, rm) in runs(y0 + 0.08, True):
+                col, mat, rough = style(rm)
                 piece("Baseboard", r0, r1, y0, y0 + BASE_H, 0, BASE_T, col, mat, rough)
                 piece("Base Cap", r0, r1, y0 + BASE_H, y0 + BASE_H + CAP_H, 0, CAP_T, col, mat, rough)
                 piece("Base Shoe", r0, r1, y0, y0 + SHOE_H, BASE_T, BASE_T + SHOE_T, col, mat, rough)
-            if room not in ("kitchen", "bathroom", "linen", "cellar") and not wname.startswith("Cellar"):
+            if not wname.startswith("Cellar"):
                 blocked[:] = []
-                for (r0, r1) in runs(y0 + RAIL_Y + RAIL_H / 2, False):
+                for (r0, r1, rm) in runs(y0 + RAIL_Y + RAIL_H / 2, False):
+                    if rm in ("kitchen", "bathroom", "linen", "cellar"):
+                        continue
+                    col, mat, rough = style(rm)
                     piece("Picture Rail", r0, r1, y0 + RAIL_Y, y0 + RAIL_Y + RAIL_H, 0, RAIL_T, col, mat, rough)
     print(f"architectural trim: {n_pieces[0]} pieces")
 
