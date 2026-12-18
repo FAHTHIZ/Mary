@@ -4,6 +4,7 @@
 -- 60 seconds so a crash costs at most a minute, and resolves the ending at 3:10.
 local Controls = require("scripts/controls")
 local S = require("scripts/state")
+local Settings = require("scripts/settings")
 local Paralysis = require("scripts/paralysis")
 
 local Night = {}
@@ -103,7 +104,7 @@ function Night:paralysis(dt)
         if what == "enter:ASLEEP" then
             if S.paul_script then S.paul_script:try_crouch(true) end   -- he slumps where he is
         elseif what == "enter:WAKING" then
-            audio.play("audio/sfx/paralysis_onset.wav", { volume = 0.7, bus = "Sfx" })
+            audio.play("audio/sfx/paralysis_onset.wav", { volume = Settings.sting(0.7, S.vigil), bus = "Sfx" })
         elseif what == "enter:PARALYSED" then
             events.emit("scare", { nerve = 15, id = "hag" })
         elseif what == "question" then

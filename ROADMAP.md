@@ -101,7 +101,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-15 | Lost minutes (§22) | G-14 | Done (D-15) |
 | G-16 | Regard profile (§24) | none | Done (D-43): `glass` and `away` effects live; `her`/`him` recorded, effects wait on Strange Face / Walter reflection |
 | G-17 | Silence after the fuse (§26) | G-14 | Done (D-18) |
-| G-18 | Vigil mode (§27) | G-15 | Planned |
+| G-18 | Vigil mode (§27) | G-15 | Done (D-43): the pre-night screen (content warning, subtitles, photosensitivity, pause-menu bleed, Vigil) |
 | G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
 | G-21 | Edge-of-vision Sweetheart (§6.3) with R-03 | R-03 | Done (D-13) |
 | G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III) | G-21 | Done (D-16) |

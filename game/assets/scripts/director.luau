@@ -6,6 +6,7 @@
 -- from a pool: most are real (ice, the furnace, the house settling, the train), and the
 -- fake-out ratio is 3 explainable sounds for every 1 that has no explanation.
 local S = require("scripts/state")
+local Settings = require("scripts/settings")
 local Pacing = require("scripts/pacing")
 
 local Director = {}
@@ -68,7 +69,7 @@ function Director:play_wrong()
     if not paul then return end
     local clip = WRONG[math.random(1, #WRONG)]
     local behind = paul.position + paul.world_forward * -(2 + math.random() * 2)
-    audio.play(clip, { volume = 0.35, bus = "Sfx", position = behind })
+    audio.play(clip, { volume = Settings.sting(0.35, S.vigil), bus = "Sfx", position = behind })
     events.emit("unexplained", { clip = clip })
 end
 

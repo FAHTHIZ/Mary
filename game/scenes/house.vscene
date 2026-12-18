@@ -23633,6 +23633,779 @@
    "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
   },
   {
+   "uuid": "41546b10-8d77-5228-a318-f7c9a4a26fe2",
+   "name": "Boot Panel",
+   "components": {
+    "UiPanel": {
+     "color": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "corner_radius": 0,
+     "border_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "border_width": 0
+    },
+    "UiRect": {
+     "anchor_min": [
+      0,
+      0
+     ],
+     "anchor_max": [
+      1,
+      1
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "Script": {
+     "script": "scripts/boot.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "3d7116a8-da34-5fbc-a5cf-c0b06519e97f",
+   "name": "Boot Title",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      270
+     ],
+     "size": [
+      1000,
+      60
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "MARY",
+     "key": "",
+     "font_size": 40,
+     "color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "346b3db6-fe8f-58b1-85d4-5848a3927ce7",
+   "name": "Boot Warning",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      180
+     ],
+     "size": [
+      1000,
+      100
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 19,
+     "color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "02dbc96c-84f6-57b1-a07f-8a3bbb9ad8c4",
+   "name": "Boot Row 1",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      70
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "455714ed-fb23-5346-a994-4e0518022ee9",
+   "name": "Boot Row 2",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      32
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "71889d3a-bf1b-58e0-ad54-0848fccdd995",
+   "name": "Boot Row 3",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -6
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "a2d4440b-fcbd-5c8d-a0a5-f7dde297bb27",
+   "name": "Boot Row 4",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -44
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "64e41612-025a-552c-8cd1-9759588a2ad3",
+   "name": "Boot Row 5",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -104
+     ],
+     "size": [
+      900,
+      34
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 24,
+     "color": [
+      0.55,
+      0.53,
+      0.5,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "09c3015e-3160-5a24-a2d8-08fda2bd80ee",
+   "name": "Boot Say",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -180
+     ],
+     "size": [
+      900,
+      70
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 18,
+     "color": [
+      0.62,
+      0.6,
+      0.56,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "b8d57a7a-10c1-5a2a-a0cc-3d97ac64682b",
+   "name": "Boot Hint",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -300
+     ],
+     "size": [
+      1000,
+      30
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "Up and down to choose.  Interact (E, or the left face button) to change or begin.  On a phone, tap a row, then tap it again.",
+     "key": "",
+     "font_size": 16,
+     "color": [
+      0.45,
+      0.44,
+      0.41,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
    "uuid": "81ae6c98-fa52-510a-bbbf-e715a55082a3",
    "name": "Environment",
    "components": {

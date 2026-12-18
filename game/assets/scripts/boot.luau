@@ -1,0 +1,144 @@
+-- Before the night: the content warning (GAME_DESIGN.md section 16) and the choices that must be
+-- made before it starts (subtitles, photosensitivity, pause-menu bleed, Vigil mode, section 27).
+-- Shown at every launch, over black, with the house silent and the clock stopped (S.booting
+-- holds S.paused; nothing in the house moves until Begin). A resumed night shows it too, so the
+-- warning and the toggles are always one screen away, but its Vigil row cannot be changed.
+--
+-- Keyboard or pad: up and down choose, Interact changes or begins. Touch: tap a row to choose
+-- it, tap it again to change it. The logic is in scripts/settings.luau (pure, tested).
+local S = require("scripts/state")
+local Settings = require("scripts/settings")
+local Voice = require("scripts/voice")
+
+local Boot = {}
+Boot.disabled = false     -- testing only (tools/play_night.py): skip straight to the night
+
+-- Row centres, in reference pixels above the screen centre (house.vscene "Boot Row n").
+Boot.ROW_Y = { 70, 32, -6, -44, -104 }
+Boot.REF_H = 720
+Boot.TAP_BAND = 18
+
+local DIM = { 0.55, 0.53, 0.50, 1 }
+local LIT = { 0.93, 0.91, 0.86, 1 }
+
+local function find(name)
+    local e = scene.find(name)
+    if e and e.valid then return e end
+    return nil
+end
+
+-- Apply the settings to the night. resumed: Vigil stays what the night began with.
+function Boot.apply(s, resumed)
+    Voice.subtitles = s.subtitles
+    S.photosensitive = s.photosensitive
+    S.pause_bleed = s.pause_bleed
+    if not resumed then S.vigil = s.vigil end
+end
+
+-- Which row a tap at normalised screen height ty (0 top, 1 bottom) lands on, or nil.
+function Boot.row_at(ty)
+    for i, y in Boot.ROW_Y do
+        local cy = 0.5 - y / Boot.REF_H
+        if math.abs(ty - cy) * Boot.REF_H <= Boot.TAP_BAND then return i end
+    end
+    return nil
+end
+
+function Boot:start()
+    self.s = Settings.load()
+    self.begun = false
+    self.active = not Boot.disabled
+    if self.active then
+        S.booting = true
+        S.paused = true
+    end
+end
+
+function Boot:open()
+    self.begun = true
+    local resumed = (S.clock or 0) > 5
+    self.resumed = resumed
+    if Boot.disabled then
+        Boot.apply(self.s, resumed)
+        return
+    end
+    Settings.mute_house(true)
+    self.m = Settings.menu(resumed)
+    self.panel = find("Boot Panel")
+    self.rows = {}
+    for i = 1, #Settings.ROWS do self.rows[i] = find("Boot Row " .. i) end
+    self.say = find("Boot Say")
+    local w = find("Boot Warning")
+    if w then w:set_text(Settings.WARNING) end
+    for _, n in { "Boot Panel", "Boot Title", "Boot Warning", "Boot Hint", "Boot Say" } do
+        local e = find(n)
+        if e then e:set_visible(true) end
+    end
+    for _, e in self.rows do e:set_visible(true) end
+    self.touch_down = false
+    self:draw()
+end
+
+function Boot:draw()
+    for i, row in Settings.ROWS do
+        local e = self.rows[i]
+        if e then
+            local text = Settings.row_text(row, self.s, self.resumed, Settings.locked(self.m, row.key))
+            local sel = i == self.m.sel
+            e:set_text(if sel then ">  " .. text .. "  <" else text)
+            e:set("UiText", { color = if sel then LIT else DIM })
+        end
+    end
+    if self.say then self.say:set_text(Settings.ROWS[self.m.sel].say or "") end
+end
+
+function Boot:close()
+    self.active = false
+    Settings.store(self.s)
+    Boot.apply(self.s, self.resumed)
+    for _, n in { "Boot Panel", "Boot Title", "Boot Warning", "Boot Hint", "Boot Say" } do
+        local e = find(n)
+        if e then e:set_visible(false) end
+    end
+    for _, e in self.rows do e:set_visible(false) end
+    S.booting = false
+    S.paused = false
+    Settings.mute_house(false)
+    events.emit("night_begins", { resumed = self.resumed, vigil = S.vigil == true })
+end
+
+-- A tap: one finger down and up again without travelling far. Returns the row or nil.
+function Boot:touch()
+    local n = if input.touch_count then input.touch_count() else 0
+    if n > 0 then
+        local v = input.touch(1)
+        if v then
+            if not self.touch_down then self.touch_down, self.t0, self.p0 = true, time.now(), v end
+            self.p1 = v
+        end
+        return nil
+    end
+    if not self.touch_down then return nil end
+    self.touch_down = false
+    if time.now() - self.t0 > 0.5 or vector.magnitude(self.p1 - self.p0) > 0.03 then return nil end
+    return Boot.row_at(self.p1.y)
+end
+
+function Boot:update(dt)
+    if not self.begun then self:open() end
+    if not self.active then return end
+    S.paused = true
+    local inp = {
+        y = input.vector("move_x", "move_y").y,
+        activate = input.action_pressed("interact"),
+        tap_row = self:touch(),
+    }
+    local r = Settings.step(self.m, self.s, inp, dt)
+    if r == "begin" then
+        self:close()
+    elseif r == "changed" then
+        self:draw()
+    end
+end
+
+return Boot

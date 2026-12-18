@@ -182,7 +182,7 @@ function State.snapshot()
         -- fresh pad in his hand, the sobriety line already spoken this Stage, the running tap.
         turns = State.turns, has_dressing = State.has_dressing,
         sober_spoken_stage = State.sober_spoken_stage, tap_running = State.tap_running,
-        tv_turn = State.tv_turn, regard = State.regard,
+        tv_turn = State.tv_turn, regard = State.regard, vigil = State.vigil,
     }
 end
 

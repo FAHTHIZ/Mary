@@ -5,6 +5,7 @@
 --         starter only clicks (the way out of the night is not a way out)
 --   linen the dressing supplies on the linen shelf (mary.luau changes the dressing)
 local S = require("scripts/state")
+local Settings = require("scripts/settings")
 local Voice = require("scripts/voice")
 
 local Beats = {}
@@ -19,7 +20,7 @@ function Beats:on_event(name, p)
     if name == "shotgun" then
         local inside = S.room ~= "outside" and S.room ~= "porch"
         audio.play("audio/sfx/shotgun_real.wav", {
-            volume = if inside then 0.35 else 0.9, bus = "Sfx", position = Beats.PRUITT, priority = 220,
+            volume = Settings.sting(if inside then 0.35 else 0.9, S.vigil), bus = "Sfx", position = Beats.PRUITT, priority = 220,
         })
         events.emit("sound", { kind = "shot", position = Beats.PRUITT, volume = 1, source = "world" })
         return

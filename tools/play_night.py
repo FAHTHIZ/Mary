@@ -74,6 +74,11 @@ def run(victus, name, sc, scale, frames):
         assert n == 1, "time_scale line not found"
         src = src.replace("\nfunction Night:finish()", WRAP.replace("{NAME}", name).replace("{LATE}", sc.get("late", "")) + "\nfunction Night:finish()", 1)
         night.write_text(src)
+        # Nobody is there to press Begin on the pre-night screen (boot.luau).
+        boot = proj / "assets/scripts/boot.luau"
+        bsrc, n = re.subn(r"Boot\.disabled = false\b", "Boot.disabled = true", boot.read_text())
+        assert n == 1, "Boot.disabled line not found"
+        boot.write_text(bsrc)
         (proj / "assets/scripts/probe.luau").write_text(PROBE.replace("{EARLY}", sc.get("early", "")))
         scene_path = proj / "scenes/house.vscene"
         scene = json.loads(scene_path.read_text())

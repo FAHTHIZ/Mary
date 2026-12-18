@@ -392,6 +392,8 @@ Implemented in `scripts/silence.luau`. Walking makes no difference; only hurryin
 
 C7. Chosen before the night. Disables lost minutes and fourth-wall events and softens stingers by 6 dB. Story, metrics and endings are unchanged. The menu says exactly that.
 
+Implemented in `scripts/settings.luau` and `scripts/boot.luau`: the screen before the night (black, the house silent, the clock stopped) carries the section 16 content warning and four toggles (subtitles, photosensitivity mode, pause-menu bleed, Vigil mode), each explained in one line when selected, and Begin. Choices persist in the `settings` save slot. Vigil is saved with the night: a resumed night shows it as set and it cannot be changed. The softened sounds are the unexplained sounds behind him, the tub knock, the paralysis onset and the 2:52 shotgun. Photosensitivity mode removes the fuse flicker and turns each lightning strobe into one soft glow. Gore reduction is not offered yet because no wound is ever shown (G-39).
+
 
 ## 28. Ambiguity, hidden discoveries and the Evil Banana secret
 

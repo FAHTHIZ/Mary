@@ -891,6 +891,26 @@ for name, y, size, col in (("Card Title", 20, 44, [0.86, 0.84, 0.78, 1]), ("Card
                           "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
                           "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
 
+# --- before the night (scripts/boot.luau): the content warning and the settings, over black.
+# Drawn after the fade so it is on top; boot.luau shows it on the first frame.
+ent("Boot Panel", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
+                   "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
+                              "size": [0, 0], "visible": False, "opacity": 1, "clip_children": False},
+                   "Script": {"script": "scripts/boot.luau", "enabled": True, "properties": {}}}, parent=hud)
+def boot_text(name, y, size, col, h, text="", w=1000):
+    ent(name, {"UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, y],
+                          "size": [w, h], "visible": False, "opacity": 1, "clip_children": False},
+               "UiText": {"text": text, "key": "", "font_size": size, "color": col, "align": "center",
+                          "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
+                          "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
+boot_text("Boot Title", 270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
+boot_text("Boot Warning", 180, 19, [0.70, 0.68, 0.64, 1], 100)
+for i, y in enumerate((70, 32, -6, -44, -104), 1):      # boot.luau Boot.ROW_Y
+    boot_text("Boot Row %d" % i, y, 24, [0.55, 0.53, 0.50, 1], 34, w=900)
+boot_text("Boot Say", -180, 18, [0.62, 0.60, 0.56, 1], 70, w=900)
+boot_text("Boot Hint", -300, 16, [0.45, 0.44, 0.41, 1], 30,
+          "Up and down to choose.  Interact (E, or the left face button) to change or begin.  On a phone, tap a row, then tap it again.")
+
 # --- environment: a night in an ice storm
 env = {
     "sky_zenith": [0.004, 0.005, 0.008, 1], "sky_horizon": [0.03, 0.02, 0.012, 1],

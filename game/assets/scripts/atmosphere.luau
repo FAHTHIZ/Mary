@@ -136,9 +136,14 @@ function Atmo:play(list)
         elseif ev.kind == "flash" then
             -- Two or three return strokes over about 0.35 s, the way lightning really flickers.
             local n = 2 + math.floor(Storm.rng(self.storm) * 2)
-            for i = 1, n do
-                table.insert(self.strobe, { at = (i - 1) * (0.06 + Storm.rng(self.storm) * 0.09),
-                    len = 0.05, k = ev.strength * (if i == 1 then 1 else 0.6) })
+            if S.photosensitive then
+                -- Photosensitivity mode: one soft, dimmer glow instead of a strobe.
+                table.insert(self.strobe, { at = 0, len = 0.4, k = ev.strength * 0.35 })
+            else
+                for i = 1, n do
+                    table.insert(self.strobe, { at = (i - 1) * (0.06 + Storm.rng(self.storm) * 0.09),
+                        len = 0.05, k = ev.strength * (if i == 1 then 1 else 0.6) })
+                end
             end
             events.emit("lightning", { strength = ev.strength, distance = ev.distance })
         elseif ev.kind == "thunder" then

@@ -7,6 +7,7 @@
 -- (Tess, message 3: "You don't remember the tub." Walter, notebook: "He has its ears.")
 local Controls = require("scripts/controls")
 local S = require("scripts/state")
+local Settings = require("scripts/settings")
 local Voice = require("scripts/voice")
 
 local Tub = {}
@@ -95,7 +96,7 @@ function Tub:update(dt)
     self.knock_t -= dt
     if self.knock_t <= 0 then
         self.knock_t = Tub.KNOCK_EVERY + math.random() * 4
-        audio.play("audio/sfx/tub_knock.wav", { volume = 0.5, bus = "Sfx", position = self.entity.world_position - vector.create(0, 0.25, 0) })
+        audio.play("audio/sfx/tub_knock.wav", { volume = Settings.sting(0.5, S.vigil), bus = "Sfx", position = self.entity.world_position - vector.create(0, 0.25, 0) })
         events.emit("sound", { kind = "knock", position = self.entity.world_position, volume = 0.5, source = "house" })
     end
 end

@@ -62,7 +62,8 @@ function Lamp:on_event(name, p)
     if name == "fuse_blown" then
         -- The 2:47 fuse takes the upstairs circuit (the oxygen concentrator was on it).
         if self.circuit == "upstairs" then
-            self.flicker = 0.3
+            -- Photosensitivity mode (GAME_DESIGN section 16): the light simply goes.
+            self.flicker = if S.photosensitive then 0 else 0.3
             S.power.upstairs = false
         end
     elseif name == "fuse_replaced" then
