@@ -23704,6 +23704,228 @@
    "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
   },
   {
+   "uuid": "48e15b17-a3ac-58fe-8852-2c7461d8b797",
+   "name": "Pause Panel",
+   "components": {
+    "UiPanel": {
+     "color": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "corner_radius": 0,
+     "border_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "border_width": 0
+    },
+    "UiRect": {
+     "anchor_min": [
+      0,
+      0
+     ],
+     "anchor_max": [
+      1,
+      1
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "size": [
+      0,
+      0
+     ],
+     "visible": false,
+     "opacity": 0.6,
+     "clip_children": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "e0e662c3-2ec1-5a99-b298-99f6d6ed70fd",
+   "name": "Pause Title",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      -20
+     ],
+     "size": [
+      1000,
+      60
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "Paused",
+     "key": "",
+     "font_size": 40,
+     "color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "a73915db-ad4a-56fd-842d-c1a26531c3a7",
+   "name": "Pause Hint",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      40
+     ],
+     "size": [
+      900,
+      60
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "",
+     "key": "",
+     "font_size": 18,
+     "color": [
+      0.62,
+      0.6,
+      0.56,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
    "uuid": "3d7116a8-da34-5fbc-a5cf-c0b06519e97f",
    "name": "Boot Title",
    "components": {

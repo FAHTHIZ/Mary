@@ -904,6 +904,12 @@ def boot_text(name, y, size, col, h, text="", w=1000):
                "UiText": {"text": text, "key": "", "font_size": size, "color": col, "align": "center",
                           "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
                           "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
+# The pause screen (hud.luau): the frozen house under a veil.
+ent("Pause Panel", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
+                    "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
+                               "size": [0, 0], "visible": False, "opacity": 0.6, "clip_children": False}}, parent=hud)
+boot_text("Pause Title", -20, 40, [0.86, 0.84, 0.78, 1], 60, "Paused")
+boot_text("Pause Hint", 40, 18, [0.62, 0.60, 0.56, 1], 60, w=900)
 boot_text("Boot Title", -270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
 boot_text("Boot Warning", -180, 19, [0.70, 0.68, 0.64, 1], 100)
 for i, y in enumerate((-70, -32, 6, 44, 104), 1):      # boot.luau Boot.ROW_Y

@@ -71,4 +71,17 @@ function T.two_fingers_left_is_the_flashlight_once()
     assert(not t.pressed.flashlight)
 end
 
+function T.three_fingers_pause_once_and_are_not_taps()
+    local t = T0.new()
+    local three = { { x = 0.2, y = 0.5, id = 1 }, { x = 0.7, y = 0.5, id = 2 }, { x = 0.8, y = 0.4, id = 3 } }
+    run(t, { { 0, three } })
+    assert(t.pressed.pause, "three fingers pause")
+    run(t, { { 0.05, three } })
+    assert(not t.pressed.pause, "only once while they stay down")
+    run(t, { { 0.1, {} } })
+    assert(not t.pressed.interact and not t.pressed.crouch, "the fingers of a pause are not taps")
+    run(t, { { 1.0, three } })
+    assert(t.pressed.pause, "and again to return")
+end
+
 return T

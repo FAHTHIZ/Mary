@@ -269,10 +269,11 @@ end
 function Paul:interact(dt)
     self.target = self:find_target()
     if self.dot then self.dot:set_visible(self.target ~= nil) end
-    if self.target and Controls.pressed("interact") then
+    local press = Controls.pressed("interact") and S.resume_frame ~= time.frame()
+    if self.target and press then
         events.emit("interact", { name = self.target.name, tags = self.target:tags(), clock = S.clock })
         -- Doors and Mary also get it directly (their scripts check the name either way).
-    elseif Controls.pressed("interact") and S.carrying then
+    elseif press and S.carrying then
         events.emit("drop_carried", { name = S.carrying })   -- towel.luau: set it down
     end
     -- The comfort kit (section 5.1): holding Interact with nothing in reach draws the dropper.

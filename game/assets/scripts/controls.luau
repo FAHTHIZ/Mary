@@ -9,6 +9,7 @@
 --                long press: Hold (her hand, his breath, the hand mirror)
 --                two-finger press: Speak (keep holding at her hand to hum)
 --                a fast flick down: look back over the shoulder (held 1.2 s)
+--   anywhere     three fingers: pause (and again to return)
 --
 -- Touch.step is pure (testable without a screen); Controls.* merges it with the engine's
 -- input actions. Controls.update runs once per frame however many scripts call it.
@@ -106,6 +107,14 @@ function Touch.step(t, touches, aspect, now)
     else
         t.stick = vector.create(0, 0, 0)
         t.held.hurry = nil
+    end
+    -- Pause: three fingers anywhere (the phone has no Escape key).
+    if lefts + rights >= 3 then
+        for _, s in t.fingers do s.multi = true end
+        if not t.pause_down then t.pressed.pause = true end
+        t.pause_down = true
+    elseif lefts + rights == 0 then
+        t.pause_down = false
     end
     -- Speak: two fingers on the right. Hold: one still finger on the right, long enough.
     local speak = rights >= 2

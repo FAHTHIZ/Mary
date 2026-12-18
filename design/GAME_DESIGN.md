@@ -277,6 +277,8 @@ There is a **hard cap of 2 per playthrough.** We do not use a fake crash; that b
 
 **Rules:** no real file system access, no reading the player's username, no fake BSOD, no fake crash. The player can still always pause and quit instantly. The menu's Quit works on the first press, every time. Toggle: "Pause-menu bleed" in accessibility.
 
+Implemented in `scripts/hud.luau`: pausing (Escape, Start, or three fingers on a phone) stops the clock, silences every bus but Ui, veils the frozen image with "Paused" and the ways back (click, Interact, Start, a tap), and writes the autosave, so leaving from the pause screen keeps the night. The cursor is locked for mouse look only while he is in the house; in a windowed build a second Escape on the pause screen leaves the game (the engine quits once the cursor is free), in full screen it returns.
+
 ## 13. Optional microphone
 
 Off by default. Consent is requested on first boot, in plain words: "The game can listen for your voice. It never records or sends audio. Nothing is stored."

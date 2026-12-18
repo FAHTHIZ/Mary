@@ -133,8 +133,9 @@ function Night:on_event(name, payload)
         -- ENOUGH: she dies before 3:10, but the night continues in real time to 3:10 (STORY_BIBLE
         -- section 6); the ending is resolved then, like every other.
         S.mary.alive = false
-    elseif name == "care_done" then
-        -- One autosave slot, written at every dose, turn and dressing change (research/08 C18).
+    elseif name == "care_done" or name == "paused" then
+        -- One autosave slot, written at every dose, turn and dressing change (research/08 C18),
+        -- and whenever he pauses, so leaving from the pause screen keeps the night.
         self:save()
     elseif name == "phone_dead" then
         S.phone_alive = false
