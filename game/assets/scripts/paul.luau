@@ -484,8 +484,12 @@ function Paul:teleport(pos, yaw)
     self.yaw = yaw
     self.pitch = 0
     self.vel = vector.create(0, 0, 0)
-    if self.crouched then self:try_crouch(false) end
     self.entity.position = pos
+    if self.crouched then
+        -- A hard cut lands him upright in the open: no headroom check where he was.
+        self.crouched = false
+        self.entity:set("CharacterController", { height = 1.8 })
+    end
     self.entity.rotation = vector.create(0, yaw, 0)
 end
 
