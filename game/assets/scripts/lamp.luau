@@ -44,6 +44,7 @@ function Lamp:apply()
 end
 
 function Lamp:update(dt)
+    if S.paused then return end   -- the clock is stopped (hud.luau, boot.luau)
     local target = if self:lit() then 1 else 0
     if self.flicker > 0 then
         self.flicker -= dt

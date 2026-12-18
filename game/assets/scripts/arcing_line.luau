@@ -14,6 +14,7 @@ function Line:start()
 end
 
 function Line:update(dt)
+    if S.paused then return end   -- the clock is stopped (hud.luau, boot.luau)
     self.next -= dt
     if self.next <= 0 then
         self.next = 1.5 + math.random() * 6
