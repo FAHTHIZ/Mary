@@ -67,6 +67,17 @@ function Monitor:update(dt)
         self.dial_tone_at = nil
         audio.play("audio/sfx/monitor_dial_tone.wav", { volume = 0.3, bus = "Sfx", position = self.entity.world_position })
     end
+    -- ENOUGH (STORY_BIBLE.md section 6): she is dead, but her breathing still plays on the
+    -- monitor. Only here, never in her room: the receiver remembers what the room no longer does.
+    if not S.mary.alive and S.mary.enough and not S.over then
+        self.ghost_t = (self.ghost_t or 6) - dt
+        if self.ghost_t <= 0 then
+            self.ghost_t = 12 * (0.85 + math.random() * 0.3)   -- agonal, 5 a minute
+            audio.play("audio/amb/mary_breath_agonal.wav", { volume = 0.35, pitch = 0.97 + math.random() * 0.06,
+                bus = "Sfx", position = self.entity.world_position })
+            self.level = math.max(self.level, 0.45)
+        end
+    end
     for _, c in CROSSTALK do
         if not self.done[c.id] and S.clock >= c.at then
             self.done[c.id] = true
