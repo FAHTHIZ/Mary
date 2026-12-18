@@ -8,6 +8,7 @@ local Paralysis = require("scripts/paralysis")
 
 local Night = {}
 Night.autosave_every = 60
+Night.WATCH_DOOR = 120   -- game seconds she waits at the door after Continue
 Night.time_scale = 1          -- 1 = real time. Change only for testing; never ship anything else.
 Night.start_at = 0            -- seconds after 1:58 to begin (testing only)
 
@@ -38,7 +39,12 @@ function Night:start()
     -- Resume an autosave if one exists (crash recovery, not a checkpoint system).
     if save.available() and save.exists("night") then
         local d = save.read("night")
-        if d then S.restore(d) end
+        if d then
+            S.restore(d)
+            -- research/08 C18: Continue resumes exactly where he was, and Mary's eyes are open
+            -- and on the door he left by (or on him, if he was at her bedside).
+            if S.mary.alive then S.watch_door_until = S.clock + Night.WATCH_DOOR end
+        end
     end
     log.info("Night begins at " .. S.clock_text() .. ", stage " .. S.stage)
 end
@@ -71,9 +77,15 @@ function Night:update(dt)
     self.since_save += dt
     if self.since_save >= self.autosave_every then
         self.since_save = 0
-        if save.available() then save.write("night", S.snapshot(), "Mary - " .. S.clock_text()) end
+        self:save()
     end
     if S.fired["end"] and not self.finished then self:finish() end
+end
+
+function Night:save()
+    self.since_save = 0
+    if self.finished or not save.available() then return end
+    save.write("night", S.snapshot(), "Mary - " .. S.clock_text())
 end
 
 -- The Hag (scripts/paralysis.luau). Drives the phase machine and applies it to the world.
@@ -120,6 +132,9 @@ function Night:on_event(name, payload)
         -- ENOUGH: she dies before 3:10, but the night continues in real time to 3:10 (STORY_BIBLE
         -- section 6); the ending is resolved then, like every other.
         S.mary.alive = false
+    elseif name == "care_done" then
+        -- One autosave slot, written at every dose, turn and dressing change (research/08 C18).
+        self:save()
     elseif name == "phone_dead" then
         S.phone_alive = false
     end

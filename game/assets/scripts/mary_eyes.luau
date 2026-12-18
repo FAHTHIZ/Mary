@@ -6,6 +6,7 @@
 --   frontstage, Paul in her room                  she looks past his shoulder, at it
 --   the Hag at her bedside                        between it and Paul, 1.5 s each (G-23)
 --   Paul in her room otherwise                    at him (his face), if he is in front of her
+--   just after Continue, he is not in her room     the door he left by (research/08 C18)
 --   alone                                         the ceiling, drifting
 --   agonal breathing or dead                      half closed, fixed
 local MaryEyes = {}
@@ -15,12 +16,14 @@ MaryEyes.SACCADE = 25        -- how fast the irises travel (1/s, exponential)
 MaryEyes.FIELD_COS = math.cos(math.rad(80))   -- she lies face up; she can look 80 deg off "up"
 
 -- What to look at. s: { alive, breathing, where = "front" | "back" | nil, paul_in_room,
--- paralysis, t } -> "sweetheart" | "paul" | "ceiling" | "closed"
+-- paralysis, t, watching_door } -> "sweetheart" | "paul" | "door" | "ceiling" | "closed"
 function MaryEyes.target(s)
     if not s.alive or s.breathing == "agonal" or s.breathing == "none" then return "closed" end
     if s.paralysis and s.paul_in_room then
         return if math.floor((s.t or 0) / MaryEyes.SWITCH) % 2 == 0 then "sweetheart" else "paul"
     end
+    -- Quitting was stepping out: when he comes back she is waiting for him at the door.
+    if s.watching_door and not s.paul_in_room then return "door" end
     if s.where == "back" then return "sweetheart" end
     if s.where == "front" and s.paul_in_room then return "sweetheart" end
     if s.paul_in_room then return "paul" end

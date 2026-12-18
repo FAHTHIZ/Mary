@@ -69,7 +69,10 @@ function Mary:look(dt)
     local what = MaryEyes.target({
         alive = S.mary.alive, breathing = S.mary.breathing, where = S.sweetheart_where,
         paul_in_room = S.room == "marys_room", paralysis = S.paralysis == true, t = self.look_t,
+        watching_door = S.watch_door_until ~= nil and S.clock < S.watch_door_until,
     })
+    -- Once he is back in her room she has seen him come in; the wait is over.
+    if S.watch_door_until and S.room == "marys_room" then S.watch_door_until = nil end
     S.mary_looking_at = what
     local closed = what == "closed"
     if closed ~= self.closed then
@@ -90,6 +93,10 @@ function Mary:look(dt)
         elseif what == "paul" and S.paul and S.paul.valid then
             local pe = S.paul:find_child("Paul's Eyes")
             point = if pe then pe.world_position else S.paul.position + vector.create(0, 1.68, 0)
+        end
+        if what == "door" then
+            self.door = self.door or scene.find("Mary's Door")
+            if self.door and self.door.valid then point = self.door.world_position + vector.create(0, 1.6, 0) end
         end
         if not point then
             -- The ceiling, drifting a little (she is not looking at anything).
@@ -255,6 +262,7 @@ function Mary:care(what)
             S.mary.breathing = "agonal"
         end
         if S.mary.pain > 0.5 then S.add("tenderness", 6) end
+        events.emit("care_done", { what = what })   -- night.luau saves now: a dose cannot be reloaded away
         Voice.say("paul_morphine")
     elseif what == "turn" then
         S.mary.side = if S.mary.side == "left" then "right" else "left"
@@ -267,6 +275,7 @@ function Mary:care(what)
         if S.mary.dressing == "strike_through" then table.insert(seen, "The dressing has soaked through at the edge.")
         elseif S.mary.dressing == "soaked" then table.insert(seen, "The dressing is soaked. It smells.") end
         if #seen > 0 then Voice.show(table.concat(seen, " "), 4) end
+        events.emit("care_done", { what = what })
         Voice.say("paul_turn")
     elseif what == "dressing" then
         -- Gauze, saline, a new foam pad (linen closet). Only once she is on her side (care_choice).
@@ -274,6 +283,7 @@ function Mary:care(what)
         S.mary.dressing_changed = true
         S.mary.dressing = "clean"
         S.add("tenderness", 8)
+        events.emit("care_done", { what = what })
         audio.play("audio/sfx/cloth_take.wav", { volume = 0.3, bus = "Sfx", position = self.entity.world_position })
         Voice.show("Under the old pad: an open crater, yellow at the bottom. Saline. Gauze. The new pad.", 4.5)
         -- She knows him (Stage II): the recognition whisper, into his neck.

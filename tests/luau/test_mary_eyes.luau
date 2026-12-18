@@ -41,4 +41,11 @@ function T.ease_moves_toward_and_stays_unit()
     assert(near(vector.magnitude(a), 1) and a.x > 0.5)
 end
 
+-- research/08 C18: after Continue she waits at the door; once he is in the room, she looks at him.
+function T.after_continue_she_watches_the_door()
+    assert(E.target({ alive = true, breathing = "restless", watching_door = true }) == "door")
+    assert(E.target({ alive = true, breathing = "restless", watching_door = true, paul_in_room = true }) == "paul")
+    assert(E.target({ alive = true, breathing = "agonal", watching_door = true }) == "closed")
+end
+
 return T
