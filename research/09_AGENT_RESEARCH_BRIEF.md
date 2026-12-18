@@ -363,3 +363,20 @@ This is a required part of the same research pass, not an optional follow-up. It
 The agent must not stop after listing scare ideas or writing creature concepts. It must prove that MARY is interesting to play for the entire 72-minute experience. Research at least 12 games in deep, sequence-specific teardowns and consider at least 20 in the wider survey. Inspect actual code and tests, distinguish documented systems from implemented systems, and produce the gameplay report, current gameplay audit, redesign proposal, prioritized roadmap, and vertical-slice plan defined in the addendum.
 
 **The combined assignment is research and proposal first.** Do not make broad production-code changes, rewrite the story bible, or add mechanics before the evidence-backed audit and proposed vertical slice are complete.
+
+
+---
+
+## Mandatory photorealism, physical-presence and optimization assignment
+
+The user has explicitly set literal photorealism and aggressive optimization as core production requirements. Read and execute:
+
+[`research/12_PHOTOREALISM_AND_PERFORMANCE_RESEARCH.md`](12_PHOTOREALISM_AND_PERFORMANCE_RESEARCH.md)
+
+This is a required workstream after basic functionality is complete. It is not a request to add a few visual effects. The agent must study at least 10 games deeply and 20 in a wider comparison, investigate why their realism is praised, inspect primary developer/technical sources, and translate the findings into a MARY-specific realism doctrine.
+
+The scope includes the complete rendering pipeline, materials, lighting, shadows, reflections, atmospheric effects, dust, plausible visible breath vapor, weather/wetness, production-quality human characters, Paul's first-person body and hands, animation, physical interaction, collision, spatial audio, temporal stability, and extreme optimization. Every feature must be evaluated as part of the whole scene and tested in motion.
+
+The assignment requires a current VICTUS/MARY capability audit, real hardware performance baselines, a realism test suite, a sequenced implementation roadmap and a decision log for engine changes. It explicitly separates implemented, runtime-verified, partial, documented-only and missing capabilities. It forbids invented benchmarks and broad unreviewed rewrites.
+
+**Execution order:** research and baseline first; physical/collision and character foundations; rendering calibration; atmosphere; character/interaction polish; aggressive profiling and optimization; full-game verification. The agent must continue beyond basic functionality and work iteratively until visual, physical and performance acceptance criteria are demonstrated.
