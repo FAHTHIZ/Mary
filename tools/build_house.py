@@ -820,6 +820,9 @@ find("Tub Water")["components"]["AudioSource"] = {
     "clip": "audio/sfx/tap_running.wav", "bus": "sfx", "volume": 0.5, "pitch": 1, "loop": True, "play_on_start": False,
     "stream": False, "spatial": True, "attenuation": "inverse", "min_distance": 0.5, "max_distance": 9, "rolloff": 1,
     "priority": 150, "occlusion": True, "occlusion_radius": 0.2}
+# The bathroom tap, left running by no one (house_memory.luau, GAME_DESIGN section 19).
+audio("Bathroom Tap Water", "audio/sfx/tap_running.wav", 1.9, UP + 0.95, 9.8, volume=0.3, bus="sfx",
+      max_d=10, start=False)
 box("Hospital Bracelet", 1.0, UP + 0.005, 8.9, 1.09, UP + 0.012, 8.94, [0.9, 0.9, 0.86, 1], solid=False,
     tags=["interactable", "bracelet"])
 # Lorraine's notes (scripts/notes.luau): the door note is real paper now, the others wait.

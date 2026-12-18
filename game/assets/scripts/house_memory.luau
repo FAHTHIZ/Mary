@@ -1,8 +1,9 @@
 -- The house remembers what moved (design/GAME_DESIGN.md section 19, story/STORY_BIBLE.md
 -- "The house remembers what moved"). Records the baseline at the start of the night and lets the Sweetheart
--- change one fact at a time where Paul cannot see: two hallway photos trade places, or a door
--- he left shut stands open (or one he left open is shut). Rules are in anomalies.luau.
--- Restoring: interact on any photo puts the row back; a door is restored by setting it back.
+-- change one fact at a time where Paul cannot see: two hallway photos trade places, a door
+-- he left shut stands open (or one he left open is shut), or the bathroom tap is running.
+-- Rules are in anomalies.luau. Restoring: interact on any photo puts the row back; a door is
+-- restored by setting it back; the tap by turning it off at the sink (fixtures.luau).
 local S = require("scripts/state")
 local A = require("scripts/anomalies")
 local Voice = require("scripts/voice")
@@ -47,6 +48,8 @@ function Memory:start()
         if e then self.doors[n] = e end
     end
     self.recorded = false
+    self.tap = scene.find("Bathroom Tap Water")
+    self.sink = scene.find("Sink")
 end
 
 function Memory:record_doors()
@@ -125,6 +128,11 @@ function Memory:change()
             table.insert(options, { kind = "door", name = n })
         end
     end
+    -- The tap: only when he is out of the bathroom and cannot see the basin.
+    if self.tap and self.sink and not S.tap_running and not self:is_open("tap")
+        and S.room ~= "bathroom" and self:unseen(self.sink) then
+        table.insert(options, { kind = "tap", name = "Bathroom Tap" })
+    end
     if #options == 0 then return false end
     local o = options[math.random(1, #options)]
     if o.kind == "photos" then
@@ -132,6 +140,11 @@ function Memory:change()
         self:place_photos()
         table.insert(self.open, { kind = "photos", name = "Hall Photos" })
         events.emit("anomaly", { kind = "photo_order", name = self.order[o.i] })
+    elseif o.kind == "tap" then
+        S.tap_running = true
+        self.tap:play_audio()
+        table.insert(self.open, { kind = "tap", name = o.name })
+        events.emit("anomaly", { kind = "tap", name = o.name })
     else
         events.emit("door_push", { name = o.name })
         table.insert(self.open, { kind = "door", name = o.name })
@@ -159,6 +172,9 @@ function Memory:update(dt)
         if a.kind == "photos" then
             restored = A.same(self.order, self.baseline.photos)
             where = self.photos[3] or self.photos[1]
+        elseif a.kind == "tap" then
+            restored = not S.tap_running
+            where = self.sink
         else
             local e = self.doors[a.name]
             restored = (not e) or (not e.valid) or door_open(e) == self.baseline.doors[a.name]
@@ -200,6 +216,8 @@ function Memory:load_state(d)
     if d.order and #d.order == #self.photos then self.order = d.order self:place_photos() end
     self.open = d.open or {}
     if d.recorded then self.baseline.doors = d.doors or {} self.recorded = true end
+    -- S.tap_running comes back with the night snapshot; the water has to be heard again.
+    if S.tap_running and self.tap then self.tap:play_audio() end
 end
 
 return Memory

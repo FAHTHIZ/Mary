@@ -73,7 +73,14 @@ function Fixtures:on_event(name, p)
     if not kind then return end
     local e = scene.find(p.name)
     local at = if e and e.valid then e.world_position else nil
-    if kind == "sink" then
+    if kind == "sink" and p.name == "Sink" and S.tap_running then
+        -- The anomaly (house_memory.luau): he did not leave it on.
+        S.tap_running = false
+        local water = scene.find("Bathroom Tap Water")
+        if water then water:stop_audio() end
+        audio.play("audio/sfx/tap_close.wav", { volume = 0.5, bus = "Sfx", position = at })
+        Voice.show("The cold tap is running hard. He did not leave it on.", 3)
+    elseif kind == "sink" then
         audio.play("audio/sfx/tap_close.wav", { volume = 0.4, pitch = 1.15, bus = "Sfx", position = at })
         events.emit("sound", { kind = "water", position = at, volume = 0.3, source = "paul" })
         if Fixtures.sink_ready(self.sink_t, S.clock) then
