@@ -71,7 +71,7 @@ function Scene:begin(mode)
     local p = S.paul
     self.from = if p then p.world_position else vector.create(6.7, -1, 7)
     if mode == "stairs" then
-        S.torch_dead_until = time.now() + 60
+        S.torch_dead_until = math.huge   -- until finish(): a long pause must not bring it back mid-scene
         audio.play("audio/sfx/torch_click.wav", { volume = 0.3, pitch = 0.8, bus = "Sfx", position = self.from })
         -- She comes down from three treads above him (south, up the stairs), facing up, backwards.
         local _, i = Scene.tread_y(self.from.z)
@@ -226,7 +226,16 @@ function Scene:finish(gave_fuse)
     events.emit("revealed", { answer = S.answer, mode = self.mode })
 end
 
-function Scene:save_state() return {} end
-function Scene:load_state(d) end
+-- A crash in the middle of the scene must not leave it fired with no answer and no fuse (the
+-- upstairs would stay dark all night): a restored night lets it happen again.
+function Scene:save_state() return { mid = self.t ~= nil } end
+function Scene:load_state(d)
+    if d and d.mid and S.fired["1943"] then
+        S.fired["1943"] = nil
+        S.answer_window = false
+        S.scene_1943 = false
+        S.torch_dead_until = 0
+    end
+end
 
 return Scene
