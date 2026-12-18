@@ -110,4 +110,16 @@ function T.peaks_are_deterministic_per_seed()
     assert(a.peak_length == b.peak_length)
 end
 
+function T.relax_windows_are_logged_for_telemetry()
+    local log = {}
+    Pacing.log_relax(log, "BUILD", "PEAK", 10, 0.9)        -- not RELAX: nothing
+    assert(#log == 0)
+    Pacing.log_relax(log, "FADE", "RELAX", 20, 0.5)
+    Pacing.log_relax(log, "RELAX", "BUILD", 65, 0.1)
+    assert(#log == 1 and log[1].t0 == 20 and log[1].t1 == 65)
+    assert(log[1].tension0 == 0.5 and log[1].tension1 == 0.1)
+    for i = 1, 70 do Pacing.log_relax(log, "FADE", "RELAX", i, 0) end
+    assert(#log == 64)
+end
+
 return T

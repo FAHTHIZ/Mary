@@ -84,6 +84,7 @@ function Director:update(dt)
     if p.state ~= before then
         if p.state == "RELAX" then self.since_relief = 0 end
         events.emit("pacing", { state = p.state, from = before })
+        Pacing.log_relax(S.relax_log, before, p.state, S.clock, p.tension)
     end
     S.tension = p.tension
     S.director_state = p.state

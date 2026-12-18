@@ -106,6 +106,7 @@ State.called_tess = false
 State.fired = {}               -- event id -> clock time it fired
 State.fourth_wall = 0
 State.events_log = {}
+State.relax_log = {}           -- RELAX windows (pacing.luau, telemetry only)
 State.lost_seconds = 0         -- hidden: time the Sweetheart took (section 22)
 State.lost_stages = {}         -- stage -> true once lost minutes happened in it
 State.mirror_looks = {}        -- mirror id -> decayed seconds of gaze (scripts/lost.luau)
@@ -183,6 +184,7 @@ function State.snapshot()
         turns = State.turns, has_dressing = State.has_dressing,
         sober_spoken_stage = State.sober_spoken_stage, tap_running = State.tap_running,
         tv_turn = State.tv_turn, regard = State.regard, vigil = State.vigil,
+        events_log = State.events_log, relax_log = State.relax_log,
     }
 end
 

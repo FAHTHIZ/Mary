@@ -115,7 +115,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-29 | Last offices after 3:10: eyes, jaw towel, washing, eyes reopening, rice bag (08 C14); advisor review required | none | Planned |
 | G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Done (D-34) |
 | G-31 | Begin at the real hour, optional (08 C16) | none | Planned |
-| G-32 | RELAX recovery metric in playtest telemetry, content note, aftercare card (08 C17) | G-14 | Planned |
+| G-32 | RELAX recovery metric in playtest telemetry, content note, aftercare card (08 C17) | G-14 | Done (D-43): every RELAX window (clock in and out, tension in and out) goes to the telemetry slot for lining up with playtest heart rate; the boot screen's content note names the morphine; the credits end on hospice and crisis resources |
 | G-33 | Quitting is stepping out: dose saved before animation ends, Mary's eyes on the door on Continue (08 C18) | none | Done (D-43): `care_done` writes the night slot at every dose, turn and dressing change; on Continue her eyes are on her door for 120 game seconds or until he is back in her room |
 | G-34 | The storm, the house and its Foley from real recordings | none | Done (9847a48) |
 | G-35 | The storm night, the 1943 cellar and six endings | none | Done (f902abe) |

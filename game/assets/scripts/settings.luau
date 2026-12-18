@@ -25,7 +25,7 @@ Settings.ROWS = {
 Settings.CONTINUE_LABEL = "Continue the night"
 
 Settings.WARNING = "This game is about the last hour of a woman dying at home, and her son, who is caring for her. "
-    .. "It contains terminal illness, the death of a parent, an implied suicide (heard, not shown), "
+    .. "It contains terminal illness, the death of a parent, end-of-life morphine, an implied suicide (heard, not shown), "
     .. "domestic violence, implied danger to a child (never shown) and pressure wounds."
 
 -- A fresh copy of the defaults merged with what was saved (unknown keys dropped, wrong types ignored).

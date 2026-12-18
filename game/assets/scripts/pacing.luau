@@ -47,6 +47,20 @@ local function enter(p, state)
     if #p.history > 32 then table.remove(p.history, 1) end
 end
 
+-- Playtest telemetry (research 08 C17, GAME_DESIGN section 15): every RELAX window with its
+-- clock time and the tension it began and ended at, so a tester's heart rate can be lined up
+-- with it and checked for recovery (at least halfway back toward resting). Pure; capped at 64.
+function Pacing.log_relax(log, from, to, clock, tension)
+    if to == "RELAX" then
+        table.insert(log, { t0 = clock, tension0 = tension })
+        if #log > 64 then table.remove(log, 1) end
+    elseif from == "RELAX" and #log > 0 and log[#log].t1 == nil then
+        log[#log].t1 = clock
+        log[#log].tension1 = tension
+    end
+    return log
+end
+
 function Pacing.relax_length(stage)
     return if (stage or 1) <= 2 then 45 else 30
 end
