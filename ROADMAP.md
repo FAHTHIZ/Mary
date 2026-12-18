@@ -64,6 +64,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | D-40 | Opening v2 (52 s): breath before image, a held beat at her bedside, a sound from the hall, he stands, his own reflection in the night window as the lightning comes, then the door | Mary | `opening.luau`, `test_cinematic.luau` |
 | D-41 | G-40 The 1979 kitchen: painted base cabinets with drawers, doors, chrome pulls, a harvest-gold laminate top with a steel edge band and backsplash; a harvest-gold top-freezer Kelvinator with chrome handles, gasket, kick grille and badge; two chrome-and-vinyl dinette chairs replace the Poly Haven "stool" (a carved gothic chair); an original embossed 1979 sheet vinyl (`tools/make_lino.py`, CC0) replaces a terracotta scan that could not be tinted to lino | Mary | `tools/build_house.py` kitchen_1979(); `design/shots/g40_kitchen_1979.jpg` |
 | D-42 | Paul's room was pitch black at 1:58 (his bulb off, the hall bulb dead, no real-time bounce), so the opening's bedside beat rendered as 0/255. A 160 lm warm, shadowless spill inside his door stands in for Mary's lamp bounced down the hall (upstairs circuit, goes out with the fuse), and the monitor has a green power LED. Review stills `design/shots/opening_pauls_*.jpg`; `tools/shoot.py` gains `pauls_room` and `pauls_window` | Mary | `tools/build_house.py` |
+| D-43 | G-39 Mary is a person, not primitives. `tools/make_mary.py` builds her from the MakeHuman CC0 base mesh with the CC0 old-age macro targets (`third_party/makehuman_old`): 67, 1.58 m, thin; the stroke's right-side droop, hollow cheeks, dentures out; posed on her back, head flexed 21 degrees onto a dented pillow, arms on the quilt; a powder-blue flannel nightgown that bridges the body rather than shrink-wrapping it; thin white set hair (an alpha shell over a scalp painted with hair); the oxygen cannula over both ears; a chenille quilt and a turned-down sheet draped over a height field of her body. Nine parts in `models/mary.glb` (94k triangles), baked procedural skin (lentigines, veins, wrinkles, nails), gown, hair and chenille maps. Her real eyes sit in the sockets; `mary.luau` shows the closed-lid part when she closes them, keeps the iris on the eyeball, and lifts the quilt, gown and sheet with each breath. `tools/shoot.py` gains `mary_face`, `mary_wide`, `mary_close` (`design/shots/g39_mary_*.jpg`) | Mary | `tools/make_mary.py`, `tools/build_house.py`, `mary.luau` |
 
 ## Engine (VICTUS), in order
 
@@ -121,7 +122,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-36 | `tools/play_night.py` plays the night once per ending to the credits | G-35 | Done (46389e5) |
 | G-37 | Praat PSOLA age and timbre, recorded breaths, teen Kayla | D-05 | Done (ed3830a) |
 | G-38 | Photoscanned materials and furniture, built hospital bed, night exposure | none | Done (39de335) |
-| G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | Planned |
+| G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | Done (D-43); next: a mobile LOD (the skin is 63k triangles), real skin subsurface, jaw and hand animation |
 | G-40 | Kitchen era fixes: replace the gothic chair, build a real 1970s counter run with drawers, add a 1979 refrigerator (PRODUCTION_BIBLE §3.2) | none | Done (D-41) |
 | G-41 | Set dressing of a house nursed in for months (PRODUCTION_BIBLE §3.3): pill organiser, incontinence pads, the rented commode, cards on the mantel, a chair moved to the bedside | none | Planned |
 | G-42 | C29 The oxygen falls: after the fuse, the backup cylinder's hiss falls slowly in pitch | Per-source pitch automation | Planned |
@@ -131,7 +132,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 
 ## Known gaps (honest list)
 
-- Mary is still primitives (G-39) and Paul has no body model; the Sweetheart is a lofted mesh. The house uses photoscanned materials and furniture (G-38), but the kitchen is out of era (G-40).
+- Mary is a procedural MakeHuman figure (G-39, D-43) without skin subsurface, jaw or hand animation, or a mobile LOD; Paul has no body model; the Sweetheart is a lofted mesh. The house uses photoscanned materials and furniture (G-38), but the kitchen is out of era (G-40).
 - Touch controls and the mobile tier have not been run on a phone (G-44). No profile has been taken on a real GPU; every render here was on a software rasteriser.
 - All audio except VO is synthesised placeholder. Key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors.
 - Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.

@@ -43,9 +43,20 @@ function Mary:start()
     for _, side in { "L", "R" } do
         local white, iris = scene.find("Mary Eye " .. side), scene.find("Mary Iris " .. side)
         if white and iris then
-            table.insert(self.eyes, { white = white, iris = iris, centre = white.world_position, dir = vector.create(0, 1, 0) })
+            -- The iris rides the front of the white: centre + gaze * (white radius - a little).
+            local r = white.scale.x * 0.5
+            table.insert(self.eyes, { white = white, iris = iris, centre = white.world_position, reach = r * 0.80, dir = vector.create(0, 1, 0) })
         end
     end
+    self.lids = scene.find("Mary Lids")
+    if self.lids then self.lids:set_visible(false) end
+    -- What rises and falls with each breath (tools/make_mary.py's parts, all at one origin).
+    self.chest = {}
+    for _, n in { "Mary Quilt", "Mary Gown", "Mary Sheet" } do
+        local e = scene.find(n)
+        if e then table.insert(self.chest, { e = e, y = e.position.y }) end
+    end
+    self.rise, self.rise_t = 0, 0
     self.look_t = 0
     self.closed = false
 end
@@ -63,10 +74,11 @@ function Mary:look(dt)
     if closed ~= self.closed then
         self.closed = closed
         for _, e in self.eyes do
-            -- Lids: the white takes her skin colour and the iris goes.
-            if closed then e.white:set_color(vector.create(0.72, 0.6, 0.53)) else e.white:set_color(vector.create(0.86, 0.84, 0.8)) end
+            -- Lids down: the white and the iris go behind the closed-lid part.
+            e.white:set_visible(not closed)
             e.iris:set_visible(not closed)
         end
+        if self.lids then self.lids:set_visible(closed) end
     end
     if closed then return end
     local up = vector.create(0, 1, 0)
@@ -83,7 +95,7 @@ function Mary:look(dt)
             point = e.centre + vector.create(0.3 * math.sin(self.look_t * 0.13), 2, 0.4 * math.sin(self.look_t * 0.09 + 1))
         end
         e.dir = MaryEyes.ease(e.dir, MaryEyes.aim(e.centre, up, point), dt)
-        e.iris.position = e.centre + e.dir * 0.009
+        e.iris.position = e.centre + e.dir * e.reach
     end
 end
 
@@ -113,6 +125,9 @@ function Mary:breathe(dt)
     local vol = b.vol * (if mode == "rattle" and S.mary.side ~= "back" then 0.55 else 1)
     audio.play(b.clip, { volume = vol, pitch = b.rate * (0.97 + math.random() * 0.06), bus = "Sfx", position = self.entity.world_position })
     self.breath_t = 60 / per_min * (0.85 + math.random() * 0.3)
+    -- The chest under the quilt: a rise over the inhale, a slower fall (shallower as she goes).
+    self.rise_t, self.rise_len = 0, math.min(self.breath_t, 3.2)
+    self.rise_depth = ({ restless = 0.0045, normal = 0.004, irregular = 0.003, rattle = 0.0025, agonal = 0.006 })[mode]
     self.cycle += 1
     if mode == "irregular" and self.cycle % 9 == 0 then
         self.apnoea = 10 + math.random() * 15
@@ -260,8 +275,25 @@ function Mary:on_event(name, p)
     end
 end
 
+function Mary:chest_motion(dt)
+    if #self.chest == 0 then return end
+    local h = 0
+    if S.mary.alive and self.rise_len then
+        self.rise_t += dt
+        local u = self.rise_t / self.rise_len
+        if u < 1 then h = (self.rise_depth or 0.004) * (if u < 0.4 then math.sin(u / 0.4 * math.pi / 2) else 0.5 + 0.5 * math.cos((u - 0.4) / 0.6 * math.pi)) end
+    end
+    if math.abs(h - self.rise) < 1e-5 then return end
+    self.rise = h
+    for _, c in self.chest do
+        local p = c.e.position
+        c.e.position = vector.create(p.x, c.y + h, p.z)
+    end
+end
+
 function Mary:update(dt)
     self:look(dt)
+    self:chest_motion(dt)
     if not S.mary.alive then return end
     if S.mary.enough and S.clock - S.mary.enough_t >= 240 then
         -- Respiratory depression. The room goes quiet. The concentrator keeps sighing.

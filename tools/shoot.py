@@ -23,6 +23,10 @@ SHOTS = {
     "kitchen":      (5.3, 1.6, 7.2, 90, -12),
     "front_room":   (2.7, 1.6, 3.6, 17, -10),
     "mary_bed":     (1.9, UP + 1.5, 2.9, 30, -25),
+    # Bedside, from the chair: her face (tools/make_mary.py), the first close look the player gets.
+    "mary_face":    (1.45, UP + 1.42, 1.25, 64, -31),
+    "mary_wide":    (1.75, UP + 1.55, 2.55, 40, -30),
+    "mary_close":   (0.95, UP + 1.19, 1.05, 55, -43),
     "cellar":       (6.7, CELLAR + 1.6, 6.3, 140, -10),
     "exterior":     (3.6, 1.7, -9.0, 180, 4),
     # The opening (opening.luau): sitting on the edge of his bed, toward the door; standing, the pane.

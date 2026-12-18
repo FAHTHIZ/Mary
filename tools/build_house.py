@@ -599,27 +599,62 @@ audio("Monitor Receiver", "audio/amb/monitor_hiss.wav", 5.8, UP + 0.65, 0.5, 0.2
 
 # --- gameplay markers
 marker("Mary", 0.7, UP + 0.75, 1.6, ["mary", "interactable"], "scripts/mary.luau")
-# Mary herself, lying on her back in the hospital bed (top at UP + 0.66), head at the wall end.
-# Placeholder primitives until the sculpted figure exists; the eyes are real: two whites and two
-# irises that mary.luau aims (her eyes are where it is, GAME_DESIGN.md section 3.4).
+# Mary herself, lying on her back in the hospital bed (top at UP + 0.66), head at the wall end:
+# tools/make_mary.py's figure (the MakeHuman CC0 base mesh, aged to 67, posed, dressed, under
+# her quilt; design/PRODUCTION_BIBLE.md section 7.1). One entity per part of models/mary.glb, all
+# at the mattress-top origin. The eyes are real and separate: two whites and two irises in the
+# sockets, which mary.luau aims (her eyes are where it is, GAME_DESIGN.md section 3.4); the closed
+# lids are their own part, shown when she closes them.
 BED_TOP = UP + 0.66
-MARY_SKIN = [0.80, 0.68, 0.60, 1]
+MARY = json.load(open(os.path.join(ROOT, "game", "assets", "models", "mary.json")))
+MARY_LIB = os.path.join(ROOT, "game", "assets", "library", "mary")
+
+
+def lib_mat(rel):
+    return json.load(open(os.path.join(MARY_LIB, rel + ".meta")))["uuid"]
+
+
+MARY_PARTS = {  # mesh name -> (material, casts shadows, tags)
+    "Skin": ("mary_skin/mary_skin.vmat", True, ["mary_skin"]),
+    "Lids": ("mary_skin/mary_skin.vmat", False, ["mary_lids"]),
+    "Gown": ("mary_gown/mary_gown.vmat", True, ["mary_gown"]),
+    "Hair": ("mary_hair/mary_hair.vmat", False, ["mary_hair"]),   # a shell millimetres off the scalp: its own shadow is acne
+    "Mouth": ("mary_flat/mary_mouth.vmat", False, []),
+    "Cannula": ("mary_flat/mary_cannula.vmat", False, ["cannula"]),
+    "Pillow": ("mary_flat/mary_pillow.vmat", True, []),
+    "Quilt": ("mary_chenille/mary_chenille.vmat", True, ["mary_quilt"]),
+    "Sheet": ("mary_flat/mary_cotton.vmat", True, []),
+}
+mary_mesh = None
+for k, mesh_name in enumerate(MARY["meshes"]):
+    mat, shadows, tags = MARY_PARTS[mesh_name]
+    r = renderer([1, 1, 1, 1], None, 1.0, shadows=shadows, lightmapped=False)
+    del r["primitive"]
+    r["material"] = lib_mat(mat)
+    r["mesh"] = mary_mesh or json.load(open(os.path.join(ROOT, "game", "assets", "models", "mary.glb.meta")))["uuid"]
+    mary_mesh = r["mesh"]
+    r["mesh_index"] = k
+    r["visible"] = mesh_name != "Lids"   # mary.luau shows them when she closes her eyes
+    ent(f"Mary {mesh_name}", {"MeshRenderer": r}, tuple(MARY["origin"]), tags=tags)
+# The face and the hand as points (eyes.luau and the epilogue look at her face).
+ent("Mary Head", {}, tuple(MARY["face"]), tags=["mary_face"])
+ent("Mary Hand", {}, tuple(MARY["hand_L"]), tags=["mary_hand"])
+
+
 def soft(name, prim, pos, scale, color, rough=0.9, tags=None):
-    r = renderer(color, None, rough, shadows=True, lightmapped=False)
+    r = renderer(color, None, rough, shadows=False, lightmapped=False)
     r["primitive"] = prim
     return ent(name, {"MeshRenderer": r}, pos, scale=scale, tags=tags)
-soft("Mary Pillow", "cube", (0.70, BED_TOP + 0.06, 0.80), (0.62, 0.12, 0.38), [0.90, 0.89, 0.85, 1])
-soft("Mary Blanket", "cube", (0.70, BED_TOP + 0.05, 1.80), (0.78, 0.10, 1.46), [0.62, 0.66, 0.72, 1])
-soft("Mary Shoulders", "capsule", (0.70, BED_TOP + 0.07, 1.12), (0.14, 0.40, 0.14), [0.84, 0.82, 0.78, 1])
-ent_head = (0.70, BED_TOP + 0.20, 0.86)
-soft("Mary Hair", "sphere", (0.70, BED_TOP + 0.18, 0.83), (0.19, 0.17, 0.22), [0.62, 0.60, 0.58, 1])
-soft("Mary Head", "sphere", ent_head, (0.155, 0.17, 0.205), MARY_SKIN, tags=["mary_face"])
-soft("Mary Hand", "capsule", (1.02, BED_TOP + 0.17, 1.55), (0.05, 0.09, 0.05), MARY_SKIN, tags=["mary_hand"])
-for side, dx in (("L", -0.033), ("R", 0.033)):
-    eye = (ent_head[0] + dx, ent_head[1] + 0.078, ent_head[2] + 0.035)
-    soft(f"Mary Eye {side}", "sphere", eye, (0.026, 0.026, 0.026), [0.86, 0.84, 0.80, 1], rough=0.2)
-    soft(f"Mary Iris {side}", "sphere", (eye[0], eye[1] + 0.009, eye[2]), (0.013, 0.013, 0.013),
-         [0.10, 0.08, 0.06, 1], rough=0.15, tags=["mary_iris"])
+
+
+for side in ("L", "R"):
+    eye = MARY["eyes"][side]
+    c, rad = eye["centre"], eye["radius"] * 0.93
+    soft(f"Mary Eye {side}", "sphere", tuple(c), (2 * rad,) * 3, [0.80, 0.77, 0.72, 1], rough=0.12)
+    # The iris: a flattened sphere sitting into the front of the eyeball (mary.luau keeps it on
+    # the surface along her gaze; pale grey-blue, design/PRODUCTION_BIBLE.md section 7.1).
+    soft(f"Mary Iris {side}", "sphere", (c[0], c[1] + rad * 0.80, c[2]), (0.0118, 0.0118, 0.0118),
+         [0.20, 0.25, 0.30, 1], rough=0.08, tags=["mary_iris"])
 # Backstage (section 3.4): the head of her bed, against the front wall, facing into the room.
 marker("Backstage", 0.95, UP, 0.30, ["backstage"])  # beside the front window: seen in it when her lamp is on
 marker("Baby Monitor", 5.8, UP + 0.62, 0.5, ["monitor", "interactable"], "scripts/baby_monitor.luau")

@@ -1,0 +1,10 @@
+{
+  "author": "Mary (tools/make_mary.py)",
+  "license": "CC0-1.0",
+  "materials": {
+    "mary_cannula": "procedural; geometry from the MakeHuman CC0 base mesh",
+    "mary_cotton": "procedural; geometry from the MakeHuman CC0 base mesh",
+    "mary_mouth": "the mouth cavity, no dentures: dark, wet, not black",
+    "mary_pillow": "procedural; geometry from the MakeHuman CC0 base mesh"
+  }
+}
