@@ -57,6 +57,9 @@ function Epi:run(step)
     elseif k == "credits" then
         Ui.fade(1, 0.5)
         Ui.card("MARY", "An Evil Banana production.\n\nFor everyone who did the nights.", 1e9)
+        -- Hospice and grief resources (GAME_DESIGN section 16), under the credits.
+        local r = scene.find("Credits Resources")
+        if r and r.valid then r:set_visible(true) end
         S.over = true
         self.wait = 1e9
     end

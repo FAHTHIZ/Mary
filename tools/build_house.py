@@ -885,7 +885,7 @@ ent("Paul Body", {"MeshRenderer": pb}, (0, 0, 0), parent=player, tags=["paul_bod
 ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
              "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
                         "size": [0, 0], "visible": True, "opacity": 1, "clip_children": False}}, parent=hud)
-for name, y, size, col in (("Card Title", -20, 44, [0.86, 0.84, 0.78, 1]), ("Card Sub", 40, 20, [0.62, 0.60, 0.56, 1])):
+for name, y, size, col in (("Card Title", -20, 44, [0.86, 0.84, 0.78, 1]), ("Card Sub", 52, 20, [0.62, 0.60, 0.56, 1])):
     ent(name, {"UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, y],
                           "size": [1100, 120], "visible": False, "opacity": 0, "clip_children": False},
                "UiText": {"text": "", "key": "", "font_size": size, "color": col, "align": "center",
@@ -904,6 +904,10 @@ def boot_text(name, y, size, col, h, text="", w=1000):
                "UiText": {"text": text, "key": "", "font_size": size, "color": col, "align": "center",
                           "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
                           "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
+# Under the credits (epilogue.luau, GAME_DESIGN section 16): where to find help.
+boot_text("Credits Resources", 250, 17, [0.58, 0.56, 0.52, 1], 70,
+          "If you are caring for someone who is dying, or grieving someone: caringinfo.org\n"
+          "If you need someone to talk to tonight, wherever you are: findahelpline.com", w=1000)
 # The pause screen (hud.luau): the frozen house under a veil.
 ent("Pause Panel", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
                     "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],

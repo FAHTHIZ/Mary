@@ -23573,7 +23573,7 @@
      ],
      "position": [
       0,
-      40
+      52
      ],
      "size": [
       1100,
@@ -23681,6 +23681,84 @@
      "script": "scripts/boot.luau",
      "enabled": true,
      "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6478e569-1d44-5bad-8295-c238085c5a35"
+  },
+  {
+   "uuid": "5ecac6bb-8018-5804-980b-0cc5b1db0e09",
+   "name": "Credits Resources",
+   "components": {
+    "UiRect": {
+     "anchor_min": [
+      0.5,
+      0.5
+     ],
+     "anchor_max": [
+      0.5,
+      0.5
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "position": [
+      0,
+      250
+     ],
+     "size": [
+      1000,
+      70
+     ],
+     "visible": false,
+     "opacity": 1,
+     "clip_children": false
+    },
+    "UiText": {
+     "text": "If you are caring for someone who is dying, or grieving someone: caringinfo.org\nIf you need someone to talk to tonight, wherever you are: findahelpline.com",
+     "key": "",
+     "font_size": 17,
+     "color": [
+      0.58,
+      0.56,
+      0.52,
+      1
+     ],
+     "align": "center",
+     "vertical_align": "middle",
+     "wrap": true,
+     "bold": false,
+     "shadow_color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "shadow_offset": [
+      0,
+      0
+     ],
+     "font": "",
+     "rich": false,
+     "direction": "auto"
     },
     "Transform": {
      "position": [
