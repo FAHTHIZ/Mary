@@ -268,3 +268,95 @@ def close_mic(x, sr, boost_db=4.0):
 def normalize(x, peak_db=-3.0):
     p = np.max(np.abs(x)) + 1e-9
     return (x * (10 ** (peak_db / 20) / p)).astype(np.float32)
+
+
+# ---------------------------------------------------------------- real breaths
+
+# Breaths are cut from real recordings (CC0, Joseph SARDIN, BigSoundBank), not synthesised:
+# 2195 a man breathing, 1103 a breathless man, 1345 a breathless woman, 1404 and 1405 sighs
+# through the nose and the mouth. tools/build_audio.py keeps the same download cache.
+BREATH_CACHE = __import__("os").environ.get("MARY_AUDIO_CACHE", __import__("os").path.expanduser("~/.cache/mary_audio"))
+_BANK = {}
+
+# (source id, start s, end s) for each kind of breath, per voice body
+BREATH_CUTS = {
+    "male": {
+        "breath": [("2195", 0.22, 0.95), ("2195", 4.05, 4.70), ("2195", 7.70, 8.40), ("1404", 0.62, 1.70)],
+        "exhale": [("2195", 1.40, 2.40), ("2195", 5.15, 6.05), ("1405", 1.97, 3.20)],
+        "shaky":  [("1103", 1.45, 2.05), ("1103", 5.60, 6.30), ("1103", 8.36, 9.05), ("1103", 12.65, 13.25)],
+    },
+    "female": {
+        "breath": [("1345", 0.80, 1.45), ("1345", 3.10, 3.75), ("1345", 5.40, 6.05)],
+        "exhale": [("1405", 1.97, 3.10), ("1404", 2.89, 4.00)],
+        "shaky":  [("1345", 0.80, 1.95), ("1345", 7.80, 8.95)],
+    },
+}
+
+
+def _decode(sid, sr):
+    import os, subprocess, urllib.request, wave
+    os.makedirs(BREATH_CACHE, exist_ok=True)
+    wav = os.path.join(BREATH_CACHE, f"{sid}.wav")
+    if not os.path.exists(wav):
+        ogg = os.path.join(BREATH_CACHE, f"{sid}.ogg")
+        if not os.path.exists(ogg):
+            urllib.request.urlretrieve(f"https://bigsoundbank.com/UPLOAD/ogg/{sid}.ogg", ogg)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ogg, "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", wav], check=True)
+    key = (sid, sr)
+    if key not in _BANK:
+        with wave.open(wav) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+        _BANK[key] = signal.resample_poly(x, sr, 48000).astype(np.float32) if sr != 48000 else x
+    return _BANK[key]
+
+
+def real_breath(sr, kind="breath", level=0.12, body="male", rate=1.0):
+    """A recorded breath of `kind`, for a `body` (male/female), varispeeded by `rate`
+    (1.25 for a child), scaled so its peak sits at `level`."""
+    cuts = BREATH_CUTS[body][kind]
+    sid, a, b = cuts[RNG.integers(len(cuts))]
+    x = _decode(sid, sr)[int(a * sr): int(b * sr)].copy()
+    r = rate * RNG.uniform(0.96, 1.04)
+    if abs(r - 1) > 1e-3:
+        x = resample(x, r)
+    b2, a2 = signal.butter(2, 120 / (sr / 2), "high")
+    x = signal.lfilter(b2, a2, x).astype(np.float32)
+    x = fade(x, sr, 30, 120)
+    return (x * (level * 1.4 / (np.max(np.abs(x)) + 1e-9))).astype(np.float32)
+
+
+# ---------------------------------------------------------------- Praat (PSOLA) voice shaping
+
+def praat_shape(x, sr, pitch=1.0, formant=1.0, range_factor=1.0, tremor_hz=0.0, tremor_st=0.0,
+                contour=None, jitter_st=0.0):
+    """Formant-aware pitch and timbre with Praat (parselmouth): PSOLA keeps the vocal tract
+    where it is while the vocal folds change. `pitch` scales F0, `formant` scales the vocal
+    tract length (1.12 for a child, 0.97 for an old woman), `range_factor` widens or flattens
+    the melody, `tremor_st` is a slow wobble in semitones at `tremor_hz` whose rate drifts,
+    `contour` is 'rise' or 'rise_late', and `jitter_st` is pitch scatter in semitones."""
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(x.astype(np.float64), sampling_frequency=sr)
+    if abs(formant - 1) > 1e-3 or abs(range_factor - 1) > 1e-3 or abs(pitch - 1) > 1e-3:
+        f0 = call(snd.to_pitch(), "Get quantile", 0, 0, 0.5, "Hertz")
+        median = (f0 * pitch) if f0 == f0 and f0 > 0 else 0
+        snd = call(snd, "Change gender", 75, 600, formant, median, range_factor, 1.0)
+    if tremor_st or contour or jitter_st:
+        man = call(snd, "To Manipulation", 0.01, 75, 600)
+        tier = call(man, "Extract pitch tier")
+        dur = snd.get_total_duration()
+        ph = RNG.uniform(0, 6.28)
+        terms = []
+        if tremor_st:
+            terms.append(f"{tremor_st} * sin(2*pi*{tremor_hz}*x*(1 + 0.06*sin(2*pi*0.7*x)) + {ph:.3f})")
+        if contour == "rise":
+            terms.append(f"1.0 * max(0, (x/{dur:.4f} - 0.5) / 0.5)^1.5")
+        elif contour == "rise_late":
+            terms.append(f"1.6 * max(0, (x/{dur:.4f} - 0.7) / 0.3)^2")
+        if jitter_st:
+            terms.append(f"randomGauss(0, {jitter_st})")
+        call(tier, "Formula", "self * 2^((" + " + ".join(terms) + ")/12)")
+        call([tier, man], "Replace pitch tier")
+        snd = call(man, "Get resynthesis (overlap-add)")
+    y = snd.values[0].astype(np.float32)
+    return y

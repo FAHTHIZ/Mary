@@ -51,3 +51,18 @@ Edit a line in `game/data/dialogue.json`, rerun, and the WAV is replaced. `manif
 - **It cannot sing Slovak.** The lullaby "Hajaj, búvaj" needs a real singer.
 - **For the final game, record humans for the key lines:** Mary's four "Who's that?" intonations, "Palko," young Mary's scream, and Tess's call. These carry the whole game. The TTS files are placeholders that let us build, time and test every scene now, and they can be swapped file-for-file later because the names match.
 - If you want cloned voices from consenting actors, open models with permissive licences exist for that; compare them before committing ([Cartesia overview](https://www.cartesia.ai/learn/open-source-tts)).
+
+## December 2026: Praat shaping and recorded breaths (G-37)
+
+- Pitch is no longer changed by resampling (which dragged the formants along and made the old
+  and young voices sound like sped-up or slowed-down tape). Kokoro renders at the profile's
+  speed, then `humanize.praat_shape` uses Praat (parselmouth) PSOLA: "Change gender" sets
+  F0, vocal-tract length (`formant`) and melody range (`range`); a pitch-tier formula adds
+  tremor (`tremor_st` at `tremor_hz`), question contours and pitch scatter (`jitter_st`).
+- Breaths are cut from real CC0 recordings (BigSoundBank 2195, 1103, 1404, 1405, 1345) by
+  `humanize.real_breath`, per `body` (male/female); children use `breath_rate` 1.25.
+- New profile `kayla_teen` (Kayla at 15, the ENOUGH epilogue), selected per line with
+  `"voice"` in dialogue.json.
+- `generate.py --only` now merges into manifest.json instead of overwriting it.
+- Measured median F0 after the pass: Paul 120 Hz (steady) to 140 Hz (breaking), Mary 166–187 Hz,
+  Tess 190 Hz, Earl 124 Hz, young Mary 272 Hz, the Sweetheart 96 Hz flat (0.3 st spread).

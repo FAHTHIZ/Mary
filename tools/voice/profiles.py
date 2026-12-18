@@ -9,8 +9,8 @@ nerve:    if True, the variant (steady / shaken / breaking) scales the instabili
 channel:  default output channel: "room", "phone", "monitor_crosstalk", "microcassette", "close".
 
 Honest limits (see tools/voice/README.md): Kokoro has no elderly or child voices and no
-non-verbal sounds, so age and childhood are approximated with pitch, rate and tremor, and
-breaths are synthesised. Final key lines should be recorded by human actors.
+non-verbal sounds, so age and childhood are approximated with Praat PSOLA (pitch, vocal-tract length, melody range,
+tremor), and breaths are cut from real recordings (humanize.real_breath). Final key lines should be recorded by human actors.
 """
 
 PROFILES = {
@@ -19,24 +19,28 @@ PROFILES = {
         "speed": 0.9, "pitch": 0.95,
         "jitter": 0.005, "shimmer": 0.06, "tremor_hz": 0.0, "tremor_depth": 0.0,
         "breathiness": 0.05, "nerve": True, "channel": "room", "breath_level": 0.10,
+        "body": "male", "formant": 1.0, "range": 0.85, "jitter_st": 0.08,
     },
     "mary": {
         "voices": [("af_heart", 0.5), ("bf_emma", 0.5)],
         "speed": 0.78, "pitch": 0.88,
         "jitter": 0.012, "shimmer": 0.14, "tremor_hz": 5.2, "tremor_depth": 0.012,
-        "breathiness": 0.35, "nerve": False, "channel": "room", "breath_level": 0.09,
+        "breathiness": 0.30, "nerve": False, "channel": "room", "breath_level": 0.09,
+        "body": "female", "formant": 0.97, "range": 1.2, "tremor_st": 0.35, "jitter_st": 0.22,
     },
     "tess": {
         "voices": [("af_nicole", 0.5), ("af_bella", 0.5)],
         "speed": 0.98, "pitch": 0.97,
         "jitter": 0.005, "shimmer": 0.06, "tremor_hz": 0.0, "tremor_depth": 0.0,
         "breathiness": 0.06, "nerve": False, "channel": "phone", "breath_level": 0.10,
+        "body": "female", "formant": 1.0, "range": 1.05, "jitter_st": 0.06,
     },
     "earl": {
         "voices": [("am_adam", 0.5), ("bm_george", 0.5)],
         "speed": 0.82, "pitch": 0.9,
         "jitter": 0.010, "shimmer": 0.12, "tremor_hz": 4.6, "tremor_depth": 0.008,
         "breathiness": 0.12, "nerve": False, "channel": "monitor_crosstalk", "breath_level": 0.08,
+        "body": "male", "formant": 0.98, "range": 0.9, "tremor_st": 0.25, "jitter_st": 0.18,
     },
     "sweetheart": {
         # Paul's own voice, whispered, with alarm-range roughness and an octave-down shadow.
@@ -45,19 +49,30 @@ PROFILES = {
         "jitter": 0.004, "shimmer": 0.05, "tremor_hz": 0.0, "tremor_depth": 0.0,
         "breathiness": 0.0, "nerve": False, "channel": "close", "breath_level": 0.06,
         "whisper": 0.9, "roughness_hz": 70.0, "roughness_depth": 0.3, "subharmonic": 0.3,
+        "body": "male", "formant": 1.0, "range": 0.6,
     },
     "kayla": {
         "voices": [("af_sky", 0.6), ("af_heart", 0.4)],
-        "speed": 0.92, "pitch": 1.28,
+        "speed": 0.92, "pitch": 1.22,
         "jitter": 0.006, "shimmer": 0.06, "tremor_hz": 0.0, "tremor_depth": 0.0,
         "breathiness": 0.1, "nerve": False, "channel": "close", "breath_level": 0.07,
         "roughness_hz": 70.0, "roughness_depth": 0.15,
+        "body": "female", "formant": 1.14, "range": 1.3, "breath_rate": 1.25, "jitter_st": 0.1,
+    },
+    "kayla_teen": {
+        # Kayla at fifteen, in 2006 (the ENOUGH epilogue).
+        "voices": [("af_sky", 0.5), ("af_heart", 0.5)],
+        "speed": 0.95, "pitch": 1.18,
+        "jitter": 0.004, "shimmer": 0.05, "tremor_hz": 0.0, "tremor_depth": 0.0,
+        "breathiness": 0.12, "nerve": False, "channel": "room", "breath_level": 0.08,
+        "body": "female", "formant": 1.04, "range": 1.1, "breath_rate": 1.08, "jitter_st": 0.06,
     },
     "young_mary": {
         "voices": [("af_heart", 0.7), ("af_sky", 0.3)],
-        "speed": 0.95, "pitch": 1.2,
+        "speed": 0.95, "pitch": 1.25,
         "jitter": 0.008, "shimmer": 0.08, "tremor_hz": 6.5, "tremor_depth": 0.006,
         "breathiness": 0.15, "nerve": False, "channel": "room", "breath_level": 0.10,
+        "body": "female", "formant": 1.16, "range": 1.3, "tremor_st": 0.15, "breath_rate": 1.25, "jitter_st": 0.1,
     },
 }
 

@@ -60,17 +60,20 @@ def contour(x, sr, kind):
 def render_speech(v, text, prof, mods, whisper, cut):
     pitch = prof["pitch"] * mods.get("pitch", 1.0)
     speed = prof["speed"] * mods.get("speed", 1.0)
-    # Pitch by resampling: synthesise slower by the pitch factor, then play faster.
-    raw = v.say(text, prof["voices"], speed / pitch)
+    raw = v.say(text, prof["voices"], speed)
     sr = v.sr
-    x = H.resample(raw, pitch) if abs(pitch - 1) > 1e-3 else raw
-    if mods.get("contour"):
-        x = contour(x, sr, mods["contour"])
-    jit = prof["jitter"] * mods.get("jitter", 1.0)
+    # Pitch, vocal-tract length, melody range, tremor, contour and pitch scatter through Praat's
+    # PSOLA, so an 87-year-old is an old voice and a five-year-old a small one, not a sped-up
+    # tape. (Before December 2026 this was varispeed, which moved the formants with the pitch.)
     trh = mods.get("tremor_hz") or prof["tremor_hz"]
-    trd = prof["tremor_depth"] + mods.get("tremor_depth", 0.0)
-    x = H.jitter_tremor(x, sr, jit, trh, trd)
-    x = H.shimmer_am(x, sr, prof["shimmer"] * mods.get("shimmer", 1.0), trh, trd)
+    trs = prof.get("tremor_st", 0.0) + mods.get("tremor_st", 0.0)
+    x = H.praat_shape(raw, sr, pitch=pitch, formant=prof.get("formant", 1.0),
+                      range_factor=prof.get("range", 1.0) * mods.get("range", 1.0),
+                      tremor_hz=trh, tremor_st=trs, contour=mods.get("contour"),
+                      jitter_st=prof.get("jitter_st", 0.0) * mods.get("jitter", 1.0))
+    # Cycle-level instability that PSOLA cannot add: a little varispeed jitter, and shimmer.
+    x = H.jitter_tremor(x, sr, prof["jitter"] * 0.4 * mods.get("jitter", 1.0))
+    x = H.shimmer_am(x, sr, prof["shimmer"] * mods.get("shimmer", 1.0), trh, prof["tremor_depth"] + mods.get("tremor_depth", 0.0))
     air = mods.get("breathiness", prof["breathiness"]) + mods.get("breath", 0.0)
     w = max(prof.get("whisper", 0.0), mods.get("whisper", 0.0), 0.95 if whisper else 0.0)
     if w > 0:
@@ -87,7 +90,7 @@ def render_speech(v, text, prof, mods, whisper, cut):
 
 
 def render_line(v, line, variant=None):
-    prof = PROFILES[line["speaker"]]
+    prof = PROFILES[line.get("voice") or line["speaker"]]
     mods = {}
     if variant:
         mods.update(NERVE[variant])
@@ -104,14 +107,15 @@ def render_line(v, line, variant=None):
             parts.append(H.silence(sr, int(H.RNG.uniform(40, 90))))
         elif seg[0] == "breath":
             lvl = prof["breath_level"] * (1.6 if variant == "breaking" else 1.0)
-            parts.append(H.breath(sr, seg[1], lvl))
+            parts.append(H.real_breath(sr, seg[1], lvl, prof.get("body", "male"), prof.get("breath_rate", 1.0)))
             parts.append(H.silence(sr, 60))
         elif seg[0] == "pause":
             jitter_ms = H.RNG.uniform(-0.12, 0.12) * seg[1]
             parts.append(H.silence(sr, max(0, seg[1] + jitter_ms)))
     # Frightened people breathe audibly when they stop talking.
     if variant in ("shaken", "breaking"):
-        parts.append(H.breath(sr, "exhale" if variant == "shaken" else "shaky", prof["breath_level"]))
+        parts.append(H.real_breath(sr, "exhale" if variant == "shaken" else "shaky", prof["breath_level"],
+                                   prof.get("body", "male"), prof.get("breath_rate", 1.0)))
     parts.append(H.silence(sr, 150))
     x = np.concatenate(parts)
     ch = line.get("filter") or prof["channel"]
@@ -142,6 +146,8 @@ def main():
     data = json.load(open(a.dialogue))
     only = set(filter(None, a.only.split(",")))
     v = Voice(a.model, a.voices)
+    mpath = os.path.join(a.out, "manifest.json")
+    old = json.load(open(mpath)) if os.path.exists(mpath) else []
     manifest = []
     for line in data["lines"]:
         if only and line["id"] not in only:
@@ -154,8 +160,13 @@ def main():
             manifest.append({"file": name, "id": line["id"], "speaker": line["speaker"],
                              "variant": var, "seconds": round(len(x) / sr, 2), "text": text})
             print(f"{name:40s} {len(x) / sr:5.2f}s")
-    with open(os.path.join(a.out, "manifest.json"), "w") as f:
-        json.dump(manifest, f, indent=1)
+    # --only regenerates some lines; keep everyone else's entries, in dialogue order.
+    done = {m["file"] for m in manifest}
+    order = {l["id"]: i for i, l in enumerate(data["lines"])}
+    merged = manifest + [m for m in old if m["file"] not in done and m["id"] in order]
+    merged.sort(key=lambda m: (order[m["id"]], m["file"]))
+    with open(mpath, "w") as f:
+        json.dump(merged, f, indent=1)
 
 
 if __name__ == "__main__":

@@ -84,7 +84,7 @@
     {"id": "sweetheart_2", "speaker": "sweetheart", "when": "Stage IV, holding her hand", "text": "[whisper]She's not looking at you.[/whisper]"},
     {"id": "sweetheart_3", "speaker": "sweetheart", "when": "SWEETHEART ending", "text": "[whisper]Who's that?[/whisper]"},
     {"id": "kayla_daddy", "speaker": "kayla", "when": "Stage IV, the Sweetheart in glass", "text": "Who's that, Daddy?"},
-    {"id": "kayla_dad_2006", "speaker": "kayla", "when": "ENOUGH ending, 2006: Kayla at 15 at the bathroom mirror, to her father in the hall", "filter": "room", "text": "[pause 400] Who's that, Dad?"},
+    {"id": "kayla_dad_2006", "speaker": "kayla", "voice": "kayla_teen", "when": "ENOUGH ending, 2006: Kayla at 15 at the bathroom mirror, to her father in the hall", "filter": "room", "text": "[pause 400] Who's that, Dad?"},
 
     {"id": "young_mary_q", "speaker": "young_mary", "when": "1943, the cellar stairs", "text": "[shaky] Who's that?"},
     {"id": "young_mary_palko", "speaker": "young_mary", "when": "VIGIL ending only", "text": "[breath] Palko."}
