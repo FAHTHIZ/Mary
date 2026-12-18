@@ -51,6 +51,19 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | D-15 | G-15 Lost minutes (`scripts/lost.luau`, pure): each step the Sweetheart takes while frontstage (BUILD/PEAK, Stage II+, dark) gains 0.2 m; light or her hand resets it; at 0.4 m the image cuts to Paul 0.9 m in front of the glass he looked into longest (300 s memory), 90–240 s later, once per Stage, never in sleep paralysis or Vigil. Mary's pain, dry mouth and Neglect advance as if he was absent; `lost_seconds ≥ 360` without her hand at 3:10 makes ALONE. Also fixed: subtitles showed the voice pipeline's tags (`[pause 300]`, `[breath]`). 22 Luau tests. | Mary | `lost.luau`, `sweetheart.luau`, `eyes.luau`, `paul.luau`, `mary.luau`, `night.luau`, `voice.luau`; render `design/images/g15_lost_minutes_hall_mirror.jpg` |
 | D-17 | Research 08: the disturbing study (SOMA, P.T. from its code, Mouthwashing originality audit, Silent Hill f, Hellblade, Local 58, recreational-fear ceiling, enduring fright, last offices) and changes C9–C18 | Mary | `research/08_DISTURBING_STUDY.md` |
 | D-13 | G-21 Edge of vision: from Stage IV in the upstairs hall and during sleep paralysis (`S.paralysis`), the Sweetheart stands 32 deg off Paul's line of sight in the main view, invisible within 10 deg, solid beyond 25 deg, and moves only while unseen (when he turns to it, it is on the other side). Also fixed: `eyes.luau` (mirror gaze) and `paul.luau` (interaction target) read the camera's parent-relative `forward`, so both ignored Paul's turning; they now use `world_forward`. | Mary | `sweetheart.luau`, `eyes.luau`, `paul.luau`; render `design/images/g21_edge_of_vision.jpg` |
+| D-30 | Research 10: horror excellence study of 12 games from written developer sources (no video watched; stated in the document), changes C19-C32, forced-look audit | Mary | `research/10_HORROR_EXCELLENCE_RESEARCH.md` |
+| D-31 | Production bible: pillars, night-glass visual motif, era and set dressing, asset standards and budgets, cinematic rules, storm/body/silence audio, characters, lighting, performance tiers, review checklist | Mary | `design/PRODUCTION_BIBLE.md` |
+| D-32 | C19 Rule 2 rewritten: it wears the face of whoever will be standing behind you at the end. The 1943 truth, the 1966 bathtub and Kayla now follow from one rule (towel, notebook page, story bible) | Mary | `story/STORY_BIBLE.md`, `towels.luau`, `notebook.luau` |
+| D-33 | C20 Paul's body: breath rate and kind from exertion and nerve, no-repeat picks, he holds his breath with Mary's apnoea, the hard breath is noise after the fuse; heartbeat 62-118 bpm. 15 new CC0-derived breath and heart files | Mary | `breath.luau`, `tools/make_paul_breaths.py`, `audio/sfx/paul/` |
+| D-34 | C21 Scare and event catalogue (closes G-08 and G-30) and C21 experience audit with a sequenced plan and a 12-minute vertical slice | Mary | `design/JUMPSCARE_CATALOGUE.md`, `research/11_MARY_EXPERIENCE_AUDIT.md` |
+| D-35 | C22 Grain that knows: `Environment.film_grain` 0.06 at rest, up to 0.16 when it is frontstage within 1.5 m, eased by `atmosphere.luau` | Mary | `ui_fx.luau`, `atmosphere.luau` |
+| D-36 | C23 Care tasks hold his eyes on her (turn 4 s, swab 3 s, dressing 4.5 s, morphine 2.5 s; yaw +-25 deg, pitch -60..-12) and the house is four times likelier to change in those seconds | Mary | `posture.luau`, `anomalies.luau` |
+| D-37 | C32 Bedside: 28 stage-pooled lines without repeats (saved); 12 new memory lines for Paul in three states each (36 Kokoro takes) | Mary | `bedside.luau`, `data/dialogue.json` |
+| D-38 | Touch controls and a mobile tier: a floating move stick on the left, drag to look on the right, tap interacts, long press holds (hand, breath, mirror), two-finger press speaks, flick down looks back, double tap crouches, two-finger tap toggles the flashlight; nothing drawn on screen; `rendering.mobile_quality = medium`, 30 fps | Mary | `controls.luau`, `game/victus.project` |
+| D-39 | Android back button pauses (SDL `AC_BACK` maps to Escape; back is trapped) | VICTUS | `engine/platform/src/platform.cpp` |
+| D-40 | Opening v2 (52 s): breath before image, a held beat at her bedside, a sound from the hall, he stands, his own reflection in the night window as the lightning comes, then the door | Mary | `opening.luau`, `test_cinematic.luau` |
+| D-41 | G-40 The 1979 kitchen: painted base cabinets with drawers, doors, chrome pulls, a harvest-gold laminate top with a steel edge band and backsplash; a harvest-gold top-freezer Kelvinator with chrome handles, gasket, kick grille and badge; two chrome-and-vinyl dinette chairs replace the Poly Haven "stool" (a carved gothic chair); an original embossed 1979 sheet vinyl (`tools/make_lino.py`, CC0) replaces a terracotta scan that could not be tinted to lino | Mary | `tools/build_house.py` kitchen_1979(); `design/shots/g40_kitchen_1979.jpg` |
+| D-42 | Paul's room was pitch black at 1:58 (his bulb off, the hall bulb dead, no real-time bounce), so the opening's bedside beat rendered as 0/255. A 160 lm warm, shadowless spill inside his door stands in for Mary's lamp bounced down the hall (upstairs circuit, goes out with the fuse), and the monitor has a green power LED. Review stills `design/shots/opening_pauls_*.jpg`; `tools/shoot.py` gains `pauls_room` and `pauls_window` | Mary | `tools/build_house.py` |
 
 ## Engine (VICTUS), in order
 
@@ -63,6 +76,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | R-05 | **Per-source filters**: band-pass and distortion chain on a source | Baby monitor and phone without pre-baked files | Planned |
 | R-06 | **Microphone input** with voice activity detection, opt-in | VIGIL, Speak by voice (§13) | Planned |
 | R-08 | **Shadow-only render layer**: mesh casts into shadow maps but is never drawn in main or reflection colour passes | The Sweetheart's shadow leak (research 08 C10) | Planned |
+| R-09 | Film grain in post | Grain that knows (C22) | Already in VICTUS (`Environment.film_grain`); no work needed |
 | R-07 | Script API for all of the above, with docs | Game scripts | With each item |
 
 ## Game (Mary), in order
@@ -76,7 +90,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-05 | Baseline facts and anomalies (§19) | G-03 | Done (D-29): photos and doors; TV angle, tap and dropper position remain |
 | G-06 | Embroidered towels, Walter's notebook, rule knowledge (§20) | G-03 | Done (D-23 towels, D-24 notebook) |
 | G-07 | Dropper draw interaction (0.05 mL per 0.4 s) replacing the one-press dose | none | Done (D-28) |
-| G-08 | `design/JUMPSCARE_CATALOGUE.md` with every S and A event | none | Planned |
+| G-08 | `design/JUMPSCARE_CATALOGUE.md` with every S and A event | none | Done (D-34) |
 | G-09 | `tools/validate_scene.py`: gaps, door clearances, stair rise, unreachable interactables | none | Done (D-26) |
 | G-10 | Fix `design/PHYSICAL_REALISM.md` to the builder's real numbers (2.54 m ceilings, 0.218 m floor structure, 2.758 m storey, cellar −2.16 m with 1.94 m headroom) | none | Done (D-27) |
 | G-11 | `game/README.md`: how to run, controls | none | Done (D-27) |
@@ -98,15 +112,27 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-27 | The Look: one lucid 20 s gaze, sheet pulled away or hand reached, by Gaze/Tenderness (08 C12) | G-16 | Planned |
 | G-28 | Lorraine's contradictory notes, cap 3 (08 C13) | G-03 | Planned |
 | G-29 | Last offices after 3:10: eyes, jaw towel, washing, eyes reopening, rice bag (08 C14); advisor review required | none | Planned |
-| G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Planned |
+| G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Done (D-34) |
 | G-31 | Begin at the real hour, optional (08 C16) | none | Planned |
 | G-32 | RELAX recovery metric in playtest telemetry, content note, aftercare card (08 C17) | G-14 | Planned |
 | G-33 | Quitting is stepping out: dose saved before animation ends, Mary's eyes on the door on Continue (08 C18) | none | Planned |
+| G-34 | The storm, the house and its Foley from real recordings | none | Done (9847a48) |
+| G-35 | The storm night, the 1943 cellar and six endings | none | Done (f902abe) |
+| G-36 | `tools/play_night.py` plays the night once per ending to the credits | G-35 | Done (46389e5) |
+| G-37 | Praat PSOLA age and timbre, recorded breaths, teen Kayla | D-05 | Done (ed3830a) |
+| G-38 | Photoscanned materials and furniture, built hospital bed, night exposure | none | Done (39de335) |
+| G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | Planned |
+| G-40 | Kitchen era fixes: replace the gothic chair, build a real 1970s counter run with drawers, add a 1979 refrigerator (PRODUCTION_BIBLE §3.2) | none | Done (D-41) |
+| G-41 | Set dressing of a house nursed in for months (PRODUCTION_BIBLE §3.3): pill organiser, incontinence pads, the rented commode, cards on the mantel, a chair moved to the bedside | none | Planned |
+| G-42 | C29 The oxygen falls: after the fuse, the backup cylinder's hiss falls slowly in pitch | Per-source pitch automation | Planned |
+| G-43 | Cast voices: Mary, Paul, Kayla, Tess, Earl, the 1943 girl; Kokoro lines stay as the reference read | none | Planned |
+| G-44 | Device test: an Android build on a mid-range phone at 30 fps for the vertical slice (research/11 §3) | D-38, D-39 | Planned |
 | G-20 | Luau unit tests for the pure systems (`tools/test_luau.py` through `victus simulate`) | none | Done (D-14); add tests with each new pure system |
 
 ## Known gaps (honest list)
 
-- Mary, Paul and the Sweetheart have no character models yet; the house is boxes with real dimensions and PBR colours.
+- Mary is still primitives (G-39) and Paul has no body model; the Sweetheart is a lofted mesh. The house uses photoscanned materials and furniture (G-38), but the kitchen is out of era (G-40).
+- Touch controls and the mobile tier have not been run on a phone (G-44). No profile has been taken on a real GPU; every render here was on a software rasteriser.
 - All audio except VO is synthesised placeholder. Key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors.
 - Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.
 - Mirrors, markers and small props lack colliders; interaction uses view-cone proximity.

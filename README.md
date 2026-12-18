@@ -21,9 +21,9 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 
 | Path | Contents |
 |---|---|
-| `research/` | Studio research: game teardowns, fear science, the scariest games, genre study, weakness audit, the disturbing study (`08`) |
+| `research/` | Studio research: game teardowns, fear science, the scariest games, genre study, weakness audit, the disturbing study (`08`), the horror excellence study of 12 games (`10`), the experience audit and vertical slice (`11`) |
 | `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
-| `design/` | Game design document, audio design document (with notes, frequencies, mix rules) |
+| `design/` | Game design document, audio design document (with notes, frequencies, mix rules), the production bible (`PRODUCTION_BIBLE.md`: visual, asset, lighting, cinematic, audio and performance standards), the scare catalogue (`JUMPSCARE_CATALOGUE.md`) |
 | `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
 | `tools/` | `build_house.py` (generates the house scene to real dimensions, stable uuids), `make_sweetheart.py` (the Sweetheart's mesh), `synth_sfx.py` (synthesised placeholder effects), `test_luau.py` (Luau unit tests), `validate_scene.py` (physical checks: buried or unreachable interactables, stairs, doors, overlaps), `voice/` (Kokoro TTS pipeline) |
 | `ROADMAP.md` | Record of completed work and the ordered list of what is next, for Mary and VICTUS |
