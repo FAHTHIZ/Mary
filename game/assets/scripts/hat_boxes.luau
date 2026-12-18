@@ -10,7 +10,10 @@ Boxes.LINES = {
     "Wrapped in a pillowcase: a small hand mirror with a tortoiseshell back. Her mother's.",
 }
 
-function Boxes:start() self.opened = 0 end
+function Boxes:start()
+    S.keep(self)   -- crash recovery (state.luau)
+    self.opened = 0
+end
 
 function Boxes:on_event(name, p)
     if name ~= "interact" or not p or p.name ~= self.entity.name then return end

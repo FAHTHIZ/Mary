@@ -43,6 +43,7 @@ function Scene.resolve(spoke, moved)
 end
 
 function Scene:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.girl = scene.find("Young Mary")
     self.candle = scene.find("Candle 1943")
     self.bed_mirror = scene.find("Hand Mirror On Bed")

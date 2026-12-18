@@ -31,6 +31,7 @@ end
 Notes.id = "door"     -- property: door | fridge | nightstand | fuse_box
 
 function Notes:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.id = self.id or "door"
     self.up = self.up or (self.id == "door")
     self.entity:set_visible(self.up)
@@ -72,8 +73,12 @@ end
 function Notes:save_state() return { up = self.up, read = self.read } end
 function Notes:load_state(d)
     if not d then return end
-    self.up, self.read = d.up, d.read
-    if self.up and self.id ~= "door" then S.notes_shown = (S.notes_shown or 0) + 1 end
+    local was = self.up
+    self.up, self.read = d.up == true, d.read == true
+    -- The count of notes shown is not saved; rebuild it (an update may already have counted this one).
+    if self.id ~= "door" and self.up ~= was then
+        S.notes_shown = math.max(0, (S.notes_shown or 0) + (if self.up then 1 else -1))
+    end
     self.entity:set_visible(self.up == true)
     -- start() ran before the restore: a note that was up must be readable again.
     if self.up then self.entity:add_tag("interactable") else self.entity:remove_tag("interactable") end

@@ -32,6 +32,7 @@ local BREATH = {
 }
 
 function Mary:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.breath_t = 0
     self.apnoea = 0
     self.cycle = 0

@@ -27,6 +27,7 @@ local function door_open(e)
 end
 
 function Memory:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.since = 0
     self.t = 0
     self.open = {}            -- open anomalies: { kind, name, noticed_at, ignored }

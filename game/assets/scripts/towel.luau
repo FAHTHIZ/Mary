@@ -27,6 +27,7 @@ local function size_of(m)
 end
 
 function Towel:start()
+    S.keep(self)   -- crash recovery (state.luau)
     S.knows = S.knows or {}
     self.state = "loose"
     self.progress = 0

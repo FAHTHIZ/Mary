@@ -37,6 +37,7 @@ Sweet.edge_angle = 32         -- where it stands, off Paul's line of sight
 Sweet.edge_distance = 2.2
 
 function Sweet:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.pos = nil
     self.whispered = {}
     self.parts = {}

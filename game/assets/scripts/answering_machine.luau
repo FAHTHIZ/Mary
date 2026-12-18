@@ -12,6 +12,7 @@ local Machine = {}
 Machine.MESSAGES = { "tess_msg_1", "tess_msg_2", "tess_msg_3" }
 
 function Machine:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.played = self.played or 0
     self.busy_until = 0
     self.led = self.entity:find_child("Machine LED")

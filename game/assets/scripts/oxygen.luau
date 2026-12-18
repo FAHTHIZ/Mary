@@ -22,6 +22,7 @@ function Oxygen.distress(without)
 end
 
 function Oxygen:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.valve = self.valve or false
     self.without = 0
     self.neglect_added = 0

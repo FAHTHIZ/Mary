@@ -26,6 +26,7 @@ function Notebook.page(i)
 end
 
 function Notebook:start()
+    S.keep(self)   -- crash recovery (state.luau)
     S.knows = S.knows or {}
     self.next = 1
 end

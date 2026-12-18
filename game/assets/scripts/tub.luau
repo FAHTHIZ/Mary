@@ -13,6 +13,7 @@ local Tub = {}
 Tub.KNOCK_EVERY = 9
 
 function Tub:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.phase = self.phase or "dry"       -- dry | running | gripped | closed | closed_after_grip
     self.knock_t = 4
     self.water = scene.find("Tub Water")

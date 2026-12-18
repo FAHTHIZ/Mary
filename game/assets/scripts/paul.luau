@@ -48,6 +48,7 @@ local function deg_wrap(a)
 end
 
 function Paul:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.eyes = self.entity:find_child("Paul's Eyes")
     local r = self.entity.rotation
     self.yaw = if typeof(r) == "vector" then r.y else 180
@@ -461,10 +462,17 @@ function Paul:update(dt)
 end
 
 function Paul:save_state()
-    return { yaw = self.yaw, pitch = self.pitch, crouched = self.crouched, bedside_n = self.bedside_n }
+    local p = self.entity.position
+    return { yaw = self.yaw, pitch = self.pitch, crouched = self.crouched, bedside_n = self.bedside_n,
+             pos = { p.x, p.y, p.z } }
 end
 
 function Paul:load_state(d)
+    -- Where he was standing (a restored night does not wake him back on his bed).
+    if type(d.pos) == "table" and #d.pos == 3 then
+        self.entity.position = vector.create(d.pos[1], d.pos[2] + 0.02, d.pos[3])
+        self.vel = vector.create(0, 0, 0)
+    end
     self.yaw = d.yaw or self.yaw
     self.pitch = d.pitch or 0
     self.bedside_n = d.bedside_n or {}

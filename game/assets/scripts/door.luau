@@ -10,6 +10,7 @@ Door.swing_speed = 75      -- degrees per second, a deliberate push, not a slam
 Door.open_angle = 88
 
 function Door:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.goal = self.open_deg
     self.driving = self.open_deg > 1
     self.dir = 1

@@ -23,6 +23,7 @@ local LED_COLOURS = {
 }
 
 function Monitor:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.done = {}
     self.level = 0
     self.lit = -1

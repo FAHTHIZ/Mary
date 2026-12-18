@@ -13,6 +13,7 @@ Fuse.SWAP = 2.6       -- seconds: unscrew the dead one by feel, screw the new on
 Fuse.LABELS = "Six screw-in fuses. Masking tape in Walter's capitals: UPSTAIRS. KITCHEN. FURNACE. CELLAR."
 
 function Fuse:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.swap_t = nil
     self.can = scene.find("Folgers Can")
 end

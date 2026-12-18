@@ -25,6 +25,7 @@ local WRONG = {
 }
 
 function Director:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.since_relief = 0
     self.next_sound = 20
     self.count = 0

@@ -13,6 +13,7 @@ Torch.battery = 0.62           -- 0-1 charge at 1:58
 Torch.drain_per_hour = 0.35
 
 function Torch:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.on = false
     self.dip = 0
     self.base = self.entity.position

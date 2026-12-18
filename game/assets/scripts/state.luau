@@ -126,9 +126,49 @@ function State.fire(id)
     return true
 end
 
+-- Scripts whose own state must survive a crash (towels in his hand, notes that appeared, the
+-- tub, doors, lamps...). Each registers in start(); the autosave asks each for save_state()
+-- and a restored night hands it back through load_state() (night.luau, on its second frame,
+-- once every script has started). The engine's own checkpoints are not used: the night save
+-- is a small table, written every 60 s.
+State.savers = {}            -- entity id -> script instance (not saved)
+State.pending_scripts = nil  -- entity id -> saved state, until applied
+
+function State.keep(inst)
+    if inst and inst.entity and inst.entity.valid then State.savers[inst.entity.id] = inst end
+end
+
+function State.save_scripts()
+    local out = {}
+    for id, inst in State.savers do
+        if inst.entity.valid and inst.save_state then
+            local ok, d = pcall(inst.save_state, inst)
+            if ok and d ~= nil then out[id] = d end
+        end
+    end
+    return out
+end
+
+-- Hand saved states back. Returns how many were applied.
+function State.apply_scripts()
+    local d = State.pending_scripts
+    State.pending_scripts = nil
+    if type(d) ~= "table" then return 0 end
+    local n = 0
+    for id, data in d do
+        local inst = State.savers[id]
+        if inst and inst.entity.valid and inst.load_state and type(data) == "table" then
+            local ok, err = pcall(inst.load_state, inst, data)
+            if ok then n += 1 else log.warn("restore " .. tostring(inst.entity.name) .. ": " .. tostring(err)) end
+        end
+    end
+    return n
+end
+
 -- Serialise the parts of the night that must survive a crash (autosave every 60 s).
 function State.snapshot()
     return {
+        scripts = State.save_scripts(),
         clock = State.clock, nerve = State.nerve, room = State.room,
         tenderness = State.tenderness, neglect = State.neglect, gaze = State.gaze,
         answer = State.answer, mary = State.mary, phone_alive = State.phone_alive,
@@ -143,7 +183,9 @@ end
 
 function State.restore(d)
     if type(d) ~= "table" then return end
-    for k, v in d do State[k] = v end
+    for k, v in d do
+        if k == "scripts" then State.pending_scripts = v else State[k] = v end
+    end
     State.stage = State.stage_for(State.clock)
 end
 

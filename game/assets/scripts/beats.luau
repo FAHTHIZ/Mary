@@ -11,6 +11,7 @@ local Beats = {}
 Beats.PRUITT = vector.create(15.2, 1.2, 5.0)
 
 function Beats:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.car_tries = 0
 end
 

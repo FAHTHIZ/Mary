@@ -44,6 +44,14 @@ function Night:start()
 end
 
 function Night:update(dt)
+    -- A restored night: every script has started by the second frame; hand back their states.
+    if S.pending_scripts then
+        self.frames = (self.frames or 0) + 1
+        if self.frames >= 2 then
+            local n = S.apply_scripts()
+            log.info("Restored " .. n .. " script states")
+        end
+    end
     if self.finished or S.paused then return end
     S.clock += dt * self.time_scale
     local stage = S.stage_for(S.clock)

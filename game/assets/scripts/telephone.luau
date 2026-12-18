@@ -9,6 +9,7 @@ local Phone = require("scripts/phone")
 local Tel = {}
 
 function Tel:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.call = Phone.new()
     self.line_until = 0
 end

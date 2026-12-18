@@ -31,6 +31,7 @@ local WIND = { ["Wind Bed"] = 0.4, ["Wind Eaves"] = 0.3 }
 local DRIP = { ["Gutter Drip"] = 0.35 }
 
 function Atmo:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.storm = self.storm or Storm.new(1418 + math.floor(math.random() * 997))
     self.pending = {}          -- delayed thunder
     self.loops = {}

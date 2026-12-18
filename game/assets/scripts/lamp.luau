@@ -19,6 +19,7 @@ local function circuit_for(y)
 end
 
 function Lamp:start()
+    S.keep(self)   -- crash recovery (state.luau)
     self.circuit = circuit_for(self.entity.world_position.y)
     self.level = if self.on then 1 else 0
     self.flicker = 0
