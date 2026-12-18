@@ -776,7 +776,8 @@ ent("Eyelids", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_c
 ent("Dot", {"UiPanel": {"color": [0.9, 0.88, 0.82, 0.55], "corner_radius": 2, "border_color": [0, 0, 0, 0], "border_width": 0},
             "UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, 0],
                        "size": [4, 4], "visible": False, "opacity": 1, "clip_children": False}}, parent=hud)
-ent("Subtitle", {"UiRect": {"anchor_min": [0.5, 0], "anchor_max": [0.5, 0], "pivot": [0.5, 0], "position": [0, 48],
+# UI space is +y down from the top-left (VICTUS gameui.hpp): anchored to the bottom edge, 48 px up.
+ent("Subtitle", {"UiRect": {"anchor_min": [0.5, 1], "anchor_max": [0.5, 1], "pivot": [0.5, 1], "position": [0, -48],
                             "size": [1000, 80], "visible": False, "opacity": 1, "clip_children": False},
                  "UiText": {"text": "", "key": "", "font_size": 26, "color": [0.92, 0.9, 0.85, 1], "align": "center",
                             "vertical_align": "bottom", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0.8],
@@ -884,7 +885,7 @@ ent("Paul Body", {"MeshRenderer": pb}, (0, 0, 0), parent=player, tags=["paul_bod
 ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
              "UiRect": {"anchor_min": [0, 0], "anchor_max": [1, 1], "pivot": [0.5, 0.5], "position": [0, 0],
                         "size": [0, 0], "visible": True, "opacity": 1, "clip_children": False}}, parent=hud)
-for name, y, size, col in (("Card Title", 20, 44, [0.86, 0.84, 0.78, 1]), ("Card Sub", -40, 20, [0.62, 0.60, 0.56, 1])):
+for name, y, size, col in (("Card Title", -20, 44, [0.86, 0.84, 0.78, 1]), ("Card Sub", 40, 20, [0.62, 0.60, 0.56, 1])):
     ent(name, {"UiRect": {"anchor_min": [0.5, 0.5], "anchor_max": [0.5, 0.5], "pivot": [0.5, 0.5], "position": [0, y],
                           "size": [1100, 120], "visible": False, "opacity": 0, "clip_children": False},
                "UiText": {"text": "", "key": "", "font_size": size, "color": col, "align": "center",
@@ -903,12 +904,12 @@ def boot_text(name, y, size, col, h, text="", w=1000):
                "UiText": {"text": text, "key": "", "font_size": size, "color": col, "align": "center",
                           "vertical_align": "middle", "wrap": True, "bold": False, "shadow_color": [0, 0, 0, 0],
                           "shadow_offset": [0, 0], "font": "", "rich": False, "direction": "auto"}}, parent=hud)
-boot_text("Boot Title", 270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
-boot_text("Boot Warning", 180, 19, [0.70, 0.68, 0.64, 1], 100)
-for i, y in enumerate((70, 32, -6, -44, -104), 1):      # boot.luau Boot.ROW_Y
+boot_text("Boot Title", -270, 40, [0.86, 0.84, 0.78, 1], 60, "MARY")
+boot_text("Boot Warning", -180, 19, [0.70, 0.68, 0.64, 1], 100)
+for i, y in enumerate((-70, -32, 6, 44, 104), 1):      # boot.luau Boot.ROW_Y
     boot_text("Boot Row %d" % i, y, 24, [0.55, 0.53, 0.50, 1], 34, w=900)
-boot_text("Boot Say", -180, 18, [0.62, 0.60, 0.56, 1], 70, w=900)
-boot_text("Boot Hint", -300, 16, [0.45, 0.44, 0.41, 1], 30,
+boot_text("Boot Say", 180, 18, [0.62, 0.60, 0.56, 1], 70, w=900)
+boot_text("Boot Hint", 300, 16, [0.45, 0.44, 0.41, 1], 30,
           "Up and down to choose.  Interact (E, or the left face button) to change or begin.  On a phone, tap a row, then tap it again.")
 
 # --- environment: a night in an ice storm

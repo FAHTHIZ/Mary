@@ -13,8 +13,8 @@ local Voice = require("scripts/voice")
 local Boot = {}
 Boot.disabled = false     -- testing only (tools/play_night.py): skip straight to the night
 
--- Row centres, in reference pixels above the screen centre (house.vscene "Boot Row n").
-Boot.ROW_Y = { 70, 32, -6, -44, -104 }
+-- Row centres, in reference pixels below the screen centre (UI +y is down; house.vscene "Boot Row n").
+Boot.ROW_Y = { -70, -32, 6, 44, 104 }
 Boot.REF_H = 720
 Boot.TAP_BAND = 18
 
@@ -38,7 +38,7 @@ end
 -- Which row a tap at normalised screen height ty (0 top, 1 bottom) lands on, or nil.
 function Boot.row_at(ty)
     for i, y in Boot.ROW_Y do
-        local cy = 0.5 - y / Boot.REF_H
+        local cy = 0.5 + y / Boot.REF_H
         if math.abs(ty - cy) * Boot.REF_H <= Boot.TAP_BAND then return i end
     end
     return nil
