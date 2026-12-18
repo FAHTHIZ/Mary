@@ -106,7 +106,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-22 | Sleep-paralysis sequence that sets `S.paralysis` (Stage III) | G-21 | Done (D-16) |
 | G-23 | The Hag at Mary's bedside: figure behind her bed, her eyes moving between it and Paul; fatigue-limit trigger | G-22, G-02 | Done (D-22) |
 | G-24 | Mary's figure and eyes; Sweetheart backstage at the head of her bed (§3.4) | G-02 | Done (D-19) |
-| G-24 | Mouthwashing separation rules: morphine never lowers her utterance rate below Stage baseline, no cut-away on any dose, script pass on `DIALOGUE.md`, add to `06 §1` table (08 C9) | none | Planned |
+| G-24 | Mouthwashing separation rules: morphine never lowers her utterance rate below Stage baseline, no cut-away on any dose, script pass on `DIALOGUE.md`, add to `06 §1` table (08 C9) | none | Done (D-43): `Mary.utterance_gap` gives every Stage a pain-independent baseline, so a dose changes how she says it, never how often; doses are shown in first person with no cut (posture.luau); `06 §1` names Mouthwashing; `DIALOGUE.md` has no line that frames dosing as quieting her |
 | G-25 | Shadow leak (08 C10) | R-08, G-02 | Planned |
 | G-26 | Real backstage acts with a test that every consequence has a backstage animation event (08 C11) | G-02 | Planned |
 | G-27 | The Look: one lucid 20 s gaze, sheet pulled away or hand reached, by Gaze/Tenderness (08 C12) | G-16 | Planned |

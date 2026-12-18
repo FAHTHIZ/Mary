@@ -112,6 +112,34 @@ function Mary.care_choice(c)
     return "swab"
 end
 
+-- How often she says it (research/08 C9, rule 1: morphine never silences her). Every Stage has a
+-- baseline that does not depend on pain, so a dose can change how she says it but never how
+-- often: quiet is never the reward for dosing. Pain above 0.7 only makes it more often. She
+-- weakens across the night; in Stage V the only words left are the scripted ones (the Hag's
+-- question, the ending). Returns seconds between utterances, or nil.
+Mary.UTTERANCE_GAP = { 80, 110, 150, 220 }
+Mary.PAIN_GAP = 90
+function Mary.utterance_gap(stage, pain)
+    local base = Mary.UTTERANCE_GAP[stage or 1]
+    if not base then return nil end
+    if (pain or 0) > 0.7 and stage <= 3 then return math.min(base, Mary.PAIN_GAP) end
+    return base
+end
+
+-- Which intonation (STORY_BIBLE section 4: the player learns to read it). Pain: flat and
+-- repeated. Something is behind him (the Director building or at its peak, he is in her room):
+-- the whisper, eyes past his shoulder. He has cared for her (Tenderness 30+) and he is there:
+-- recognition. Otherwise the flat perseveration of the stroke, softer. Returns id, volume.
+function Mary.utterance(pain, near, director_state, tenderness, r)
+    if (pain or 0) > 0.7 then
+        if near and r < 0.4 and (director_state == "BUILD" or director_state == "PEAK") then return "mary_fear", 1 end
+        return "mary_pain", 1
+    end
+    if near and (director_state == "BUILD" or director_state == "PEAK") then return "mary_fear", 0.9 end
+    if near and (tenderness or 0) >= 30 then return "mary_recognition", 0.7 end
+    return "mary_pain", 0.6
+end
+
 function Mary:breathing_for_stage()
     if not S.mary.alive then return "none" end
     if S.mary.enough then return "agonal" end   -- 2.0 mL: respiratory depression, whatever the hour
@@ -161,10 +189,13 @@ function Mary:pain(dt)
     local on_back = S.clock - S.mary.last_turn_t
     if on_back > 2 * 3600 then S.mary.pain = math.clamp(S.mary.pain + dt / 3000, 0, 1) end
     S.mary.mouth_dry = math.clamp(S.mary.mouth_dry + dt / 1800, 0, 1)
-    if S.mary.alive and S.stage <= 3 and S.clock - self.last_vocal > 90 and S.mary.pain > 0.7 then
+    local gap = Mary.utterance_gap(S.stage, S.mary.pain)
+    if S.mary.alive and gap and S.clock - self.last_vocal > gap then
         self.last_vocal = S.clock
-        Voice.say(if math.random() < 0.6 then "mary_pain" else "mary_fear", { position = self.entity.world_position })
-        self.pain_ignored_since = self.pain_ignored_since or S.clock
+        local near = S.room == "marys_room"
+        local id, vol = Mary.utterance(S.mary.pain, near, S.director_state, S.tenderness, math.random())
+        Voice.say(id, { position = self.entity.world_position, volume = vol })
+        if S.mary.pain > 0.7 then self.pain_ignored_since = self.pain_ignored_since or S.clock end
     end
     if S.mary.pain < 0.5 then self.pain_ignored_since = nil end
     if self.pain_ignored_since and S.clock - self.pain_ignored_since > 60 then

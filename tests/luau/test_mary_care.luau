@@ -33,4 +33,24 @@ function T.dressing_only_once_and_from_stage_two()
     assert(Mary.care_choice(ctx({ has = true, stage = 2, side = "left", changed = true, last_turn_t = S.at(2, 0), clock = S.at(2, 20) })) == "swab")
 end
 
+-- research/08 C9 rule 1: morphine never silences her.
+function T.dosing_never_lowers_the_stage_baseline()
+    for stage = 1, 4 do
+        local relieved = Mary.utterance_gap(stage, 0)
+        local hurting = Mary.utterance_gap(stage, 0.9)
+        assert(relieved ~= nil, "every Stage up to IV has a baseline")
+        assert(hurting <= relieved, "pain only makes it more often")
+        assert(relieved == Mary.UTTERANCE_GAP[stage])
+    end
+    assert(Mary.utterance_gap(5, 0) == nil)
+end
+
+function T.intonation_reads_her_state()
+    assert(Mary.utterance(0.9, false, "CALM", 0, 0.9) == "mary_pain")
+    assert(Mary.utterance(0.2, true, "PEAK", 0, 0.9) == "mary_fear")
+    assert(Mary.utterance(0.2, true, "CALM", 40, 0.9) == "mary_recognition")
+    local id, vol = Mary.utterance(0.2, false, "CALM", 40, 0.9)
+    assert(id == "mary_pain" and vol < 1)
+end
+
 return T
