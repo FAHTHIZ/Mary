@@ -16,19 +16,28 @@ Notes.TEXT = {
     fridge = "Paul. Not more than the chart. Not tonight. I mean it. -L",
     nightstand = "Good turn. Pillow behind her back, not under. She likes the window side. -L",
     fuse_box = "Baby, it's not behind you. It's behind HER. Look where she looks.",
+    -- research/08 C13: each sensible alone; together he cannot obey both (care needs light,
+    -- and light makes doors).
+    lamps = "Keep the lamps low at night, it upsets her eyes. -L",
+    mouth = "Don't do her mouth in the dark, you'll hurt her gums. -L",
 }
 
--- Pure: should note `id` appear now? ctx = { shown (count), stage, overdosed, turns, fuse_dead }
+-- Pure: should note `id` appear now?
+-- ctx = { shown (count, door excluded), stage, overdosed, turns, fuse_dead, fuse_shown }
 function Notes.wants(id, ctx)
     if id == "door" then return true end
     if (ctx.shown or 0) >= Notes.CAP then return false end
+    if id == "fuse_box" then return ctx.fuse_dead == true end
+    -- The last place is kept for the fuse-box note, which the night needs.
+    if not ctx.fuse_shown and (ctx.shown or 0) >= Notes.CAP - 1 then return false end
+    if id == "lamps" then return ctx.stage >= 2 end
+    if id == "mouth" then return ctx.stage >= 3 end
     if id == "fridge" then return ctx.overdosed == true and ctx.stage >= 2 end
     if id == "nightstand" then return (ctx.turns or 0) >= 1 and ctx.stage >= 2 end
-    if id == "fuse_box" then return ctx.fuse_dead == true end
     return false
 end
 
-Notes.id = "door"     -- property: door | fridge | nightstand | fuse_box
+Notes.id = "door"     -- property: door | fridge | nightstand | fuse_box | lamps | mouth
 
 function Notes:start()
     S.keep(self)   -- crash recovery (state.luau)
@@ -50,10 +59,11 @@ end
 function Notes:update(dt)
     if self.up or S.paused then return end
     local ctx = { shown = S.notes_shown or 0, stage = S.stage, overdosed = S.mary.overdosed,
-        turns = S.turns or 0, fuse_dead = S.fuse_dead }
+        turns = S.turns or 0, fuse_dead = S.fuse_dead, fuse_shown = S.fuse_note_shown == true }
     if Notes.wants(self.id, ctx) and not self:in_view() then
         self.up = true
         S.notes_shown = (S.notes_shown or 0) + 1
+        if self.id == "fuse_box" then S.fuse_note_shown = true end
         self.entity:set_visible(true)
         self.entity:add_tag("interactable")
         table.insert(S.events_log, { id = "note_" .. self.id, t = S.clock })
@@ -79,6 +89,7 @@ function Notes:load_state(d)
     if self.id ~= "door" and self.up ~= was then
         S.notes_shown = math.max(0, (S.notes_shown or 0) + (if self.up then 1 else -1))
     end
+    if self.id == "fuse_box" then S.fuse_note_shown = self.up end
     self.entity:set_visible(self.up == true)
     -- start() ran before the restore: a note that was up must be readable again.
     if self.up then self.entity:add_tag("interactable") else self.entity:remove_tag("interactable") end

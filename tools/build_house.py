@@ -828,7 +828,10 @@ for name, (x0, y0, z0, x1, y1, z1), nid in (
         ("Lorraine's Note", (1.62, UP + 1.10, 4.13, 1.78, UP + 1.30, 4.135), "door"),
         ("Note on the Fridge", (4.65, 1.30, 9.245, 4.80, 1.45, 9.25), "fridge"),
         ("Note on the Nightstand", (1.35, UP + 0.70, 0.75, 1.50, UP + 0.705, 0.86), "nightstand"),
-        ("Note on the Fuse Box", (7.235, CELLAR + 1.48, 7.05, 7.24, CELLAR + 1.62, 7.18), "fuse_box")):
+        ("Note on the Fuse Box", (7.235, CELLAR + 1.48, 7.05, 7.24, CELLAR + 1.62, 7.18), "fuse_box"),
+        # research/08 C13: taped to the corner of the bathroom cabinet glass; by the swabs.
+        ("Note on the Medicine Cabinet", (1.62, UP + 1.38, 9.838, 1.74, UP + 1.50, 9.843), "lamps"),
+        ("Note by the Swabs", (1.55, UP + 0.70, 0.62, 1.68, UP + 0.705, 0.72), "mouth")):
     entities[:] = [e for e in entities if e["name"] != name]
     nb = box(name, x0, y0, z0, x1, y1, z1, NOTE, solid=False, rough=0.95, tags=["note", "interactable"])
     scripted(nb, "scripts/notes.luau", {"id": nid})

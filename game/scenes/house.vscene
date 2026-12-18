@@ -22673,6 +22673,104 @@
    }
   },
   {
+   "uuid": "3d2fb173-7d20-5931-8c1b-3954c299b763",
+   "name": "Note on the Medicine Cabinet",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.6800000000000002,
+      4.198,
+      9.840499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.11999999999999988,
+      0.1200000000000001,
+      0.005000000000000782
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "lamps"
+     }
+    }
+   }
+  },
+  {
+   "uuid": "afeb2315-93ff-58fb-9872-8b2197437654",
+   "name": "Note by the Swabs",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.615,
+      3.4605,
+      0.6699999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.1299999999999999,
+      0.004999999999999893,
+      0.09999999999999998
+     ]
+    },
+    "Tags": {
+     "tags": "note interactable"
+    },
+    "Script": {
+     "script": "scripts/notes.luau",
+     "enabled": true,
+     "properties": {
+      "id": "mouth"
+     }
+    }
+   }
+  },
+  {
    "uuid": "d86ca37c-6409-5b3e-873d-59a71fa31005",
    "name": "1943",
    "components": {

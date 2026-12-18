@@ -110,7 +110,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-25 | Shadow leak (08 C10) | R-08, G-02 | Planned |
 | G-26 | Real backstage acts with a test that every consequence has a backstage animation event (08 C11) | G-02 | Planned |
 | G-27 | The Look: one lucid 20 s gaze, sheet pulled away or hand reached, by Gaze/Tenderness (08 C12) | G-16 | Planned |
-| G-28 | Lorraine's contradictory notes, cap 3 (08 C13) | G-03 | Planned |
+| G-28 | Lorraine's contradictory notes, cap 3 (08 C13) | G-03 | Done (D-43): lamps note on the bathroom cabinet (Stage II), mouth note by the swabs (Stage III); three notes besides the door note, the last place kept for the fuse box |
 | G-29 | Last offices after 3:10: eyes, jaw towel, washing, eyes reopening, rice bag (08 C14); advisor review required | none | Planned |
 | G-30 | Take-home column in the jumpscare catalogue (08 C15) | G-08 | Done (D-34) |
 | G-31 | Begin at the real hour, optional (08 C16) | none | Planned |
