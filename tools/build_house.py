@@ -323,7 +323,9 @@ for (y0, tag) in ((0.0, "G"), (UP, "U")):
     win = lambda a: (a, 0.8, 0.76, 2.08)
     front = [win(1.1), win(5.2)] + ([(3.5 - FRONT_W / 2, FRONT_W, 0.0, DOOR_H)] if tag == "G" else [win(3.1)])
     wall_x(f"Front Wall {tag}", 0 - EXT / 2, 0, W, y0, CEIL, EXT, front)
-    back = [win(1.0), win(5.5)] + ([(3.2, FRONT_W, 0.0, DOOR_H)] if tag == "G" else [])
+    # Upstairs the bathroom window is over the tub (x 0.25-1.05), clear of the sink and medicine
+    # cabinet on the same wall; downstairs it is over the kitchen sink.
+    back = [win(1.0 if tag == "G" else 0.25), win(5.5)] + ([(3.2, FRONT_W, 0.0, DOOR_H)] if tag == "G" else [])
     wall_x(f"Back Wall {tag}", D + EXT / 2, 0, W, y0, CEIL, EXT, back)
     wall_z(f"West Wall {tag}", 0 - EXT / 2, -EXT, D + EXT, y0, CEIL, EXT, [win(2.0), win(7.0)])
     wall_z(f"East Wall {tag}", W + EXT / 2, -EXT, D + EXT, y0, CEIL, EXT, [win(2.0)])
@@ -1293,6 +1295,25 @@ part("Oxygen Cart Strap", "cube", (OX, UP + 0.45, OZ), (0.12, 0.03, 0.12), [0.1,
 part("Oxygen Cylinder Valve", "cube", (OX, UP + 0.785, OZ), (0.03, 0.05, 0.03), VALVE, 0.35, 0.9)
 part("Oxygen Regulator", "cylinder", (OX + 0.03, UP + 0.79, OZ), (0.055, 0.025, 0.055), CHROME, 0.25, 0.9, rot=ZX)
 part("Oxygen Regulator Face", "cylinder", (OX + 0.044, UP + 0.79, OZ), (0.045, 0.003, 0.045), DIAL, 0.4, rot=ZX)
+
+# The hat boxes on the top linen shelf: three round pasteboard boxes with lids, faded rose, sage
+# and cream, one stacked on the big one (the box stays as the interact volume).
+find("Hat Boxes")["components"]["MeshRenderer"]["visible"] = False
+for nm, (x, y0, z, d, h, col) in {"Rose": (2.75, 0, 5.78, 0.40, 0.17, [0.58, 0.40, 0.38, 1]),
+                                  "Sage": (3.10, 0, 5.70, 0.30, 0.15, [0.50, 0.55, 0.45, 1]),
+                                  "Cream": (2.76, 0.205, 5.79, 0.30, 0.07, [0.78, 0.72, 0.60, 1])}.items():
+    y = UP + 1.92 + y0
+    part(f"Hat Box {nm}", "cylinder", (x, y + h / 2, z), (d, h, d), col, 0.9)
+    part(f"Hat Box {nm} Lid", "cylinder", (x, y + h + 0.0175, z), (d + 0.012, 0.035, d + 0.012),
+         [c * 0.9 for c in col[:3]] + [1], 0.9)
+# The medicine cabinet: white-enamelled steel with a chrome frame round its mirror door.
+mc = find("Medicine Cabinet")["components"]["MeshRenderer"]
+mc["base_color"], mc["roughness"] = [0.86, 0.86, 0.83, 1], 0.3
+for nm, pos, sc in (("Top", (1.9, UP + 1.983, 9.842), (0.6, 0.022, 0.012)),
+                    ("Bottom", (1.9, UP + 1.367, 9.842), (0.6, 0.022, 0.012)),
+                    ("Left", (1.611, UP + 1.675, 9.842), (0.022, 0.62, 0.012)),
+                    ("Right", (2.189, UP + 1.675, 9.842), (0.022, 0.62, 0.012))):
+    part(f"Medicine Cabinet Frame {nm}", "cube", pos, sc, CHROME, 0.2, 0.95)
 model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
 # Set dressing with no gameplay box of its own.
 clock_hands(model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12),
@@ -1333,6 +1354,19 @@ def devotion_and_care():
     box("Infant of Prague Robe", 2.645, top + 0.04, 0.525, 2.735, top + 0.24, 0.615, [0.12, 0.36, 0.18, 1], solid=False, rough=0.6)
     box("Infant of Prague Face", 2.668, top + 0.24, 0.548, 2.712, top + 0.285, 0.592, [0.88, 0.74, 0.62, 1], solid=False, rough=0.5)
     box("Infant of Prague Crown", 2.66, top + 0.285, 0.54, 2.72, top + 0.33, 0.60, BRASS, "metal", solid=False, rough=0.3)
+    # A statue, not stacked boxes (R16-4): the robe a lofted bell (tools/make_props.py), the
+    # head a sphere, the crown a flared band.
+    for nm in ("Infant of Prague Robe", "Infant of Prague Face", "Infant of Prague Crown"):
+        find(nm)["components"]["MeshRenderer"]["visible"] = False
+    ent("Infant of Prague Robe Model", {"MeshRenderer": {"mesh": asset_uuid("models/infant_robe.glb"),
+        "mesh_index": 0, "material": None, "base_color": [0.12, 0.36, 0.18, 1], "metallic": 0,
+        "roughness": 0.45, "cast_shadows": True, "visible": True, "lightmapped": False}}, (2.69, top + 0.04, 0.57))
+    for nm, prim, dy, sc, col, rg, mt in (("Head", "sphere", 0.262, (0.042, 0.046, 0.042), [0.88, 0.74, 0.62, 1], 0.5, 0),
+                                          ("Crown", "cylinder", 0.300, (0.046, 0.028, 0.046), BRASS, 0.3, 0.9),
+                                          ("Orb", "sphere", 0.16, (0.022, 0.022, 0.022), BRASS, 0.3, 0.9)):
+        ent(f"Infant of Prague {nm} Model", {"MeshRenderer": {"primitive": prim, "material": None, "base_color": col,
+            "metallic": mt, "roughness": rg, "cast_shadows": True, "visible": True, "lightmapped": False}},
+            (2.69 - (0.035 if nm == "Orb" else 0), top + dy, 0.57), scale=sc)
     box("Chux Pads", 2.50, top, 0.95, 2.88, top + 0.11, 1.28, [0.80, 0.86, 0.92, 1], solid=False, rough=0.35, tags=K)
     # Get-well cards from the parish, standing open on her dresser behind the Infant.
     for k, (cx, cz, cw) in enumerate(((2.86, 0.42, 0.11), (2.87, 0.60, 0.13), (2.85, 0.78, 0.10))):

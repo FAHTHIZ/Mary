@@ -3993,7 +3993,7 @@
     },
     "Transform": {
      "position": [
-      0.5,
+      0.125,
       4.0280000000000005,
       10.075
      ],
@@ -4004,7 +4004,7 @@
       1
      ],
      "scale": [
-      1.0,
+      0.25,
       2.54,
       0.14999999999999858
      ]
@@ -4074,7 +4074,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       3.138,
       10.075
      ],
@@ -4155,7 +4155,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       5.068,
       10.075
      ],
@@ -4236,7 +4236,7 @@
     },
     "Transform": {
      "position": [
-      3.65,
+      3.275,
       4.0280000000000005,
       10.075
      ],
@@ -4247,7 +4247,7 @@
       1
      ],
      "scale": [
-      3.7,
+      4.45,
       2.54,
       0.14999999999999858
      ]
@@ -15540,13 +15540,13 @@
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.5,
-      0.6,
-      0.55,
+      0.86,
+      0.86,
+      0.83,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.05,
+     "roughness": 0.3,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
@@ -16005,7 +16005,7 @@
      "metallic": 0.0,
      "roughness": 0.85,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -30117,6 +30117,396 @@
    }
   },
   {
+   "uuid": "9399abe7-e408-5fd6-b3e6-ccaa5138dd6a",
+   "name": "Hat Box Rose",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.58,
+      0.4,
+      0.38,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      4.763,
+      5.78
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4,
+      0.17,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f0e7f9ab-e13f-5188-af9f-33aadb951275",
+   "name": "Hat Box Rose Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.522,
+      0.36000000000000004,
+      0.342,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      4.8655,
+      5.78
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41200000000000003,
+      0.035,
+      0.41200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1663b378-46d2-590a-ac13-3d6971b42670",
+   "name": "Hat Box Sage",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.55,
+      0.45,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.1,
+      4.753,
+      5.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.15,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a1094807-d9ff-5b06-b87e-d2d5b99bf96f",
+   "name": "Hat Box Sage Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.45,
+      0.49500000000000005,
+      0.405,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.1,
+      4.8455,
+      5.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.312,
+      0.035,
+      0.312
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a5c368b8-47b4-5446-9a98-966004168322",
+   "name": "Hat Box Cream",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.72,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.76,
+      4.918,
+      5.79
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.07,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f439d06e-9d6f-5fa8-8238-1a26c24cdf16",
+   "name": "Hat Box Cream Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.7020000000000001,
+      0.648,
+      0.54,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.76,
+      4.9705,
+      5.79
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.312,
+      0.035,
+      0.312
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "694d123f-c6a9-53ea-9503-48edf601f8ba",
+   "name": "Medicine Cabinet Frame Top",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.75,
+      0.75,
+      0.74,
+      1
+     ],
+     "metallic": 0.95,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.9,
+      4.741,
+      9.842
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6,
+      0.022,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "172d78b9-7d6a-56b8-8832-604209f2e3c7",
+   "name": "Medicine Cabinet Frame Bottom",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.75,
+      0.75,
+      0.74,
+      1
+     ],
+     "metallic": 0.95,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.9,
+      4.125,
+      9.842
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6,
+      0.022,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3a3c582f-605a-51f0-96fd-cf5d2693ff86",
+   "name": "Medicine Cabinet Frame Left",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.75,
+      0.75,
+      0.74,
+      1
+     ],
+     "metallic": 0.95,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.611,
+      4.433,
+      9.842
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.62,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e118ac7b-429a-5a7b-a680-204d12a50c04",
+   "name": "Medicine Cabinet Frame Right",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.75,
+      0.75,
+      0.74,
+      1
+     ],
+     "metallic": 0.95,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.189,
+      4.433,
+      9.842
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.62,
+      0.012
+     ]
+    }
+   }
+  },
+  {
    "uuid": "712c5415-2df5-565f-9487-2d698709b8ca",
    "name": "Canning Shelves Model",
    "components": {
@@ -33446,7 +33836,7 @@
      "metallic": 0.0,
      "roughness": 0.6,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -33485,7 +33875,7 @@
      "metallic": 0.0,
      "roughness": 0.5,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -33524,7 +33914,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -33543,6 +33933,163 @@
       0.06000000000000005,
       0.04499999999999993,
       0.05999999999999994
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aa09508a-7b46-5d12-b3af-55e5a489fedf",
+   "name": "Infant of Prague Robe Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "8406785f-7010-4459-bf92-351167909bf4",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.12,
+      0.36,
+      0.18,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.658,
+      0.57
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2a3bee53-c20b-50f0-b3a0-977d096d487d",
+   "name": "Infant of Prague Head Model",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.74,
+      0.62,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.88,
+      0.57
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.042,
+      0.046,
+      0.042
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4ceb378e-bece-5c70-8b4c-eca9dc169801",
+   "name": "Infant of Prague Crown Model",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.66,
+      0.52,
+      0.24,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.9179999999999997,
+      0.57
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.046,
+      0.028,
+      0.046
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "85ac6d7d-76ee-522e-8acf-249e8f8956dd",
+   "name": "Infant of Prague Orb Model",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.66,
+      0.52,
+      0.24,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.655,
+      3.778,
+      0.57
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.022,
+      0.022
      ]
     }
    }
@@ -44932,7 +45479,7 @@
     },
     "Transform": {
      "position": [
-      0.9550000000000001,
+      0.205,
       4.1905,
       9.989
      ],
@@ -44943,7 +45490,7 @@
       1
      ],
      "scale": [
-      0.08999999999999997,
+      0.09000000000000002,
       1.2950000000000004,
       0.02200000000000024
      ]
@@ -44971,7 +45518,7 @@
     },
     "Transform": {
      "position": [
-      1.8450000000000002,
+      1.0950000000000002,
       4.1905,
       9.989
      ],
@@ -45010,7 +45557,7 @@
     },
     "Transform": {
      "position": [
-      1.4000000000000001,
+      0.65,
       4.898,
       9.989
      ],
@@ -45021,7 +45568,7 @@
       1
      ],
      "scale": [
-      1.004,
+      1.0040000000000002,
       0.1200000000000001,
       0.02200000000000024
      ]
@@ -45049,7 +45596,7 @@
     },
     "Transform": {
      "position": [
-      1.4000000000000001,
+      0.65,
       4.968,
       9.983
      ],
@@ -45060,7 +45607,7 @@
       1
      ],
      "scale": [
-      1.024,
+      1.0240000000000002,
       0.019999999999999574,
       0.034000000000000696
      ]
@@ -45088,7 +45635,7 @@
     },
     "Transform": {
      "position": [
-      1.006,
+      0.256,
       4.178,
       10.034500000000001
      ],
@@ -45127,7 +45674,7 @@
     },
     "Transform": {
      "position": [
-      1.794,
+      1.044,
       4.178,
       10.034500000000001
      ],
@@ -45166,7 +45713,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       4.832000000000001,
       10.034500000000001
      ],
@@ -45205,7 +45752,7 @@
     },
     "Transform": {
      "position": [
-      1.4000000000000001,
+      0.65,
       3.5305,
       9.984
      ],
@@ -45216,7 +45763,7 @@
       1
      ],
      "scale": [
-      1.02,
+      1.0200000000000002,
       0.02499999999999991,
       0.10200000000000031
      ]
@@ -45244,7 +45791,7 @@
     },
     "Transform": {
      "position": [
-      1.4000000000000001,
+      0.65,
       3.473,
       9.99
      ],
@@ -45255,7 +45802,7 @@
       1
      ],
      "scale": [
-      0.9800000000000001,
+      0.9800000000000002,
       0.08999999999999986,
       0.019999999999999574
      ]
@@ -45283,7 +45830,7 @@
     },
     "Transform": {
      "position": [
-      1.037,
+      0.28700000000000003,
       3.8554999999999997,
       10.02
      ],
@@ -45294,7 +45841,7 @@
       1
      ],
      "scale": [
-      0.050000000000000044,
+      0.04999999999999999,
       0.6749999999999998,
       0.02999999999999936
      ]
@@ -45322,7 +45869,7 @@
     },
     "Transform": {
      "position": [
-      1.763,
+      1.013,
       3.8554999999999997,
       10.02
      ],
@@ -45361,7 +45908,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       3.553,
       10.02
      ],
@@ -45400,7 +45947,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       4.177999999999999,
       10.02
      ],
@@ -45439,7 +45986,7 @@
     },
     "Transform": {
      "position": [
-      1.037,
+      0.28700000000000003,
       4.4945,
       10.054
      ],
@@ -45450,7 +45997,7 @@
       1
      ],
      "scale": [
-      0.050000000000000044,
+      0.04999999999999999,
       0.6630000000000003,
       0.030000000000001137
      ]
@@ -45478,7 +46025,7 @@
     },
     "Transform": {
      "position": [
-      1.763,
+      1.013,
       4.4945,
       10.054
      ],
@@ -45517,7 +46064,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       4.178000000000001,
       10.054
      ],
@@ -45556,7 +46103,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       4.801,
       10.054
      ],
@@ -45595,7 +46142,7 @@
     },
     "Transform": {
      "position": [
-      1.2873333333333334,
+      0.5373333333333333,
       4.4845,
       10.054
      ],
@@ -45634,7 +46181,7 @@
     },
     "Transform": {
      "position": [
-      1.5126666666666668,
+      0.7626666666666667,
       4.4845,
       10.054
      ],
@@ -45673,7 +46220,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       4.2005,
       10.015
      ],
@@ -63418,7 +63965,7 @@
     },
     "Transform": {
      "position": [
-      0.5,
+      0.125,
       4.0280000000000005,
       10.154999999999998
      ],
@@ -63429,7 +63976,7 @@
       1
      ],
      "scale": [
-      1.0,
+      0.25,
       2.5399999999999996,
       0.009999999999999787
      ]
@@ -63457,7 +64004,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       3.138,
       10.154999999999998
      ],
@@ -63468,7 +64015,7 @@
       1
      ],
      "scale": [
-      0.7999999999999999,
+      0.8,
       0.7599999999999998,
       0.009999999999999787
      ]
@@ -63496,7 +64043,7 @@
     },
     "Transform": {
      "position": [
-      1.4,
+      0.65,
       5.068,
       10.154999999999998
      ],
@@ -63507,7 +64054,7 @@
       1
      ],
      "scale": [
-      0.7999999999999999,
+      0.8,
       0.46000000000000085,
       0.009999999999999787
      ]
@@ -63535,7 +64082,7 @@
     },
     "Transform": {
      "position": [
-      3.65,
+      3.275,
       4.0280000000000005,
       10.154999999999998
      ],
@@ -63546,7 +64093,7 @@
       1
      ],
      "scale": [
-      3.7,
+      4.45,
       2.5399999999999996,
       0.009999999999999787
      ]

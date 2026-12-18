@@ -208,12 +208,21 @@ def octopus_furnace():
     return parts
 
 
+def infant_robe():
+    """The Infant of Prague's robe and cape, 0.20 m: a bell from the hem up to the shoulders and
+    the collar (the head, crown and plinth are primitives in build_house.py)."""
+    return [loft([(0.0, 0.0, 0.0), (0.0, 0.040, 0.036), (0.012, 0.044, 0.040), (0.03, 0.041, 0.037),
+                  (0.08, 0.036, 0.032), (0.13, 0.031, 0.027), (0.165, 0.030, 0.024), (0.180, 0.026, 0.020),
+                  (0.190, 0.016, 0.014), (0.196, 0.010, 0.010), (0.20, 0.0, 0.0)], 2.0, 48)]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     write_glb([loft(TUB, 2.6)], os.path.join(OUT, "claw_tub.glb"), "Claw-foot Tub")
     write_glb(radiator(), os.path.join(OUT, "radiator.glb"), "Radiator")
     write_glb(oxygen_cylinder(), os.path.join(OUT, "oxygen_cylinder.glb"), "Oxygen Cylinder")
     write_glb(octopus_furnace(), os.path.join(OUT, "octopus_furnace.glb"), "Octopus Furnace")
+    write_glb(infant_robe(), os.path.join(OUT, "infant_robe.glb"), "Infant of Prague Robe")
     write_glb([loft(SINK, 2.4), loft(PEDESTAL, 2.2)], os.path.join(OUT, "pedestal_sink.glb"), "Pedestal Sink")
 
 
