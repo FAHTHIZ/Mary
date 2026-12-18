@@ -31,6 +31,40 @@ function Anomalies.may_change(stage, director_state, since, dt, r, busy)
     return r < Anomalies.CHANCE_PER_S * dt * (if busy then Anomalies.BUSY_BOOST else 1)
 end
 
+-- The posture beat (JUMPSCARE_CATALOGUE X02; research/11 issue 4). The chance boost above makes
+-- a change likelier while his eyes are on her; this makes one certain. From Stage III, the
+-- first care task he begins in each stage, outside a breather, sends the Sweetheart to the
+-- nearest door it can reach unseen in the task's seconds. He hears it behind him while he works
+-- and cannot turn until the task lets him go. Once per stage, so it is a beat and not a rule
+-- the player learns to dread every time.
+Anomalies.POSTURE_STAGE = 3
+Anomalies.POSTURE_GAP = 30    -- seconds since the last change: not straight after another
+
+-- stage: the night's stage. director_state: pacing. since: seconds since the last change.
+-- new_task: a care task has just begun. beats: posture beats already played in this stage.
+function Anomalies.posture_beat(stage, director_state, since, new_task, beats)
+    if not new_task then return false end
+    if stage < Anomalies.POSTURE_STAGE or stage >= 6 then return false end
+    if director_state == "RELAX" or director_state == "FADE" then return false end
+    if since < Anomalies.POSTURE_GAP then return false end
+    return (beats or 0) == 0
+end
+
+-- Of the options for a beat, the door nearest `at` (where he is working); else any option.
+function Anomalies.beat_choice(options, at, where)
+    local best, bd
+    for _, o in options do
+        if o.kind == "door" then
+            local p = where(o)
+            if p and at then
+                local d = vector.magnitude(p - at)
+                if not bd or d < bd then best, bd = o, d end
+            end
+        end
+    end
+    return best or options[1]
+end
+
 -- Is the fact back as it was? (photo order: list of names; door: open boolean)
 function Anomalies.same(a, b)
     if type(a) ~= "table" then return a == b end

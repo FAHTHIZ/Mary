@@ -154,7 +154,7 @@ function Memory:act_at(o)
 end
 
 -- Try one change: choose it and send the Sweetheart to make it. Returns true if it was sent.
-function Memory:change()
+function Memory:change(beat)
     if S.act_busy or self.pending then return false end
     local options = {}
     -- Photos: two neighbours, both out of sight, trade places.
@@ -185,10 +185,20 @@ function Memory:change()
         table.insert(options, { kind = "tv", name = "Zenith TV" })
     end
     if #options == 0 then return false end
-    local o = options[math.random(1, #options)]
+    local o
+    if beat then
+        -- The posture beat: the door nearest where he is kneeling, so it is heard behind him.
+        o = A.beat_choice(options, S.posture and S.posture.at, function(c) return self:act_at(c) end)
+        o.beat = true
+    else
+        o = options[math.random(1, #options)]
+    end
     local at = self:act_at(o)
     if not at then return false end
     o.name = o.name or "Hall Photos"
+    if o.beat then
+        table.insert(S.events_log, { id = "posture_beat", t = S.clock, kind = o.kind, name = o.name, stage = S.stage })
+    end
     self.pending = o
     events.emit("act_request", { kind = o.kind, name = o.name, at = at })
     return true
@@ -228,7 +238,15 @@ function Memory:update(dt)
     end
     self.since += dt
     local busy = S.posture ~= nil and time.now() < S.posture.until_t
-    if A.may_change(S.stage, S.director_state, self.since, dt, math.random(), busy) and self:change() then
+    -- A care task that has just begun (a new posture), for the posture beat (X02).
+    local new_task = busy and S.posture.until_t ~= self.last_posture
+    if busy then self.last_posture = S.posture.until_t end
+    self.beats = self.beats or {}
+    local sk = "s" .. tostring(S.stage)   -- string keys: the save is JSON
+    if A.posture_beat(S.stage, S.director_state, self.since, new_task, self.beats[sk]) and self:change(true) then
+        self.since = 0
+        self.beats[sk] = (self.beats[sk] or 0) + 1
+    elseif A.may_change(S.stage, S.director_state, self.since, dt, math.random(), busy) and self:change() then
         self.since = 0
     end
     -- Restored facts close; noticed ones left alone push the Director.
@@ -291,13 +309,14 @@ function Memory:on_event(name, p)
 end
 
 function Memory:save_state()
-    return { order = self.order, open = self.open, doors = self.baseline.doors, recorded = self.recorded }
+    return { order = self.order, open = self.open, doors = self.baseline.doors, recorded = self.recorded, beats = self.beats }
 end
 
 function Memory:load_state(d)
     if type(d) ~= "table" then return end
     if d.order and #d.order == #self.photos then self.order = d.order self:place_photos() end
     self.open = d.open or {}
+    self.beats = d.beats or {}
     if d.recorded then self.baseline.doors = d.doors or {} self.recorded = true end
     -- S.tap_running comes back with the night snapshot; the water has to be heard again.
     if S.tap_running and self.tap then self.tap:play_audio() end

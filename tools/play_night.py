@@ -14,7 +14,8 @@ dies at 2:23, the fuse at 2:47, the shotgun at 2:52...), the epilogue and the cr
 entity writes what happened into its own name, read back from the saved scene (simulate does
 not print script logs). Reported per ending: the ending resolved, whether the credits came,
 the scheduled events that fired, the Sweetheart's acts and the house changes they made (an
-ending fails if any change had no act: research/08 C11), script errors, and the wall time.
+ending fails if any change had no act: research/08 C11), the posture beats (X02: the probe gives
+her a 4 s care task every 20 s from Stage III), script errors, and the wall time.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
@@ -53,6 +54,13 @@ function Probe:update(dt)
         self.early_done = true
         {EARLY}
     end
+    -- He tends her every 20 s of game time from Stage III (a 4 s care task, posture.luau), so the
+    -- posture beat (X02) has its tasks to land in, as a player who keeps caring would give it.
+    if not S.over and (S.stage or 0) >= 3 and (S.stage or 0) < 6 and self.t - (self.cared_t or -99) >= 20 then
+        self.cared_t = self.t
+        local m = scene.find("Mary")
+        S.posture = { until_t = time.now() + 4, at = if m and m.valid then m.world_position else nil }
+    end
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
     local fired = {}
     for k, v in S.fired do if v then table.insert(fired, k) end end
@@ -63,11 +71,12 @@ function Probe:update(dt)
 end
 -- research/08 C11: every consequence in the night's log has its act (scripts/acts.luau).
 function Probe:backstage()
-    local acts, cons = 0, 0
+    local acts, cons, beats = 0, 0, 0
     for _, e in S.events_log do
-        if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1 end
+        if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1
+        elseif e.id == "posture_beat" then beats += 1 end
     end
-    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log)
+    return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log) .. "," .. beats
 end
 return Probe
 '''
@@ -110,9 +119,9 @@ def run(victus, name, sc, scale, frames):
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
         _, ending, over, cat, clock, alive, fired, backstage = probe.split("|")
-        acts, cons, missing = (int(x) for x in backstage.split(","))
+        acts, cons, missing, beats = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
-                "acts": acts, "consequences": cons, "unacted": missing,
+                "acts": acts, "consequences": cons, "unacted": missing, "posture_beats": beats,
                 "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": r.stdout.strip()}
 
 
@@ -133,7 +142,7 @@ def main():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
-              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} "
+              f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('posture_beats')} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))

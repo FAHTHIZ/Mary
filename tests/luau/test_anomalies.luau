@@ -42,4 +42,24 @@ function T.noticed_then_ignored_once()
     assert(A.tick(a, 900, false) == nil, "pushes only once")
 end
 
+function T.posture_beat_is_certain_once_per_stage_from_three()
+    assert(not A.posture_beat(2, "BUILD", 999, true, 0), "not before Stage III")
+    assert(A.posture_beat(3, "BUILD", 999, true, 0), "Stage III, a new care task: certain")
+    assert(A.posture_beat(5, "PEAK", 999, true, nil), "no beats yet counts as none")
+    assert(not A.posture_beat(3, "BUILD", 999, false, 0), "only as a task begins")
+    assert(not A.posture_beat(3, "BUILD", 999, true, 1), "once per stage")
+    assert(not A.posture_beat(4, "RELAX", 999, true, 0), "never in a breather")
+    assert(not A.posture_beat(4, "BUILD", 10, true, 0), "not straight after another change")
+    assert(not A.posture_beat(6, "PEAK", 999, true, 0), "not after the night's end")
+end
+
+function T.posture_beat_prefers_the_nearest_door()
+    local spots = { ["Far Door"] = vector.create(9, 0, 0), ["Near Door"] = vector.create(1, 0, 0) }
+    local opts = { { kind = "photos", i = 1 }, { kind = "door", name = "Far Door" }, { kind = "door", name = "Near Door" } }
+    local o = A.beat_choice(opts, vector.create(0, 0, 0), function(c) return spots[c.name] end)
+    assert(o.name == "Near Door", "the door nearest where he works")
+    local only = { { kind = "tap", name = "Bathroom Tap" } }
+    assert(A.beat_choice(only, vector.create(0, 0, 0), function() return nil end).kind == "tap", "no door: any change")
+end
+
 return T
