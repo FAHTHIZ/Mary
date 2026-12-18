@@ -32,7 +32,7 @@
 | Upstairs: bathroom | Claw-foot tub, pink tile, a medicine-cabinet mirror whose glass was replaced in 1966 and is slightly greener than the frame | The memory space |
 | Upstairs: linen closet | Draw sheets, chux pads, dressings, Mary's 1950s hat boxes. Her mother's hand mirror is in the third box. | Supplies and the past |
 | Stairs | 14 oak treads with a 7¾-inch rise. They go where stairs go. | |
-| Ground floor: kitchen | 1979 Kelvinator fridge with the **hospice comfort kit** on the top shelf, the wall phone, the answering machine, the cellar door, the back door to the porch | Medicine, the phone, the way down |
+| Ground floor: kitchen | 1979 Kelvinator fridge with the **hospice comfort kit** on the top door shelf, the wall phone, the answering machine, the cellar door, the back door to the porch | Medicine, the phone, the way down |
 | Ground floor: front room | The dead Zenith TV (black glass), Walter's recliner, the front door, the picture window onto Ondrej Street | The outside world, seen through glass |
 | Cellar | Fieldstone walls, the gravity furnace, the **fuse box** (1922 screw-in fuses), canning shelves, a coal chute, and the stairs from 1943 | The origin |
 | Outside | Front porch, about 30 metres of Ondrej Street, the iced-in 1987 Buick, the Pruitt house two doors down | The way out, which is not a way out |
@@ -161,7 +161,7 @@ What does not change: the house's geometry. Nothing teleports, no corridor repea
 
 **Lorraine's note on Mary's door** is the tutorial, in her hand:
 
-> *Paul: 0.25 mL under the tongue if she's hurting. Turn her every 2 hrs, left-back-right, pillow behind her. I turned her at 11:50. Swab her mouth, she can't swallow now. Kit is in the fridge, top shelf, if she gets agitated or rattly. You're doing good. -L*
+> *Paul: 0.25 mL under the tongue if she's hurting. Turn her every 2 hrs, left-back-right, pillow behind her. I turned her at 11:50. Swab her mouth, she can't swallow now. Kit is in the fridge door, top shelf, if she gets agitated or rattly. You're doing good. -L*
 
 These are real hospice instructions. Morphine concentrate at 20 mg/mL is given under the tongue at 0.25–0.5 mL ([Azalea Hospice](https://docs.azaleahospice.com/02-patient-family-education/204-the-comfort-pack)). Pressure sores form on the buttocks, hips and heels of people who stay in bed and are not moved; changing position often is the first line of care ([MedlinePlus](https://medlineplus.gov/ency/patientinstructions/000740.htm)). The comfort kit lives in the fridge ([Gale](https://www.gale.care/health/using-the-hospice-comfort-kit-emergency-pack)).
 
