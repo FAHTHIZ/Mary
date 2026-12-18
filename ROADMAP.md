@@ -127,7 +127,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-36 | `tools/play_night.py` plays the night once per ending to the credits | G-35 | Done (46389e5) |
 | G-37 | Praat PSOLA age and timbre, recorded breaths, teen Kayla | D-05 | Done (ed3830a) |
 | G-38 | Photoscanned materials and furniture, built hospital bed, night exposure | none | Done (39de335) |
-| G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | Planned |
+| G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | In progress: built by `tools/make_mary.py` (D-47 pillow and bedding, D-48 skin SSS and cloth sheen); bedside face, gown drape and Expression-compatible shapes remain (research/15 P7) |
 | G-40 | Kitchen era fixes: replace the gothic chair, build a real 1970s counter run with drawers, add a 1979 refrigerator (PRODUCTION_BIBLE §3.2) | none | Done (D-41) |
 | G-41 | Set dressing of a house nursed in for months (PRODUCTION_BIBLE §3.3): pill organiser, incontinence pads, the rented commode, cards on the mantel, a chair moved to the bedside | none | In progress (D-43): §3.3's crucifix and palm, Infant of Prague on her dresser, chux pads, Sacred Heart, parish calendar, Walter's lunch pail, hall runner; the rented commode (holding the clean sheets) and get-well cards on her dresser; her weekly pill box on the kitchen counter, Sunday still shut |
 | G-42 | C29 The oxygen falls: after the fuse, the backup cylinder's hiss falls slowly in pitch | Per-source pitch automation | Planned |
@@ -139,9 +139,10 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 
 ## Known gaps (honest list)
 
-- Mary is still primitives (G-39) and Paul has no body model; the Sweetheart is a lofted mesh. The house uses photoscanned materials and furniture (G-38), but the kitchen is out of era (G-40).
+- Mary is a MakeHuman-based character (G-39, D-47, D-48) but still reads as a mannequin at the bedside: the face holds no expression shapes VICTUS Eyes/Expression can drive, and the gown is shrink-wrapped (research/15 P7). Paul has a reflection-only body and nothing in his own view (P8). The Sweetheart is a lofted mesh.
 - Touch controls and the mobile tier have not been run on a phone (G-44). No profile has been taken on a real GPU; every render here was on a software rasteriser.
-- All audio except VO is synthesised placeholder. Key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors.
+- Ambience and Foley are processed CC0 field recordings (G-34, `tools/build_audio.py`); only the call-progress tones, the monitor squeal and the tinnitus are synthesised. Voices are processed Kokoro reference reads: key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors (G-43).
+- The realism audit, baseline plan and roadmap are [research/13](research/13_REALISM_AND_RENDERING_AUDIT.md), [14](research/14_PERFORMANCE_BASELINE.md) and [15](research/15_REALISM_IMPLEMENTATION_ROADMAP.md).
 - Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.
 - Mirrors, markers and small props lack colliders; interaction uses view-cone proximity.
 - The ENOUGH theme (double effect in hospice care) and the last offices scene (G-29) need review by a palliative-care clinician and by at least two people who cared for a dying parent at home (research 08 §6).
