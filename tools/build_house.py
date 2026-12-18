@@ -1263,6 +1263,36 @@ for fx in (-1, 1):
                 {"MeshRenderer": {**renderer([0.16, 0.15, 0.14, 1], "metal", 0.45, 0.6, lightmapped=False),
                                   "primitive": prim}}, pos, scale=sc)
 glb_in("Sink Model", "models/pedestal_sink.glb", "Sink", (1.9, UP, 9.725), ENAMEL, 0.1)
+# Paul's room radiator: sixteen cast-iron columns in old silver paint, on its feet.
+glb_in("Radiator Model", "models/radiator.glb", "Radiator", (6.1, UP, 5.18), [0.55, 0.53, 0.49, 1], 0.55, metal=0.3)
+# The cellar's gravity "octopus" furnace: round cast-iron body, bonnet, six leaders into the joists.
+glb_in("Gravity Furnace Model", "models/octopus_furnace.glb", "Gravity Furnace", (3.4, CELLAR, 4.8),
+       [0.22, 0.21, 0.2, 1], 0.75, metal=0.4)
+# The oxygen cart by her bed: an E cylinder in medical green on a two-wheel steel dolly, a brass
+# valve and a chrome regulator with its gauge turned to the room.
+OX, OZ = 0.425, 3.125
+glb_in("Oxygen Cylinder Model", "models/oxygen_cylinder.glb", "Oxygen Cylinder Cart", (OX, UP + 0.04, OZ),
+       [0.16, 0.42, 0.22, 1], 0.35, metal=0.5)
+
+
+def part(name, prim, pos, sc, color, rough=0.5, metal=0.0, rot=(0, 0, 0, 1)):
+    return ent(name, {"MeshRenderer": {**renderer(color, None, rough, metal, lightmapped=False), "primitive": prim}},
+               pos, rot=rot, scale=sc)
+
+
+STEEL, CHROME = [0.08, 0.08, 0.085, 1], [0.75, 0.75, 0.74, 1]
+VALVE, DIAL = [0.62, 0.48, 0.24, 1], [0.86, 0.84, 0.78, 1]
+ZX = (0, 0, 0.7071, 0.7071)                 # a cylinder laid along x
+part("Oxygen Cart Base", "cube", (OX, UP + 0.03, OZ), (0.18, 0.02, 0.2), STEEL, 0.6, 0.6)
+for dx in (-0.075, 0.075):
+    part(f"Oxygen Cart Upright {dx:+.2f}", "cube", (OX + dx, UP + 0.46, OZ + 0.085), (0.014, 0.86, 0.014), STEEL, 0.6, 0.6)
+    part(f"Oxygen Cart Wheel {dx:+.2f}", "cylinder", (OX + dx * 1.25, UP + 0.05, OZ + 0.08), (0.10, 0.025, 0.10),
+         [0.05, 0.05, 0.05, 1], 0.9, rot=ZX)
+part("Oxygen Cart Handle", "cylinder", (OX, UP + 0.89, OZ + 0.085), (0.02, 0.17, 0.02), STEEL, 0.6, 0.6, rot=ZX)
+part("Oxygen Cart Strap", "cube", (OX, UP + 0.45, OZ), (0.12, 0.03, 0.12), [0.1, 0.1, 0.1, 1], 0.8)
+part("Oxygen Cylinder Valve", "cube", (OX, UP + 0.785, OZ), (0.03, 0.05, 0.03), VALVE, 0.35, 0.9)
+part("Oxygen Regulator", "cylinder", (OX + 0.03, UP + 0.79, OZ), (0.055, 0.025, 0.055), CHROME, 0.25, 0.9, rot=ZX)
+part("Oxygen Regulator Face", "cylinder", (OX + 0.044, UP + 0.79, OZ), (0.045, 0.003, 0.045), DIAL, 0.4, rot=ZX)
 model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
 # Set dressing with no gameplay box of its own.
 clock_hands(model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12),

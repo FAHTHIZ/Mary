@@ -8,6 +8,12 @@ Writes game/assets/models/:
                     continuous enamel sheet: the outside swells from the feet to the rolled rim,
                     turns over it and runs down into the basin. The basin at the water line
                     (0.44 m) is the Tub Water plane in build_house.py, 0.59 x 1.54 m.
+  radiator.glb      a cast-iron column radiator, 1.0 x 0.12 x 0.65: sixteen rounded sections on
+                    two header tubes, on two feet (Paul's room).
+  oxygen_cylinder.glb an E-size steel oxygen cylinder (0.11 m, US medical green when coloured) with
+                    its shoulder and valve neck, for the cart by Mary's bed.
+  octopus_furnace.glb the cellar's gravity "octopus" furnace: a round cast-iron body with a domed
+                    bonnet and six leader ducts rising from it at 40 degrees, then up into the joists.
   pedestal_sink.glb the bathroom's vitreous-china pedestal basin: a flat-topped rim with a rolled
                     edge, the bowl, the drain, and the pedestal that flares to the floor.
 Local origin: the footprint's centre on the floor; +y up; metres. Real sizes, so build_house.py
@@ -22,15 +28,15 @@ OUT = os.path.join(ROOT, "game", "assets", "models")
 SEG = 96
 
 
-def ring(a, b, y, n, cz=0.0):
-    t = np.linspace(0, 2 * np.pi, SEG, endpoint=False)
+def ring(a, b, y, n, cz=0.0, seg=SEG):
+    t = np.linspace(0, 2 * np.pi, seg, endpoint=False)
     c, s = np.cos(t), np.sin(t)
     x = a * np.sign(c) * np.abs(c) ** (2 / n)
     z = b * np.sign(s) * np.abs(s) ** (2 / n) + cz
-    return np.stack([x, np.full(SEG, y), z], axis=1)
+    return np.stack([x, np.full(seg, y), z], axis=1)
 
 
-def loft(profile, n):
+def loft(profile, n, seg=SEG):
     """profile: rows (y, a, b[, cz]); a row with a == 0 is a pole. Returns positions, indices."""
     P, I = [], []
     rows = []
@@ -42,10 +48,10 @@ def loft(profile, n):
             P.append([0.0, y, cz])
         else:
             rows.append(("ring", len(P)))
-            P.extend(ring(a, b, y, n, cz).tolist())
+            P.extend(ring(a, b, y, n, cz, seg).tolist())
     for (ka, sa), (kb, sb) in zip(rows, rows[1:]):
-        for k in range(SEG):
-            k1 = (k + 1) % SEG
+        for k in range(seg):
+            k1 = (k + 1) % seg
             if ka == "pole":
                 I.append([sa, sb + k1, sb + k])
             elif kb == "pole":
@@ -53,7 +59,8 @@ def loft(profile, n):
             else:
                 I.append([sa + k, sa + k1, sb + k1])
                 I.append([sa + k, sb + k1, sb + k])
-    return np.array(P, np.float32), np.array(I, np.uint32)
+    # (a, b, c) above winds clockwise seen from outside; flip so the faces look out of the shell.
+    return np.array(P, np.float32), np.array(I, np.uint32)[:, [0, 2, 1]]
 
 
 def normals(p, i, flip=False):
@@ -139,9 +146,74 @@ PEDESTAL = [
 ]
 
 
+def place(part, origin=(0, 0, 0), swap_xy=False, tilt=None):
+    """Move a loft: swap_xy lays it along x; tilt=(deg, yaw_deg) leans its axis from vertical by deg
+    towards the direction yaw_deg (about y, 0 = +x); origin then translates."""
+    p, i = part
+    p = p.copy()
+    if swap_xy:
+        p = p[:, [1, 0, 2]]
+        i = i[:, [0, 2, 1]]                     # a mirror: keep the winding facing out
+    if tilt:
+        t, yw = np.radians(tilt[0]), np.radians(tilt[1])
+        rz = np.array([[np.cos(t), -np.sin(t), 0], [np.sin(t), np.cos(t), 0], [0, 0, 1]])
+        ry = np.array([[np.cos(yw), 0, np.sin(yw)], [0, 1, 0], [-np.sin(yw), 0, np.cos(yw)]])
+        p = p @ (ry @ rz).T
+    return (p + np.array(origin, np.float32)).astype(np.float32), i
+
+
+def tube(r, y0, y1, n=2.0, cap=True, seg=32):
+    rows = [(y0, 0.0, 0.0)] if cap else []
+    rows += [(y0, r, r), (y1, r, r)]
+    rows += [(y1, 0.0, 0.0)] if cap else []
+    return loft(rows, n, seg)
+
+
+def radiator():
+    parts = []
+    for k in range(16):
+        x = -0.469 + k * 0.0625
+        sec = [(0.060, 0.0, 0.0), (0.064, 0.016, 0.038), (0.080, 0.025, 0.055), (0.11, 0.027, 0.058),
+               (0.60, 0.027, 0.058), (0.625, 0.025, 0.055), (0.641, 0.016, 0.038), (0.645, 0.0, 0.0)]
+        parts.append(place(loft(sec, 2.4, 20), (x, 0, 0)))
+    for y in (0.095, 0.61):                     # the headers: along x, through every section
+        parts.append(place(tube(0.022, -0.5, 0.5, seg=16), (0, y, 0), swap_xy=True))
+    for x in (-0.44, 0.44):                     # the feet
+        parts.append(place(loft([(0.0, 0.0, 0.0), (0.0, 0.03, 0.05), (0.07, 0.022, 0.045), (0.07, 0.0, 0.0)], 2.2, 16), (x, 0, 0)))
+    return parts
+
+
+def oxygen_cylinder():
+    body = [(0.0, 0.0, 0.0), (0.0, 0.050, 0.050), (0.012, 0.0545, 0.0545), (0.60, 0.0545, 0.0545),
+            (0.635, 0.050, 0.050), (0.660, 0.038, 0.038), (0.678, 0.020, 0.020), (0.682, 0.015, 0.015),
+            (0.72, 0.015, 0.015), (0.72, 0.0, 0.0)]
+    return [loft(body, 2.0, 40)]
+
+
+def octopus_furnace():
+    parts = []
+    body = [(0.0, 0.0, 0.0), (0.0, 0.62, 0.62), (0.10, 0.62, 0.62), (0.13, 0.58, 0.58), (0.95, 0.58, 0.58),
+            (1.0, 0.60, 0.60), (1.05, 0.60, 0.60), (1.18, 0.52, 0.52), (1.30, 0.36, 0.36), (1.36, 0.18, 0.18),
+            (1.38, 0.0, 0.0)]
+    parts.append(loft(body, 2.0))
+    for k in range(6):                          # leaders: out of the bonnet, leaning 40 degrees
+        yaw = k * 60 + 30
+        a = np.radians(yaw)
+        start = (0.30 * np.cos(a), 1.22, -0.30 * np.sin(a))
+        parts.append(place(tube(0.085, 0.0, 0.55, cap=False), start, tilt=(-40, yaw)))
+        # ...then a short elbow-less riser up into the joists (1.94 m clear in the cellar)
+        r = 0.30 + 0.55 * np.sin(np.radians(40))
+        parts.append(place(tube(0.085, 1.58, 1.94, cap=False), (r * np.cos(a), 0, -r * np.sin(a))))
+    parts.append(place(tube(0.12, 1.30, 1.94, cap=False)))   # the warm-air stack to the floor above
+    return parts
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     write_glb([loft(TUB, 2.6)], os.path.join(OUT, "claw_tub.glb"), "Claw-foot Tub")
+    write_glb(radiator(), os.path.join(OUT, "radiator.glb"), "Radiator")
+    write_glb(oxygen_cylinder(), os.path.join(OUT, "oxygen_cylinder.glb"), "Oxygen Cylinder")
+    write_glb(octopus_furnace(), os.path.join(OUT, "octopus_furnace.glb"), "Octopus Furnace")
     write_glb([loft(SINK, 2.4), loft(PEDESTAL, 2.2)], os.path.join(OUT, "pedestal_sink.glb"), "Pedestal Sink")
 
 

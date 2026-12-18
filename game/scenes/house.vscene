@@ -14318,7 +14318,7 @@
      "metallic": 0.0,
      "roughness": 0.4,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -16869,7 +16869,7 @@
      "metallic": 0.0,
      "roughness": 0.6,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -17748,7 +17748,7 @@
      "metallic": 0.0,
      "roughness": 0.7,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -29602,6 +29602,516 @@
       1,
       1,
       1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b19cd396-fceb-5fd3-be51-da7101e45edb",
+   "name": "Radiator Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1b06b09a-55e4-4da6-b8eb-0811ee991ba5",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.55,
+      0.53,
+      0.49,
+      1
+     ],
+     "metallic": 0.3,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.1,
+      2.758,
+      5.18
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "01e0f1fe-72a8-572d-8857-8a426fa1b27c",
+   "name": "Gravity Furnace Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b6197689-ac78-451a-9ee2-c5f4bfeb6663",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.22,
+      0.21,
+      0.2,
+      1
+     ],
+     "metallic": 0.4,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.4,
+      -2.16,
+      4.8
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0d50fffb-7395-571e-93ea-69e8bc85d3ee",
+   "name": "Oxygen Cylinder Model",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1cb516c4-5f4b-44c9-b8eb-429eb87dea00",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.16,
+      0.42,
+      0.22,
+      1
+     ],
+     "metallic": 0.5,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.425,
+      2.798,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "55a6fbc2-2ff4-54c9-8f6a-c3d15685f40d",
+   "name": "Oxygen Cart Base",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.425,
+      2.788,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.18,
+      0.02,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1fb24443-af23-57f4-9f41-d250cfe04d16",
+   "name": "Oxygen Cart Upright -0.07",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.35,
+      3.218,
+      3.21
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.86,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f070503f-6d7d-57b3-b2b1-549dca1eece6",
+   "name": "Oxygen Cart Wheel -0.07",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.33125,
+      2.808,
+      3.205
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071,
+      0.7071
+     ],
+     "scale": [
+      0.1,
+      0.025,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "932e2f4b-7e2e-5247-b8b2-eb39a1c9efec",
+   "name": "Oxygen Cart Upright +0.07",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.5,
+      3.218,
+      3.21
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.86,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1c86211b-94f2-5a1e-9c73-c372235d66aa",
+   "name": "Oxygen Cart Wheel +0.07",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.51875,
+      2.808,
+      3.205
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071,
+      0.7071
+     ],
+     "scale": [
+      0.1,
+      0.025,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c2ac5449-b3bf-5c52-86d6-e573c7c76f54",
+   "name": "Oxygen Cart Handle",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.425,
+      3.648,
+      3.21
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071,
+      0.7071
+     ],
+     "scale": [
+      0.02,
+      0.17,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2979d1f0-8c47-5ea1-a92d-54662a48719a",
+   "name": "Oxygen Cart Strap",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.425,
+      3.208,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.12,
+      0.03,
+      0.12
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b8b71e22-e801-55a3-bc1d-d973954c7b5b",
+   "name": "Oxygen Cylinder Valve",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.48,
+      0.24,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.425,
+      3.543,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03,
+      0.05,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7d93fa1a-4e75-5d65-99eb-09890d23d75d",
+   "name": "Oxygen Regulator",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.75,
+      0.75,
+      0.74,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.45499999999999996,
+      3.548,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071,
+      0.7071
+     ],
+     "scale": [
+      0.055,
+      0.025,
+      0.055
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ad27aeb6-50de-5a1b-8172-c26a1b329ce6",
+   "name": "Oxygen Regulator Face",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.469,
+      3.548,
+      3.125
+     ],
+     "rotation": [
+      0,
+      0,
+      0.7071,
+      0.7071
+     ],
+     "scale": [
+      0.045,
+      0.003,
+      0.045
      ]
     }
    }
