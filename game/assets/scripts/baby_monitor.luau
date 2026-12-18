@@ -3,6 +3,7 @@
 -- on the 49.830 MHz band, it picks up the Pruitts' monitor next door: Earl, talking on the
 -- phone to his sister June. The crosstalk is scheduled by the clock, not by where Paul is.
 local S = require("scripts/state")
+local Regard = require("scripts/regard")
 local Voice = require("scripts/voice")
 local Silence = require("scripts/silence")
 
@@ -82,7 +83,9 @@ function Monitor:update(dt)
     for _, c in CROSSTALK do
         if not self.done[c.id] and S.clock >= c.at then
             self.done[c.id] = true
-            Voice.say(c.id, { position = self.entity.world_position, volume = 0.55 })
+            -- One who keeps looking at the way out hears more of the way out (regard.luau).
+            local v = 0.55 * (if S.regard_lead == "away" then Regard.EARL_AWAY else 1)
+            Voice.say(c.id, { position = self.entity.world_position, volume = v })
         end
     end
 end

@@ -25,6 +25,7 @@
 -- (mary_eyes.luau): she is looking at it, and he can only see it by looking at her.
 -- It always faces Paul when it is placed (the mesh faces local +Z).
 local S = require("scripts/state")
+local Regard = require("scripts/regard")
 local Lost = require("scripts/lost")
 local Silence = require("scripts/silence")
 
@@ -75,7 +76,9 @@ function Sweet:anchor()
     local paul = S.paul
     if not paul or not paul.valid then return nil end
     local yaw = math.rad((paul.rotation.y or 0) + 180 + 15)
-    local d = math.max(self.min_distance, Sweet.distance(S.clock, S.tension or 0, S.nerve) - (self.close or 0))
+    -- A player who keeps looking into glass finds it standing closer (regard.luau).
+    local glass = if S.regard_lead == "glass" then Regard.ANCHOR_GLASS else 0
+    local d = math.max(self.min_distance, Sweet.distance(S.clock, S.tension or 0, S.nerve) - (self.close or 0) - glass)
     return self:place(vector.create(-math.sin(yaw), 0, -math.cos(yaw)), d)
 end
 

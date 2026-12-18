@@ -160,6 +160,7 @@ function Night:finish()
         save.write("telemetry", {
             ending = ending, nerve = S.nerve, tenderness = S.tenderness, neglect = S.neglect,
             gaze = S.gaze, answer = S.answer, events = S.events_log, fourth_wall = S.fourth_wall,
+            regard = S.regard, regard_lead = S.regard_lead,
         }, "Mary telemetry")
         save.delete("night") -- the night is over; there is no second attempt at it
     end

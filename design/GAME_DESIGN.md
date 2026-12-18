@@ -376,6 +376,8 @@ Replaces the smoothed target in §3.3 (C2). States BUILD → PEAK (3–5 s) → 
 
 C3. Seconds of gaze (object within 12° of view centre, under 4 m, not occluded) accumulate on tagged objects in four channels: `her`, `him`, `glass`, `away`. The dominant channel (if it leads the next by 30%) changes presentation only: Strange Face targets, anchor distance (−0.3 m for `glass`), monitor crosstalk order (`away`). Nothing is ever gated by it, and it is never shown.
 
+Implemented in `scripts/regard.luau` (sampled by `scripts/eyes.luau`, which already tests occlusion). A pattern needs at least 60 s of regard in total. `glass` moves the Sweetheart's anchor 0.3 m closer; `away` raises Earl's crosstalk on the monitor (×1.35). `her` and `him` are accumulated and saved but change nothing yet, because the Strange Face and Walter's reflection they would steer are not built.
+
 ## 25. Locked spaces
 
 C4. Linen closet (key on Mary's wrist ribbon, taken while holding her hand), cellar (stuck door, claw hammer in the porch toolbox), Paul's childhood bedroom (taped shut, kitchen scissors). Each is optional. None is needed to reach 3:10.

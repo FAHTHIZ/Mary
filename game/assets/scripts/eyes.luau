@@ -4,13 +4,24 @@
 local S = require("scripts/state")
 local Lost = require("scripts/lost")
 local Glass = require("scripts/glass")
+local Regard = require("scripts/regard")
 
 local Eyes = {}
 Eyes.interval = 0.2   -- seconds between light samples (raycasts are not free)
 
 function Eyes:start()
     self.t = 0
+    S.regard = S.regard or Regard.new()
+    -- The things of the regard channels (regard.luau), found once.
+    self.regarded = {}
+    for channel, names in Regard.NAMES do
+        for _, n in names do
+            local e = scene.find(n)
+            if e then table.insert(self.regarded, { e = e, channel = channel }) end
+        end
+    end
 end
+
 
 local function visible_from(eye, p, ignore)
     local to = p - eye
@@ -32,6 +43,25 @@ local function lux_at(p, ignore)
     return lux
 end
 Eyes.lux_at = lux_at
+
+-- Section 24: whose things he keeps looking at. One channel per sample at most.
+function Eyes:regard(eye, fwd)
+    local channel
+    if S.looking_at_face then channel = "her"
+    elseif S.looking_at_mirror and S.mirror_seen and S.mirror_seen.valid
+        and Regard.in_view(eye, fwd, S.mirror_seen.world_position) then channel = "glass"
+    else
+        for _, r in self.regarded do
+            if r.e.valid and Regard.in_view(eye, fwd, r.e.world_position)
+                and visible_from(eye, r.e.world_position, S.paul) then
+                channel = r.channel
+                break
+            end
+        end
+    end
+    if channel then Regard.add(S.regard, channel, self.interval) end
+    S.regard_lead = Regard.dominant(S.regard)
+end
 
 -- Light makes doors (section 17): every glass surface, every sample.
 function Eyes:doors(eye, fwd)
@@ -119,6 +149,7 @@ function Eyes:sample()
             if self.face_t > 3 then S.add("gaze", -1 * self.interval) end
         end
     end
+    self:regard(eye, fwd)
 end
 
 function Eyes:update(dt)

@@ -99,7 +99,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-13 | Optional microphone (VIGIL, spoken answer in 1943) | R-06 | Planned |
 | G-14 | Director as a four-state pacing machine (§23) | none | Done (D-14) |
 | G-15 | Lost minutes (§22) | G-14 | Done (D-15) |
-| G-16 | Regard profile (§24) | none | Planned |
+| G-16 | Regard profile (§24) | none | Done (D-43): `glass` and `away` effects live; `her`/`him` recorded, effects wait on Strange Face / Walter reflection |
 | G-17 | Silence after the fuse (§26) | G-14 | Done (D-18) |
 | G-18 | Vigil mode (§27) | G-15 | Planned |
 | G-19 | Locked spaces: linen closet, cellar door, taped bedroom (§25) | none | Planned |
