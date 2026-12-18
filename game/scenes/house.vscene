@@ -25597,6 +25597,18 @@
       0.7464598382698588,
       0.7464598382698588
      ]
+    },
+    "Script": {
+     "script": "scripts/clock_hands.luau",
+     "enabled": true,
+     "properties": {
+      "hour_node": "houd_hand",
+      "hour_base": 158.6,
+      "minute_node": "minute_hand",
+      "minute_base": 299.2,
+      "second_node": "second_hand",
+      "second_base": 24.6
+     }
     }
    }
   },
@@ -25706,6 +25718,31 @@
    "parent": "3b00f167-a716-51fe-9dac-3b00a5c8d2b0"
   },
   {
+   "uuid": "6fcc65b6-eda9-5ab4-bd77-72f0f4391cbc",
+   "name": "Alarm Clock / houd_hand Pivot",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+  },
+  {
    "uuid": "5784ac6d-4cec-51ad-bcad-feb4abf01c8c",
    "name": "Alarm Clock / houd_hand",
    "components": {
@@ -25727,7 +25764,7 @@
     "Transform": {
      "position": [
       0,
-      0.064597487449646,
+      0,
       0
      ],
      "rotation": [
@@ -25735,6 +25772,31 @@
       0.5841047167778015,
       0.5841047763824463,
       0.39852431416511536
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6fcc65b6-eda9-5ab4-bd77-72f0f4391cbc"
+  },
+  {
+   "uuid": "523cdfde-df47-5382-b441-0f62a394a26f",
+   "name": "Alarm Clock / minute_hand Pivot",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
      ],
      "scale": [
       1,
@@ -25767,7 +25829,7 @@
     "Transform": {
      "position": [
       0,
-      0.064597487449646,
+      0,
       0
      ],
      "rotation": [
@@ -25775,6 +25837,31 @@
       -0.17851309478282928,
       -0.17851300537586212,
       0.6842025518417358
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "523cdfde-df47-5382-b441-0f62a394a26f"
+  },
+  {
+   "uuid": "4856113a-d74d-5ebb-937a-7b12d442fcd1",
+   "name": "Alarm Clock / second_hand Pivot",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0.064597487449646,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
      ],
      "scale": [
       1,
@@ -25807,7 +25894,7 @@
     "Transform": {
      "position": [
       0,
-      0.064597487449646,
+      0,
       0
      ],
      "rotation": [
@@ -25823,7 +25910,7 @@
      ]
     }
    },
-   "parent": "292e0fac-13ff-5240-8de4-e5177bd4282e"
+   "parent": "4856113a-d74d-5ebb-937a-7b12d442fcd1"
   },
   {
    "uuid": "9d8b2323-7793-5e07-8671-0d53909f22ae",
@@ -25846,8 +25933,45 @@
       0.9360637677908827,
       0.9360637677908827
      ]
+    },
+    "Script": {
+     "script": "scripts/clock_hands.luau",
+     "enabled": true,
+     "properties": {
+      "hour_node": "wall_clock_hours_hand",
+      "hour_base": 302.7,
+      "minute_node": "wall_clock_minute_hand",
+      "minute_base": 57.0,
+      "second_node": "wall_clock_second_hand",
+      "second_base": 170.5
+     }
     }
    }
+  },
+  {
+   "uuid": "85d49d09-7b68-5dc4-9d5a-10067714fc60",
+   "name": "Kitchen Wall Clock / wall_clock_minute_hand Pivot",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
   },
   {
    "uuid": "90dc7cf2-ce64-5799-a06c-2ccd43a8e106",
@@ -25868,6 +25992,31 @@
      "visible": true,
      "lightmapped": false
     },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "85d49d09-7b68-5dc4-9d5a-10067714fc60"
+  },
+  {
+   "uuid": "39f8e194-d358-569b-a863-9253c3306acc",
+   "name": "Kitchen Wall Clock / wall_clock_second_hand Pivot",
+   "components": {
     "Transform": {
      "position": [
       0,
@@ -25927,6 +26076,31 @@
      ]
     }
    },
+   "parent": "39f8e194-d358-569b-a863-9253c3306acc"
+  },
+  {
+   "uuid": "d44ad00d-3d9c-5cec-b37e-1c6a24dbc137",
+   "name": "Kitchen Wall Clock / wall_clock_hours_hand Pivot",
+   "components": {
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
    "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
   },
   {
@@ -25967,7 +26141,7 @@
      ]
     }
    },
-   "parent": "9d8b2323-7793-5e07-8671-0d53909f22ae"
+   "parent": "d44ad00d-3d9c-5cec-b37e-1c6a24dbc137"
   },
   {
    "uuid": "2d36312c-8633-5dac-a8d2-79448c90d7b5",

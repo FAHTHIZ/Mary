@@ -992,11 +992,14 @@ def _glass(g, mesh, k):
     return m is not None and g.get("materials", [{}] * (m + 1))[m].get("alphaMode") == "BLEND"
 
 
-def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", lightmapped=False, tags=None):
+def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", lightmapped=False, tags=None,
+             pivots=()):
     """Put the glTF `rel` (under assets/library) in place of the box `box_name`, or at `at`
     (x, floor y, z) sized `size` (sx, sy, sz). yaw: degrees about Y (0 = the model's own front,
     +z in Poly Haven files, faces +z). fit: 'all' fits inside every box dimension, 'height' or
-    'footprint' fit only those."""
+    'footprint' fit only those. pivots: node names that get a parent "<name> / <node> Pivot" at
+    the node's position with no rotation, so a script can turn them about the model's own axes
+    (a clock's hands, scripts/clock_hands.luau)."""
     g, first, parent, lo, hi = _gltf_nodes(rel)
     if box_name:
         b = find(box_name)
@@ -1030,7 +1033,11 @@ def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", l
             comps["MeshRenderer"] = {"mesh": model, "mesh_index": first[n["mesh"]], "base_color": [1, 1, 1, 1],
                                      "metallic": 0, "roughness": 0.5, "cast_shadows": not _glass(g, n["mesh"], 0), "visible": True,
                                      "lightmapped": lightmapped}
-        e = ent(f"{name} / {n.get('name', i)}", comps, n.get("translation", (0, 0, 0)),
+        pos = n.get("translation", (0, 0, 0))
+        if n.get("name") in pivots:
+            par = ent(f"{name} / {n['name']} Pivot", {}, pos, parent=par)
+            pos = (0, 0, 0)
+        e = ent(f"{name} / {n.get('name', i)}", comps, pos,
                 rot=n.get("rotation", (0, 0, 0, 1)), scale=n.get("scale", (1, 1, 1)), parent=par)
         for k in range(prims if prims > 1 else 0):
             ent(f"{name} / {n.get('name', i)}[{k}]",
@@ -1042,6 +1049,18 @@ def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", l
     for i in range(len(g["nodes"])):
         node(i)
     return root
+
+
+def clock_hands(root, hands):
+    """Drive a clock model's hands from the night's clock. hands: {"hour"|"minute"|"second":
+    (node name, the angle it was modelled at in degrees clockwise from 12, seen from the front)}.
+    Measured from the glTF geometry about the model's +z, which is the dial's normal."""
+    props = {}
+    for kind, (node, base) in hands.items():
+        props[kind + "_node"] = node
+        props[kind + "_base"] = base
+    r = next(e for e in entities if e["uuid"] == root)
+    r["components"]["Script"] = {"script": "scripts/clock_hands.luau", "enabled": True, "properties": props}
 
 
 # The hospital bed: a rented 1990s home-care bed (Invacare-style), built from parts. The
@@ -1101,10 +1120,15 @@ model_in("Walter's Recliner Model", PH + "armchair_01/ArmChair_01.gltf", 180, "W
 model_in("Recliner Model", PH + "rockingchair_01/Rockingchair_01.gltf", 225, "Recliner")
 model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
 # Set dressing with no gameplay box of its own.
-model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12))
+clock_hands(model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12),
+                     pivots=("houd_hand", "minute_hand", "second_hand")),
+            {"hour": ("houd_hand", 158.6), "minute": ("minute_hand", 299.2), "second": ("second_hand", 24.6)})
 # On the back wall between the counter and the back door (it hung half over the doorway, 10 cm
 # off the wall), flush to the plaster.
-model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(2.9, 1.75, 9.97), size=(0.3, 0.3, 0.05))
+clock_hands(model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(2.9, 1.75, 9.97), size=(0.3, 0.3, 0.05),
+                     pivots=("wall_clock_hours_hand", "wall_clock_minute_hand", "wall_clock_second_hand")),
+            {"hour": ("wall_clock_hours_hand", 302.7), "minute": ("wall_clock_minute_hand", 57.0),
+             "second": ("wall_clock_second_hand", 170.5)})
 # (The Poly Haven "wooden stool" was a carved gothic chair; kitchen_1979() builds dinette chairs.)
 kitchen_1979()
 
