@@ -22,6 +22,7 @@ function Fixtures.kind(tags, carrying)
     if has.pillow_spot then return "recliner" end
     if has.tv then return "tv" end
     if has.hall_mirror then return "hall_mirror" end
+    if has.keepsake then return "keepsake" end
     return nil
 end
 
@@ -57,6 +58,17 @@ local LINES = {
         "His own face, grey with no sleep. The hall behind him.",
         "He does not look at the hall behind him in it. He looks at himself.",
     },
+}
+
+-- The family's things (PRODUCTION_BIBLE section 3.3, tools/build_house.py devotion_and_care):
+-- what Paul knows about each, by entity name.
+Fixtures.KEEPSAKES = {
+    ["Crucifix"] = "The palm from Palm Sunday is still tucked behind it, gone the colour of straw. She folded it into a cross herself.",
+    ["Infant of Prague"] = "The Infant of Prague in his green robe. She changed his robes with the Church year. Nobody has changed them since she took to the bed.",
+    ["Chux Pads"] = "Chux pads, the big ones. Lorraine left the sleeve. Six gone since Sunday.",
+    ["Sacred Heart"] = "The Sacred Heart, where Dad could see it from his recliner. The glass is dusty at the bottom edge where she couldn't reach.",
+    ["Parish Calendar"] = "St. John the Baptist, Calder. Still on November. She wrote 'Lorraine 10' on the Mondays and 'Tess?' on the 28th.",
+    ["Walter's Lunch Pail"] = "Dad's lunch pail. CALDER WORKS on the lid in label tape. It has been by the back door since 1984. Nobody moves it.",
 }
 
 function Fixtures:say(kind)
@@ -96,6 +108,9 @@ function Fixtures:on_event(name, p)
         else
             Voice.show("He runs the cold tap over his wrists.", 2.5)
         end
+    elseif kind == "keepsake" then
+        local line = Fixtures.KEEPSAKES[p.name]
+        if line then Voice.show(line, 5) end
     else
         self:say(kind)
     end

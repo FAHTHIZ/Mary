@@ -124,7 +124,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-38 | Photoscanned materials and furniture, built hospital bed, night exposure | none | Done (39de335) |
 | G-39 | **Mary's character**: an elderly woman from the VICTUS MakeHuman pipeline (CC0 old-age targets), face blend shapes for the eyes, lids, jaw and breath, hair cards, nightgown, quilt as cloth. The most important art item (research/11 §1) | VICTUS characters | Planned |
 | G-40 | Kitchen era fixes: replace the gothic chair, build a real 1970s counter run with drawers, add a 1979 refrigerator (PRODUCTION_BIBLE §3.2) | none | Done (D-41) |
-| G-41 | Set dressing of a house nursed in for months (PRODUCTION_BIBLE §3.3): pill organiser, incontinence pads, the rented commode, cards on the mantel, a chair moved to the bedside | none | Planned |
+| G-41 | Set dressing of a house nursed in for months (PRODUCTION_BIBLE §3.3): pill organiser, incontinence pads, the rented commode, cards on the mantel, a chair moved to the bedside | none | In progress (D-43): §3.3's crucifix and palm, Infant of Prague on her dresser, chux pads, Sacred Heart, parish calendar, Walter's lunch pail, hall runner; pill organiser, commode and mantel cards remain |
 | G-42 | C29 The oxygen falls: after the fuse, the backup cylinder's hiss falls slowly in pitch | Per-source pitch automation | Planned |
 | G-43 | Cast voices: Mary, Paul, Kayla, Tess, Earl, the 1943 girl; Kokoro lines stay as the reference read | none | Planned |
 | G-44 | Device test: an Android build on a mid-range phone at 30 fps for the vertical slice (research/11 §3) | D-38, D-39 | Planned |

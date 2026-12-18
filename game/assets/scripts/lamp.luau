@@ -8,6 +8,7 @@ local S = require("scripts/state")
 local Lamp = {}
 Lamp.lumens = 800
 Lamp.on = true
+Lamp.switch = nil   -- property: the entity whose interact flips it (a wall plate, the shade)
 Lamp.LUMEN_TO_INTENSITY = 0.015
 
 S.lamps = S.lamps or {}
@@ -66,9 +67,12 @@ function Lamp:on_event(name, p)
         end
     elseif name == "fuse_replaced" then
         if p and p.circuit == self.circuit then S.power[self.circuit] = true end
-    elseif name == "interact" and p and p.name == self.entity.name then
+    elseif name == "interact" and p and (p.name == self.entity.name or (self.switch and p.name == self.switch)) then
         self.on = not self.on
-        audio.play("audio/sfx/switch.wav", { volume = 0.5, bus = "Sfx", position = self.entity.world_position })
+        -- The two halves of a shaded lamp share one switch: only the first plays the click.
+        if not (self.switch and string.find(self.entity.name, " Downlight", 1, true)) then
+            audio.play("audio/sfx/switch.wav", { volume = 0.5, bus = "Sfx", position = self.entity.world_position })
+        end
     end
 end
 

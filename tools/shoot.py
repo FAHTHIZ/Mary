@@ -32,6 +32,11 @@ SHOTS = {
     # The opening (opening.luau): sitting on the edge of his bed, toward the door; standing, the pane.
     "pauls_room":   (6.30, UP + 1.22, 1.05, 126, -14),
     "pauls_window": (5.9, UP + 1.68, 1.4, 11, -8),
+    # Set dressing (PRODUCTION_BIBLE §3.3): the crucifix and palm, her dresser, the kitchen back wall.
+    "crucifix":     (1.5, UP + 1.55, 1.05, 90, -5),
+    "dresser":      (1.7, UP + 1.5, 1.7, -55, -22),
+    "kitchen_back": (2.85, 1.45, 8.3, 180, -14),
+    "sacred_heart": (1.7, 1.55, 3.5, 90, -4),
 }
 
 

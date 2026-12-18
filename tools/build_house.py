@@ -160,7 +160,7 @@ def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
     return ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
 
 
-def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False):
+def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False, switch=None):
     """A 60 W incandescent bulb: about 800 lm at about 2700 K (PHYSICAL_REALISM.md section 6).
     VICTUS point-light intensity is in engine units; LUMEN_TO_INTENSITY is calibrated so that
     800 lm gives about 150 lux at 1 m (800 / 4 pi sr = 64 cd plus inter-reflection in a small room
@@ -180,23 +180,32 @@ def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=Fa
                                       "range": 9, "shadows": shadows, "radius": 0.06,
                                       "inner_angle_degrees": cone[0], "outer_angle_degrees": cone[1]},
                             "Script": {"script": "scripts/lamp.luau", "enabled": True,
-                                       "properties": {"lumens": lm, "on": on}}},
+                                       "properties": {"lumens": lm, "on": on, "switch": name + " Shade"}}},
                        (x, py, z), rot=rot, tags=["lamp"])
         lamp = half(name, "point", y + 0.45, lumens * 0.6, (0, 0, 0, 1), (20, 30))
         half(name + " Downlight", "spot", y, lumens * 0.4, (-0.70710678, 0, 0, 0.70710678), (50, 75))
         sr = renderer([0.85, 0.72, 0.52, 1], None, 0.95, shadows=False, lightmapped=False)
         sr["primitive"] = "cylinder"
-        ent(name + " Shade", {"MeshRenderer": sr}, (x, y + 0.04, z), scale=(0.30, 0.22, 0.30), tags=["lampshade"])
+        # Interact on the shade: the switch under it (lamp.luau).
+        ent(name + " Shade", {"MeshRenderer": sr}, (x, y + 0.04, z), scale=(0.30, 0.22, 0.30),
+            tags=["lampshade", "interactable", "light_switch"])
         br = renderer([0.42, 0.36, 0.30, 1], None, 0.4, shadows=True, lightmapped=False)
         br["primitive"] = "cylinder"   # a turned-wood base from the table top up into the shade
         ent(name + " Base", {"MeshRenderer": br}, (x, y - 0.17, z), scale=(0.10, 0.20, 0.10))
         return lamp
+    # switch: a wall plate or pull chain (x0, y0, z0, x1, y1, z1) named "<name> Switch", or
+    # None (Paul cannot reach it).
+    props = {"lumens": lumens, "on": on}
+    tags = ["lamp"]
+    if switch:
+        props["switch"] = name + " Switch"
+        box(name + " Switch", *switch, [0.86, 0.83, 0.74, 1], solid=False, rough=0.35,
+            tags=["interactable", "light_switch"])
     return ent(name, {"Light": {"type": "point", "color": [r, g, b, 1], "intensity": lumens * LUMEN_TO_INTENSITY if on else 0,
                                 "range": 9, "shadows": shadows, "radius": 0.03,
                                 "inner_angle_degrees": 20, "outer_angle_degrees": 30},
-                      "Script": {"script": "scripts/lamp.luau", "enabled": True,
-                                 "properties": {"lumens": lumens, "on": on}}},
-               (x, y, z), tags=["lamp"])
+                      "Script": {"script": "scripts/lamp.luau", "enabled": True, "properties": props}},
+               (x, y, z), tags=tags)
 
 
 def kelvin_rgb(k):
@@ -504,7 +513,8 @@ def kitchen_1979():
             box(f"{n} Back Post {int(lz * 100)}", bx - 0.011, 0.47, cz + lz - 0.011, bx + 0.011, 0.90, cz + lz + 0.011, CHROME, "metal", solid=False, rough=0.25)
         box(n + " Back", bx - 0.025, 0.68, cz - 0.19, bx + 0.025, 0.89, cz + 0.19, VINYL, solid=False, rough=0.45)
 
-box("Wall Phone", 3.0 + 0.0, 1.45, 5.06, 3.18, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
+# On the wall beside the hall door (it hung 10 cm into the doorway at x 3.0).
+box("Wall Phone", 2.76, 1.45, 5.06, 2.94, 1.7, 5.12, [0.85, 0.8, 0.6, 1], tags=["phone", "interactable"])
 box("Answering Machine", 2.2, 0.914, 9.5, 2.45, 0.97, 9.7, [0.15, 0.15, 0.15, 1], solid=False,
     tags=["answering_machine", "interactable"])
 # Front room
@@ -531,11 +541,16 @@ box("Canning Shelf Board", 0.4, CELLAR + 1.06, 7.5, 0.62, CELLAR + 1.1, 9.8, [0.
 # --- lights (60 W bulbs; the upstairs hall bulb is dead, as written in the story)
 bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450, shade=True)   # 40 W bedside lamp
 bulb("Hall Bulb (dead)", 3.6, UP + CEIL - 0.25, 4.75, on=False)
-bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False)
-bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False)
-bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True)
+# Wall switches (GAME_DESIGN section 17: turning a light off closes every window in its room),
+# a plate at 1.2 m on the latch side of each door, on the room side of the wall.
+bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False,
+     switch=(2.20, UP + 1.14, 5.355, 2.27, UP + 1.255, 5.365))
+bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False,
+     switch=(5.90, UP + 1.14, 4.135, 5.97, UP + 1.255, 4.145))
+bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True,
+     switch=(3.96, 1.14, 5.055, 4.03, 1.255, 5.065))
 bulb("Front Room Lamp", 2.6, 1.2, 0.5, lumens=800, on=False)
-bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True)
+bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True, switch=(3.494, -0.95, 6.494, 3.506, -0.38, 6.506))   # its pull chain
 bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False)
 # Paul's room at 1:58: his bulb is off and the hall bulb is dead, so the only light that reaches
 # him is Mary's lamp, down the hall and through his open door, bounced off the hall walls. VICTUS
@@ -830,7 +845,7 @@ NOTE = [0.93, 0.92, 0.84, 1]
 for name, (x0, y0, z0, x1, y1, z1), nid in (
         ("Lorraine's Note", (1.62, UP + 1.10, 4.13, 1.78, UP + 1.30, 4.135), "door"),
         ("Note on the Fridge", (4.65, 1.30, 9.245, 4.80, 1.45, 9.25), "fridge"),
-        ("Note on the Nightstand", (1.35, UP + 0.70, 0.75, 1.50, UP + 0.705, 0.86), "nightstand"),
+        ("Note on the Nightstand", (1.27, UP + 0.70, 0.92, 1.42, UP + 0.705, 1.03), "nightstand"),   # clear of the alarm clock
         ("Note on the Fuse Box", (7.235, CELLAR + 1.48, 7.05, 7.24, CELLAR + 1.62, 7.18), "fuse_box"),
         # research/08 C13: taped to the corner of the bathroom cabinet glass; by the swabs.
         ("Note on the Medicine Cabinet", (1.62, UP + 1.38, 9.838, 1.74, UP + 1.50, 9.843), "lamps"),
@@ -1044,9 +1059,51 @@ model_in("Recliner Model", PH + "rockingchair_01/Rockingchair_01.gltf", 225, "Re
 model_in("Canning Shelves Model", PH + "shelf_01/Shelf_01.gltf", 90, "Canning Shelves", fit="height")
 # Set dressing with no gameplay box of its own.
 model_in("Alarm Clock", PH + "alarm_clock_01/alarm_clock_01.gltf", 120, at=(1.40, 3.11 + 0.35, 0.72), size=(0.12, 0.13, 0.12))
-model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(3.2, 1.85, 9.875), size=(0.3, 0.3, 0.05))
+# On the back wall between the counter and the back door (it hung half over the doorway, 10 cm
+# off the wall), flush to the plaster.
+model_in("Kitchen Wall Clock", PH + "wall_clock/wall_clock.gltf", 180, at=(2.9, 1.75, 9.97), size=(0.3, 0.3, 0.05))
 # (The Poly Haven "wooden stool" was a carved gothic chair; kitchen_1979() builds dinette chairs.)
 kitchen_1979()
+
+
+def devotion_and_care():
+    """PRODUCTION_BIBLE §3.3: the objects that make this one family's house. Slovak-American
+    Catholic, Lake County steel town; the hospice things beside the holy ones. Each is tagged
+    `keepsake` so fixtures.luau can say what Paul knows about it."""
+    WOOD = [0.24, 0.15, 0.08, 1]
+    BRASS = [0.66, 0.52, 0.24, 1]
+    IVORY = [0.86, 0.82, 0.72, 1]
+    K = ["keepsake", "interactable"]
+    # The crucifix over her bed (west wall at the head), a dried Palm Sunday palm behind it.
+    y = UP + 1.40
+    box("Crucifix", 0.0, y, 0.985, 0.022, y + 0.32, 1.015, WOOD, "planks", solid=False, rough=0.5, tags=K)
+    box("Crucifix Arm", 0.0, y + 0.20, 0.915, 0.022, y + 0.226, 1.085, WOOD, "planks", solid=False, rough=0.5)
+    box("Crucifix Corpus", 0.022, y + 0.07, 0.993, 0.030, y + 0.215, 1.007, IVORY, solid=False, rough=0.4)
+    box("Crucifix Palm", 0.0, y + 0.12, 1.016, 0.006, y + 0.46, 1.034, [0.62, 0.55, 0.32, 1], solid=False, rough=0.9)
+    # Her dresser on the stairwell wall, the Infant of Prague on it in green (ordinary time),
+    # and the chux pads Lorraine brought, still in their sleeve.
+    box("Mary's Dresser", 2.45, UP, 0.30, 2.94, UP + 0.86, 1.35, [0.33, 0.23, 0.14, 1], "planks", rough=0.6)
+    top = UP + 0.86
+    box("Infant of Prague", 2.62, top, 0.50, 2.76, top + 0.04, 0.64, BRASS, "metal", solid=False, rough=0.35, tags=K)
+    box("Infant of Prague Robe", 2.645, top + 0.04, 0.525, 2.735, top + 0.24, 0.615, [0.12, 0.36, 0.18, 1], solid=False, rough=0.6)
+    box("Infant of Prague Face", 2.668, top + 0.24, 0.548, 2.712, top + 0.285, 0.592, [0.88, 0.74, 0.62, 1], solid=False, rough=0.5)
+    box("Infant of Prague Crown", 2.66, top + 0.285, 0.54, 2.72, top + 0.33, 0.60, BRASS, "metal", solid=False, rough=0.3)
+    box("Chux Pads", 2.50, top, 0.95, 2.88, top + 0.11, 1.28, [0.80, 0.86, 0.92, 1], solid=False, rough=0.35, tags=K)
+    # The Sacred Heart in the front room (west wall, north of the window).
+    box("Sacred Heart", 0.0, 1.38, 3.30, 0.025, 1.86, 3.68, [0.42, 0.30, 0.12, 1], "planks", solid=False, rough=0.4, tags=K)
+    box("Sacred Heart Print", 0.025, 1.42, 3.34, 0.03, 1.82, 3.64, [0.55, 0.18, 0.14, 1], solid=False, rough=0.7)
+    # St. John the Baptist's parish calendar, still on November 1998 (kitchen back wall).
+    box("Parish Calendar", 1.90, 1.25, 9.992, 2.24, 1.70, 10.0, [0.90, 0.88, 0.80, 1], solid=False, rough=0.9, tags=K)
+    box("Parish Calendar Picture", 1.93, 1.50, 9.990, 2.21, 1.67, 9.992, [0.30, 0.38, 0.55, 1], solid=False, rough=0.8)
+    # Walter's Calder Works lunch pail by the back door, never moved since 1984.
+    box("Walter's Lunch Pail", 2.70, 0.0, 9.68, 2.98, 0.17, 9.86, [0.20, 0.22, 0.22, 1], "metal", rough=0.45, tags=K)
+    box("Walter's Lunch Pail Lid", 2.71, 0.17, 9.69, 2.97, 0.23, 9.85, [0.22, 0.24, 0.24, 1], "metal", solid=False, rough=0.45)
+    box("Walter's Lunch Pail Handle", 2.80, 0.23, 9.765, 2.88, 0.25, 9.775, [0.6, 0.6, 0.58, 1], "metal", solid=False, rough=0.3)
+    # The plastic runner on the upstairs hall carpet, from her door to the bathroom's.
+    box("Hall Runner", 0.4, UP + 0.003, 4.45, 7.0, UP + 0.006, 5.05, [0.58, 0.55, 0.48, 1], solid=False, rough=0.12)
+
+
+devotion_and_care()
 model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
 
 # --- surfaces: photoscanned CC0 materials (ambientCG, Poly Haven) in world-space triplanar

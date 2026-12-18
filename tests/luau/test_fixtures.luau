@@ -24,4 +24,11 @@ function T.cold_water_once_every_ten_minutes()
     assert(F.sink_ready(100, 100 + 600))
 end
 
+function T.every_keepsake_in_the_house_has_a_line()
+    assert(F.kind({ "keepsake", "interactable" }, nil) == "keepsake")
+    for _, n in { "Crucifix", "Infant of Prague", "Chux Pads", "Sacred Heart", "Parish Calendar", "Walter's Lunch Pail" } do
+        assert(type(F.KEEPSAKES[n]) == "string", n)
+    end
+end
+
 return T

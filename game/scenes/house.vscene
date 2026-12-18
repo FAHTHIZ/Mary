@@ -16583,7 +16583,7 @@
     },
     "Transform": {
      "position": [
-      3.09,
+      2.8499999999999996,
       1.575,
       5.09
      ],
@@ -17344,7 +17344,8 @@
      "enabled": true,
      "properties": {
       "lumens": 270.0,
-      "on": true
+      "on": true,
+      "switch": "Mary's Room Lamp Shade"
      }
     },
     "Transform": {
@@ -17394,7 +17395,8 @@
      "enabled": true,
      "properties": {
       "lumens": 180.0,
-      "on": true
+      "on": true,
+      "switch": "Mary's Room Lamp Shade"
      }
     },
     "Transform": {
@@ -17458,7 +17460,7 @@
      ]
     },
     "Tags": {
-     "tags": "lampshade"
+     "tags": "lampshade interactable light_switch"
     }
    }
   },
@@ -17552,6 +17554,48 @@
    }
   },
   {
+   "uuid": "fc313232-fc73-54d4-9dd3-2f6f357458af",
+   "name": "Bathroom Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.2350000000000003,
+      3.9555,
+      5.36
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.06999999999999984,
+      0.11500000000000021,
+      0.009999999999999787
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
+    }
+   }
+  },
+  {
    "uuid": "5ddc5075-cfdc-571f-bdf7-f1c8bc0b9415",
    "name": "Bathroom Bulb",
    "components": {
@@ -17575,7 +17619,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": false
+      "on": false,
+      "switch": "Bathroom Bulb Switch"
      }
     },
     "Transform": {
@@ -17598,6 +17643,48 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "659f4b9b-edc3-5983-98fd-0caf2ef6fad1",
+   "name": "Paul's Room Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.9350000000000005,
+      3.9555,
+      4.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0699999999999994,
+      0.11500000000000021,
+      0.009999999999999787
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
     }
    }
   },
@@ -17625,7 +17712,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": false
+      "on": false,
+      "switch": "Paul's Room Bulb Switch"
      }
     },
     "Transform": {
@@ -17648,6 +17736,48 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "4b948e3d-84af-5794-bb6f-581b18f6ba4d",
+   "name": "Kitchen Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.995,
+      1.1974999999999998,
+      5.0600000000000005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07000000000000028,
+      0.11499999999999999,
+      0.010000000000000675
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
     }
    }
   },
@@ -17675,7 +17805,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": true
+      "on": true,
+      "switch": "Kitchen Bulb Switch"
      }
     },
     "Transform": {
@@ -17752,6 +17883,48 @@
    }
   },
   {
+   "uuid": "5520ba9b-2b31-56f3-bc14-42ae8a0af2fc",
+   "name": "Cellar Bulb Switch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.665,
+      6.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.011999999999999567,
+      0.57,
+      0.012000000000000455
+     ]
+    },
+    "Tags": {
+     "tags": "interactable light_switch"
+    }
+   }
+  },
+  {
    "uuid": "608693bc-5412-539c-b95d-a37d0c12476f",
    "name": "Cellar Bulb",
    "components": {
@@ -17775,7 +17948,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": false
+      "on": false,
+      "switch": "Cellar Bulb Switch"
      }
     },
     "Transform": {
@@ -22636,9 +22810,9 @@
     },
     "Transform": {
      "position": [
-      1.425,
+      1.345,
       3.4605,
-      0.8049999999999999
+      0.9750000000000001
      ],
      "rotation": [
       0,
@@ -24252,9 +24426,9 @@
    "components": {
     "Transform": {
      "position": [
-      3.2,
-      2.0,
-      9.897101896751357
+      2.9,
+      1.9,
+      9.992101896751358
      ],
      "rotation": [
       0,
@@ -26603,6 +26777,810 @@
       0.04999999999999982,
       0.20999999999999996,
       0.3800000000000008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6783f281-acf7-5829-90b2-a232aee1c2f1",
+   "name": "Crucifix",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.389,
+      0.44,
+      0.502,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.011,
+      4.318,
+      1.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.3200000000000003,
+      0.029999999999999916
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "53b638b0-55dc-516c-8558-251c5add9777",
+   "name": "Crucifix Arm",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.389,
+      0.44,
+      0.502,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.011,
+      4.3709999999999996,
+      1.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.022,
+      0.0259999999999998,
+      0.16999999999999993
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dde44d22-f5c6-5fb0-aa37-287f4c6ee058",
+   "name": "Crucifix Corpus",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.82,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.026,
+      4.3004999999999995,
+      1.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.14499999999999957,
+      0.013999999999999901
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "808364ad-ad7d-57c4-9939-a5166aaf6f6b",
+   "name": "Crucifix Palm",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.55,
+      0.32,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.003,
+      4.4479999999999995,
+      1.025
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.33999999999999986,
+      0.018000000000000016
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a7cfa8f7-e1ce-52a5-9ffd-167eb1406f41",
+   "name": "Mary's Dresser",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.534,
+      0.674,
+      0.878,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.6950000000000003,
+      3.1879999999999997,
+      0.8250000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.48999999999999977,
+      0.8599999999999999,
+      1.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1f7a733f-6c55-5511-a5ca-be46def01610",
+   "name": "Infant of Prague",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.66,
+      0.52,
+      0.24,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.638,
+      0.5700000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13999999999999968,
+      0.040000000000000036,
+      0.14
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "027ae42b-f46b-57a7-9f63-99d61d68809b",
+   "name": "Infant of Prague Robe",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.36,
+      0.18,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.758,
+      0.5700000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08999999999999986,
+      0.19999999999999973,
+      0.08999999999999997
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7ade1499-c1e7-5839-bcd5-4258abd4844d",
+   "name": "Infant of Prague Face",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.74,
+      0.62,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.6900000000000004,
+      3.8804999999999996,
+      0.5700000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000004,
+      0.04500000000000037,
+      0.04399999999999993
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "72c73058-b6b2-59f3-aed7-1c8101f5ba9d",
+   "name": "Infant of Prague Crown",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.66,
+      0.52,
+      0.24,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.6900000000000004,
+      3.9255,
+      0.5700000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.06000000000000005,
+      0.04499999999999993,
+      0.05999999999999994
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "765d072f-7277-53a5-842b-ba56f54c3cba",
+   "name": "Chux Pads",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.86,
+      0.92,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.673,
+      1.115
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3799999999999999,
+      0.10999999999999988,
+      0.33000000000000007
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "6b9a4df8-86f2-5126-8e4b-b1eb13b87566",
+   "name": "Sacred Heart",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      0.879,
+      0.752,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0125,
+      1.62,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.025,
+      0.4800000000000002,
+      0.38000000000000034
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "1d700e63-f5c2-55a6-aad8-0f571b95f833",
+   "name": "Sacred Heart Print",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.18,
+      0.14,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0275,
+      1.62,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0049999999999999975,
+      0.40000000000000013,
+      0.30000000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cc10113c-561c-5efc-ac33-19b3cb854e66",
+   "name": "Parish Calendar",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.9,
+      0.88,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.0700000000000003,
+      1.475,
+      9.996
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3400000000000003,
+      0.44999999999999996,
+      0.007999999999999119
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "a1d181ba-df09-51bd-9141-f57519b25394",
+   "name": "Parish Calendar Picture",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.3,
+      0.38,
+      0.55,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.07,
+      1.585,
+      9.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.28,
+      0.16999999999999993,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "acaa67f1-8e94-5ada-b787-f50b75b39d9a",
+   "name": "Walter's Lunch Pail",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.2,
+      0.22,
+      0.22,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.085,
+      9.77
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.2799999999999998,
+      0.17,
+      0.17999999999999972
+     ]
+    },
+    "Tags": {
+     "tags": "keepsake interactable"
+    }
+   }
+  },
+  {
+   "uuid": "29a042bc-0e19-5c67-910f-3b733f925df0",
+   "name": "Walter's Lunch Pail Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.22,
+      0.24,
+      0.24,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.2,
+      9.77
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.26000000000000023,
+      0.06,
+      0.16000000000000014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "39485d09-99b5-5755-a163-0b6dad6b12e3",
+   "name": "Walter's Lunch Pail Handle",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.6,
+      0.58,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.24,
+      9.77
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08000000000000007,
+      0.01999999999999999,
+      0.009999999999999787
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ac9e3ec-bf45-50a5-8768-f3372213f8b8",
+   "name": "Hall Runner",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.58,
+      0.55,
+      0.48,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.7,
+      2.7625,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      6.6,
+      0.0029999999999996696,
+      0.5999999999999996
      ]
     }
    }
