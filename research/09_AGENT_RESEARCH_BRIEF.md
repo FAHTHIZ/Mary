@@ -380,3 +380,22 @@ The scope includes the complete rendering pipeline, materials, lighting, shadows
 The assignment requires a current VICTUS/MARY capability audit, real hardware performance baselines, a realism test suite, a sequenced implementation roadmap and a decision log for engine changes. It explicitly separates implemented, runtime-verified, partial, documented-only and missing capabilities. It forbids invented benchmarks and broad unreviewed rewrites.
 
 **Execution order:** research and baseline first; physical/collision and character foundations; rendering calibration; atmosphere; character/interaction polish; aggressive profiling and optimization; full-game verification. The agent must continue beyond basic functionality and work iteratively until visual, physical and performance acceptance criteria are demonstrated.
+
+
+---
+
+## Mandatory Evil Banana collectibles, ambiguity and VOID easter-egg assignment
+
+The user has approved a hidden tribute to Evil Banana Studios and an optional secret result called **VOID**. Read and execute the design/implementation brief:
+
+[`design/SECRET_CONTENT_AND_VOID_ENDING.md`](../design/SECRET_CONTENT_AND_VOID_ENDING.md)
+
+The repository contains a proportion-preserving 384 × 256 WebP reference derived from the exact Evil Banana Studios logo supplied for this task at:
+
+[`game/assets/branding/evil_banana_studios_logo.webp`](../game/assets/branding/evil_banana_studios_logo.webp)
+
+This is a new workstream, not an already implemented feature. Inspect the scene, scripts, save API and all current ending paths before writing production code. Preserve the existing hidden Nerve design rather than adding a visible sanity meter. Preserve all six current endings, first correcting the Story Bible's missing STRANGER entry. Keep the main narrative's ambiguity intact: the player should be able to understand immediate events while forming competing theories about their larger meaning.
+
+The assignment covers eight physical, non-HUD Evil Banana collectibles; a fair but secret clue chain; persistent collection data that survives the per-night save deletion; an optional second-floor salt-ring ritual; a controlled five-minute wait and ten-second darkening transition; and a short photorealistic fourth-wall developer-room gag. The developer should express frustration through acting, typing, facepalming and posture, not injury or graphic head impacts. Do not use fake crashes, file-system tricks, usernames or external player data.
+
+Required evidence: final placement map; asset and interaction implementation; persistence tests across restarts and runs; ritual interruption/pause tests; ending precedence tests; regressions proving PALKO, VIGIL, STRANGER, ALONE, ENOUGH and SWEETHEART still resolve and play correctly; scene validation; performance check; and a blind discoverability playtest. Do not claim the feature is done until those checks pass.

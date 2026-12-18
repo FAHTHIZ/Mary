@@ -23,8 +23,8 @@ The design goal is blunt: **the most frightening game anyone has played.** We st
 |---|---|
 | `research/` | Studio research: game teardowns, fear science, the scariest games, genre study, weakness audit, the disturbing study (`08`), the horror excellence study of 12 games (`10`), the experience audit and vertical slice (`11`) |
 | `story/` | Story bible: world, characters, backstory, the night stage by stage, endings |
-| `design/` | Game design document, audio design document (with notes, frequencies, mix rules), the production bible (`PRODUCTION_BIBLE.md`: visual, asset, lighting, cinematic, audio and performance standards), the scare catalogue (`JUMPSCARE_CATALOGUE.md`) |
-| `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets) |
+| `design/` | Game design document, audio design document (with notes, frequencies, mix rules), the production bible (`PRODUCTION_BIBLE.md`: visual, asset, lighting, cinematic, audio and performance standards), the scare catalogue (`JUMPSCARE_CATALOGUE.md`), and `SECRET_CONTENT_AND_VOID_ENDING.md` (Evil Banana collectibles and optional VOID easter egg) |
+| `game/` | The VICTUS project (`victus.project`, scenes, Luau scripts, assets), including the Evil Banana logo reference in `game/assets/branding/` |
 | `tools/` | `build_house.py` (generates the house scene to real dimensions, stable uuids), `make_sweetheart.py` (the Sweetheart's mesh), `make_mary.py` (Mary: MakeHuman CC0 base mesh aged, posed, dressed and put to bed, with baked textures), `make_lino.py` (the 1979 kitchen vinyl), `shoot.py` (art-review stills), `synth_sfx.py` (synthesised placeholder effects), `test_luau.py` (Luau unit tests), `validate_scene.py` (physical checks: buried or unreachable interactables, stairs, doors, overlaps), `voice/` (Kokoro TTS pipeline) |
 | `third_party/` | Vendored CC0 data with its upstream, commit and licence (`makehuman_old`: the old-age MakeHuman targets Mary is built from) |
 | `ROADMAP.md` | Record of completed work and the ordered list of what is next, for Mary and VICTUS |

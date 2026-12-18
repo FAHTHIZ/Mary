@@ -386,3 +386,14 @@ Implemented in `scripts/silence.luau`. Walking makes no difference; only hurryin
 ## 27. Vigil mode
 
 C7. Chosen before the night. Disables lost minutes and fourth-wall events and softens stingers by 6 dB. Story, metrics and endings are unchanged. The menu says exactly that.
+
+
+## 28. Ambiguity, hidden discoveries and the Evil Banana secret
+
+MARY's immediate events must be legible, but its larger meaning must remain open to interpretation. Keep dialogue natural, specific, restrained and human: interruption, avoidance, remembered detail, silence and contradictory recollection are stronger than explanatory monologues. Do not resolve the Sweetheart's supernatural-versus-psychological ambiguity with a final lore dump. The player should be able to understand what they observed while continuing to debate what it means.
+
+The hidden stress system remains **Nerve**. Do not add a visible sanity bar, numeric readout, collectible counter or conventional quest checklist. Nerve is communicated through Paul's breathing, heartbeat, hand stability, movement, camera and speech. Audit the current design/code drift before tuning it: the design text and `scripts/nerve.luau` currently specify different dark-room drain values. Reconcile them against measured playtests and tests, and update both sources of truth together.
+
+The approved Evil Banana collectibles and optional VOID studio easter egg are specified in [`SECRET_CONTENT_AND_VOID_ENDING.md`](SECRET_CONTENT_AND_VOID_ENDING.md). This is an optional out-of-world tribute, not a new explanation for the Sweetheart and not a replacement for the six existing story endings. The eight objects are discoverable physical props, not HUD collectibles. The secret ritual must never interfere with a normal run unless the player has deliberately found all eight and completed the hidden sequence. Keep normal pause and quit behavior reliable; never fake a crash or inspect the player's files, account or identity.
+
+Implementation status is **not complete** merely because this design exists. The agent must audit the actual scene, persistence API, ending manager and tests before implementing it, then prove all six current endings remain intact.
