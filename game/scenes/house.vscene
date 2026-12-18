@@ -25680,7 +25680,7 @@
      ],
      "metallic": 0,
      "roughness": 0.5,
-     "cast_shadows": true,
+     "cast_shadows": false,
      "visible": true,
      "lightmapped": false
     },
@@ -26049,7 +26049,7 @@
      ],
      "metallic": 0,
      "roughness": 0.5,
-     "cast_shadows": true,
+     "cast_shadows": false,
      "visible": true,
      "lightmapped": false
     },
@@ -29860,7 +29860,7 @@
      ],
      "metallic": 0,
      "roughness": 0.5,
-     "cast_shadows": true,
+     "cast_shadows": false,
      "visible": true,
      "lightmapped": false
     },
@@ -29940,7 +29940,7 @@
      ],
      "metallic": 0,
      "roughness": 0.5,
-     "cast_shadows": true,
+     "cast_shadows": false,
      "visible": true,
      "lightmapped": false
     },

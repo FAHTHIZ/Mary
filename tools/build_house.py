@@ -985,6 +985,13 @@ def _gltf_nodes(rel):
     return g, first, parent, lo, hi
 
 
+def _glass(g, mesh, k):
+    """A see-through primitive (glTF alphaMode BLEND: a clock's glass, a lamp chimney). It must
+    not cast a shadow, or it darkens what it covers (the kitchen clock's face went black)."""
+    m = g["meshes"][mesh]["primitives"][k].get("material")
+    return m is not None and g.get("materials", [{}] * (m + 1))[m].get("alphaMode") == "BLEND"
+
+
 def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", lightmapped=False, tags=None):
     """Put the glTF `rel` (under assets/library) in place of the box `box_name`, or at `at`
     (x, floor y, z) sized `size` (sx, sy, sz). yaw: degrees about Y (0 = the model's own front,
@@ -1021,14 +1028,14 @@ def model_in(name, rel, yaw=0.0, box_name=None, at=None, size=None, fit="all", l
         prims = len(g["meshes"][n["mesh"]]["primitives"]) if "mesh" in n else 0
         if prims == 1:
             comps["MeshRenderer"] = {"mesh": model, "mesh_index": first[n["mesh"]], "base_color": [1, 1, 1, 1],
-                                     "metallic": 0, "roughness": 0.5, "cast_shadows": True, "visible": True,
+                                     "metallic": 0, "roughness": 0.5, "cast_shadows": not _glass(g, n["mesh"], 0), "visible": True,
                                      "lightmapped": lightmapped}
         e = ent(f"{name} / {n.get('name', i)}", comps, n.get("translation", (0, 0, 0)),
                 rot=n.get("rotation", (0, 0, 0, 1)), scale=n.get("scale", (1, 1, 1)), parent=par)
         for k in range(prims if prims > 1 else 0):
             ent(f"{name} / {n.get('name', i)}[{k}]",
                 {"MeshRenderer": {"mesh": model, "mesh_index": first[n["mesh"]] + k, "base_color": [1, 1, 1, 1],
-                                  "metallic": 0, "roughness": 0.5, "cast_shadows": True, "visible": True,
+                                  "metallic": 0, "roughness": 0.5, "cast_shadows": not _glass(g, n["mesh"], k), "visible": True,
                                   "lightmapped": lightmapped}}, parent=e)
         made[i] = e
         return e

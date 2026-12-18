@@ -36,6 +36,8 @@ SHOTS = {
     "crucifix":     (1.5, UP + 1.55, 1.05, 90, -5),
     "dresser":      (1.7, UP + 1.5, 1.7, -55, -22),
     "kitchen_back": (2.85, 1.45, 8.3, 180, -14),
+    "kitchen_clock": (2.9, 1.66, 9.35, 180, 6),     # the wall clock (glass casts no shadow)
+    "pill_box":      (0.6, 1.25, 9.15, 180, -38),
     "sacred_heart": (1.7, 1.55, 3.5, 90, -4),
 }
 
