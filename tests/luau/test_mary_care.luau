@@ -46,10 +46,10 @@ function T.dosing_never_lowers_the_stage_baseline()
 end
 
 function T.intonation_reads_her_state()
-    assert(Mary.utterance(0.9, false, "CALM", 0, 0.9) == "mary_pain")
+    assert(Mary.utterance(0.9, false, "RELAX", 0, 0.9) == "mary_pain")
     assert(Mary.utterance(0.2, true, "PEAK", 0, 0.9) == "mary_fear")
-    assert(Mary.utterance(0.2, true, "CALM", 40, 0.9) == "mary_recognition")
-    local id, vol = Mary.utterance(0.2, false, "CALM", 40, 0.9)
+    assert(Mary.utterance(0.2, true, "RELAX", 40, 0.9) == "mary_recognition")
+    local id, vol = Mary.utterance(0.2, false, "RELAX", 40, 0.9)
     assert(id == "mary_pain" and vol < 1)
 end
 
