@@ -150,6 +150,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 - Mary is a MakeHuman-based character (G-39, D-47, D-48) but still reads as a mannequin at the bedside: the face holds no expression shapes VICTUS Eyes/Expression can drive, and the gown is shrink-wrapped (research/15 P7). Paul has a reflection-only body and nothing in his own view (P8). The Sweetheart is a lofted mesh.
 - Touch controls and the mobile tier have not been run on a phone (G-44). No profile has been taken on a real GPU; every render here was on a software rasteriser.
 - Ambience and Foley are processed CC0 field recordings (G-34, `tools/build_audio.py`); only the call-progress tones, the monitor squeal and the tinnitus are synthesised. Voices are processed Kokoro reference reads: key lines (Mary's four intonations, "Palko", young Mary, Tess's call) need human actors (G-43).
+- The state of the game (about 40 % of the finished game), consolidated findings and the current work order are [research/16](research/16_STATE_OF_THE_GAME_AND_ROADMAP.md). Mobile performance is parked by owner direction (G-44 and research/14's phone plan wait).
 - The realism audit, baseline plan and roadmap are [research/13](research/13_REALISM_AND_RENDERING_AUDIT.md), [14](research/14_PERFORMANCE_BASELINE.md) and [15](research/15_REALISM_IMPLEMENTATION_ROADMAP.md).
 - Light levels use an uncalibrated `LUMEN_TO_INTENSITY` of 0.015 in `tools/build_house.py`.
 - Mirrors, markers and small props lack colliders; interaction uses view-cone proximity.
