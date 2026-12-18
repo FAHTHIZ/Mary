@@ -109,9 +109,10 @@ function Sweet:act_log(id, a)
         pos = if a.spot then { a.spot.x, a.spot.y, a.spot.z } else nil })
 end
 
-function Sweet:act_end(a, how)
+-- reason (an abort): "seen" (he looked at the spot) or "busy" (the body was taken back).
+function Sweet:act_end(a, how, reason)
     self:act_log(if how == "done" then "act_done" else "act_abort", a)
-    events.emit(if how == "done" then "act_done" else "act_abort", { id = a.id, kind = a.kind, name = a.name })
+    events.emit(if how == "done" then "act_done" else "act_abort", { id = a.id, kind = a.kind, name = a.name, reason = reason })
     self.act = nil
     S.act_busy = false
     self.pos = nil   -- it goes back to its places from here, by the usual rules
@@ -122,7 +123,7 @@ function Sweet:update_act(dt)
     local a = self.act
     if not a then return false end
     -- The Hag, the edge of vision and the endings take the body back: the act is left undone.
-    if S.paralysis == true or self.edge or not S.mary.alive then self:act_end(a, "abort") return false end
+    if S.paralysis == true or self.edge or not S.mary.alive then self:act_end(a, "abort", "busy") return false end
     for _, what in Acts.step(a, dt, self:spot_seen(a.spot)) do
         if what == "step" then
             -- Steps are heard from the spot's side of the house: where it is going, not where it was.
@@ -144,7 +145,7 @@ function Sweet:update_act(dt)
         elseif what == "done" then
             self:act_end(a, "done")
         elseif what == "abort" then
-            self:act_end(a, "abort")
+            self:act_end(a, "abort", "seen")
         end
     end
     S.sweetheart_where = "act"
@@ -510,12 +511,14 @@ end
 
 function Sweet:on_event(name, p)
     if name == "act_request" and p and p.at and Acts.KINDS[p.kind] then
+        -- reason: "busy" (its body is owned elsewhere: another act, the edge of vision, the Hag,
+        -- 1943) or "no_spot" (nowhere out of sight to stand beside the thing).
         if self.act or self.edge or S.paralysis == true or S.scene_1943 then
-            events.emit("act_abort", { kind = p.kind, name = p.name })
+            events.emit("act_abort", { kind = p.kind, name = p.name, reason = "busy" })
             return
         end
         local spot = self:act_spot(p.at, Acts.KINDS[p.kind].stand)
-        if not spot then events.emit("act_abort", { kind = p.kind, name = p.name }) return end
+        if not spot then events.emit("act_abort", { kind = p.kind, name = p.name, reason = "no_spot" }) return end
         self.act = Acts.new(p.kind, p.name, spot, self.pos)
         self.act.at = p.at
         S.act_busy = true

@@ -51,6 +51,8 @@ function Memory:start()
         if e then self.doors[n] = e end
     end
     self.recorded = false
+    self.beats = self.beats or {}   -- posture beats sent, by Stage (anomalies.luau, X02)
+    self.beat_failed = {}           -- by Stage: "kind:name" of beat changes that were refused
     self.tap = scene.find("Bathroom Tap Water")
     self.sink = scene.find("Sink")
     -- The Zenith: the model and its dark screen turn together about the cabinet's centre.
@@ -154,7 +156,8 @@ function Memory:act_at(o)
 end
 
 -- Try one change: choose it and send the Sweetheart to make it. Returns true if it was sent.
-function Memory:change()
+-- beat: the posture beat (X02): the change nearest Paul, so it lands while his eyes are on her.
+function Memory:change(beat)
     if S.act_busy or self.pending then return false end
     local options = {}
     -- Photos: two neighbours, both out of sight, trade places.
@@ -185,8 +188,24 @@ function Memory:change()
         table.insert(options, { kind = "tv", name = "Zenith TV" })
     end
     if #options == 0 then return false end
-    local o = options[math.random(1, #options)]
-    local at = self:act_at(o)
+    local o, at
+    if beat and S.paul and S.paul.valid then
+        local placed = {}
+        local failed = self.beat_failed[S.stage] or {}
+        for _, c in options do
+            local p = self:act_at(c)
+            if p and not failed[c.kind .. ":" .. (c.name or "Hall Photos")] then
+                table.insert(placed, { o = c, at = p })
+            end
+        end
+        if #placed == 0 then return false end
+        local first = A.nearest_first(placed, S.paul.position)[1]
+        o, at = first.o, first.at
+        o.beat = S.stage
+    else
+        o = options[math.random(1, #options)]
+        at = self:act_at(o)
+    end
     if not at then return false end
     o.name = o.name or "Hall Photos"
     self.pending = o
@@ -197,6 +216,9 @@ end
 -- The act is done: the change is made now, by its hands.
 function Memory:apply(o)
     table.insert(S.events_log, { id = "consequence", t = S.clock, kind = o.kind, name = o.name })
+    if o.beat then   -- X02: the beat landed (its act was done, so the change is real)
+        table.insert(S.events_log, { id = "posture_beat", t = S.clock, kind = o.kind, name = o.name, stage = o.beat })
+    end
     if o.kind == "photos" then
         self.order = A.swapped(self.order, o.i, o.i + 1)
         self:place_photos()
@@ -228,7 +250,11 @@ function Memory:update(dt)
     end
     self.since += dt
     local busy = S.posture ~= nil and time.now() < S.posture.until_t
-    if A.may_change(S.stage, S.director_state, self.since, dt, math.random(), busy) and self:change() then
+    if S.mary.alive ~= false and A.posture_beat(S.stage, busy, self.beats) and time.now() >= (self.beat_retry_at or 0)
+        and self:change(true) then
+        self.beats[S.stage] = true
+        self.since = 0
+    elseif A.may_change(S.stage, S.director_state, self.since, dt, math.random(), busy) and self:change() then
         self.since = 0
     end
     -- Restored facts close; noticed ones left alone push the Director.
@@ -273,6 +299,19 @@ function Memory:on_event(name, p)
             return
         elseif name == "act_abort" then
             -- Seen, or nowhere to stand: nothing moved. It may try again a little sooner.
+            -- A posture beat that failed is still owed: it tries again a second later, in this
+            -- task or the next one in the Stage. If that change itself could not be made (no floor
+            -- out of sight to stand on, or he saw the spot), the beat moves on to the next nearest
+            -- change instead of asking for the same one again. A body busy elsewhere (the Hag, the
+            -- edge of vision) is not the change's fault.
+            if o.beat then
+                self.beats[o.beat] = nil
+                self.beat_retry_at = time.now() + 1
+                if p.reason ~= "busy" then
+                    self.beat_failed[o.beat] = self.beat_failed[o.beat] or {}
+                    self.beat_failed[o.beat][o.kind .. ":" .. o.name] = true
+                end
+            end
             self.pending = nil
             self.since = math.max(0, A.GAP - 20)
             return
@@ -291,13 +330,17 @@ function Memory:on_event(name, p)
 end
 
 function Memory:save_state()
-    return { order = self.order, open = self.open, doors = self.baseline.doors, recorded = self.recorded }
+    local beats = {}
+    for st, v in self.beats do if v then table.insert(beats, st) end end
+    return { order = self.order, open = self.open, doors = self.baseline.doors, recorded = self.recorded, beats = beats }
 end
 
 function Memory:load_state(d)
     if type(d) ~= "table" then return end
     if d.order and #d.order == #self.photos then self.order = d.order self:place_photos() end
     self.open = d.open or {}
+    self.beats = {}
+    for _, st in d.beats or {} do self.beats[st] = true end
     if d.recorded then self.baseline.doors = d.doors or {} self.recorded = true end
     -- S.tap_running comes back with the night snapshot; the water has to be heard again.
     if S.tap_running and self.tap then self.tap:play_audio() end

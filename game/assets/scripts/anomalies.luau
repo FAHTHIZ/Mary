@@ -31,6 +31,28 @@ function Anomalies.may_change(stage, director_state, since, dt, r, busy)
     return r < Anomalies.CHANCE_PER_S * dt * (if busy then Anomalies.BUSY_BOOST else 1)
 end
 
+-- The posture beat (JUMPSCARE_CATALOGUE X02, research/16 R16-5, research/11 issue 4): the
+-- bedside must stop being safe. In Stage III and again in Stage IV, the first care task he does
+-- (eyes down at her for its seconds, posture.luau) is answered: the house changes behind him in
+-- those seconds, whatever the Director's state and however recently it last moved. Once per
+-- Stage. done: { [stage] = true } for the Stages whose beat has been sent.
+Anomalies.BEAT_STAGES = { [3] = true, [4] = true }
+
+function Anomalies.posture_beat(stage, busy, done)
+    if not busy or not Anomalies.BEAT_STAGES[stage or 0] then return false end
+    return not (done and done[stage])
+end
+
+-- Order candidate changes for a beat: the nearest to Paul first, so its steps are few and the
+-- change lands in the task's seconds (or as he lifts his head). options: { {at = vector}, ... }.
+function Anomalies.nearest_first(options, from)
+    local out = table.clone(options)
+    table.sort(out, function(a, b)
+        return vector.magnitude(a.at - from) < vector.magnitude(b.at - from)
+    end)
+    return out
+end
+
 -- Is the fact back as it was? (photo order: list of names; door: open boolean)
 function Anomalies.same(a, b)
     if type(a) ~= "table" then return a == b end

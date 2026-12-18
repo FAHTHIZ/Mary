@@ -42,4 +42,30 @@ function T.noticed_then_ignored_once()
     assert(A.tick(a, 900, false) == nil, "pushes only once")
 end
 
+-- X02, the posture beat: in Stage III and IV the first care task is answered, once per Stage.
+function T.posture_beat_once_per_stage_three_and_four()
+    assert(not A.posture_beat(2, true, {}), "not before Stage III")
+    assert(not A.posture_beat(5, true, {}), "not in Stage V")
+    assert(not A.posture_beat(3, false, {}), "only while his eyes are on a task")
+    assert(A.posture_beat(3, true, {}) and A.posture_beat(4, true, {}))
+    assert(not A.posture_beat(3, true, { [3] = true }), "once per Stage")
+    assert(A.posture_beat(4, true, { [3] = true }), "Stage IV has its own")
+    assert(A.posture_beat(3, true, nil))
+end
+
+function T.posture_beat_ignores_the_director_and_the_gap()
+    -- may_change would refuse here (RELAX, just after a change); the beat does not ask it.
+    assert(not A.may_change(3, "RELAX", 0, 1, 0, true))
+    assert(A.posture_beat(3, true, {}))
+end
+
+function T.nearest_first_orders_by_distance_without_mutating()
+    local from = vector.create(0, 0, 0)
+    local opts = { { at = vector.create(5, 0, 0), n = "far" }, { at = vector.create(1, 0, 0), n = "near" },
+                   { at = vector.create(0, 0, 3), n = "mid" } }
+    local o = A.nearest_first(opts, from)
+    assert(o[1].n == "near" and o[2].n == "mid" and o[3].n == "far")
+    assert(opts[1].n == "far", "input order kept")
+end
+
 return T
