@@ -9,6 +9,7 @@ local Lamp = {}
 Lamp.lumens = 800
 Lamp.on = true
 Lamp.switch = nil   -- property: the entity whose interact flips it (a wall plate, the shade)
+Lamp.glow = 0       -- property: emissive strength of "<name> Glass" at full brightness (build_house.py fixture())
 Lamp.LUMEN_TO_INTENSITY = 0.015
 
 S.lamps = S.lamps or {}
@@ -28,6 +29,9 @@ function Lamp:start()
     -- A shaded lamp (build_house.py bulb(shade=True)): the fabric glows with the bulb.
     local shade = scene.find(self.entity.name .. " Shade")
     self.shade = if shade and shade.valid then shade else nil
+    -- A ceiling fixture's bulb or glass dish glows with the filament.
+    local glass = scene.find(self.entity.name .. " Glass")
+    self.glass = if glass and glass.valid and self.glow > 0 then glass else nil
     self:apply()
 end
 
@@ -40,6 +44,10 @@ function Lamp:apply()
     self.entity:set("Light", { intensity = self.lumens * self.LUMEN_TO_INTENSITY * l })
     if self.shade then
         self.shade:set_emissive(vector.create(1.0, 0.62, 0.30), 0.05 * l)
+    end
+    if self.glass then
+        -- A filament dims redder as it cools: colour follows the level, as in the fuse blow.
+        self.glass:set_emissive(vector.create(1.0, 0.55 + 0.17 * l, 0.25 + 0.18 * l), self.glow * l * l)
     end
 end
 

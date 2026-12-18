@@ -21,6 +21,7 @@ SHOTS = {
     "bathroom":     (2.2, UP + 1.6, 5.8, 160, -18),
     "stairs":       (3.5, 1.6, 5.2, 0, 22),
     "kitchen":      (5.3, 1.6, 7.2, 90, -12),
+    "kitchen_light": (3.6, 1.5, 5.7, 180, 28),    # the ceiling fixture over the table (R16-3)
     "front_room":   (2.7, 1.6, 3.6, 17, -10),
     "mary_bed":     (1.9, UP + 1.5, 2.9, 30, -25),
     # Bedside, from the chair: her face (tools/make_mary.py), the first close look the player gets.

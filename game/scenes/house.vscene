@@ -17504,6 +17504,162 @@
    }
   },
   {
+   "uuid": "5b70fa9d-2c29-5c78-bc93-e6af68f5bfc3",
+   "name": "Hall Bulb (dead) Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      5.2860000000000005,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d6a16c6-7697-5861-a8b6-7a41cb04663c",
+   "name": "Hall Bulb (dead) Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      5.1665,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.215,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7d9a3761-1a40-5d4a-a967-0be720d09262",
+   "name": "Hall Bulb (dead) Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.62,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      5.093,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.034,
+      0.03,
+      0.034
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "44f62887-1df3-5cf9-92d9-0be967c48c51",
+   "name": "Hall Bulb (dead) Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.92,
+      0.9,
+      0.86,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      5.048,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.06,
+      0.075,
+      0.06
+     ]
+    }
+   }
+  },
+  {
    "uuid": "88e14bb8-3f98-5df4-a31d-36c1a2fcbd28",
    "name": "Hall Bulb (dead)",
    "components": {
@@ -17527,7 +17683,8 @@
      "enabled": true,
      "properties": {
       "lumens": 800,
-      "on": false
+      "on": false,
+      "glow": 3.0
      }
     },
     "Transform": {
@@ -17550,6 +17707,162 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "af4cf493-9828-5245-9dbd-64b1368a0304",
+   "name": "Bathroom Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      5.2860000000000005,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3869a362-4b40-598d-a713-c4ff3d41c14a",
+   "name": "Bathroom Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      5.204,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.14,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b4dc8487-e1ea-5c7b-ad8b-e5c1277c2f7f",
+   "name": "Bathroom Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      5.128,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1bd31771-47d5-5a31-9ff5-f69b6230a9ad",
+   "name": "Bathroom Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.2,
+      5.088,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
     }
    }
   },
@@ -17620,6 +17933,7 @@
      "properties": {
       "lumens": 800,
       "on": false,
+      "glow": 2.5,
       "switch": "Bathroom Bulb Switch"
      }
     },
@@ -17643,6 +17957,162 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "ef36c15f-2137-51dd-baa6-a7eebdad8c97",
+   "name": "Paul's Room Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      5.2860000000000005,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d3bf98b4-d0fd-592e-969d-42f077bf5a79",
+   "name": "Paul's Room Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      5.179,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.19,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "569b9323-dcab-5a7a-8801-abb14ffce40b",
+   "name": "Paul's Room Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      5.078,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "de746475-9a60-51bd-85f8-6462b3ce12c1",
+   "name": "Paul's Room Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      5.038,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
     }
    }
   },
@@ -17713,6 +18183,7 @@
      "properties": {
       "lumens": 800,
       "on": false,
+      "glow": 2.5,
       "switch": "Paul's Room Bulb Switch"
      }
     },
@@ -17736,6 +18207,180 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "57a9498b-1ff3-5fdb-8424-1ea3ab31286e",
+   "name": "Kitchen Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      2.528,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d1c22d9d-9bf0-59e6-be27-3ba21a2fb231",
+   "name": "Kitchen Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      2.421,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.19,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2f912a9c-8549-52f2-89e2-8901ee6ebf2e",
+   "name": "Kitchen Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      2.32,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8a3c3292-cee8-519a-83f3-bda37aef79e9",
+   "name": "Kitchen Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.6,
+      2.2800000000000002,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
+    },
+    "MaterialOverrides": {
+     "uv_offset": [
+      0,
+      0
+     ],
+     "uv_scroll": [
+      0,
+      0
+     ],
+     "override_emissive": true,
+     "emissive": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "emissive_strength": 2.5
     }
    }
   },
@@ -17806,6 +18451,7 @@
      "properties": {
       "lumens": 800,
       "on": true,
+      "glow": 2.5,
       "switch": "Kitchen Bulb Switch"
      }
     },
@@ -18016,6 +18662,162 @@
    }
   },
   {
+   "uuid": "09458dd0-106f-5efe-b7bf-8977a9606860",
+   "name": "Cellar Bulb Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.23,
+      6.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "41449bfd-1a8a-5f5a-9cd3-f322a8746bf6",
+   "name": "Cellar Bulb Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.2995,
+      6.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.11499999999999999,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bbd25d95-4bdb-5801-baee-725b0698af17",
+   "name": "Cellar Bulb Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.62,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.323,
+      6.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.034,
+      0.03,
+      0.034
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6940ecc0-8b63-5074-80d9-425488d056c0",
+   "name": "Cellar Bulb Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.92,
+      0.9,
+      0.86,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      -0.368,
+      6.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.06,
+      0.075,
+      0.06
+     ]
+    }
+   }
+  },
+  {
    "uuid": "5520ba9b-2b31-56f3-bc14-42ae8a0af2fc",
    "name": "Cellar Bulb Switch",
    "components": {
@@ -18082,6 +18884,7 @@
      "properties": {
       "lumens": 800,
       "on": false,
+      "glow": 3.0,
       "switch": "Cellar Bulb Switch"
      }
     },
@@ -18105,6 +18908,162 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "ec1c6fcb-cc73-52ce-8b9c-4f0d96956391",
+   "name": "Stair Light Canopy",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.72,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      5.2860000000000005,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13,
+      0.024,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "16984b34-7993-55e2-a787-9dcc8a83ee27",
+   "name": "Stair Light Cord",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.09,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      5.179,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.012,
+      0.19,
+      0.012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "97dd53e2-5814-5898-81f4-496e6316932b",
+   "name": "Stair Light Holder",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.47,
+      0.32,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      5.078,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.035,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e0451a86-d0c5-5619-9e36-06797f0c7d9f",
+   "name": "Stair Light Glass",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      5.038,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.12,
+      0.3
+     ]
     }
    }
   },
@@ -18175,6 +19134,7 @@
      "properties": {
       "lumens": 800,
       "on": false,
+      "glow": 2.5,
       "switch": "Stair Light Switch"
      }
     },

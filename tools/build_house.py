@@ -166,7 +166,40 @@ def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
     return ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
 
 
-def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False, switch=None):
+def fixture(name, x, y, z, kind, drop, kelvin, on):
+    """What you see of a ceiling light (research/16 R16-3: every visible light has a visible
+    source). A painted canopy on the ceiling `drop` metres above the bulb centre, a cord or stem,
+    and the bulb itself: a bare pear-shaped A19 ("bare") or a frosted glass dish ("dome").
+    The glass is "<name> Glass"; lamp.luau makes it glow with the filament. Nothing here casts a
+    shadow or takes the lightmap, so the light inside it and the bake are unchanged."""
+    def part(nm, prim, pos, scl, col, rough, metal=0.0):
+        r = renderer(col, None, rough, metal, shadows=False, lightmapped=False)
+        r["primitive"] = prim
+        ent(nm, {"MeshRenderer": r}, pos, scale=scl)
+        return entities[-1]
+    top = y + drop
+    part(name + " Canopy", "cylinder", (x, top - 0.012, z), (0.13, 0.024, 0.13), [0.80, 0.78, 0.72, 1], 0.45)
+    stem = drop - (0.035 if kind == "bare" else 0.06)
+    if stem > 0.03:
+        part(name + " Cord", "cylinder", (x, top - 0.024 - stem / 2, z), (0.012, stem, 0.012), [0.10, 0.09, 0.08, 1], 0.6)
+    if kind == "bare":
+        part(name + " Holder", "cylinder", (x, y + 0.045, z), (0.034, 0.03, 0.034), [0.78, 0.74, 0.62, 1], 0.3)
+        g = part(name + " Glass", "sphere", (x, y, z), (0.06, 0.075, 0.06), [0.92, 0.90, 0.86, 1], 0.15)
+    else:
+        part(name + " Holder", "cylinder", (x, y + 0.03, z), (0.07, 0.035, 0.07), [0.55, 0.47, 0.32, 1], 0.35, 0.8)
+        g = part(name + " Glass", "sphere", (x, y - 0.01, z), (0.30, 0.12, 0.30), [0.93, 0.92, 0.88, 1], 0.3)
+    # Lit at the start: glow in the saved scene too (scripts are stripped in tools/shoot.py stills).
+    if on:
+        r, gg, b = kelvin_rgb(kelvin)
+        m = max(r, gg, b)
+        g["components"]["MaterialOverrides"] = {"uv_offset": [0, 0], "uv_scroll": [0, 0],
+                                                "override_emissive": True,
+                                                "emissive": [r / m, gg / m, b / m, 1],
+                                                "emissive_strength": 3.0 if kind == "bare" else 2.5}
+
+
+def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=False, switch=None,
+         fixture_kind=None, drop=0.25):
     """A 60 W incandescent bulb: about 800 lm at about 2700 K (PHYSICAL_REALISM.md section 6).
     VICTUS point-light intensity is in engine units; LUMEN_TO_INTENSITY is calibrated so that
     800 lm gives about 150 lux at 1 m (800 / 4 pi sr = 64 cd plus inter-reflection in a small room
@@ -202,6 +235,9 @@ def bulb(name, x, y, z, lumens=800, kelvin=2700, on=True, shadows=True, shade=Fa
     # switch: a wall plate or pull chain (x0, y0, z0, x1, y1, z1) named "<name> Switch", or
     # None (Paul cannot reach it).
     props = {"lumens": lumens, "on": on}
+    if fixture_kind:
+        fixture(name, x, y, z, fixture_kind, drop, kelvin, on)
+        props["glow"] = 3.0 if fixture_kind == "bare" else 2.5
     tags = ["lamp"]
     if switch:
         props["switch"] = name + " Switch"
@@ -546,21 +582,21 @@ box("Canning Shelf Board", 0.4, CELLAR + 1.06, 7.5, 0.62, CELLAR + 1.1, 9.8, [0.
 
 # --- lights (60 W bulbs; the upstairs hall bulb is dead, as written in the story)
 bulb("Mary's Room Lamp", 1.45, UP + 0.95, 0.85, lumens=450, shade=True)   # 40 W bedside lamp
-bulb("Hall Bulb (dead)", 3.6, UP + CEIL - 0.25, 4.75, on=False)
+bulb("Hall Bulb (dead)", 3.6, UP + CEIL - 0.25, 4.75, on=False, fixture_kind="bare")
 # Wall switches (GAME_DESIGN section 17: turning a light off closes every window in its room),
 # a plate at 1.2 m on the latch side of each door, on the room side of the wall.
-bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False,
+bulb("Bathroom Bulb", 1.2, UP + CEIL - 0.2, 7.5, on=False, fixture_kind="dome", drop=0.2,
      switch=(2.20, UP + 1.14, 5.355, 2.27, UP + 1.255, 5.365))
-bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False,
+bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False, fixture_kind="dome",
      switch=(5.90, UP + 1.14, 4.135, 5.97, UP + 1.255, 4.145))
-bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True,
+bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True, fixture_kind="dome",
      switch=(3.96, 1.14, 5.055, 4.03, 1.255, 5.065))
 # Walter's reading lamp on the side table by his recliner (it used to be a bare light in mid-air
 # by the front door, with nothing to see and nothing to switch). Off at 1:58; the shade is its switch.
 bulb("Front Room Lamp", 2.84, 0.82, 1.33, lumens=800, on=False, shade=True)
-bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True, switch=(3.494, -0.95, 6.494, 3.506, -0.38, 6.506))   # its pull chain
+bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True, fixture_kind="bare", drop=0.15, switch=(3.494, -0.95, 6.494, 3.506, -0.38, 6.506))   # its pull chain
 # Its plate is at the top of the flight, on the stairwell's east wall, where a hand coming up finds it.
-bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False,
+bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False, fixture_kind="dome",
      switch=(3.935, UP + 1.14, 3.93, 3.945, UP + 1.255, 4.00))
 # Paul's room at 1:58: his bulb is off and the hall bulb is dead, so the only light that reaches
 # him is Mary's lamp, down the hall and through his open door, bounced off the hall walls. VICTUS
