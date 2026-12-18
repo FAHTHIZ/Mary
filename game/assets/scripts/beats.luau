@@ -43,6 +43,9 @@ function Beats:on_event(name, p)
     elseif p.name == "Dressing Supplies" then
         if S.has_dressing then
             Voice.show("Foam pads, gauze, saline. He already has what he needs.", 2.5)
+        elseif S.mary.dressing_changed then
+            -- One change a night: the pad he put on is clean until Lorraine comes at ten.
+            Voice.show("Foam pads, gauze, saline. He changed it tonight; the new pad is clean.", 2.5)
         else
             S.has_dressing = true
             audio.play("audio/sfx/cloth_take.wav", { volume = 0.3, bus = "Sfx", position = nil })
