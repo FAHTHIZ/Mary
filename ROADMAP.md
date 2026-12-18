@@ -88,7 +88,7 @@ python3 tools/test_luau.py      # Luau unit tests (VICTUS=path/to/victus if not 
 | G-02 | Sweetheart mesh (tall coat figure) on the reflection-only layer; anchor logic switches between frontstage and backstage | R-02 | Done (D-19 switching, D-20 mesh) |
 | G-03 | `doors.luau`: reflectance from lighting (§17), towels as covers, open-door tracking | G-01 | Done (D-17); towels as physical covers are G-06 |
 | G-04 | Hand mirror (§18) | R-01 | Done (D-25) |
-| G-05 | Baseline facts and anomalies (§19) | G-03 | Done (D-29): photos and doors; the bathroom tap (D-43); TV angle and dropper position remain |
+| G-05 | Baseline facts and anomalies (§19) | G-03 | Done (D-29): photos and doors; the bathroom tap and the Zenith's angle (D-43); the dropper's position needs a visible kit first |
 | G-06 | Embroidered towels, Walter's notebook, rule knowledge (§20) | G-03 | Done (D-23 towels, D-24 notebook) |
 | G-07 | Dropper draw interaction (0.05 mL per 0.4 s) replacing the one-press dose | none | Done (D-28) |
 | G-08 | `design/JUMPSCARE_CATALOGUE.md` with every S and A event | none | Done (D-34) |

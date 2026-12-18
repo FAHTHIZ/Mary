@@ -80,6 +80,12 @@ function Fixtures:on_event(name, p)
         if water then water:stop_audio() end
         audio.play("audio/sfx/tap_close.wav", { volume = 0.5, bus = "Sfx", position = at })
         Voice.show("The cold tap is running hard. He did not leave it on.", 3)
+    elseif kind == "tv" and S.tv_turn then
+        -- The anomaly (house_memory.luau turns it back on this event).
+        S.tv_turn = nil
+        events.emit("tv_restore", {})
+        audio.play("audio/sfx/cloth_take.wav", { volume = 0.2, pitch = 0.6, bus = "Sfx", position = at })
+        Voice.show("The Zenith has been turned on its stand. He sets it square to Walter's recliner again.", 3.5)
     elseif kind == "sink" then
         audio.play("audio/sfx/tap_close.wav", { volume = 0.4, pitch = 1.15, bus = "Sfx", position = at })
         events.emit("sound", { kind = "water", position = at, volume = 0.3, source = "paul" })

@@ -50,6 +50,29 @@ function Memory:start()
     self.recorded = false
     self.tap = scene.find("Bathroom Tap Water")
     self.sink = scene.find("Sink")
+    -- The Zenith: the model and its dark screen turn together about the cabinet's centre.
+    self.tv = {}
+    local cab = scene.find("Zenith TV")
+    self.tv_pivot = cab and cab.position or nil
+    for _, n in { "Zenith TV Model", "Zenith Screen" } do
+        local e = scene.find(n)
+        if e then table.insert(self.tv, { e = e, pos = e.position, rot = e.rotation }) end
+    end
+end
+
+Memory.TV_TURN = 18   -- degrees: enough that its glass now holds the hall door, not her chair
+
+-- Turn the Zenith by `deg` from where it stood at 1:58 (0: put back). Positions turn about the
+-- cabinet's centre with the same yaw (VICTUS: +yaw takes +z toward +x).
+function Memory:turn_tv(deg)
+    if not self.tv_pivot then return end
+    local r = math.rad(deg)
+    local c, sn = math.cos(r), math.sin(r)
+    for _, t in self.tv do
+        local d = t.pos - self.tv_pivot
+        t.e.position = self.tv_pivot + vector.create(c * d.x + sn * d.z, d.y, -sn * d.x + c * d.z)
+        t.e.rotation = vector.create(t.rot.x, t.rot.y + deg, t.rot.z)
+    end
 end
 
 function Memory:record_doors()
@@ -133,6 +156,10 @@ function Memory:change()
         and S.room ~= "bathroom" and self:unseen(self.sink) then
         table.insert(options, { kind = "tap", name = "Bathroom Tap" })
     end
+    if #self.tv == 2 and not S.tv_turn and not self:is_open("tv") and S.room ~= "front_room"
+        and self:unseen(self.tv[2].e) then
+        table.insert(options, { kind = "tv", name = "Zenith TV" })
+    end
     if #options == 0 then return false end
     local o = options[math.random(1, #options)]
     if o.kind == "photos" then
@@ -140,6 +167,11 @@ function Memory:change()
         self:place_photos()
         table.insert(self.open, { kind = "photos", name = "Hall Photos" })
         events.emit("anomaly", { kind = "photo_order", name = self.order[o.i] })
+    elseif o.kind == "tv" then
+        S.tv_turn = if math.random() < 0.5 then Memory.TV_TURN else -Memory.TV_TURN
+        self:turn_tv(S.tv_turn)
+        table.insert(self.open, { kind = "tv", name = o.name })
+        events.emit("anomaly", { kind = "tv", name = o.name })
     elseif o.kind == "tap" then
         S.tap_running = true
         self.tap:play_audio()
@@ -172,6 +204,9 @@ function Memory:update(dt)
         if a.kind == "photos" then
             restored = A.same(self.order, self.baseline.photos)
             where = self.photos[3] or self.photos[1]
+        elseif a.kind == "tv" then
+            restored = not S.tv_turn
+            where = self.tv[2] and self.tv[2].e
         elseif a.kind == "tap" then
             restored = not S.tap_running
             where = self.sink
@@ -196,6 +231,7 @@ function Memory:update(dt)
 end
 
 function Memory:on_event(name, p)
+    if name == "tv_restore" then self:turn_tv(0) return end   -- fixtures.luau: he set it back
     if name ~= "interact" or not p or not CAPTIONS[p.name] then return end
     if not A.same(self.order, self.baseline.photos) then
         self.order = table.clone(self.baseline.photos)
@@ -218,6 +254,7 @@ function Memory:load_state(d)
     if d.recorded then self.baseline.doors = d.doors or {} self.recorded = true end
     -- S.tap_running comes back with the night snapshot; the water has to be heard again.
     if S.tap_running and self.tap then self.tap:play_audio() end
+    if S.tv_turn then self:turn_tv(S.tv_turn) end
 end
 
 return Memory
