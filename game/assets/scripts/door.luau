@@ -64,6 +64,11 @@ function Door:fixed_update(dt)
 end
 
 function Door:save_state() return { goal = self.goal } end
-function Door:load_state(d) self.goal = d.goal or 0 end
+function Door:load_state(d)
+    -- The scene starts every door at its authored angle: swing it to where it was left.
+    self.goal = d.goal or 0
+    self.driving = true
+    self.stall = 0
+end
 
 return Door
