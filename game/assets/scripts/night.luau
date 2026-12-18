@@ -109,7 +109,8 @@ end
 
 function Night:on_event(name, payload)
     if name == "mary_died" and not self.finished then
-        -- If she dies before 3:10 (ENOUGH), the night still ends at the moment it happens.
+        -- ENOUGH: she dies before 3:10, but the night continues in real time to 3:10 (STORY_BIBLE
+        -- section 6); the ending is resolved then, like every other.
         S.mary.alive = false
     elseif name == "phone_dead" then
         S.phone_alive = false
