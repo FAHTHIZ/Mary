@@ -17002,6 +17002,35 @@
    }
   },
   {
+   "uuid": "5f395cb8-c7a0-5294-a2ee-95d14b3a62f9",
+   "name": "House Fixtures",
+   "components": {
+    "Script": {
+     "script": "scripts/fixtures.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "uuid": "953df151-1278-5f82-990c-4c82caf5ab4c",
    "name": "Gravity Furnace",
    "components": {

@@ -1,0 +1,92 @@
+-- The house's ordinary things (design/GAME_DESIGN.md sections 4.1 and 5): the two sinks, the
+-- Kelvinator, Walter's medicine cabinet, the recliner by her bed, the Zenith. Each was tagged
+-- interactable (the dot comes up on it) but nothing answered. One behaviour on a "House
+-- Fixtures" entity answers them all, by tag. Mirrors stay the towels' business when he holds one.
+--
+-- Cold water on his face at either sink: Nerve +15, once every 10 minutes of the clock (4.1).
+local S = require("scripts/state")
+local Voice = require("scripts/voice")
+
+local Fixtures = {}
+Fixtures.SINK_NERVE = 15
+Fixtures.SINK_EVERY = 600     -- seconds of the clock
+
+-- Pure: what an interact on something with these tags does. Returns kind or nil.
+function Fixtures.kind(tags, carrying)
+    local has = {}
+    for _, t in tags or {} do has[t] = true end
+    if carrying and has.coverable then return nil end   -- towel.luau: hanging it
+    if has.sink then return "sink" end
+    if has.fridge then return "fridge" end
+    if has.medicine_cabinet then return "cabinet" end
+    if has.pillow_spot then return "recliner" end
+    if has.tv then return "tv" end
+    return nil
+end
+
+-- Pure: may the sink steady him now? last: clock of the last time (nil: never).
+function Fixtures.sink_ready(last, clock)
+    return last == nil or clock - last >= Fixtures.SINK_EVERY
+end
+
+function Fixtures:start()
+    S.keep(self)   -- crash recovery (state.luau)
+    self.sink_t = nil
+    self.n = {}
+end
+
+-- The i-th line for a fixture (wraps on the last).
+local LINES = {
+    fridge = {
+        "Milk, butter, casseroles from the parish in foil. He is not hungry.",
+        "The Kelvinator hums. It has hummed in this kitchen since 1979.",
+    },
+    cabinet = {
+        "Her pills in the weekly box, Sunday still full. Walter's razor, rusted to its stand.",
+        "Iodine, cotton balls, a bottle of Walter's aftershave nobody has opened since 1984.",
+    },
+    recliner = {
+        "He sits on the arm of the recliner, the way he did as a boy, and listens to her breathe.",
+        "The cushion still holds the shape of whoever sat here last.",
+    },
+    tv = {
+        "The Zenith. Off, the screen is dark glass with the room in it.",
+    },
+}
+
+function Fixtures:say(kind)
+    local pool = LINES[kind]
+    if not pool then return end
+    local i = math.min((self.n[kind] or 0) + 1, #pool)
+    self.n[kind] = i
+    Voice.show(pool[i], 4)
+end
+
+function Fixtures:on_event(name, p)
+    if name ~= "interact" or not p then return end
+    local kind = Fixtures.kind(p.tags, S.carrying)
+    if not kind then return end
+    local e = scene.find(p.name)
+    local at = if e and e.valid then e.world_position else nil
+    if kind == "sink" then
+        audio.play("audio/sfx/tap_close.wav", { volume = 0.4, pitch = 1.15, bus = "Sfx", position = at })
+        events.emit("sound", { kind = "water", position = at, volume = 0.3, source = "paul" })
+        if Fixtures.sink_ready(self.sink_t, S.clock) then
+            self.sink_t = S.clock
+            events.emit("relief", { nerve = Fixtures.SINK_NERVE, id = "cold_water" })   -- paul.luau applies it
+            Voice.show("Cold water on his face. It aches. His hands are steadier.", 3)
+        else
+            Voice.show("He runs the cold tap over his wrists.", 2.5)
+        end
+    else
+        self:say(kind)
+    end
+end
+
+function Fixtures:save_state() return { sink_t = self.sink_t, n = self.n } end
+function Fixtures:load_state(d)
+    self.sink_t = d.sink_t
+    self.n = d.n or {}
+end
+
+return Fixtures

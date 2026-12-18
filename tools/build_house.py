@@ -518,6 +518,9 @@ nb = box("Walter's Notebook", 2.70, 0.55, 1.36, 2.80, 0.565, 1.51, [0.30, 0.10, 
          tags=["interactable", "notebook"])
 next(e for e in entities if e["uuid"] == nb)["components"]["Script"] = {
     "script": "scripts/notebook.luau", "enabled": True, "properties": {}}
+# The house's ordinary things (sinks, fridge, medicine cabinet, recliner, TV): one behaviour
+# answers their interact by tag (scripts/fixtures.luau).
+marker("House Fixtures", 0, 0, 0, [], script="scripts/fixtures.luau")
 # Cellar
 box("Gravity Furnace", 2.6, CELLAR, 4.0, 4.2, CELLAR + 1.6, 5.6, [0.35, 0.33, 0.3, 1], "metal", rough=0.7)
 box("Fuse Box", 7.24, CELLAR + 1.4, 7.0, 7.3, CELLAR + 1.8, 7.35, [0.3, 0.3, 0.3, 1], "metal",
