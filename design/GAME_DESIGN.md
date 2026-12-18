@@ -89,29 +89,32 @@ So **Nerve has no icon, no bar and no number.** It is vague in amount and obviou
 
 At 0–15, Paul is not "insane" and nothing supernatural is unlocked. He is a frightened man. He refuses (with a breath, not a message) to walk into an unlit room, and the player has to steady him first.
 
-**What lowers Nerve** (all physical, all visible to the player):
+**What lowers Nerve** (all physical, all visible to the player). These are the shipped values (`scripts/nerve.luau`, `paul.luau` and the scripts named); Nerve runs 0-100 and a quiet minute should cost a few points, not the whole bar:
 
 | Cause | Rate |
 |---|---|
-| Standing in darkness (< 1 lux at Paul's eyes) | −0.5/s |
+| Standing in darkness (< 1 lux at Paul's eyes) | −0.10/s (−0.03/s in dim light, 1-5 lux) |
+| The cellar | −0.08/s, on top of the light |
 | Fatigue: 41 hours awake at game start, rising all night | Lowers the ceiling: max Nerve falls from 100 to 70 by 3:10 |
-| Witnessing an event (a scare, by size) | −5 to −25, once |
-| Mary in audible distress (pain intonation) and he is not with her | −0.3/s |
+| Witnessing an event (a scare, by size) | −10 (a whisper) to −22 (the tub), once; an unexplained sound −1.5 |
+| Mary in audible distress (pain above 0.7) and he is not in her room | −0.06/s |
 | The Strange Face sequence after 40 s | −1/s |
-| Cold: outside without a coat | −0.2/s |
-| The silence in an apnoea longer than 20 s | −2 per apnoea |
+| Cold: outside (November, iced, no coat) | −0.04/s |
+| The silence in an apnoea longer than 20 s, in her room | −2 per apnoea |
+| Holding his breath (after the fuse, §C5) / struggling in the Hag | −0.5/s / −1.5/s |
 
 **What raises Nerve** (all human):
 
 | Remedy | Effect |
 |---|---|
-| Light: standing under a working lamp | +0.3/s, up to the fatigue ceiling |
-| Being at Mary's bedside while she is calm | +0.2/s |
-| Holding her hand | +0.5/s, but the camera is soft-locked and the hallway is behind you |
-| Cold water on his face at the kitchen or bathroom sink | +15, once every 10 min |
-| A cigarette on the back porch (Marlboro, 3 minutes of real time) | +25, once. It costs 3 minutes away from her. |
-| Talking to Tess on the phone (before 2:23) | +2/s while the call lasts |
+| Light: bright (> 30 lux at his eyes) | +0.02/s, up to the fatigue ceiling |
+| Standing still / being in her room | +0.02/s / +0.01/s |
+| Holding her hand | +0.12/s, but the camera is soft-locked and the hallway is behind you |
+| Cold water on his face at the kitchen or bathroom sink (`fixtures.luau`) | +15, once every 10 min |
+| A cigarette on the back porch (Marlboro, 3 minutes of real time) | +25, once. It costs 3 minutes away from her. (Not built yet: no cigarettes in the house.) |
+| Tess on the phone: Mary knows her voice (before 2:23) | +12, once |
 | Counting sober days out loud (Speak while alone, Nerve < 40) | +5, once per Stage |
+| The bottom does not hold: below 25, adrenaline fades | +0.06/s |
 
 The player learns Nerve the way people learn their own fear: by noticing that their hands are shaking.
 
@@ -392,7 +395,7 @@ C7. Chosen before the night. Disables lost minutes and fourth-wall events and so
 
 MARY's immediate events must be legible, but its larger meaning must remain open to interpretation. Keep dialogue natural, specific, restrained and human: interruption, avoidance, remembered detail, silence and contradictory recollection are stronger than explanatory monologues. Do not resolve the Sweetheart's supernatural-versus-psychological ambiguity with a final lore dump. The player should be able to understand what they observed while continuing to debate what it means.
 
-The hidden stress system remains **Nerve**. Do not add a visible sanity bar, numeric readout, collectible counter or conventional quest checklist. Nerve is communicated through Paul's breathing, heartbeat, hand stability, movement, camera and speech. Audit the current design/code drift before tuning it: the design text and `scripts/nerve.luau` currently specify different dark-room drain values. Reconcile them against measured playtests and tests, and update both sources of truth together.
+The hidden stress system remains **Nerve**. Do not add a visible sanity bar, numeric readout, collectible counter or conventional quest checklist. Nerve is communicated through Paul's breathing, heartbeat, hand stability, movement, camera and speech. The dark-room drain drift between this document and `scripts/nerve.luau` was reconciled in December 2026: section 4.1 now lists the shipped values. Tune them against measured playtests, and update both together.
 
 The approved Evil Banana collectibles and optional VOID studio easter egg are specified in [`SECRET_CONTENT_AND_VOID_ENDING.md`](SECRET_CONTENT_AND_VOID_ENDING.md). This is an optional out-of-world tribute, not a new explanation for the Sweetheart and not a replacement for the six existing story endings. The eight objects are discoverable physical props, not HUD collectibles. The secret ritual must never interfere with a normal run unless the player has deliberately found all eight and completed the hidden sequence. Keep normal pause and quit behavior reliable; never fake a crash or inspect the player's files, account or identity.
 

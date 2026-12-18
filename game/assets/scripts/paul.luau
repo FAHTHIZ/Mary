@@ -352,6 +352,7 @@ function Paul:speak(dt)
         end
     elseif S.nerve < 40 and S.sober_spoken_stage < S.stage then
         S.sober_spoken_stage = S.stage
+        S.add_nerve(Nerve.SOBER_COUNT)
         id = "paul_sober"
     elseif S.lux < 1 then
         id = "paul_dark"
@@ -367,9 +368,10 @@ end
 -- ---------------------------------------------------------------- Nerve
 function Paul:nerve(dt)
     local moving = vector.magnitude(self.vel) > 0.1
-    local d = Nerve.drift(S.lux, S.room, S.holding_hand, self.unexplained, moving)
+    local distress = S.mary.alive and S.mary.pain > 0.7 and S.room ~= "marys_room"
+    local d = Nerve.drift(S.lux, S.room, S.holding_hand, self.unexplained, moving, distress)
     self.unexplained = 0
-    S.add_nerve(d * dt * (if d < 0 then 1 else 1))
+    S.add_nerve(d * dt)
     if moving then S.sitting = 0 else S.sitting += dt end
 end
 
@@ -415,6 +417,7 @@ end
 
 function Paul:on_event(name, payload)
     if name == "mary_apnoea" and S.room == "marys_room" then
+        if (payload and payload.seconds or 0) > Nerve.APNOEA_LONG then S.add_nerve(-Nerve.APNOEA_SILENCE) end
         local her = scene.find("Mary")
         local d = if her then vector.magnitude(her.world_position - self.entity.position) else 99
         self.lung.catch = Breath.catch(payload and payload.seconds or 0, d)

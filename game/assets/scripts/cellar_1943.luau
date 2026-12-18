@@ -169,8 +169,7 @@ function Scene:go_dark()
     if self.girl then self.girl:set_visible(false) end
     if self.candle then self.candle:set("Light", { intensity = 0 }) end
     self:ambient(0)
-    events.emit("scare", { nerve = 18, id = "1943" })
-    S.add_nerve(-18)
+    events.emit("scare", { nerve = 18, id = "1943" })   -- paul.luau takes the Nerve off (once)
     self.light_at = self.t + 3.2
 end
 

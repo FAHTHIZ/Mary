@@ -71,8 +71,7 @@ function Tub:grip()
     self.phase = "gripped"
     audio.play("audio/sfx/water_reach.wav", { volume = 0.6, bus = "Sfx", position = self.entity.world_position })
     Voice.show("Something small closes on his wrist. Then it lets go.", 3)
-    events.emit("scare", { nerve = 22, id = "tub_grip" })
-    S.add_nerve(-22)
+    events.emit("scare", { nerve = 22, id = "tub_grip" })   -- paul.luau takes the Nerve off (once)
     self.pink_at = time.now() + 1.6
 end
 
