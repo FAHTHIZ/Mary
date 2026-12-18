@@ -17847,7 +17847,7 @@
      "intensity": 0,
      "range": 9,
      "shadows": true,
-     "radius": 0.03,
+     "radius": 0.06,
      "inner_angle_degrees": 20,
      "outer_angle_degrees": 30
     },
@@ -17855,15 +17855,16 @@
      "script": "scripts/lamp.luau",
      "enabled": true,
      "properties": {
-      "lumens": 800,
-      "on": false
+      "lumens": 480.0,
+      "on": false,
+      "switch": "Front Room Lamp Shade"
      }
     },
     "Transform": {
      "position": [
-      2.6,
-      1.2,
-      0.5
+      2.84,
+      1.27,
+      1.33
      ],
      "rotation": [
       0,
@@ -17879,6 +17880,138 @@
     },
     "Tags": {
      "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "f2ed48db-19bd-56f3-9bb9-cafc6a3575aa",
+   "name": "Front Room Lamp Downlight",
+   "components": {
+    "Light": {
+     "type": "spot",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 0,
+     "range": 9,
+     "shadows": true,
+     "radius": 0.06,
+     "inner_angle_degrees": 50,
+     "outer_angle_degrees": 75
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 320.0,
+      "on": false,
+      "switch": "Front Room Lamp Shade"
+     }
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.82,
+      1.33
+     ],
+     "rotation": [
+      -0.70710678,
+      0,
+      0,
+      0.70710678
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "7c322124-b5af-5825-bcf0-e137939c6955",
+   "name": "Front Room Lamp Shade",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.72,
+      0.52,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.86,
+      1.33
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3,
+      0.22,
+      0.3
+     ]
+    },
+    "Tags": {
+     "tags": "lampshade interactable light_switch"
+    }
+   }
+  },
+  {
+   "uuid": "ef04e06a-05cb-5749-bf45-4567da6ac78c",
+   "name": "Front Room Lamp Base",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.42,
+      0.36,
+      0.3,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.6499999999999999,
+      1.33
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.1,
+      0.2,
+      0.1
+     ]
     }
    }
   },

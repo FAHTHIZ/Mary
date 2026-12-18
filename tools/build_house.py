@@ -549,7 +549,9 @@ bulb("Paul's Room Bulb", 5.6, UP + CEIL - 0.25, 2.0, on=False,
      switch=(5.90, UP + 1.14, 4.135, 5.97, UP + 1.255, 4.145))
 bulb("Kitchen Bulb", 3.6, CEIL - 0.25, 7.5, on=True,
      switch=(3.96, 1.14, 5.055, 4.03, 1.255, 5.065))
-bulb("Front Room Lamp", 2.6, 1.2, 0.5, lumens=800, on=False)
+# Walter's reading lamp on the side table by his recliner (it used to be a bare light in mid-air
+# by the front door, with nothing to see and nothing to switch). Off at 1:58; the shade is its switch.
+bulb("Front Room Lamp", 2.84, 0.82, 1.33, lumens=800, on=False, shade=True)
 bulb("Cellar Bulb", 3.5, -JOIST - 0.15, 6.5, on=False, shadows=True, switch=(3.494, -0.95, 6.494, 3.506, -0.38, 6.506))   # its pull chain
 bulb("Stair Light", 3.5, UP + CEIL - 0.25, 2.5, on=False)
 # Paul's room at 1:58: his bulb is off and the hall bulb is dead, so the only light that reaches
