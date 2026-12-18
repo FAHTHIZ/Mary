@@ -8,7 +8,7 @@
 -- Pure rules; sweetheart.luau, paul.luau and baby_monitor.luau apply them.
 local Silence = {}
 
-Silence.NOISE = { hurry_step = 0.15, drop = 0.40, spoke = 0.20, gasp = 0.20 }
+Silence.NOISE = { hurry_step = 0.15, drop = 0.40, spoke = 0.20, gasp = 0.20, hard_breath = 0.10 }
 Silence.BREATH_GAIN = 0.05        -- metres per second of held breath
 Silence.BREATH_MAX = 20           -- seconds he can hold it
 Silence.BREATH_NERVE = -0.5       -- Nerve per second while holding

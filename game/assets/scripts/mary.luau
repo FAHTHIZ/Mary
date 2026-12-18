@@ -13,6 +13,7 @@
 --   III irregular: Cheyne-Stokes-like cycles, apnoea 10-25 s (2:28)
 --   IV rattle: secretions in the throat ("death rattle"), median onset about 16 h before death
 --   V  agonal: long gaps, jaw breathing; she dies at 3:10 unless the ENOUGH ending happens first
+local Posture = require("scripts/posture")
 local S = require("scripts/state")
 local Voice = require("scripts/voice")
 local Dropper = require("scripts/dropper")
@@ -165,6 +166,9 @@ end
 -- Care verbs. Each one has a real reason and a real cost (time away from the rest of the house).
 function Mary:care(what)
     if not S.mary.alive then return end
+    -- The work is done looking down at her (posture.luau): the house uses those seconds.
+    local secs = Posture.SECONDS[what]
+    if secs then S.posture = { until_t = time.now() + secs, at = self.entity.world_position } end
     if what == "morphine" then
         -- The chart says every hour as needed. He can give it sooner; the game lets him.
         -- ml is what he drew (dropper.luau), less any drop his hand spilled.

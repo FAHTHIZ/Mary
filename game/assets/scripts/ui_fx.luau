@@ -15,6 +15,21 @@ local function find(name)
     return nil
 end
 
+-- Film grain (research/10 C22, after the Fatal Frame II remake's "subtle visual noise on the
+-- screen, which intensifies when wraiths are nearby"). The house always has a faint grain
+-- (house.vscene Environment.film_grain = BASE). When the Sweetheart is frontstage and close
+-- behind him it thickens a little, never enough to read as a meter: the room just looks worse.
+Ui.GRAIN_BASE = 0.06
+Ui.GRAIN_NEAR = 0.16
+Ui.GRAIN_REACH = 1.5   -- metres
+
+-- Target grain for whether it is frontstage and how far it is from his eyes.
+function Ui.grain(frontstage, dist)
+    if not frontstage or not dist or dist >= Ui.GRAIN_REACH * 2 then return Ui.GRAIN_BASE end
+    local k = math.clamp((Ui.GRAIN_REACH * 2 - dist) / Ui.GRAIN_REACH, 0, 1)
+    return Ui.GRAIN_BASE + (Ui.GRAIN_NEAR - Ui.GRAIN_BASE) * k
+end
+
 function Ui.init()
     Ui.fade_e = Ui.fade_e or find("Fade")
     Ui.title_e = Ui.title_e or find("Card Title")

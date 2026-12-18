@@ -7,6 +7,7 @@
 --   * runs the house mix: the concentrator's hum and sigh stop when the fuse blows and come back
 --     with the power; in Stage V and during her apnoeas the storm itself is pulled down, so the
 --     silence the player hears is hers.
+local Ui = require("scripts/ui_fx")
 local S = require("scripts/state")
 local Storm = require("scripts/storm")
 
@@ -92,6 +93,20 @@ function Atmo:mix(dt)
     if lp ~= self.inside_lp then
         self.inside_lp = lp
         audio.set_lowpass("Ambient", lp)
+    end
+    -- The grain (ui_fx.luau): eased, so it creeps in and out over about two seconds.
+    local sw = S.sweetheart
+    local front, dist = false, nil
+    if sw and sw.entity and sw.entity.valid and S.paul and S.paul.valid then
+        front = sw:frontstage()
+        dist = vector.magnitude(sw.entity.position - S.paul.position)
+    end
+    local g = Ui.grain(front, dist)
+    self.grain = (self.grain or Ui.GRAIN_BASE) + (g - (self.grain or Ui.GRAIN_BASE)) * (1 - math.exp(-dt / 2))
+    if math.abs(self.grain - (self.grain_set or -1)) > 0.004 then
+        self.grain_set = self.grain
+        self.env = self.env or scene.find("Environment")
+        if self.env and self.env.valid then self.env:set("Environment", { film_grain = self.grain }) end
     end
     -- The concentrator: on the upstairs circuit (story bible section 5, Stage IV).
     local hv = if S.power.upstairs ~= false and S.mary.alive ~= false then 1 else 0

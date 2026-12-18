@@ -12,11 +12,15 @@
 -- Controls (game/victus.project): WASD / left stick move, mouse / right stick look,
 -- E interact, right mouse hold (hand), V speak (hold to hum), F flashlight, Q look back,
 -- C crouch, Shift hurry.
+local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Nerve = require("scripts/nerve")
 local Voice = require("scripts/voice")
 local Paralysis = require("scripts/paralysis")
 local Silence = require("scripts/silence")
+local Bedside = require("scripts/bedside")
+local Breath = require("scripts/breath")
+local Posture = require("scripts/posture")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -36,7 +40,6 @@ local STEP_CLIPS = {
     stair = { "audio/sfx/step_creak_1.wav", "audio/sfx/step_creak_2.wav", "audio/sfx/step_creak_3.wav" },
     stone = { "audio/sfx/step_stone_1.wav", "audio/sfx/step_stone_2.wav", "audio/sfx/step_stone_3.wav" },
 }
-local BEDSIDE = { "paul_its_me", "paul_palko", "paul_here", "paul_okay", "paul_tess_coming", "paul_sorry" }
 
 local function deg_wrap(a)
     a = a % 360
@@ -55,7 +58,9 @@ function Paul:start()
     self.stride_t = 0
     self.side = 1
     self.echoes = {}
-    self.bedside_i = 1
+    self.bedside_n = {}
+    self.lung = Breath.new()
+    self.last_y = nil
     self.speak_held = 0
     self.breath = { held = 0, rest = 0 }
     self.look_back = 0
@@ -75,15 +80,27 @@ function Paul:look(dt)
     local scale = if S.body_control == "look" then Paralysis.look_scale else 1
     if S.holding_hand then
         -- Holding her hand pins the body. He can still turn his head a little.
-        local m = input.mouse_delta()
-        self.pitch = math.clamp(self.pitch - m.y * self.mouse_sensitivity * 0.5, -40, 30)
+        local m = Controls.mouse_delta()
+        local tl = Controls.touch_look()
+        self.pitch = math.clamp(self.pitch - m.y * self.mouse_sensitivity * 0.5 + tl.y * 0.5, -40, 30)
         return
     end
-    local m = input.mouse_delta()
+    local m = Controls.mouse_delta()
     local stick = input.vector("look_x", "look_y")
     self.yaw -= (m.x * self.mouse_sensitivity + stick.x * self.stick_look_speed * dt) * scale
     self.pitch -= (m.y * self.mouse_sensitivity - stick.y * self.stick_look_speed * dt) * scale
+    local tl = Controls.touch_look()   -- a finger dragged on the right half of a phone screen
+    self.yaw += tl.x * scale
+    self.pitch += tl.y * scale
     self.pitch = math.clamp(self.pitch, -80, 75)
+    -- A care task (posture.luau): eyes on her for the seconds the work takes.
+    local pz = S.posture
+    if pz and time.now() < pz.until_t then
+        local eye = self.entity.position + vector.create(0, self.eye_y or self.eye_height, 0)
+        self.yaw, self.pitch = Posture.clamp(self.yaw, self.pitch, Posture.yaw_to(eye, pz.at), 1 - math.exp(-6 * dt))
+    elseif pz then
+        S.posture = nil
+    end
     self.entity.rotation = vector.create(0, self.yaw, 0)
 end
 
@@ -104,11 +121,11 @@ end
 
 function Paul:move(dt)
     local free = S.body_control == nil or S.body_control == "free"
-    if free and input.action_pressed("crouch") then self:try_crouch(not self.crouched) end
-    local stick = input.vector("move_x", "move_y")
+    if free and Controls.pressed("crouch") then self:try_crouch(not self.crouched) end
+    local stick = Controls.move()
     if S.holding_hand or not free then stick = vector.create(0, 0, 0) end
     local speed = if self.crouched then self.crouch_speed
-        elseif input.action("hurry") then self.hurry_speed else self.walk_speed
+        elseif Controls.action("hurry") then self.hurry_speed else self.walk_speed
     speed *= Nerve.speed_scale()
     if stick.y < 0 then speed *= 0.7 end
     local fwd = self.entity.forward
@@ -153,7 +170,7 @@ function Paul:footstep()
     local p = self.entity.position
     local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2)
     audio.play(clip, { volume = vol, pitch = 0.95 + math.random() * 0.1, bus = "Sfx", position = p })
-    local hurrying = not self.crouched and input.action("hurry")
+    local hurrying = not self.crouched and Controls.action("hurry")
     events.emit("sound", { kind = if hurrying then "hurry_step" else "step", position = p,
         volume = if hurrying then 1.0 else vol * 0.6, source = "paul" })
     -- The Blanke echo (AUDIO_DESIGN.md 4.1): every step is played again 1.2 m behind him,
@@ -206,7 +223,7 @@ function Paul:body(dt)
     local sway_r = math.sin(t * 0.5 + 1.3) * 0.6 * stress
     local back = 0
     local free = S.body_control == nil or S.body_control == "free"
-    if input.action("look_back") and not S.holding_hand and free then
+    if Controls.action("look_back") and not S.holding_hand and free then
         self.look_back = math.min(1, self.look_back + dt * 3.5)
     else
         self.look_back = math.max(0, self.look_back - dt * 4)
@@ -249,18 +266,18 @@ end
 function Paul:interact(dt)
     self.target = self:find_target()
     if self.dot then self.dot:set_visible(self.target ~= nil) end
-    if self.target and input.action_pressed("interact") then
+    if self.target and Controls.pressed("interact") then
         events.emit("interact", { name = self.target.name, tags = self.target:tags(), clock = S.clock })
         -- Doors and Mary also get it directly (their scripts check the name either way).
-    elseif input.action_pressed("interact") and S.carrying then
+    elseif Controls.pressed("interact") and S.carrying then
         events.emit("drop_carried", { name = S.carrying })   -- towel.luau: set it down
     end
     -- The comfort kit (section 5.1): holding Interact with nothing in reach draws the dropper.
-    S.drawing = S.has_kit and not S.carrying and self.target == nil and input.action("interact")
+    S.drawing = S.has_kit and not S.carrying and self.target == nil and Controls.action("interact")
         and S.body_control == "free"
     -- Hold Mary's hand: right mouse / LT, only at her bedside.
     local at_mary = self.target and self.target:has_tag("mary")
-    local hold = input.action("hold")
+    local hold = Controls.action("hold")
     if hold and (at_mary or S.holding_hand) and S.room == "marys_room" then
         if not S.holding_hand then
             S.holding_hand = true
@@ -296,7 +313,7 @@ end
 
 -- ---------------------------------------------------------------- speech
 function Paul:speak(dt)
-    if input.action("speak") then self.speak_held += dt else self.speak_held = 0 end
+    if Controls.action("speak") then self.speak_held += dt else self.speak_held = 0 end
     -- Holding Speak for more than a second while holding her hand is humming (PALKO ending).
     if S.holding_hand and self.speak_held > 1 then
         if S.stage == 5 then S.hummed_stage5 += dt end
@@ -309,15 +326,17 @@ function Paul:speak(dt)
         self.humming = false
         events.emit("hum", { on = false })
     end
-    if not input.action_released("speak") or (self.speak_cooldown or 0) > time.now() then return end
+    if not Controls.released("speak") or (self.speak_cooldown or 0) > time.now() then return end
     local id
     if S.answer_window then
         -- 1943 (cellar_1943.luau): the girl has asked who he is. Whatever he says is his name.
         id = "paul_palko"
     elseif S.room == "marys_room" then
-        local n = if S.stage >= 4 then 6 else 5
-        id = BEDSIDE[math.min(self.bedside_i, n)]
-        self.bedside_i = (self.bedside_i % n) + 1
+        -- What he says changes with her body (bedside.luau): reassurance, then memories.
+        self.bedside_n = self.bedside_n or {}
+        local k = (self.bedside_n[S.stage] or 0) + 1
+        self.bedside_n[S.stage] = k
+        id = Bedside.line(S.stage, k)
         local n_spoke = S.speak_bonus[S.stage] or 0
         if n_spoke < 3 then
             S.speak_bonus[S.stage] = n_spoke + 1
@@ -346,7 +365,52 @@ function Paul:nerve(dt)
     if moving then S.sitting = 0 else S.sitting += dt end
 end
 
+-- ---------------------------------------------------------------- his breath (breath.luau)
+function Paul:breathe(dt)
+    local b = self.lung
+    local p = self.entity.position
+    local climbing = self.last_y ~= nil and (p.y - self.last_y) / math.max(dt, 1e-4) > 0.2
+    self.last_y = p.y
+    local hurrying = not self.crouched and Controls.action("hurry") and vector.magnitude(self.vel) > 0.8
+    local exert = Breath.exert(b, dt, hurrying, climbing)
+    if b.catch > 0 then b.catch -= dt end
+    local muted = S.holding_breath or b.catch > 0 or (self.speak_cooldown or 0) > time.now()
+        or S.body_control == "paralysed"
+    -- The heart, under everything. It stops with his breath when it catches with hers.
+    local near = 0
+    local sw = S.sweetheart
+    if sw and sw.entity and sw.entity.valid and sw:frontstage() then
+        near = math.clamp(1 - vector.magnitude(sw.entity.position - p) / 3, 0, 1)
+    end
+    if b.catch <= 0 then
+        b.heart_t -= dt
+        if b.heart_t <= 0 then
+            b.heart_t = 60 / Breath.heart_bpm(S.nerve, exert, near)
+            local hv = Breath.heart_volume(S.nerve, near)
+            if hv > 0.02 then
+                b.heart_last = (b.heart_last % #Breath.HEART_CLIPS) + 1
+                audio.play(Breath.HEART_CLIPS[b.heart_last], { volume = hv, pitch = 0.97 + math.random() * 0.06, bus = "Sfx" })
+            end
+        end
+    end
+    local walking = vector.magnitude(self.vel) > 0.15
+    local phase = Breath.step(b, dt, Breath.bpm(exert, walking, S.nerve), muted)
+    if not phase then return end
+    local kind = if phase == "out" then "exhale" else Breath.kind(S.nerve, exert, math.random())
+    local clip = Breath.pick(b, kind, math.random())
+    -- From inside his head: no position, so it is never panned or attenuated by the house.
+    audio.play(clip, { volume = Breath.volume(exert, kind), pitch = 0.96 + math.random() * 0.08, bus = "Sfx" })
+    if phase == "in" and Breath.audible(exert) then
+        events.emit("sound", { kind = "hard_breath", position = p, volume = 0.35, source = "paul" })
+    end
+end
+
 function Paul:on_event(name, payload)
+    if name == "mary_apnoea" and S.room == "marys_room" then
+        local her = scene.find("Mary")
+        local d = if her then vector.magnitude(her.world_position - self.entity.position) else 99
+        self.lung.catch = Breath.catch(payload and payload.seconds or 0, d)
+    end
     if name == "scare" then
         S.add_nerve(-(payload and payload.nerve or 8))
     elseif name == "relief" then
@@ -380,6 +444,7 @@ function Paul:update(dt)
     if S.body_control == nil or S.body_control == "free" then
         self:interact(dt)
         self:speak(dt)   -- paralysed, he tries to shout and nothing comes out
+        self:breathe(dt)
     else
         self.target = nil
         self.speak_held = 0
@@ -389,13 +454,13 @@ function Paul:update(dt)
 end
 
 function Paul:save_state()
-    return { yaw = self.yaw, pitch = self.pitch, crouched = self.crouched, bedside_i = self.bedside_i }
+    return { yaw = self.yaw, pitch = self.pitch, crouched = self.crouched, bedside_n = self.bedside_n }
 end
 
 function Paul:load_state(d)
     self.yaw = d.yaw or self.yaw
     self.pitch = d.pitch or 0
-    self.bedside_i = d.bedside_i or 1
+    self.bedside_n = d.bedside_n or {}
     if d.crouched then self:try_crouch(true) end
 end
 

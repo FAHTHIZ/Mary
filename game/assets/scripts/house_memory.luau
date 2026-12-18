@@ -147,7 +147,8 @@ function Memory:update(dt)
         return
     end
     self.since += dt
-    if A.may_change(S.stage, S.director_state, self.since, dt, math.random()) and self:change() then
+    local busy = S.posture ~= nil and time.now() < S.posture.until_t
+    if A.may_change(S.stage, S.director_state, self.since, dt, math.random(), busy) and self:change() then
         self.since = 0
     end
     -- Restored facts close; noticed ones left alone push the Director.

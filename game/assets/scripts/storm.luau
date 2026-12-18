@@ -1,5 +1,5 @@
 -- The ice storm (design/AUDIO_DESIGN.md section 12, design/PRODUCTION_BIBLE.md section 6).
--- Pure rules; scripts/weather.luau applies them to the house (loops, one-shots, the lightning light).
+-- Pure rules; scripts/atmosphere.luau applies them to the house (loops, one-shots, the lightning light).
 --
 -- November 20-21, 1998: freezing rain over Lake County. Freezing rain falls as liquid and glazes
 -- on contact, so it sounds like rain (a hiss on the roof, a tick on glass), not like snow.
@@ -16,7 +16,7 @@
 --   4. Lightning changes the rules of glass: for the 0.2 s of a flash the outside is brighter
 --      than the room, so no window is a mirror (glass.luau L_out). It is the only time the player
 --      sees the real yard through the pane he has been afraid of.
---   5. After the fuse the storm does not stop, but the house does: the mix (weather.luau) drops
+--   5. After the fuse the storm does not stop, but the house does: the mix (atmosphere.luau) drops
 --      the interior beds, so rain is all there is.
 local Storm = {}
 
@@ -91,7 +91,7 @@ function Storm.thunder_allowed(s, ctx)
 end
 
 -- Advance dt seconds. ctx = { clock, state }. Returns a list of things to play:
---   { kind = "flash", strength = 0..1, distance = m }   (weather.luau strobes the light)
+--   { kind = "flash", strength = 0..1, distance = m }   (atmosphere.luau strobes the light)
 --   { kind = "thunder", delay = s, distance = m, size = "near"|"mid"|"far" }
 --   { kind = "gust", strength = 0..1 }
 --   { kind = "tick" }   (a single heavier drop or ice pellet on the nearest pane)

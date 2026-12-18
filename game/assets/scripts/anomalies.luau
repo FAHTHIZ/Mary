@@ -20,12 +20,15 @@ function Anomalies.unseen(eye, fwd, p, blocked)
     return vector.dot(to / d, fwd) < Anomalies.VIEW_COS
 end
 
--- May the house change now? since: seconds since the last change.
-function Anomalies.may_change(stage, director_state, since, dt, r)
+Anomalies.BUSY_BOOST = 4      -- his eyes are on a care task (posture.luau, research/10 C23)
+
+-- May the house change now? since: seconds since the last change. busy: he is doing a care
+-- task, eyes down at her: the few seconds the house waits for.
+function Anomalies.may_change(stage, director_state, since, dt, r, busy)
     if stage < 2 or stage >= 6 then return false end
     if director_state ~= "BUILD" and director_state ~= "PEAK" then return false end
     if since < Anomalies.GAP then return false end
-    return r < Anomalies.CHANCE_PER_S * dt
+    return r < Anomalies.CHANCE_PER_S * dt * (if busy then Anomalies.BUSY_BOOST else 1)
 end
 
 -- Is the fact back as it was? (photo order: list of names; door: open boolean)
