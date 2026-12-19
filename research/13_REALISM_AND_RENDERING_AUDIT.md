@@ -72,7 +72,7 @@ There is no physical-GPU evidence for anything in this document (see [14](14_PER
 | Mary hair | Cards; Groom has no strand rendering | Hair cards | Partial | |
 | Mary face at bedside | n/a | Mannequin-like in `g39_mary_close.jpg`; gown shrink-wrapped to the body | Partial | 15 P7 |
 | Mary on low tier | Mesh LOD (meshoptimizer) | 63 k-triangle skin, no authored LOD | Partial | 15 P11 |
-| Paul's first-person body | Skinned mesh, IK | `paul_body.glb` is reflection-only; no hands or legs in the main view | Partial | research/12 §6 calls floating viewpoints a blocker. 15 P8 |
+| Paul's first-person body | Skinned mesh, IK | `paul.glb` (D-81): skinned, animated, a headless copy in the main view and the whole man in reflections; no flashlight-hand IK yet | Partial | research/12 §6 calls floating viewpoints a blocker. 15 P8 |
 | Sweetheart | Reflection-only figure | `sweetheart.glb` | Verified | Preserve |
 
 ## 6. Atmosphere and weather

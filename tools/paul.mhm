@@ -1,0 +1,14 @@
+# Paul Orris, 38 (tools/make_paul.py). MakeHuman macro sliders, read by `victus human`.
+# Age 0.6 = 38 years (0.5 = 25, 1.0 = 90). Heavy-shouldered former union electrician who has
+# stopped looking after himself: a little more weight than muscle.
+version v1.1.1
+name Paul
+modifier macrodetails/Gender 1.000000
+modifier macrodetails/Age 0.600000
+modifier macrodetails/African 0.000000
+modifier macrodetails/Asian 0.000000
+modifier macrodetails/Caucasian 1.000000
+modifier macrodetails-universal/Muscle 0.580000
+modifier macrodetails-universal/Weight 0.620000
+modifier macrodetails-height/Height 0.600000
+modifier macrodetails-proportions/BodyProportions 0.500000

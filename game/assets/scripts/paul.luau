@@ -26,6 +26,7 @@ local Interp = require("scripts/interp")
 local Listen = require("scripts/listen")
 local Lag = require("scripts/reflection_lag")
 local Feel = require("scripts/camera_feel")
+local Rig = require("scripts/paul_rig")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -60,6 +61,10 @@ function Paul:start()
     self.eyes = self.entity:find_child("Paul's Eyes")
     self.mirror_body = self.entity:find_child("Paul Body")   -- his reflection (reflection_lag.luau)
     self.lag = Lag.new()
+    -- His body (paul_rig.luau): the mirror copy under "Paul Body", the headless one his eyes see.
+    self.fp_body = self.entity:find_child("Paul FP Body")
+    self.rigs = { self.entity:find_child("Paul Rig"), self.entity:find_child("Paul FP Rig") }
+    self.fp_shown = true
     self.feel = Feel.new()   -- trauma shake, turn inertia, footfall, breath (camera_feel.luau)
     self.hall_watched = 0
     local r = self.entity.rotation
@@ -208,6 +213,7 @@ end
 function Paul:body(dt)
     local v = self.vel
     local speed = vector.magnitude(vector.create(v.x, 0, v.z))
+    Rig.drive(self.rigs, speed, self.crouched)
     if speed > 0.15 and self.entity.grounded then
         local before = self.stride_t
         self.stride_t += speed * dt / self.stride
@@ -531,6 +537,12 @@ function Paul:update(dt)
     -- Directed sequences (opening.luau, epilogue.luau): "camera" hands the eyes to the shot list,
     -- "look" leaves only the eyes, "none" leaves nothing.
     local cine = S.cinematic
+    -- In a directed sequence he may be lying down or the eyes elsewhere: no standing body below them.
+    local fp = cine == nil
+    if fp ~= self.fp_shown and self.fp_body and self.fp_body.valid then
+        self.fp_shown = fp
+        Rig.set_visible(self.fp_body, fp)
+    end
     if cine == "camera" or cine == "none" then
         if self.dot then self.dot:set_visible(false) end
         return

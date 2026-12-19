@@ -23,6 +23,7 @@
 --
 -- It plays once. A resumed autosave starts in the body, not in a cinematic. A replay can skip it
 -- by holding Interact for 1.5 s (no prompt; the controls help card says so).
+local Rig = require("scripts/paul_rig")
 local S = require("scripts/state")
 local Cine = require("scripts/cinematic")
 local Voice = require("scripts/voice")
@@ -146,7 +147,7 @@ function Opening:begin()
     end
     -- His mirror body stands; he is lying down. Hide it until he is on his feet.
     self.body = scene.find("Paul Body")
-    if self.body then self.body:set_visible(false) end
+    if self.body then Rig.set_visible(self.body, false) end
     if S.paul_script then
         S.paul_script.woke = true
         S.paul_script:teleport(Opening.BODY, Opening.BODY_YAW)
@@ -188,7 +189,7 @@ function Opening:cue(c)
     elseif c == "house_settle" then
         audio.play("audio/sfx/house_settle.wav", { volume = 0.45, bus = "Sfx", position = HALL_DOOR })
     elseif c == "body" then
-        if self.body then self.body:set_visible(true) end   -- on his feet: the glass can hold him
+        if self.body then Rig.set_visible(self.body, true) end   -- on his feet: the glass can hold him
     elseif c == "step" then
         audio.play("audio/sfx/step_wood_" .. math.random(1, 4) .. ".wav", { volume = 0.6, bus = "Sfx", position = Opening.BODY })
     elseif c == "lightning" then events.emit("force_lightning", { strength = 0.85, distance = 1800 })
@@ -202,7 +203,7 @@ function Opening:finish()
     self.done = true
     S.cinematic = nil
     Ui.fade(0, 0.3)
-    if self.body then self.body:set_visible(true) end
+    if self.body then Rig.set_visible(self.body, true) end
     local p = S.paul_script
     if p then
         p.yaw = Opening.BODY_YAW

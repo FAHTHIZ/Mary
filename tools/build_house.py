@@ -1151,13 +1151,64 @@ ent("Candle 1943", {"Light": {"type": "point", "color": kelvin_rgb(1850) + [1], 
                               "shadows": True, "radius": 0.02}}, (0, -50, 0))
 box("Hand Mirror On Bed", 0.62, BED_TOP + 0.105, 2.05, 0.74, BED_TOP + 0.112, 2.2, [0.32, 0.20, 0.10, 1], solid=False,
     rough=0.3, tags=["hand_mirror_bed"])
-# Paul's body, for mirrors only (tools/make_figures.py): the camera is his eyes.
-pb = renderer([0.24, 0.21, 0.17, 1], None, 0.9, shadows=False, lightmapped=False)
-pb["layer"] = "reflection_only"
-del pb["primitive"]
-pb["mesh"] = asset_uuid("models/paul_body.glb")
-pb["mesh_index"] = 0
-ent("Paul Body", {"MeshRenderer": pb}, (0, 0, 0), parent=player, tags=["paul_body"])
+# Paul's body (tools/make_paul.py, R16-7): a MakeHuman man on the engine skeleton, skinned and
+# driven by anim/paul.vanim from scripts/paul.lua. Two copies of the rig: "Paul Body" is the whole
+# man, head and all, drawn only into mirrors (paul.luau turns this pivot for the reflection's lag);
+# "Paul FP Body" is hands, shirt, jeans and boots without the head (a flannel cap closes the
+# neckline), drawn only by his own eyes and set a little behind the camera so looking down shows
+# the chest and boots. Neither casts a shadow: the shadow on the stairs that is not quite his stays a scare.
+PAUL_GLB = "models/paul.glb"
+PAUL_FACING = 180   # MakeHuman faces +Z; VICTUS forward is -Z
+PAUL_FP_BACK = 0.24  # metres behind the eyes: looking down shows the shirt front and the boots
+
+
+def glb_json(rel):
+    with open(os.path.join(ROOT, "game", "assets", rel), "rb") as f:
+        data = f.read()
+    n = struct.unpack_from("<I", data, 12)[0]
+    return json.loads(data[20:20 + n])
+
+
+def skinned_rig(name, rel, parent, pos, rot, parts, layer, tags=None):
+    """Animator entity plus one entity per glTF node, like the template's characters."""
+    g = glb_json(rel)
+    model = asset_uuid(rel)
+    root = ent(name, {"Animator": {"model": model, "clip_source": None, "clip": "Idle",
+                                   "controller": "anim/paul.vanim", "playing": True, "loop": True,
+                                   "speed": 1, "crossfade": 0.2, "time": 0, "apply_root_motion": False,
+                                   "detail_lod_tier": 2, "detail_fade": 0.3}},
+               pos, rot=rot, parent=parent, tags=tags)
+    flat = []  # (mesh index, primitive index) in flattened order
+    for mi, m in enumerate(g["meshes"]):
+        flat += [mi] * len(m["primitives"])
+
+    def node(i, par):
+        n = g["nodes"][i]
+        e = ent(n.get("name", f"node{i}"), {}, tuple(n.get("translation", (0, 0, 0))),
+                rot=list(n.get("rotation", (0, 0, 0, 1))), scale=tuple(n.get("scale", (1, 1, 1))), parent=par)
+        if "mesh" in n:
+            for fi, mi in enumerate(flat):
+                if mi != n["mesh"] or fi not in parts:
+                    continue
+                mr = {"mesh": model, "mesh_index": fi, "base_color": [1, 1, 1, 1], "metallic": 0,
+                      "roughness": 0.5, "cast_shadows": False, "visible": True, "layer": layer}
+                ent(f"{n['name']}[{fi}]", {"MeshRenderer": mr,
+                                           "SkinnedMesh": {"skeleton": root, "skin": n.get("skin", 0),
+                                                           "method": "linear"}}, parent=e)
+        for c in n.get("children", []):
+            node(c, e)
+
+    for i in g["scenes"][g.get("scene", 0)]["nodes"]:
+        node(i, root)
+    return root
+
+
+pbody = ent("Paul Body", {}, (0, 0, 0), parent=player, tags=["paul_body"])
+skinned_rig("Paul Rig", PAUL_GLB, pbody, (0, 0, 0), quat_y(PAUL_FACING), range(6), "reflection_only",
+            tags=["paul_rig"])
+fpbody = ent("Paul FP Body", {}, (0, 0, PAUL_FP_BACK), parent=player, tags=["paul_fp_body"])
+skinned_rig("Paul FP Rig", PAUL_GLB, fpbody, (0, 0, 0), quat_y(PAUL_FACING), range(2, 7), "main_only",
+            tags=["paul_rig"])
 
 # --- HUD additions: the fade and the title cards (scripts/ui_fx.luau)
 ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},

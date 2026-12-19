@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "parameters": [
+    { "name": "speed", "type": "float" },
+    { "name": "crouched", "type": "bool", "default": false }
+  ],
+  "default_state": "Stand",
+  "states": [
+    { "name": "Stand", "blend1d": { "parameter": "speed", "points": [
+        { "clip": "Idle", "at": 0 }, { "clip": "Walk", "at": 1.6 } ] } },
+    { "name": "Crouch", "blend1d": { "parameter": "speed", "points": [
+        { "clip": "Crouch_Idle", "at": 0 }, { "clip": "Crouch_Walk", "at": 0.9 } ] } }
+  ],
+  "transitions": [
+    { "from": "Stand", "to": "Crouch", "duration": 0.35, "conditions": [ { "parameter": "crouched", "op": "true" } ] },
+    { "from": "Crouch", "to": "Stand", "duration": 0.45, "conditions": [ { "parameter": "crouched", "op": "false" } ] }
+  ],
+  "twist": [
+    { "joint": "LowerArmTwist.L", "source": "Hand.L", "weight": 0.5 },
+    { "joint": "LowerArmTwist.R", "source": "Hand.R", "weight": 0.5 }
+  ]
+}

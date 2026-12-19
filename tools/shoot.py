@@ -14,6 +14,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UP = 0.197 * 14
 CELLAR = -2.16
+# Shots taken in Paul's body (R16-7): the player entity is put on the floor at (x, z) facing yaw,
+# the eyes stay his own (1.68 m) and look down by pitch. In every other shot his headless body is
+# hidden, since the camera is not in it.
+BODY_SHOTS = {
+    "paul_feet":   (6.0, UP, 2.6, 180, -76),        # looking down at himself in his room
+    "paul_mirror": (3.65, UP, 4.35, 180, -2),       # in the hall mirror
+    "paul_hands":  (3.6, 0.0, 6.6, 0, -40),         # front hall, looking down the length of him
+}
 SHOTS = {
     # R16-8, windows that look out: 1416 through the front-room west window, the street from Mary's
     # front window, and the street itself (the Buick, the parkway elm, 1416's porch light).
@@ -93,6 +101,7 @@ def main():
     a = ap.parse_args()
     w, h = a.size.split("x")
     os.makedirs(a.out, exist_ok=True)
+    SHOTS.update({k: (x, y + 1.68, z, yaw, pitch) for k, (x, y, z, yaw, pitch) in BODY_SHOTS.items()})
     names = [n for n in SHOTS if not a.only or n in a.only.split(",")]
     with tempfile.TemporaryDirectory() as td:
         game = Path(td) / "game"
@@ -120,7 +129,17 @@ def main():
                     c["Light"]["intensity"] = 0.02 + 3.5
                 if "UiRect" in c or e.get("parent") in hud:
                     continue
-                if e["name"] == "Paul's Eyes":
+                body = n in BODY_SHOTS
+                if e["name"] == "Paul" and body:
+                    x, y, z, yaw, _ = BODY_SHOTS[n]
+                    c["Transform"]["position"] = [x, y, z]
+                    c["Transform"]["rotation"] = quat(yaw, 0)
+                if "MeshRenderer" in c and c["MeshRenderer"].get("layer") == "main_only" and not body \
+                        and e["name"].startswith(("Paul_Body[", "Paul_Clothes[")):
+                    c["MeshRenderer"]["visible"] = False
+                if e["name"] == "Paul's Eyes" and body:
+                    c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
+                elif e["name"] == "Paul's Eyes":
                     x, y, z, yaw, pitch = SHOTS[n]
                     e.pop("parent", None)
                     c["Transform"]["position"] = [x, y, z]

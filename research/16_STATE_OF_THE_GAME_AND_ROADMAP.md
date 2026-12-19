@@ -41,7 +41,7 @@ Ordered by how much of every frame it fixes, then by cost. Each item is one comm
 | R16-4 | **In progress (D-59: concentrator; D-62: dresser, side table, tub, sink; D-63: radiator, furnace, oxygen cart; D-64: bathroom window, medicine cabinet, hat boxes, statue; D-65: kitchen chairs; D-67: reflection probes, shade glow; D-68: curtains; D-69: every room furnished; D-74: chux sleeve, soft bedding, monitor receiver, laundry basket).** **No primitive boxes in sight**: replace placeholder boxes (the commode and others found in the stills) with built or scanned objects | Breaks realism instantly | Room stills show no untextured box |
 | R16-5 | **Done (D-60).** **The posture beat** (X02): a guaranteed house change in a care task's seconds in Stage III+ | The bedside must stop being safe (research/11 issue 4) | Unit test; play_night logs it with its act |
 | R16-6 | **In progress (D-66: neckline, skin tone).** **Mary at the bedside** (P7): gown drape, face shapes, jaw with the rattle, the hand on the sheet | E18, the game's best idea, is only as good as her face | `mary_*` stills read as a person at 0.6-1.2 m |
-| R16-7 | **Paul's first-person body** (P8) | research/12 Phase B gate | Look down, crouch, stairs without clipping |
+| R16-7 | **In progress (D-81: skinned body in the mirror and in his own view).** **Paul's first-person body** (P8) | research/12 Phase B gate | Look down, crouch, stairs without clipping |
 | R16-8 | **Done (D-80).** **Windows that look out** (P4) and **ice on glass** (P10) | The night-glass motif | Lightning shows a real yard |
 | R16-9 | **Done (D-79).** **Dust in lamp light** (P5) | Air that is lit | Visible only in beams |
 | R16-10 | **Set dressing density** (P6, G-41) | Lived-in house | No underfurnished room |

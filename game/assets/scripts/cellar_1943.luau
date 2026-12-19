@@ -4,7 +4,7 @@
 -- candlelight comes from above. Mary at twelve walks backwards down the stairs towards him with a
 -- church candle low in one hand and her mother's hand mirror raised beside her face in the other,
 -- angled to look behind her. Paul is behind her. In the mirror's small circle: Paul's own face
--- (paul_body.glb, drawn only in reflections), over her shoulder. She stops. For the first time in
+-- (models/paul.glb, drawn only in reflections), over her shoulder. She stops. For the first time in
 -- her life she asks it: "Who's that?" He can answer (Speak: whatever he says comes out as his
 -- name), stay silent, or climb away. Whatever he does, she gasps, the candle drops, and the
 -- cellar is dark. When the torch comes back the cellar is 1998 again and the fuse is in his hand.
