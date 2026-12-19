@@ -266,6 +266,8 @@ function Paul:body(dt)
         local lx, lz = o.x * c - o.z * sn, o.x * sn + o.z * c
         self.eyes.position = vector.create(bob_x + lx, self.eye_y + bob_y - 0.015 + o.y + fdy, lz)
         self.eyes.rotation = vector.create(self.pitch + fp, back + fy, fr)
+        -- For the torch in his hand (flashlight.luau, paul_rig.luau).
+        S.view_pitch, S.eye_y = self.pitch, self.eye_y
     end
 end
 
@@ -542,6 +544,7 @@ function Paul:update(dt)
     if fp ~= self.fp_shown and self.fp_body and self.fp_body.valid then
         self.fp_shown = fp
         Rig.set_visible(self.fp_body, fp)
+        if S.torch and S.torch.entity and S.torch.entity.valid then Rig.set_visible(S.torch.entity, fp) end
     end
     if cine == "camera" or cine == "none" then
         if self.dot then self.dot:set_visible(false) end

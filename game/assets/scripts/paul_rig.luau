@@ -43,4 +43,37 @@ function Rig.drive(rigs, v, crouched)
     return s
 end
 
+-- ---------------------------------------------------------------- the torch in his right hand (D-82)
+-- The Flashlight entity is the torch's own frame (lens at the origin, beam down -z), a child of the
+-- player. The hand is where the IK puts it (build_house.py: Hand.R aims at "Torch Grip" with
+-- match_rotation), so only the torch moves here. It swings about the right shoulder with the
+-- view's pitch, a hand's lag behind the eyes, and points where he looks.
+Rig.TORCH_PIVOT = vector.create(0.21, -0.23, 0.04)  -- from the eyes' height: the shoulder, roughly
+Rig.TORCH_ARM = vector.create(0, -0.20, -0.26)      -- pivot to the grip at level gaze
+Rig.TORCH_GRIP = 0.15                               -- grip to lens along the barrel
+Rig.TORCH_SWING = 0.6                               -- the arm rises 0.6 of the pitch; the wrist does the rest
+Rig.TORCH_LAG = 14                                  -- 1/s: the hand follows the eyes in about 70 ms
+
+local function rot_x(v, deg)
+    local r = math.rad(deg)
+    local c, s = math.cos(r), math.sin(r)
+    return vector.create(v.x, v.y * c - v.z * s, v.y * s + v.z * c)
+end
+
+-- The hand's pitch one frame on: exponential follow of the eyes, never past the pitch clamp.
+function Rig.hand_pitch(hand, eyes, dt)
+    if type(hand) ~= "number" or hand ~= hand then return eyes end
+    local k = 1 - math.exp(-Rig.TORCH_LAG * math.max(0, dt))
+    return hand + (eyes - hand) * k
+end
+
+-- The torch's local position (the lens) for a hand pitch in degrees and the eyes' height above
+-- the feet: the grip swings about the shoulder by TORCH_SWING of the pitch, then the barrel points
+-- along the full pitch.
+function Rig.torch_pose(pitch, eye_y)
+    local pivot = Rig.TORCH_PIVOT + vector.create(0, eye_y, 0)
+    local grip = pivot + rot_x(Rig.TORCH_ARM, pitch * Rig.TORCH_SWING)
+    return grip + rot_x(vector.create(0, 0, -Rig.TORCH_GRIP), pitch)
+end
+
 return Rig

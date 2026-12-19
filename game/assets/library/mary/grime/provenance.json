@@ -1,0 +1,36 @@
+{
+  "made_by": "tools/make_grime.py",
+  "ambientcg": [
+    {
+      "asset": "Leaking001",
+      "source": "https://ambientcg.com/view?id=Leaking001",
+      "license": "CC0 1.0",
+      "files": [
+        "Leaking001_1K-PNG_Color.png",
+        "Leaking001_1K-PNG_Opacity.png"
+      ],
+      "processing": "colour lifted 0.25 + 0.75 c for multiply, opacity as alpha, 512 px"
+    },
+    {
+      "asset": "Leaking003",
+      "source": "https://ambientcg.com/view?id=Leaking003",
+      "license": "CC0 1.0",
+      "files": [
+        "Leaking003_1K-PNG_Color.png",
+        "Leaking003_1K-PNG_Opacity.png"
+      ],
+      "processing": "colour lifted 0.25 + 0.75 c for multiply, opacity as alpha, 512 px"
+    },
+    {
+      "asset": "Leaking005",
+      "source": "https://ambientcg.com/view?id=Leaking005",
+      "license": "CC0 1.0",
+      "files": [
+        "Leaking005_1K-PNG_Color.png",
+        "Leaking005_1K-PNG_Opacity.png"
+      ],
+      "processing": "colour lifted 0.25 + 0.75 c for multiply, opacity as alpha, 512 px"
+    }
+  ],
+  "procedural": "the rest are ours, CC0"
+}

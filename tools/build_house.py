@@ -14,7 +14,7 @@ Art replaces the meshes later without moving the colliders.
 """
 import json
 import struct
-import math
+import math, random
 import os
 import re
 import uuid
@@ -229,6 +229,20 @@ def door_leaf_detail(name, leaf, along, swing, w, h, t):
               BRASS, None, 0.4, 1.0)
         child(f"{tag} Knob", "sphere", ku, ky, face * (t / 2 + PROUD + 0.055), 0.056, 0.056, 0.046,
               BRASS, None, 0.32, 1.0)
+        # Hand grime (research/16 R16-10): a century of hands on the lock rail round the knob, a
+        # multiply decal parented to the leaf so it swings with it (scale undoes the leaf's).
+        nrm = (0, 0, face) if along == "x" else (face, 0, 0)
+        yaw = math.degrees(math.atan2(nrm[0], nrm[2]))
+        lp = (ku, ky - 0.02, face * (t / 2 + PROUD)) if along == "x" else (face * (t / 2 + PROUD), ky - 0.02, ku)
+        inv = [1 / sw[i] for i in range(3)]
+        if abs(nrm[0]) > 0.5:
+            inv = [inv[2], inv[1], inv[0]]
+        rng = random.Random(f"{name}{tag}")
+        ent(f"{name} {tag} Hand Grime", {"Decal": {
+            "texture": asset_uuid("library/mary/grime/hand_grime.png"), "size": [0.26, 0.44, 0.05],
+            "color": [1, 1, 1, rng.uniform(0.55, 0.85)], "blend": "multiply", "uv_min": [0, 0], "uv_max": [1, 1],
+            "angle_fade": 0.4, "depth_fade": 0.2, "sort_order": 1, "visible": True}},
+            tuple(lp[i] / sw[i] for i in range(3)), rot=quat_y(yaw), scale=tuple(inv), parent=leaf, tags=["grime"])
     # Two butts on the hinge edge, with their knuckles proud of the face the door swings to.
     for yh in (h / 2 - 0.18, -h / 2 + 0.28):
         child("Hinge Knuckle", "cylinder", -s_latch * (w / 2 + 0.006), yh, 0, 0.012, 0.09, 0.012, IRON, None, 0.5, 1.0)
@@ -676,7 +690,13 @@ def kitchen_1979():
     DARK = [0.08, 0.07, 0.06, 1]
     F = 9.40                               # cabinet face (z); the room is on the -z side
     box("Counter Toe Kick", 0.0, 0, F + 0.07, 2.6, 0.10, 10.0, DARK, solid=False, rough=0.9)
-    box("Counter Carcass", 0.0, 0.10, F, 2.6, 0.876, 10.0, PAINT, "planks", solid=False, rough=0.6)
+    # The carcass, hollow under the sink so the bowl (0.20 m deep) has room.
+    SX, SZ, HX, HZ = 1.25, 9.70, 0.305, 0.215
+    for nm, x0, z0, x1, z1, top in (("W", 0.0, F, SX - HX, 10.0, 0.876), ("E", SX + HX, F, 2.6, 10.0, 0.876),
+                                    ("Front", SX - HX, F, SX + HX, SZ - HZ, 0.876),
+                                    ("Back", SX - HX, SZ + HZ, SX + HX, 10.0, 0.876),
+                                    ("Under Sink", SX - HX, SZ - HZ, SX + HX, SZ + HZ, 0.69)):
+        box(f"Counter Carcass {nm}", x0, 0.10, z0, x1, top, z1, PAINT, "planks", solid=False, rough=0.6)
     # Bays: (x0, x1, drawer?) ; the sink bay has a false front instead of a drawer.
     bays = ((0.0, 0.6, True), (0.6, 0.9, True), (0.9, 1.6, False), (1.6, 2.1, True), (2.1, 2.6, True))
     g = 0.004
@@ -693,11 +713,25 @@ def kitchen_1979():
             box(f"Counter Door {i + 1}{'ab'[d]}", a + g, 0.13, F - 0.018, b - g, top - g, F, PAINT, "planks", solid=False, rough=0.55)
             kx = b - 0.05 if (doors == 2 and d == 0) or (doors == 1 and i % 2 == 0) else a + 0.05
             box(f"Counter Knob {i + 1}{'ab'[d]}", kx - 0.012, top - 0.09, F - 0.04, kx + 0.012, top - 0.066, F - 0.018, CHROME, "metal", solid=False, rough=0.25)
-    box("Counter Laminate", 0.0, 0.876, F - 0.035, 2.6, 0.914, 10.0, GOLD, solid=False, rough=0.35)
+    # The laminate runs round the sink's cut-out (the flange covers 3 cm of it on every side).
+    for nm, x0, z0, x1, z1 in (("W", 0.0, F - 0.035, SX - HX, 10.0), ("E", SX + HX, F - 0.035, 2.6, 10.0),
+                               ("Front", SX - HX, F - 0.035, SX + HX, SZ - HZ), ("Back", SX - HX, SZ + HZ, SX + HX, 10.0)):
+        box(f"Counter Laminate {nm}", x0, 0.876, z0, x1, 0.914, z1, GOLD, solid=False, rough=0.35)
+    # The sink (tools/make_props.py kitchen_sink): brushed steel, its strainer, the chrome faucet.
+    find("Kitchen Sink")["components"]["MeshRenderer"]["visible"] = False
+    for _i, (_nm, _col, _met, _rough) in enumerate((("Basin", [0.60, 0.60, 0.59, 1], 1.0, 0.32),
+                                                    ("Strainer", [0.42, 0.42, 0.41, 1], 1.0, 0.45),
+                                                    ("Faucet", CHROME, 1.0, 0.12))):
+        ent(f"Kitchen Sink {_nm}", {"MeshRenderer": {"mesh": asset_uuid("models/kitchen_sink.glb"), "mesh_index": _i,
+                                                     "material": None, "base_color": _col, "metallic": _met,
+                                                     "roughness": _rough, "cast_shadows": True, "visible": True,
+                                                     "lightmapped": False}}, (SX, 0.914, SZ))
     box("Counter Edge Band", 0.0, 0.874, F - 0.041, 2.6, 0.916, F - 0.035, CHROME, "metal", solid=False, rough=0.3)
     box("Counter Backsplash", 0.0, 0.914, 9.98, 2.6, 1.02, 10.0, GOLD, solid=False, rough=0.35)
 
-    # The Kelvinator: top freezer, a door seam, chrome handles, the kick grille, the badge.
+    # The Kelvinator: the lofted cabinet (tools/make_props.py), then the top freezer's door seam,
+    # chrome handles, the kick grille, the badge.
+    glb_in("Kelvinator Model", "models/kelvinator.glb", "Kelvinator Fridge", (4.775, 0.0, 9.60), [0.62, 0.45, 0.14, 1], 0.28)
     FZ = 9.25
     box("Fridge Door Seam", 4.40, 1.17, FZ - 0.002, 5.15, 1.18, FZ, DARK, solid=False, rough=0.9)
     box("Fridge Gasket", 4.402, 0.11, FZ - 0.001, 5.148, 1.618, FZ, [0.12, 0.10, 0.08, 1], solid=False, rough=0.9)
@@ -1036,10 +1070,82 @@ hand_mirror = ent("Hand Mirror", {
 _hb = renderer([0.32, 0.20, 0.10, 1], None, 0.35, shadows=False, lightmapped=False)   # tortoiseshell
 _hb["visible"] = False
 ent("Hand Mirror Back", {"MeshRenderer": _hb}, (0, 0, -0.006), scale=(0.12, 0.15, 0.008), parent=hand_mirror)
-ent("Flashlight", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "intensity": 0, "range": 12,
-                             "shadows": True, "radius": 0.01, "inner_angle_degrees": 8, "outer_angle_degrees": 22},
-                   "Script": {"script": "scripts/flashlight.luau", "enabled": True, "properties": {}}},
-    (0.18, 1.68 - 0.25, -0.1), parent=player)
+# The flashlight is in Paul's right hand (research/16 R16-7, D-82). "Flashlight" is the torch's own
+# frame: its origin is the lens, the beam runs down -z and flashlight.luau swings it with the view's
+# pitch (a hand lags the eyes). The Eveready mesh (tools/make_props.py) hangs under it; the spot sits
+# just ahead of the lens so the barrel never shadows its own beam. "Torch Grip" is where the right
+# hand must be: both of Paul's rigs carry a two-bone IKConstraint on Hand.R aimed at it with
+# match_rotation, so the hand turns with the torch, tremor and all.
+TORCH_GRIP = (0.0, 0.0, 0.150)            # the socket (grip centre) on the barrel, behind the lens
+torch = ent("Flashlight", {"Script": {"script": "scripts/flashlight.luau", "enabled": True, "properties": {}}},
+            (0.21, 1.68 - 0.43, -0.37), parent=player, tags=["torch"])
+ent("Torch Beam", {"Light": {"type": "spot", "color": kelvin_rgb(2900) + [1], "intensity": 0, "range": 12,
+                             "shadows": True, "radius": 0.01, "inner_angle_degrees": 8, "outer_angle_degrees": 22}},
+    (0, 0, -0.012), parent=torch, tags=["torch_beam"])
+TORCH_GLB = "models/eveready_torch.glb"
+for _i, (_nm, _col, _rough, _metal) in enumerate((
+        ("Barrel", [0.035, 0.034, 0.033, 1], 0.55, 0.0),      # black moulded plastic, hand-worn
+        ("Bezel", [0.80, 0.78, 0.74, 1], 0.28, 1.0),          # bright plated ring, scuffed
+        ("Lens", [0.86, 0.85, 0.80, 1], 0.05, 0.0),
+        ("Switch", [0.62, 0.50, 0.12, 1], 0.5, 0.0))):         # the yellow slide
+    ent(f"Torch {_nm}", {"MeshRenderer": {"mesh": asset_uuid(TORCH_GLB), "mesh_index": _i, "base_color": _col,
+                                          "metallic": _metal, "roughness": _rough, "cast_shadows": False,
+                                          "visible": True, "lightmapped": False}},
+        parent=torch, tags=["torch_mesh"])
+
+
+def _qmat(q):
+    x, y, z, w = q
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+
+
+def _matq(m):
+    t = m[0][0] + m[1][1] + m[2][2]
+    if t > 0:
+        s = math.sqrt(t + 1) * 2
+        return [(m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s, s / 4]
+    i = max(range(3), key=lambda k: m[k][k])
+    j, k = (i + 1) % 3, (i + 2) % 3
+    s = math.sqrt(1 + m[i][i] - m[j][j] - m[k][k]) * 2
+    q = [0, 0, 0, 0]
+    q[i] = s / 4
+    q[j] = (m[j][i] + m[i][j]) / s
+    q[k] = (m[k][i] + m[i][k]) / s
+    q[3] = (m[k][j] - m[j][k]) / s
+    return q
+
+
+def _norm(v):
+    l = math.sqrt(sum(c * c for c in v))
+    return [c / l for c in v]
+
+
+def _cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def torch_grip_pose():
+    """The right hand's frame in the torch's frame. VICTUS Socket.Hand.R is the grip centre (+Y
+    along the fingers, +Z out of the palm, +X towards the thumb and index side). A power grip lays
+    the barrel diagonally across the palm (pinky end near the wrist), so the beam runs GRIP_ANGLE
+    from socket +X towards +Y; the metacarpals point down and in, the thumb rides on top."""
+    a = math.radians(35)
+    f = [0, 0, -1]
+    h = _norm([-0.55, -0.83, 0])                  # metacarpal direction, square to the barrel
+    X = [math.cos(a) * fc - math.sin(a) * hc for fc, hc in zip(f, h)]
+    Y = [math.sin(a) * fc + math.cos(a) * hc for fc, hc in zip(f, h)]
+    Z = _cross(X, Y)
+    sock = [[X[r], Y[r], Z[r]] for r in range(3)]          # socket axes as columns, torch frame
+    g = glb_json(PAUL_GLB)
+    sn = next(n for n in g["nodes"] if n.get("name") == "Socket.Hand.R")
+    sl = _qmat(sn["rotation"])                              # socket in hand
+    hand = [[sum(sock[r][k] * sl[c][k] for k in range(3)) for c in range(3)] for r in range(3)]  # sock * sl^T
+    t = sn["translation"]
+    pos = [TORCH_GRIP[r] - sum(hand[r][k] * t[k] for k in range(3)) for r in range(3)]
+    return pos, _matq(hand)
+
 
 
 # --- HUD: no UI except a 2 px interaction dot and optional subtitles (GAME_DESIGN.md pillar 5)
@@ -1169,14 +1275,20 @@ def glb_json(rel):
     return json.loads(data[20:20 + n])
 
 
-def skinned_rig(name, rel, parent, pos, rot, parts, layer, tags=None):
-    """Animator entity plus one entity per glTF node, like the template's characters."""
+def skinned_rig(name, rel, parent, pos, rot, parts, layer, tags=None, joints=None):
+    """Animator entity plus one entity per glTF node, like the template's characters. joints: extra
+    components by node name (the IK on Hand.R)."""
+    joints = joints or {}
     g = glb_json(rel)
     model = asset_uuid(rel)
     root = ent(name, {"Animator": {"model": model, "clip_source": None, "clip": "Idle",
                                    "controller": "anim/paul.vanim", "playing": True, "loop": True,
                                    "speed": 1, "crossfade": 0.2, "time": 0, "apply_root_motion": False,
-                                   "detail_lod_tier": 2, "detail_fade": 0.3}},
+                                   "detail_lod_tier": 2, "detail_fade": 0.3},
+                       # The right hand closes round the torch (D-82); the left hangs relaxed.
+                       "HandPose": {"enabled": True, "left": "relaxed", "right": "grip", "left_weight": 1,
+                                    "right_weight": 1, "transition": 0.15, "thumb": 0, "index": 0, "middle": 0,
+                                    "ring": 0, "pinky": 0, "spread": 0}},
                pos, rot=rot, parent=parent, tags=tags)
     flat = []  # (mesh index, primitive index) in flattened order
     for mi, m in enumerate(g["meshes"]):
@@ -1184,7 +1296,7 @@ def skinned_rig(name, rel, parent, pos, rot, parts, layer, tags=None):
 
     def node(i, par):
         n = g["nodes"][i]
-        e = ent(n.get("name", f"node{i}"), {}, tuple(n.get("translation", (0, 0, 0))),
+        e = ent(n.get("name", f"node{i}"), dict(joints.get(n.get("name"), {})), tuple(n.get("translation", (0, 0, 0))),
                 rot=list(n.get("rotation", (0, 0, 0, 1))), scale=tuple(n.get("scale", (1, 1, 1))), parent=par)
         if "mesh" in n:
             for fi, mi in enumerate(flat):
@@ -1203,12 +1315,20 @@ def skinned_rig(name, rel, parent, pos, rot, parts, layer, tags=None):
     return root
 
 
+_gp, _gq = torch_grip_pose()
+torch_grip = ent("Torch Grip", {}, tuple(_gp), rot=_gq, parent=torch)
+# The elbow bends out, down and back, as an arm does holding a torch at the chest.
+elbow_pole = ent("Paul Elbow Pole", {}, (0.55, 0.85, 0.35), parent=player)
+TORCH_IK = {"Hand.R": {"IKConstraint": {
+    "solver": "two_bone", "enabled": True, "weight": 1, "target": torch_grip, "target_position": [0, 0, 0],
+    "pole": elbow_pole, "match_rotation": True, "chain_length": 2, "iterations": 10, "tolerance": 0.001,
+    "max_extension": 0.995, "aim_axis": [0, 0, 1], "max_angle": 90, "max_bend": 180}}}
 pbody = ent("Paul Body", {}, (0, 0, 0), parent=player, tags=["paul_body"])
 skinned_rig("Paul Rig", PAUL_GLB, pbody, (0, 0, 0), quat_y(PAUL_FACING), range(6), "reflection_only",
-            tags=["paul_rig"])
+            tags=["paul_rig"], joints=TORCH_IK)
 fpbody = ent("Paul FP Body", {}, (0, 0, PAUL_FP_BACK), parent=player, tags=["paul_fp_body"])
 skinned_rig("Paul FP Rig", PAUL_GLB, fpbody, (0, 0, 0), quat_y(PAUL_FACING), range(2, 7), "main_only",
-            tags=["paul_rig"])
+            tags=["paul_rig"], joints=TORCH_IK)
 
 # --- HUD additions: the fade and the title cards (scripts/ui_fx.luau)
 ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},
@@ -1548,6 +1668,23 @@ def part(name, prim, pos, sc, color, rough=0.5, metal=0.0, rot=(0, 0, 0, 1)):
 STEEL, CHROME = [0.08, 0.08, 0.085, 1], [0.75, 0.75, 0.74, 1]
 VALVE, DIAL = [0.62, 0.48, 0.24, 1], [0.86, 0.84, 0.78, 1]
 ZX = (0, 0, 0.7071, 0.7071)                 # a cylinder laid along x
+# The cellar fuse panel (research/16 R16-4; it was a grey cube): a painted steel cabinet with its
+# cover door's seam, two hinges, a turn latch, and the service conduit and cable rising to the joists.
+FB = find("Fuse Box")["components"]["MeshRenderer"]
+FB["base_color"], FB["roughness"], FB["metallic"] = [0.36, 0.37, 0.35, 1], 0.6, 0.55
+_fy, _fz = CELLAR + 1.6, 7.175
+for nm, pos, sc in (("Top", (7.2385, _fy + 0.188, _fz), (0.003, 0.004, 0.33)),
+                    ("Bottom", (7.2385, _fy - 0.188, _fz), (0.003, 0.004, 0.33)),
+                    ("Left", (7.2385, _fy, 7.012), (0.003, 0.376, 0.004)),
+                    ("Right", (7.2385, _fy, 7.338), (0.003, 0.376, 0.004))):
+    part(f"Fuse Box Seam {nm}", "cube", pos, sc, [0.05, 0.05, 0.05, 1], 0.9)
+for k, y in enumerate((_fy + 0.13, _fy - 0.13)):
+    part(f"Fuse Box Hinge {k + 1}", "cylinder", (7.236, y, 7.344), (0.008, 0.05, 0.008), [0.30, 0.30, 0.29, 1], 0.5, 0.8)
+part("Fuse Box Latch", "cube", (7.233, _fy, 7.03), (0.012, 0.05, 0.016), [0.22, 0.22, 0.21, 1], 0.45, 0.85)
+part("Fuse Box Conduit", "cylinder", (7.27, (CELLAR + 1.8 + (-JOIST)) / 2, 7.12),
+     (0.022, (-JOIST) - (CELLAR + 1.8), 0.022), [0.48, 0.48, 0.46, 1], 0.45, 0.9)
+part("Fuse Box Service Cable", "cylinder", (7.265, (CELLAR + 1.8 + (-JOIST)) / 2, 7.27),
+     (0.03, (-JOIST) - (CELLAR + 1.8), 0.03), [0.10, 0.09, 0.08, 1], 0.85)
 part("Oxygen Cart Base", "cube", (OX, UP + 0.03, OZ), (0.18, 0.02, 0.2), STEEL, 0.6, 0.6)
 for dx in (-0.075, 0.075):
     part(f"Oxygen Cart Upright {dx:+.2f}", "cube", (OX + dx, UP + 0.46, OZ + 0.085), (0.014, 0.86, 0.014), STEEL, 0.6, 0.6)
@@ -1648,12 +1785,17 @@ def devotion_and_care():
     GREY = [0.62, 0.63, 0.62, 1]
     box("Commode", 0.28, UP, 3.45, 0.74, UP + 0.47, 3.92, GREY, "metal", rough=0.5, tags=K)
     find("Commode")["components"]["MeshRenderer"]["visible"] = False   # collider; parts below
-    for k, (lx, lz) in enumerate(((0.30, 3.47), (0.30, 3.88), (0.70, 3.47), (0.70, 3.88))):
-        box(f"Commode Leg {k + 1}", lx, UP, lz, lx + 0.025, UP + 0.43, lz + 0.025, GREY, "metal", solid=False, rough=0.4)
-    box("Commode Seat", 0.28, UP + 0.43, 3.45, 0.74, UP + 0.47, 3.92, [0.85, 0.84, 0.80, 1], solid=False, rough=0.3)
-    box("Commode Lid", 0.33, UP + 0.47, 3.50, 0.69, UP + 0.49, 3.87, [0.80, 0.79, 0.75, 1], solid=False, rough=0.3)
-    box("Commode Folded Sheets", 0.36, UP + 0.49, 3.53, 0.66, UP + 0.58, 3.82, [0.93, 0.93, 0.90, 1], solid=False, rough=0.9)
-    box("Commode Back", 0.28, UP + 0.47, 3.89, 0.74, UP + 0.80, 3.92, GREY, "metal", solid=False, rough=0.4)
+    # The model (tools/make_props.py bedside_commode): an aluminium tube frame, a moulded seat, lid
+    # and back, rubber tips and arm pads, the grey pail; the folded sheets on the lid.
+    for _i, (_nm, _col, _rough, _met) in enumerate((("Frame", [0.70, 0.71, 0.70, 1], 0.38, 1.0),
+                                                    ("Seat", [0.86, 0.85, 0.80, 1], 0.32, 0.0),
+                                                    ("Rubber", [0.07, 0.07, 0.07, 1], 0.85, 0.0),
+                                                    ("Pail", [0.52, 0.53, 0.52, 1], 0.45, 0.0))):
+        ent(f"Commode {_nm}", {"MeshRenderer": {"mesh": asset_uuid("models/bedside_commode.glb"), "mesh_index": _i,
+                                                "material": None, "base_color": _col, "metallic": _met,
+                                                "roughness": _rough, "cast_shadows": True, "visible": True,
+                                                "lightmapped": False}}, (0.51, UP, 3.685))
+    box("Commode Folded Sheets", 0.37, UP + 0.485, 3.54, 0.65, UP + 0.565, 3.80, [0.93, 0.93, 0.90, 1], solid=False, rough=0.9)
     # The Sacred Heart in the front room (west wall, north of the window).
     box("Sacred Heart", 0.0, 1.38, 3.30, 0.025, 1.86, 3.68, [0.42, 0.30, 0.12, 1], "planks", solid=False, rough=0.4, tags=K)
     box("Sacred Heart Print", 0.025, 1.42, 3.34, 0.03, 1.82, 3.64, [0.55, 0.18, 0.14, 1], solid=False, rough=0.7)
@@ -2038,6 +2180,161 @@ def switches_and_outlets():
 
 
 switches_and_outlets()
+
+
+def grime():
+    """D-83: what a house lived in since 1923 has on it (tools/make_grime.py; research/16 R16-10).
+    VICTUS Decals in multiply blend, projected along their local -Z onto the surface they sit on,
+    a few centimetres deep so they touch only that face. Placed by rule from the walls, plates,
+    fixtures and radiators already built, plus a handful of story marks:
+      - the foot of every interior wall face: scuffs and the dust shadow over the baseboard,
+      - every switch plate: hand grime round it,
+      - every ceiling fixture: a soft deposit ring on the ceiling,
+      - both radiators: the soot ghost they draw on the wall above them,
+      - the kitchen ceiling under the tub: the old overflow stain; Paul's room's north-east
+        corner under the roof: a leak stain,
+      - the bathroom: mould over the window head and along the tub's wall line,
+      - the kitchen wall behind the stove: grease,
+      - the cellar's fieldstone: rising damp at the foot of every wall, leak streaks from the sill.
+    Deterministic (seeded) so the scene regenerates the same."""
+    import random
+    rnd = random.Random(1923)
+    tex = {n: asset_uuid(f"library/mary/grime/{n}.png") for n in (
+        "water_stain", "mould", "hand_grime", "scuff", "soot_ghost", "bulb_ring", "damp", "grease",
+        "leaking001", "leaking003", "leaking005")}
+    count = {}
+
+    def decal(kind, pos, normal, w, h, depth=0.06, opacity=1.0, uv=((0, 0), (1, 1)), sort=0, angle_fade=0.4,
+              tex_name=None, roll=0.0):
+        nx, ny, nz = normal
+        if abs(ny) > 0.5:          # ceiling (normal down: project up) or floor
+            rot = quat_x(90 if ny < 0 else -90)
+            if roll:
+                rot = quat_mul(quat_y(roll), rot)
+        else:
+            rot = quat_y(math.degrees(math.atan2(nx, nz)))
+        count[kind] = count.get(kind, 0) + 1
+        ent(f"Grime {kind} {count[kind]}", {"Decal": {
+            "texture": tex[tex_name or kind], "size": [w, h, depth], "color": [1, 1, 1, opacity],
+            "blend": "multiply", "uv_min": list(uv[0]), "uv_max": list(uv[1]), "angle_fade": angle_fade,
+            "depth_fade": 0.2, "sort_order": sort, "visible": True}}, pos, rot=rot, tags=["grime"])
+
+    def inside(x, z):
+        return -0.01 < x < W + 0.01 and -0.01 < z < D + 0.01
+
+    # The foot of every wall face that faces into the house, between door openings.
+    for axis, name, wpos, a0, a1, y0, h, t, openings in WALLS:
+        doors = sorted((o, o + ow) for (o, ow, sill, top) in openings if sill == 0)
+        for side in (1, -1):
+            face = wpos + side * t / 2
+            probe = face + side * 0.1
+            mid = (max(a0, 0) + min(a1, W if axis == "x" else D)) / 2
+            if not (inside(mid, probe) if axis == "x" else inside(probe, mid)):
+                continue
+            lo, hi = max(a0, 0.0), min(a1, W if axis == "x" else D)
+            runs, cur = [], lo
+            for (d0, d1) in doors:
+                if d0 > cur:
+                    runs.append((cur, min(d0, hi)))
+                cur = max(cur, d1)
+            if cur < hi:
+                runs.append((cur, hi))
+            for (r0, r1) in runs:
+                n = max(1, int(math.ceil((r1 - r0) / 1.6)))
+                step = (r1 - r0) / n
+                for k in range(n):
+                    u = r0 + (k + 0.5) * step
+                    u0 = rnd.uniform(0, 0.45)
+                    pos = (u, y0 + 0.16, face) if axis == "x" else (face, y0 + 0.16, u)
+                    nrm = (0, 0, side) if axis == "x" else (side, 0, 0)
+                    decal("scuff", pos, nrm, step + 0.04, 0.32, opacity=rnd.uniform(0.55, 0.85),
+                          uv=((u0, 0), (u0 + 0.55 * step / 1.6, 1)))
+
+    # Hand grime round every switch: the push-button plates and the lamp switches.
+    for e in list(entities):
+        nm = e["name"]
+        if not ((nm.startswith("Switch ") and nm.endswith(" Plate")) or (nm.endswith(" Switch") and "Cellar" not in nm)):
+            continue
+        tr = e["components"]["Transform"]
+        p, sc = tr["position"], tr["scale"]
+        thin = min(range(3), key=lambda i: sc[i])
+        if thin == 1:
+            continue
+        # The wall it is on: the plane closest along the thin axis.
+        best = None
+        for axis, _n, wpos, a0, a1, y0, h, t, _o in WALLS:
+            if (axis == "x") != (thin == 2):
+                continue
+            along = p[0] if axis == "x" else p[2]
+            if not (a0 - 0.05 <= along <= a1 + 0.05 and y0 <= p[1] <= y0 + h):
+                continue
+            d = p[thin] - wpos
+            if abs(d) < 0.12 and (best is None or abs(d) < abs(best[0])):
+                best = (d, wpos, t)
+        if not best:
+            continue
+        d, wpos, t = best
+        side = 1 if d > 0 else -1
+        face = wpos + side * t / 2
+        pos = list(p)
+        pos[thin] = face
+        nrm = [0, 0, 0]
+        nrm[thin] = side
+        decal("hand_grime", tuple(pos), tuple(nrm), 0.30, 0.34, opacity=rnd.uniform(0.6, 0.9), sort=1)
+
+    # Ceiling fixtures: the deposit ring.
+    for e in list(entities):
+        c = e["components"]
+        if "Light" not in c or "Script" not in c or c["Light"].get("type") != "point":
+            continue
+        props = c["Script"].get("properties", {})
+        if "glow" not in props:            # only bulbs with a ceiling fixture
+            continue
+        x, y, z = c["Transform"]["position"]
+        if y < 0:
+            continue                       # the cellar bulb hangs from bare joists
+        ceil = (UP + CEIL) if y > UP else CEIL
+        decal("bulb_ring", (x, ceil, z), (0, -1, 0), 0.9, 0.9, opacity=0.8, roll=rnd.uniform(0, 360))
+
+    # Radiators: the plume on the wall above.
+    decal("soot_ghost", (6.1, UP + 0.65 + 0.62, 5.245), (0, 0, -1), 1.35, 1.25, opacity=0.85)
+    decal("soot_ghost", (0.0, 0.62 + 0.62, 7.40), (1, 0, 0), 1.15, 1.25, opacity=0.85)
+
+    # Water: the tub overflowed once (the kitchen ceiling under it), and the roof leaks over
+    # Paul's room's north-east corner (a stain on the ceiling and the streak it left down the wall).
+    decal("water_stain", (0.95, CEIL, 9.05), (0, -1, 0), 1.05, 0.95, opacity=0.9, roll=20)
+    decal("water_stain", (6.85, UP + CEIL, 0.45), (0, -1, 0), 0.75, 0.70, opacity=0.85, roll=-35)
+    decal("leak", (7.3, UP + CEIL - 0.45, 0.45), (-1, 0, 0), 0.45, 0.9, opacity=0.55, tex_name="leaking005",
+          uv=((0.30, 0), (0.62, 1)))
+
+    # Bathroom mould: over the window head (steam condenses on the cold sash) and along the tub.
+    decal("mould", (0.65, UP + 2.22, D), (0, 0, -1), 0.95, 0.38, opacity=0.8, uv=((0.1, 0.25), (0.9, 0.6)))
+    decal("mould", (0.0, UP + 0.70, 9.05), (1, 0, 0), 1.7, 0.30, opacity=0.55, uv=((0, 0.3), (1, 0.62)))
+    decal("mould", (0.15, UP + CEIL, 9.85), (0, -1, 0), 0.55, 0.45, opacity=0.75, roll=10)
+
+    # The kitchen wall behind the stove.
+    decal("grease", (0.0, 1.20, 8.92), (1, 0, 0), 1.15, 1.0, opacity=0.8)
+
+    # The cellar: rising damp along the foot of every fieldstone wall; leak streaks from the sill.
+    for nrm, fixed, span, along_x in (((0, 0, 1), 0.0, W, True), ((0, 0, -1), D, W, True),
+                                      ((1, 0, 0), 0.0, D, False), ((-1, 0, 0), W, D, False)):
+        n = int(math.ceil(span / 1.8))
+        step = span / n
+        for k in range(n):
+            u = (k + 0.5) * step
+            pos = (u, CELLAR + 0.5, fixed) if along_x else (fixed, CELLAR + 0.5, u)
+            u0 = rnd.uniform(0, 0.4)
+            decal("damp", pos, nrm, step + 0.05, 1.0, depth=0.12, opacity=rnd.uniform(0.7, 0.95),
+                  uv=((u0, 0), (u0 + 0.6, 1)))
+        for k in range(2):
+            u = rnd.uniform(0.6, span - 0.6)
+            pos = (u, -JOIST - 0.55, fixed) if along_x else (fixed, -JOIST - 0.55, u)
+            decal("leak", pos, nrm, 0.9, 1.1, depth=0.12, opacity=0.8,
+                  tex_name=rnd.choice(("leaking001", "leaking003")))
+    print("grime: " + ", ".join(f"{v} {k}" for k, v in sorted(count.items())))
+
+
+grime()
 
 
 def registers():

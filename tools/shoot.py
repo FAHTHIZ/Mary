@@ -21,6 +21,7 @@ BODY_SHOTS = {
     "paul_feet":   (6.0, UP, 2.6, 180, -76),        # looking down at himself in his room
     "paul_mirror": (3.65, UP, 4.35, 180, -2),       # in the hall mirror
     "paul_hands":  (3.6, 0.0, 6.6, 0, -40),         # front hall, looking down the length of him
+    "paul_torch":  (3.6, 0.0, 6.6, 0, -24),         # the torch in his hand, lit, down the hall (D-82)
 }
 SHOTS = {
     # R16-8, windows that look out: 1416 through the front-room west window, the street from Mary's
@@ -67,6 +68,10 @@ SHOTS = {
     "tess_room":    (3.7, UP + 1.6, 5.6, -140, -14),
     # G-45 (design/SECRET_CONTENT_AND_VOID_ENDING.md): the salt canister, a tribute, the VOID room.
     "salt":         (1.55, 1.45, 9.05, 130, -30),
+    "sink":         (1.25, 1.55, 8.95, 180, -50),     # the stainless sink and its faucet (R16-4)
+    "fridge":       (3.9, 1.5, 7.8, 211, -22),        # the Kelvinator's cabinet (R16-4)
+    "fuse_box":     (6.4, CELLAR + 1.65, 7.0, 258, -4),  # the cellar fuse panel (R16-4)
+    "commode":      (1.45, UP + 1.3, 2.75, 135, -35),   # the bedside commode in Mary's room (R16-4)
     "eb_dining":    (6.10, 1.25, 1.50, 130, -35),
     "void_paul":    (38.70, -30 + 1.68, 0.35, -90, -12),
     # The second clutter pass and the registers (research/17 section 5 items 3 and 4).
@@ -78,6 +83,15 @@ SHOTS = {
     "walter_table": (2.25, 1.35, 2.75, 10, -32),
     "void_wide":    (41.80, -30 + 1.45, -1.50, 138, -12),
 }
+
+
+def torch_pose(pitch, eye_y=1.68):
+    """scripts/paul_rig.luau Rig.torch_pose: the lens for a hand pitch (degrees)."""
+    def rx(v, d):
+        r = math.radians(d)
+        return (v[0], v[1] * math.cos(r) - v[2] * math.sin(r), v[1] * math.sin(r) + v[2] * math.cos(r))
+    arm, lens = rx((0, -0.20, -0.26), pitch * 0.6), rx((0, 0, -0.15), pitch)
+    return [0.21 + arm[0] + lens[0], eye_y - 0.23 + arm[1] + lens[1], 0.04 + arm[2] + lens[2]]
 
 
 def quat(yaw, pitch):
@@ -97,6 +111,7 @@ def main():
     ap.add_argument("--quality", default="", help="low, medium, high, ultra (default: project setting)")
     ap.add_argument("--report", action="store_true", help="also write <shot>.json, the rendering path")
     ap.add_argument("--flash", action="store_true", help="hold a lightning flash (atmosphere.luau's peak, 3.5)")
+    ap.add_argument("--torch", action="store_true", help="switch Paul's flashlight on (its 1:58 battery)")
     ap.add_argument("--lights-on", action="store_true", help="switch every house lamp on (art review)")
     a = ap.parse_args()
     w, h = a.size.split("x")
@@ -137,6 +152,11 @@ def main():
                 if "MeshRenderer" in c and c["MeshRenderer"].get("layer") == "main_only" and not body \
                         and e["name"].startswith(("Paul_Body[", "Paul_Clothes[")):
                     c["MeshRenderer"]["visible"] = False
+                if e["name"] == "Flashlight" and body:          # flashlight.luau's pose (paul_rig.luau)
+                    c["Transform"]["position"] = torch_pose(BODY_SHOTS[n][4])
+                    c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
+                if a.torch and e["name"] == "Torch Beam":
+                    c["Light"]["intensity"] = 0.9 * (0.25 + 0.75 * 0.62 ** 3)
                 if e["name"] == "Paul's Eyes" and body:
                     c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
                 elif e["name"] == "Paul's Eyes":

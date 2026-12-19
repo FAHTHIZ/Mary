@@ -40,4 +40,33 @@ function T.drive_sets_both_rigs()
     assert(r2.params.speed == 0.9 and gone.params.speed == nil)
 end
 
+function T.hand_pitch_follows_the_eyes_with_a_lag()
+    assert(Rig.hand_pitch(nil, 30, 0.016) == 30, "first frame snaps to the eyes")
+    local h = Rig.hand_pitch(0, 30, 0.016)
+    assert(h > 0 and h < 30, "partway after one frame")
+    local x = 0
+    for _ = 1, 60 do x = Rig.hand_pitch(x, 30, 1 / 60) end
+    assert(math.abs(x - 30) < 0.01, "there within a second")
+    assert(Rig.hand_pitch(10, 10, 0) == 10)
+end
+
+function T.torch_rests_below_and_ahead_and_points_with_the_pitch()
+    local level = Rig.torch_pose(0, 1.68)
+    assert(level.x > 0.15, "right hand")
+    assert(level.y < 1.68 - 0.3 and level.y > 1.1, "chest height")
+    assert(level.z < -0.25, "ahead of the eyes")
+    local up, down = Rig.torch_pose(60, 1.68), Rig.torch_pose(-80, 1.68)
+    assert(up.y > level.y and down.y < level.y, "the arm rises and falls with the view")
+    -- Grip within reach of the first-person shoulder (0.24 m back, arm 0.527 m).
+    for _, p in { -80, -40, 0, 40, 75 } do
+        local lens = Rig.torch_pose(p, 1.68)
+        local r = math.rad(p)
+        local grip = lens - vector.create(0, math.sin(r), -math.cos(r)) * Rig.TORCH_GRIP
+        local shoulder = vector.create(0.19, 1.68 - 0.22, 0.22)
+        assert(vector.magnitude(grip - shoulder) < 0.52, "reachable at pitch " .. p)
+    end
+    local crouch = Rig.torch_pose(0, 1.08)
+    assert(math.abs((level.y - crouch.y) - 0.6) < 1e-4, "drops with the eyes")
+end
+
 return T

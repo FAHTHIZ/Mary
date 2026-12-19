@@ -2,10 +2,12 @@
 -- 1 m in a narrow warm spot. The batteries are old: output sags over the night and it
 -- browns out for a moment when he is shaking. It moves with his hand, so Nerve tremor
 -- (9 Hz physiological tremor, scaled by stress) shows up in the beam.
--- F (gamepad Y) toggles it.
+-- F (gamepad Y) toggles it. The entity is the torch in his right hand (D-82): the lens, beam down
+-- -z; the spot is its child "Torch Beam", and the hand holds "Torch Grip" (paul_rig.luau).
 local Controls = require("scripts/controls")
 local S = require("scripts/state")
 local Nerve = require("scripts/nerve")
+local Rig = require("scripts/paul_rig")
 
 local Torch = {}
 Torch.peak_intensity = 0.9     -- engine units for ~3 lux at 1 m (uncalibrated, see lamp.luau)
@@ -17,6 +19,8 @@ function Torch:start()
     self.on = false
     self.dip = 0
     self.base = self.entity.position
+    self.beam = self.entity:find_child("Torch Beam") or self.entity
+    self.hand_pitch = nil
     S.torch = self
 end
 
@@ -40,12 +44,14 @@ function Torch:update(dt)
         self.dip -= dt
         out *= 0.35
     end
-    self.entity:set("Light", { intensity = out })
+    self.beam:set("Light", { intensity = out })
     S.torch_lux = if out > 0 then 3 * out / self.peak_intensity else 0
     -- Hand tremor.
     local t = time.now()
     local tr = Nerve.tremor_deg()
-    self.entity.rotation = vector.create(math.sin(t * 56.5) * tr, math.sin(t * 61.3 + 1) * tr, 0)
+    self.hand_pitch = Rig.hand_pitch(self.hand_pitch, S.view_pitch or 0, dt)
+    if S.eye_y then self.entity.position = Rig.torch_pose(self.hand_pitch, S.eye_y) end
+    self.entity.rotation = vector.create(self.hand_pitch + math.sin(t * 56.5) * tr, math.sin(t * 61.3 + 1) * tr, 0)
 end
 
 function Torch:save_state() return { on = self.on, battery = self.battery } end
