@@ -133,7 +133,12 @@ function Epi:offices(dt)
     S.clock += dt * (require("scripts/night").time_scale or 1)
     local ev = LO.step(st, { dt = dt, clock = S.clock, at_face = in_room and S.looking_at_face,
         hold = Controls.action("hold"), interact = hit, carrying = what,
-        sit = in_room and Controls.pressed("crouch"), r = math.random() })
+        sit = in_room and (Controls.pressed("crouch") or self.offices_sit == true), r = math.random() })
+    if self.offices_sit then
+        self.offices_sit = false
+        -- In the chair: his eyes come down to a sitting height, facing her.
+        if S.paul_script and S.paul_script.try_crouch then S.paul_script:try_crouch(true) end
+    end
     for _, e in ev do
         local cap = LO.CAPTION[e]
         if cap then Voice.show(cap, 3.5) end
@@ -153,9 +158,11 @@ function Epi:offices(dt)
 end
 
 function Epi:on_event(name, p)
-    if name == "interact" and p and p.name == "Mary" and S.offices and not S.offices.done then
-        self.offices_hit = true
-        return
+    if name == "interact" and p and S.offices and not S.offices.done and self.offices_on then
+        if p.name == "Mary" then self.offices_hit = true return end
+        for _, t in p.tags or {} do
+            if t == "bedside_chair" then self.offices_sit = true return end
+        end
     end
     if name == "ending" and p and not self.steps then
         self.steps = Endings.script(p.ending)

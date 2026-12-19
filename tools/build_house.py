@@ -1989,6 +1989,11 @@ def dress_rooms():
     # --- Mary's room: the hospice wheelchair folded against the wall between the dresser and the
     # recliner, her glasses on the nightstand.
     piece("Wheelchair", "wheelchair_01/wheelchair_01.gltf", -90, 2.20, UP, 1.40, 2.98, UP + 0.95, 2.45)
+    # A dining chair carried up and set at the bedside (PRODUCTION_BIBLE 3.3, G-41), facing her
+    # pillow. No collider: the gap to the wheelchair is the way to her face. Sitting in it ends the
+    # last offices (last_offices.luau).
+    piece("Bedside Chair", "painted_wooden_chair_01/painted_wooden_chair_01.gltf", -60, 1.45, UP, 1.80, 1.93, UP + 0.96, 2.28,
+          solid=False, tags=["interactable", "bedside_chair"])
     piece("Mary's Glasses", "round_spectacles/round_spectacles.gltf", 20, 1.30, UP + 0.70, 0.92, 1.44, UP + 0.735, 1.03, solid=False,
           tags=["keepsake"])
 

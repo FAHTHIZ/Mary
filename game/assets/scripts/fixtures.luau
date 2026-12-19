@@ -20,6 +20,7 @@ function Fixtures.kind(tags, carrying)
     if has.fridge then return "fridge" end
     if has.medicine_cabinet then return "cabinet" end
     if has.pillow_spot then return "recliner" end
+    if has.bedside_chair then return "chair" end
     if has.tv then return "tv" end
     if has.hall_mirror then return "hall_mirror" end
     if has.keepsake then return "keepsake" end
@@ -50,6 +51,10 @@ local LINES = {
     recliner = {
         "He sits on the arm of the recliner, the way he did as a boy, and listens to her breathe.",
         "The cushion still holds the shape of whoever sat here last.",
+    },
+    chair = {
+        "A dining chair. He carried it up on the first night. It has not gone back down.",
+        "He sits a minute. From here he can see her face and the door.",
     },
     tv = {
         "The Zenith. Off, the screen is dark glass with the room in it.",
@@ -86,6 +91,7 @@ function Fixtures:on_event(name, p)
     if name ~= "interact" or not p then return end
     local kind = Fixtures.kind(p.tags, S.carrying)
     if not kind then return end
+    if kind == "chair" and S.offices and not S.offices.done then return end   -- epilogue.luau: he sits
     local e = scene.find(p.name)
     local at = if e and e.valid then e.world_position else nil
     if kind == "sink" and p.name == "Sink" and S.tap_running then

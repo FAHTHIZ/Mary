@@ -75366,6 +75366,73 @@
    "parent": "5db421ff-590c-5d27-8716-8419aebf6eef"
   },
   {
+   "uuid": "7b0c87c8-437b-5e56-90e6-ede467280738",
+   "name": "Bedside Chair",
+   "components": {
+    "Transform": {
+     "position": [
+      1.6670470683099319,
+      2.758659383189941,
+      2.0548170778417236
+     ],
+     "rotation": [
+      0,
+      -0.49999999999999994,
+      0,
+      0.8660254037844387
+     ],
+     "scale": [
+      0.8891784105589571,
+      0.8891784105589571,
+      0.8891784105589571
+     ]
+    },
+    "Tags": {
+     "tags": "interactable bedside_chair"
+    }
+   }
+  },
+  {
+   "uuid": "c793635b-2484-5281-afff-91a1666fe49e",
+   "name": "Bedside Chair / painted_wooden_chair_01",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "238c02f4-ba33-4ab8-9f7f-8db4e75118b2",
+     "mesh_index": 0,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "7b0c87c8-437b-5e56-90e6-ede467280738"
+  },
+  {
    "uuid": "016e1f86-497e-54c9-8864-9986365a6381",
    "name": "Mary's Glasses",
    "components": {
