@@ -61,10 +61,11 @@ function Epi:run(step)
         S.room = "void"
         audio.set_volume("Ambient", 0)   -- the storm and the house tone do not reach the void
     elseif k == "dev" then
-        -- One pose of the developer at a time: "Developer <pose>" children (void_room()).
+        -- One pose of the developer at a time: "Developer <pose> <part>" children (void_room()).
         local d = scene.find("Developer")
         if d and d.valid then
-            for _, c in d:children() do c:set_visible(c.name == "Developer " .. step.pose) end
+            local want = "Developer " .. step.pose .. " "
+            for _, c in d:children() do c:set_visible(string.sub(c.name, 1, #want) == want) end
         end
     elseif k == "mary_dies" then
         if S.mary.alive then events.emit("mary_died", { how = "end", clock = S.clock }) end

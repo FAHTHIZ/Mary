@@ -15,8 +15,8 @@ scripts/epilogue.luau's "dev" step (the VOID script in scripts/endings.luau):
     noticing  turned in the chair toward Paul (to his left), one hand still on the desk
     looking   leaning toward the eight Evil Banana figures at the left end of the desk
 
-No head impacts or injury in any pose (section 7). Clothing is painted into vertex colour by bone
-region: a charcoal hoodie, dark jeans, dark trainers; short dark hair over the scalp. The skin is
+No head impacts or injury in any pose (section 7). Clothing is split out of the body by bone
+region into its own meshes (PARTS), each lifted a little off the skin: a charcoal hoodie, dark jeans, dark trainers; short dark hair over the scalp. The skin is
 an even, slightly sallow tone (he has not been outside). Origin: the floor under the middle of the
 seat, facing +Z (the desk). The chair seat is at SEAT metres.
 """
@@ -41,6 +41,19 @@ SHOE = np.array([0.05, 0.05, 0.05])
 HAIR = np.array([0.06, 0.045, 0.035])
 EYE_WHITE = np.array([0.70, 0.68, 0.64])
 IRIS = np.array([0.12, 0.08, 0.05])
+
+# One mesh per pose per part, so each part gets its own colour as a MeshRenderer base_color
+# (build_house.py void_room). glb mesh index = pose * len(PARTS) + part. Cloth stands off the
+# skin by `lift` metres along the normal so the hoodie and jeans read as clothes, not paint.
+PARTS = (  # name, colour, roughness, lift
+    ("skin", SKIN, 0.62, 0.0),
+    ("hoodie", HOODIE, 0.92, 0.014),
+    ("jeans", JEANS, 0.88, 0.007),
+    ("shoes", SHOE, 0.55, 0.006),
+    ("hair", HAIR, 0.85, 0.009),
+    ("eye", EYE_WHITE, 0.25, 0.0),
+    ("iris", IRIS, 0.25, 0.0005),
+)
 
 
 def male_macro(mh, nv):
@@ -190,6 +203,33 @@ def eyes(obj, vface, rig):
     return out
 
 
+MATS = os.path.join(ROOT, "game", "assets", "materials", "developer")
+
+
+def write_materials():
+    """One .vmat per part (a model mesh draws with its material; the MeshRenderer base_color tints
+    primitives only). build_house.py reads the uuids from the .meta files."""
+    import json, uuid
+    os.makedirs(MATS, exist_ok=True)
+    ns = uuid.UUID("6d617279-0000-4000-8000-000000000dee")
+    for name, col, rough, _lift in PARTS:
+        mat = {"victus_material": 1, "base_color": [float(c) for c in col] + [1.0], "base_color_texture": None,
+               "metallic": 0, "roughness": rough, "metallic_roughness_texture": None, "normal_texture": None,
+               "normal_scale": 1, "emissive": [0, 0, 0], "emissive_strength": 1, "emissive_texture": None,
+               "alpha_cutoff": 0, "uv_scale": [1, 1], "uv_offset": [0, 0], "filter": "linear", "unlit": False,
+               "double_sided": False, "shader": None, "shader_params": [], "vertex_alpha": "opacity",
+               "coverage_response": 1, "blend": "opaque"}
+        if name in ("hoodie", "jeans"):
+            mat["sheen_color"], mat["sheen_roughness"] = [float(c) * 2.5 for c in col], 0.6
+        if name == "skin":
+            mat["subsurface_color"], mat["subsurface_thickness"] = [0.8, 0.35, 0.25], 0.3
+        p = os.path.join(MATS, name + ".vmat")
+        with open(p, "w") as fh:
+            json.dump(mat, fh, indent=2)
+        with open(p + ".meta", "w") as fh:
+            json.dump({"victus_meta": 1, "uuid": str(uuid.uuid5(ns, name)), "importer": "", "settings": {}}, fh, indent=2)
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--victus", default=os.path.join(ROOT, "..", "VICTUS"))
@@ -218,6 +258,9 @@ def main(argv):
         front = (v[vi, 2] - c[2]) > 0.72 * r
         col[vi[front]] = IRIS
 
+    label = np.zeros(nv, int)
+    for pi, pp in enumerate(PARTS):
+        label[np.all(np.isclose(col, pp[1]), axis=1)] = pi
     faces = body_faces + eye_faces
     f = np.array([[c[0] for c in obj.faces[i]] for i in faces])
     fuv = np.array([[c[1] for c in obj.faces[i]] for i in faces])
@@ -232,9 +275,23 @@ def main(argv):
         vp = mh.skin(v, rig, rots) + shift
         q = meshops.Quads(vp, f, obj.vt, fuv)
         r = meshops.renderable(q)
-        nm = "Developer " + name
-        M.VCOL[nm] = np.concatenate([col[r.src], np.ones((len(r.src), 1))], 1)
-        meshes.append((nm, r.pos, r.nrm, r.tan, r.uv, r.tri))
+        lab = label[r.src]                               # part of each renderable vertex
+        lift = np.array([pp[3] for pp in PARTS])[lab]
+        pos = r.pos + r.nrm * lift[:, None]
+        # A triangle across a hem goes to the part lifted furthest, so the step reads as the
+        # cloth's edge (a cuff, a collar), not a ragged fringe of skin.
+        lifts = np.array([pp[3] for pp in PARTS])
+        tl = lab[r.tri]
+        tlab = tl[np.arange(len(tl)), lifts[tl].argmax(1)]
+        for pi, (pname, _c, _r, _l) in enumerate(PARTS):
+            tri = r.tri[tlab == pi]
+            nm = f"Developer {name} {pname}"
+            if len(tri) == 0:                            # keep the index layout: a degenerate stub
+                meshes.append((nm, pos[:3], r.nrm[:3], r.tan[:3], r.uv[:3], np.array([[0, 1, 2]], np.uint32)))
+                continue
+            used_v, inv_v = np.unique(tri.reshape(-1), return_inverse=True)
+            meshes.append((nm, pos[used_v], r.nrm[used_v], r.tan[used_v], r.uv[used_v],
+                           inv_v.reshape(-1, 3).astype(r.tri.dtype)))
         c = col[r.src][r.tri[:, 0]]
         keys, inv = np.unique(np.round(c, 3), axis=0, return_inverse=True)
         for j, kc in enumerate(keys):
@@ -243,6 +300,7 @@ def main(argv):
         prev.append((desk, np.array([[0, 2, 1], [0, 3, 2]]), np.array([0.35, 0.25, 0.15])))
         print(name, "height", round(float(vp[:, 1].max()), 3), "verts", len(r.pos))
     M.write_glb(OUT, meshes)
+    write_materials()
     print("wrote", OUT)
     if a.preview:
         M.preview(a.preview, prev, eye=(0.0, 1.3, 4.2), target=(0.0, 0.8, 0.0), w=1100, h=420, fov=45)

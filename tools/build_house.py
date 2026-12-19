@@ -1811,11 +1811,20 @@ def void_room():
     # The developer (five poses; the VOID script shows one at a time).
     dev = ent("Developer", {}, O, tags=["developer"])
     dev_mesh = asset_uuid("models/developer.glb")
+    # One entity per pose per part (tools/make_developer.py PARTS): mesh index pose * 7 + part.
+    parts = (("skin", [0.58, 0.45, 0.37], 0.62), ("hoodie", [0.075, 0.08, 0.085], 0.92),
+             ("jeans", [0.08, 0.10, 0.15], 0.88), ("shoes", [0.05, 0.05, 0.05], 0.55),
+             ("hair", [0.06, 0.045, 0.035], 0.85), ("eye", [0.70, 0.68, 0.64], 0.25),
+             ("iris", [0.12, 0.08, 0.05], 0.25))
+    dev_mat = {part: json.load(open(os.path.join(ROOT, "game", "assets", "materials", "developer", part + ".vmat.meta")))["uuid"]
+               for part, _c, _r in parts}
     for k, pose in enumerate(("typing", "rubbing", "slumped", "noticing", "looking")):
-        ent("Developer " + pose, {"MeshRenderer": {"mesh": dev_mesh, "mesh_index": k, "material": None,
-                                                    "base_color": [1, 1, 1, 1], "metallic": 0.0, "roughness": 0.75,
-                                                    "cast_shadows": True, "visible": pose == "typing",
-                                                    "lightmapped": False}}, (0, 0, 0), parent=dev)
+        for p, (part, col, rough) in enumerate(parts):
+            ent(f"Developer {pose} {part}", {"MeshRenderer": {
+                "mesh": dev_mesh, "mesh_index": k * len(parts) + p, "material": dev_mat[part],
+                "base_color": col + [1], "metallic": 0.0, "roughness": rough,
+                "cast_shadows": part not in ("eye", "iris"), "visible": pose == "typing",
+                "lightmapped": False}}, (0, 0, 0), parent=dev)
     # The eight, in a row at the left end of the desk (his left, +x), facing him.
     for k in range(8):
         evil_banana_prop(f"Void Banana {k + 1}", k + 1, (ox + 0.30 + 0.05 * k, oy + DESK_TOP, oz + 0.62 + 0.012 * (k % 2)))

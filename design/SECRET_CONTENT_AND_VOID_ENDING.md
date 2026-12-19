@@ -207,7 +207,7 @@ A markdown brief, placeholder mesh, screenshot or passing unit test alone is not
 | Collection state in its own `profile` save slot (`scripts/collection.luau`, `scripts/collectible.luau`) | Implemented, unit-tested (`test_collection`) |
 | Clue chain (stitch counts 1-8 spell UPSTAIRS; ring and five-minute clues) | Implemented in the item texts |
 | Salt container, ring, five-minute wait, ten-second darkening (`scripts/salt.luau`, `scripts/ritual.luau`) | Implemented, unit-tested (`test_ritual`), end-to-end in `tools/play_night.py` (VOID scenario, real time from 3:00) |
-| VOID room and developer (`build_house.py void_room()`, `tools/make_developer.py`, `epilogue.luau`, `endings.luau`) | Implemented. The developer is a MakeHuman CC0 stand-in with vertex colours (hoodie, jeans, hair), not a textured likeness; five held poses, no animation blending |
+| VOID room and developer (`build_house.py void_room()`, `tools/make_developer.py`, `epilogue.luau`, `endings.luau`) | Implemented. The developer is a MakeHuman CC0 stand-in split into flat-coloured parts (skin, hoodie, jeans, shoes, hair, eyes; `materials/developer/`), cloth lifted off the skin, not a textured likeness; five held poses, no animation blending |
 | Touch controls for pouring | Untested (Hold is the same action as the hand-hold, so it should map, but no device run) |
 | Blind discoverability playtest | Not yet run (no human playtest has happened; research/11 §4) |
 

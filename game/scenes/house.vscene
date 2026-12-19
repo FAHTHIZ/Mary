@@ -50481,21 +50481,21 @@
    }
   },
   {
-   "uuid": "89882d2f-fab3-5659-90a4-1422c7c6c0fd",
-   "name": "Developer typing",
+   "uuid": "eb1eb508-e6d5-5b5c-9252-6bcb0e554792",
+   "name": "Developer typing skin",
    "components": {
     "MeshRenderer": {
      "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
      "mesh_index": 0,
-     "material": null,
+     "material": "e3af013e-204b-58d4-92f1-232110033599",
      "base_color": [
-      1,
-      1,
-      1,
+      0.58,
+      0.45,
+      0.37,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.75,
+     "roughness": 0.62,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": false
@@ -50522,23 +50522,23 @@
    "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
   },
   {
-   "uuid": "44d63f00-6a65-569b-bbbf-71169daa3845",
-   "name": "Developer rubbing",
+   "uuid": "f177f491-e57d-5c15-8923-448a185bada9",
+   "name": "Developer typing hoodie",
    "components": {
     "MeshRenderer": {
      "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
      "mesh_index": 1,
-     "material": null,
+     "material": "4f7f8161-8371-5b72-b72c-cf319085e971",
      "base_color": [
-      1,
-      1,
-      1,
+      0.075,
+      0.08,
+      0.085,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.75,
+     "roughness": 0.92,
      "cast_shadows": true,
-     "visible": false,
+     "visible": true,
      "lightmapped": false
     },
     "Transform": {
@@ -50563,23 +50563,23 @@
    "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
   },
   {
-   "uuid": "cfe70066-01ce-5dbc-8e78-d2f6c4c3168d",
-   "name": "Developer slumped",
+   "uuid": "b86caba4-504c-5b8e-8b6d-65cd2d5ebc6e",
+   "name": "Developer typing jeans",
    "components": {
     "MeshRenderer": {
      "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
      "mesh_index": 2,
-     "material": null,
+     "material": "8eb6fa3f-62ae-5371-b934-3122a88fa4cb",
      "base_color": [
-      1,
-      1,
-      1,
+      0.08,
+      0.1,
+      0.15,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.75,
+     "roughness": 0.88,
      "cast_shadows": true,
-     "visible": false,
+     "visible": true,
      "lightmapped": false
     },
     "Transform": {
@@ -50604,21 +50604,185 @@
    "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
   },
   {
-   "uuid": "9410b984-a7c7-5c61-9577-7f6e3769dbe6",
-   "name": "Developer noticing",
+   "uuid": "50c974c5-2a2a-5956-8962-d874eb568373",
+   "name": "Developer typing shoes",
    "components": {
     "MeshRenderer": {
      "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
      "mesh_index": 3,
-     "material": null,
+     "material": "a4e7c8e1-2649-5554-8a3a-7c03af778a70",
      "base_color": [
-      1,
-      1,
-      1,
+      0.05,
+      0.05,
+      0.05,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.75,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "1bc0f12f-32ef-5e8e-98dd-1e94e19d6612",
+   "name": "Developer typing hair",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 4,
+     "material": "e42530d7-9ccb-5ede-9d3c-50ba489951e2",
+     "base_color": [
+      0.06,
+      0.045,
+      0.035,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "3280fbb2-2364-5a80-958a-8270f7425c0e",
+   "name": "Developer typing eye",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 5,
+     "material": "17f0e0b9-08e5-5060-9c6c-51566a6cfb78",
+     "base_color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "d20d77be-d0e6-5f1e-872c-e3c5db5e05e6",
+   "name": "Developer typing iris",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 6,
+     "material": "b5e85664-4103-54be-af5f-076d4d0a084a",
+     "base_color": [
+      0.12,
+      0.08,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "fafbf4af-9fc6-5314-bb6d-ecaa8d1ca358",
+   "name": "Developer rubbing skin",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 7,
+     "material": "e3af013e-204b-58d4-92f1-232110033599",
+     "base_color": [
+      0.58,
+      0.45,
+      0.37,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.62,
      "cast_shadows": true,
      "visible": false,
      "lightmapped": false
@@ -50645,22 +50809,1088 @@
    "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
   },
   {
-   "uuid": "d9e3da8e-595f-59a1-8ec5-dce7ddaa0c5b",
-   "name": "Developer looking",
+   "uuid": "099c3ca2-a539-5ce8-b39d-492fce55fea3",
+   "name": "Developer rubbing hoodie",
    "components": {
     "MeshRenderer": {
      "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
-     "mesh_index": 4,
-     "material": null,
+     "mesh_index": 8,
+     "material": "4f7f8161-8371-5b72-b72c-cf319085e971",
      "base_color": [
-      1,
-      1,
-      1,
+      0.075,
+      0.08,
+      0.085,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.75,
+     "roughness": 0.92,
      "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "f6d07ba5-32e1-5582-9010-bb7aa3dc8d4d",
+   "name": "Developer rubbing jeans",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 9,
+     "material": "8eb6fa3f-62ae-5371-b934-3122a88fa4cb",
+     "base_color": [
+      0.08,
+      0.1,
+      0.15,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.88,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "480eff27-793c-55aa-b286-7fa4ac266425",
+   "name": "Developer rubbing shoes",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 10,
+     "material": "a4e7c8e1-2649-5554-8a3a-7c03af778a70",
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "2357afb6-5646-5d20-8dde-500690317a07",
+   "name": "Developer rubbing hair",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 11,
+     "material": "e42530d7-9ccb-5ede-9d3c-50ba489951e2",
+     "base_color": [
+      0.06,
+      0.045,
+      0.035,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "9b8c3fad-429c-54e2-8670-fca7eb30188a",
+   "name": "Developer rubbing eye",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 12,
+     "material": "17f0e0b9-08e5-5060-9c6c-51566a6cfb78",
+     "base_color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "6178fb1b-e4d8-577e-9761-65706ef77233",
+   "name": "Developer rubbing iris",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 13,
+     "material": "b5e85664-4103-54be-af5f-076d4d0a084a",
+     "base_color": [
+      0.12,
+      0.08,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "dcaccfa1-f7f7-5760-a13a-2c237eeb46c8",
+   "name": "Developer slumped skin",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 14,
+     "material": "e3af013e-204b-58d4-92f1-232110033599",
+     "base_color": [
+      0.58,
+      0.45,
+      0.37,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.62,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "3887e695-ae51-50a6-9697-1353cdd546b5",
+   "name": "Developer slumped hoodie",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 15,
+     "material": "4f7f8161-8371-5b72-b72c-cf319085e971",
+     "base_color": [
+      0.075,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "a0b010ff-7db9-5148-9716-b6fc242e6ed1",
+   "name": "Developer slumped jeans",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 16,
+     "material": "8eb6fa3f-62ae-5371-b934-3122a88fa4cb",
+     "base_color": [
+      0.08,
+      0.1,
+      0.15,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.88,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "035acb2a-f88d-513a-8a73-a92bb5dd3bdf",
+   "name": "Developer slumped shoes",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 17,
+     "material": "a4e7c8e1-2649-5554-8a3a-7c03af778a70",
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "92fa9af5-ffa7-5dc4-bad8-a873c2214b08",
+   "name": "Developer slumped hair",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 18,
+     "material": "e42530d7-9ccb-5ede-9d3c-50ba489951e2",
+     "base_color": [
+      0.06,
+      0.045,
+      0.035,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "7c9c73bb-f368-5d49-b7e5-a52b78288246",
+   "name": "Developer slumped eye",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 19,
+     "material": "17f0e0b9-08e5-5060-9c6c-51566a6cfb78",
+     "base_color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "ae39d9ce-5af6-5da1-8066-6b067f2179dc",
+   "name": "Developer slumped iris",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 20,
+     "material": "b5e85664-4103-54be-af5f-076d4d0a084a",
+     "base_color": [
+      0.12,
+      0.08,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "02ebd77b-f085-5cea-a2bb-9306b2b22bc5",
+   "name": "Developer noticing skin",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 21,
+     "material": "e3af013e-204b-58d4-92f1-232110033599",
+     "base_color": [
+      0.58,
+      0.45,
+      0.37,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.62,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "d33a6e8c-5772-567b-bff2-e5a0333e3244",
+   "name": "Developer noticing hoodie",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 22,
+     "material": "4f7f8161-8371-5b72-b72c-cf319085e971",
+     "base_color": [
+      0.075,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "2e7cec60-722e-5005-bbd2-47f9ba8f22ed",
+   "name": "Developer noticing jeans",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 23,
+     "material": "8eb6fa3f-62ae-5371-b934-3122a88fa4cb",
+     "base_color": [
+      0.08,
+      0.1,
+      0.15,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.88,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "59ba413d-015d-5dbc-940c-f382f1c0272c",
+   "name": "Developer noticing shoes",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 24,
+     "material": "a4e7c8e1-2649-5554-8a3a-7c03af778a70",
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "0c781d10-13de-5c05-81ce-2e6844646fbf",
+   "name": "Developer noticing hair",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 25,
+     "material": "e42530d7-9ccb-5ede-9d3c-50ba489951e2",
+     "base_color": [
+      0.06,
+      0.045,
+      0.035,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "43cde7bb-79fe-5f62-8b79-00b3e3ebbb16",
+   "name": "Developer noticing eye",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 26,
+     "material": "17f0e0b9-08e5-5060-9c6c-51566a6cfb78",
+     "base_color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "31514d4c-f056-5a4f-909d-431ba7dca353",
+   "name": "Developer noticing iris",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 27,
+     "material": "b5e85664-4103-54be-af5f-076d4d0a084a",
+     "base_color": [
+      0.12,
+      0.08,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "09f4d27d-c9a1-5a54-92c5-35b09b409708",
+   "name": "Developer looking skin",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 28,
+     "material": "e3af013e-204b-58d4-92f1-232110033599",
+     "base_color": [
+      0.58,
+      0.45,
+      0.37,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.62,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "6a714d79-891f-5648-99e2-9e96039a2334",
+   "name": "Developer looking hoodie",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 29,
+     "material": "4f7f8161-8371-5b72-b72c-cf319085e971",
+     "base_color": [
+      0.075,
+      0.08,
+      0.085,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "ab57c49a-3b16-5b3f-ba40-7683f8816ac0",
+   "name": "Developer looking jeans",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 30,
+     "material": "8eb6fa3f-62ae-5371-b934-3122a88fa4cb",
+     "base_color": [
+      0.08,
+      0.1,
+      0.15,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.88,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "c14b513a-c753-5a98-8ade-57f909fa6b55",
+   "name": "Developer looking shoes",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 31,
+     "material": "a4e7c8e1-2649-5554-8a3a-7c03af778a70",
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "0362469c-1a3d-5f79-b4fd-354c1c684865",
+   "name": "Developer looking hair",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 32,
+     "material": "e42530d7-9ccb-5ede-9d3c-50ba489951e2",
+     "base_color": [
+      0.06,
+      0.045,
+      0.035,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "10445000-851f-5dff-9516-2313781e3afe",
+   "name": "Developer looking eye",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 33,
+     "material": "17f0e0b9-08e5-5060-9c6c-51566a6cfb78",
+     "base_color": [
+      0.7,
+      0.68,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "06d3b27c-f779-583f-b991-2328dbdb310f",
+   "name": "Developer looking iris",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 34,
+     "material": "b5e85664-4103-54be-af5f-076d4d0a084a",
+     "base_color": [
+      0.12,
+      0.08,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
      "visible": false,
      "lightmapped": false
     },
