@@ -1846,6 +1846,16 @@ def clutter_pass():
     box("Laundry Basket", 3.42, UP, 4.97, 4.02, UP + 0.28, 5.24, [0.8, 0.8, 0.8, 1])
     find("Laundry Basket")["components"]["MeshRenderer"]["visible"] = False
     clutter("Laundry", C + "laundry_basket.glb", (3.72, UP + 0.006, 5.105))
+    # R16-4 keepsakes that were boxes: the boxes stay (interact volumes, the pail's collider)
+    # and stop drawing; the meshes are tools/make_clutter.py third_pass().
+    for nm in ("Sacred Heart", "Sacred Heart Print", "Parish Calendar", "Parish Calendar Picture",
+               "Walter's Lunch Pail", "Walter's Lunch Pail Lid", "Walter's Lunch Pail Handle",
+               "Pill Organiser", "Pill Organiser Lid Sunday") + tuple(f"Pill Organiser Lid {k}" for k in range(2, 8)):
+        find(nm)["components"]["MeshRenderer"]["visible"] = False
+    clutter("Sacred Heart Frame", C + "sacred_heart.glb", (0.0, 1.38, 3.49))
+    clutter("Parish Calendar Card", C + "parish_calendar.glb", (2.07, 1.25, 10.0), 90)
+    clutter("Lunch Pail", C + "lunch_pail.glb", (2.84, 0.0, 9.77), 180)
+    clutter("Pill Box", C + "pill_organiser.glb", (0.519, 0.914, 9.63))
 
 
 clutter_pass()

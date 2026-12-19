@@ -51416,7 +51416,7 @@
      "metallic": 0.0,
      "roughness": 0.55,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51458,7 +51458,7 @@
      "metallic": 0.0,
      "roughness": 0.7,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51497,7 +51497,7 @@
      "metallic": 0.0,
      "roughness": 0.9,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51539,7 +51539,7 @@
      "metallic": 0.0,
      "roughness": 0.8,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51578,7 +51578,7 @@
      "metallic": 0.0,
      "roughness": 0.45,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -51662,7 +51662,7 @@
      "metallic": 0.0,
      "roughness": 0.45,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51701,7 +51701,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51740,7 +51740,7 @@
      "metallic": 0.0,
      "roughness": 0.35,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51782,7 +51782,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51821,7 +51821,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51860,7 +51860,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51899,7 +51899,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51938,7 +51938,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -51977,7 +51977,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -52016,7 +52016,7 @@
      "metallic": 0.0,
      "roughness": 0.3,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -67370,6 +67370,486 @@
       3.72,
       2.764,
       5.105
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ad3a8da-5cdd-50f5-ba5a-7c75585b29ef",
+   "name": "Sacred Heart Frame Frame",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f1ee0db-4125-43fe-8595-02897c195686",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.0,
+      1.38,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2116b027-fc53-5dfb-84e8-11c090f098c0",
+   "name": "Sacred Heart Frame Print",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f1ee0db-4125-43fe-8595-02897c195686",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.0,
+      1.38,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "04668ced-0bb0-5908-a52b-e180afdd3e01",
+   "name": "Sacred Heart Frame Glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f1ee0db-4125-43fe-8595-02897c195686",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.0,
+      1.38,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "710e7644-87dd-519f-9bf6-2cebcf26fa5b",
+   "name": "Sacred Heart Frame Back",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f1ee0db-4125-43fe-8595-02897c195686",
+     "mesh_index": 3,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.0,
+      1.38,
+      3.49
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4fbb2355-37c9-5dfb-9d93-6ed2d9cbc699",
+   "name": "Parish Calendar Card Card",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "09ea34bc-3703-4065-b549-3bbeaacf67a2",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.07,
+      1.25,
+      10.0
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2e99fe6a-abb0-5736-a17c-958b04bafb74",
+   "name": "Parish Calendar Card Nail",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "09ea34bc-3703-4065-b549-3bbeaacf67a2",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.07,
+      1.25,
+      10.0
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a8d6f381-c203-52cb-8ebb-02ceb41d9474",
+   "name": "Lunch Pail Pail",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ea1cd4c9-1af9-4421-a172-bc9856412d0b",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.42,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.0,
+      9.77
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a3a382e4-8f33-5ab1-a3d0-c53f0661122d",
+   "name": "Lunch Pail Handle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ea1cd4c9-1af9-4421-a172-bc9856412d0b",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.0,
+      9.77
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "41c336c5-2293-51a3-9ae7-54547065a0ca",
+   "name": "Lunch Pail Tape",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ea1cd4c9-1af9-4421-a172-bc9856412d0b",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.84,
+      0.0,
+      9.77
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eb610616-d3a8-56a7-8efe-f7be75251227",
+   "name": "Pill Box Wells",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0873db94-3593-40f9-9e61-6c3e388c2ad6",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.519,
+      0.914,
+      9.63
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "92922988-faf1-562d-8c81-e875760ba71b",
+   "name": "Pill Box Lids",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0873db94-3593-40f9-9e61-6c3e388c2ad6",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.519,
+      0.914,
+      9.63
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "715ebb4f-5489-56fd-8d8c-02696527c642",
+   "name": "Pill Box Sunday",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0873db94-3593-40f9-9e61-6c3e388c2ad6",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.519,
+      0.914,
+      9.63
      ],
      "rotation": [
       0,

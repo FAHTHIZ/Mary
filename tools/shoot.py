@@ -17,6 +17,8 @@ CELLAR = -2.16
 SHOTS = {
     "storm_window": (5.6, UP + 1.45, 1.1, 0, -4),      # Paul's front window: the storm sash behind the wood one
     "hall_carpet":  (0.9, UP + 1.55, 4.75, -90, -30),   # the hall carpet and runner, looking east
+    "sacred_heart": (1.3, 1.55, 3.49, 90, -4),       # the framed print on the front-room west wall
+    "kitchen_back": (1.55, 1.55, 8.55, 180, -24),    # calendar, pill box, lunch pail by the back door
     # name: (x, y, z, yaw deg (0 faces -z, 90 faces -x, 180 faces +z), pitch deg)
     "marys_room":   (2.6, UP + 1.6, 3.8, 35, -12),
     "hall_up":      (3.5, UP + 1.6, 9.0, 0, -6),

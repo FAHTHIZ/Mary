@@ -468,6 +468,207 @@ def second_pass(W):
                                 ("sheet", [sheet], mat("cotton sheet", (0.86, 0.85, 0.80), 0.9))])
 
 
+def moved(geo, d):
+    return (geo[0] + np.array(d),) + tuple(geo[1:])
+
+
+def face_x(w, h, x, y0=0.0):
+    """A quad facing +x (a print on a west wall), w along z, h up, uvs upright to a viewer."""
+    p = np.array([[x, y0, w / 2], [x, y0, -w / 2], [x, y0 + h, -w / 2], [x, y0 + h, w / 2]], float)
+    uv = np.array([[0, 1], [1, 1], [1, 0], [0, 0]], float)
+    return p, np.array([[0, 1, 2], [0, 2, 3]]), uv
+
+
+def frame_x(w, h, bar, depth, y0=0.0):
+    """Four moulding bars of a picture frame lying in the x = 0..depth slab, facing +x."""
+    out = []
+    for (cz, cy, bw, bh) in ((0, y0 + bar / 2, w, bar), (0, y0 + h - bar / 2, w, bar),
+                             (-w / 2 + bar / 2, y0 + h / 2, bar, h), (w / 2 - bar / 2, y0 + h / 2, bar, h)):
+        g = box(depth, bh, bw, cy - bh / 2)
+        out.append(moved(g, (depth / 2, 0, cz)))
+    return out
+
+
+def print_png(kind):
+    """Printed paper, ours. 'heart': a parish-shop Sacred Heart lithograph; 'calendar': the
+    funeral-home parish calendar on November 1998, with her notes; 'tape': embossed label tape."""
+    import io
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    S = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+    rng = np.random.default_rng(1998)
+    if kind == "heart":
+        W, H = 300, 400
+        yy, xx = np.mgrid[0:H, 0:W]
+        r = np.hypot(xx - W / 2, yy - H * 0.30) / (W * 0.62)
+        bg = np.stack([200 - 120 * r, 160 - 110 * r, 90 - 70 * r], -1).clip(20, 255)
+        im = Image.fromarray(bg.astype(np.uint8))
+        d = ImageDraw.Draw(im)
+        cx = W / 2
+        for k in range(28):     # the rays behind the head
+            a = k / 28 * 2 * np.pi
+            d.line([cx, H * 0.30, cx + 260 * np.cos(a), H * 0.30 + 260 * np.sin(a)], fill=(232, 204, 130), width=2)
+        d.ellipse([cx - 62, H * 0.30 - 70, cx + 62, H * 0.30 + 60], fill=(236, 214, 150))   # halo
+        d.polygon([(cx - 150, H), (cx - 120, 250), (cx - 60, 196), (cx + 60, 196), (cx + 120, 250), (cx + 150, H)],
+                  fill=(150, 34, 30))                                                       # red robe
+        d.polygon([(cx - 150, H), (cx - 125, 262), (cx - 70, 210), (cx - 30, 300), (cx - 60, H)], fill=(40, 62, 120))
+        d.polygon([(cx + 150, H), (cx + 125, 262), (cx + 70, 210), (cx + 40, 320), (cx + 80, H)], fill=(40, 62, 120))
+        d.ellipse([cx - 44, 70, cx + 44, 200], fill=(92, 58, 34))                            # hair
+        d.ellipse([cx - 30, 86, cx + 30, 170], fill=(222, 178, 140))                         # face
+        d.polygon([(cx - 26, 150), (cx + 26, 150), (cx + 12, 192), (cx - 12, 192)], fill=(104, 66, 38))   # beard
+        for ex in (-12, 12):
+            d.ellipse([cx + ex - 5, 118, cx + ex + 5, 124], fill=(70, 46, 30))
+        hx, hy = cx, 262                                                                     # the heart
+        d.ellipse([hx - 24, hy - 14, hx + 2, hy + 10], fill=(200, 30, 26))
+        d.ellipse([hx - 2, hy - 14, hx + 24, hy + 10], fill=(200, 30, 26))
+        d.polygon([(hx - 23, hy + 2), (hx + 23, hy + 2), (hx, hy + 30)], fill=(200, 30, 26))
+        d.arc([hx - 22, hy - 6, hx + 22, hy + 14], 0, 360, fill=(70, 90, 40), width=3)      # thorns
+        d.polygon([(hx - 6, hy - 14), (hx, hy - 42), (hx + 6, hy - 14)], fill=(250, 200, 60))   # flame
+        d.line([hx, hy - 12, hx, hy - 30], fill=(120, 80, 40), width=2)                     # the cross
+        d.line([hx - 6, hy - 24, hx + 6, hy - 24], fill=(120, 80, 40), width=2)
+        d.ellipse([cx - 92, 300, cx - 58, 326], fill=(222, 178, 140))                        # the hand
+        im = im.filter(ImageFilter.GaussianBlur(1.6))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, H - 36, W, H], fill=(228, 216, 186))
+        d.text((W / 2, H - 18), "SACRED HEART OF JESUS", font=ImageFont.truetype(S, 16), fill=(60, 40, 30), anchor="mm")
+        arr = np.asarray(im, float)
+        arr[int(H * 0.82):H - 36] *= np.linspace(1.0, 0.82, H - 36 - int(H * 0.82))[:, None, None]   # the dusty foot of the glass
+    elif kind == "calendar":
+        W, H = 340, 450
+        im = Image.new("RGB", (W, H), (238, 234, 222))
+        d = ImageDraw.Draw(im)
+        ph = np.zeros((190, 320, 3))                                      # the picture: a church in snow
+        ph[:] = np.linspace([120, 150, 190], [200, 210, 225], 190)[:, None, :]
+        ph[140:] = [236, 238, 242]
+        pi = Image.fromarray(ph.astype(np.uint8)); pd = ImageDraw.Draw(pi)
+        pd.rectangle([110, 70, 210, 150], fill=(150, 70, 56))
+        pd.polygon([(100, 72), (160, 34), (220, 72)], fill=(70, 60, 60))
+        pd.rectangle([182, 10, 204, 80], fill=(150, 70, 56)); pd.polygon([(178, 12), (193, -16), (208, 12)], fill=(70, 60, 60))
+        for wx in (126, 150, 174):
+            pd.rectangle([wx, 96, wx + 12, 126], fill=(250, 214, 120))
+        pd.rectangle([153, 128, 167, 150], fill=(60, 40, 30))
+        im.paste(pi.filter(ImageFilter.GaussianBlur(0.8)), (10, 10))
+        d.text((W / 2, 214), "ST. JOHN THE BAPTIST  -  CALDER, IND.", font=ImageFont.truetype(F, 12), fill=(40, 40, 60), anchor="mm")
+        d.text((W / 2, 230), "Compliments of Novak & Sons Funeral Home", font=ImageFont.truetype(R, 10), fill=(70, 70, 80), anchor="mm")
+        d.text((W / 2, 254), "NOVEMBER 1998", font=ImageFont.truetype(F, 18), fill=(150, 30, 30), anchor="mm")
+        x0, y0, cw, ch = 10, 270, 320 / 7, 31
+        for k, dn in enumerate("SMTWTFS"):
+            d.text((x0 + cw * k + cw / 2, y0 + 6), dn, font=ImageFont.truetype(F, 10), fill=(40, 40, 40), anchor="mm")
+        hand = (32, 44, 120)
+        for day in range(1, 31):          # Nov 1 1998 was a Sunday
+            col, row = (day - 1) % 7, (day - 1) // 7
+            bx, by = x0 + col * cw, y0 + 14 + row * ch
+            d.rectangle([bx, by, bx + cw, by + ch], outline=(150, 150, 150))
+            d.text((bx + 4, by + 2), str(day), font=ImageFont.truetype(R, 10), fill=(150, 30, 30) if col == 0 else (40, 40, 40))
+            if col == 1:
+                d.text((bx + 3, by + 18), "Lorraine 10", font=ImageFont.truetype(R, 7), fill=hand)
+            if day == 26:
+                d.text((bx + 6, by + 16), "Tess?", font=ImageFont.truetype(R, 10), fill=hand)
+            if day < 8:                    # crossed off in her hand, the first week only
+                d.line([bx + 3, by + 3, bx + cw - 3, by + ch - 3], fill=hand, width=1)
+        arr = np.asarray(im, float)
+    else:   # label tape: white letters raised out of black vinyl
+        W, H = 240, 40
+        im = Image.new("RGB", (W, H), (22, 22, 24))
+        d = ImageDraw.Draw(im)
+        d.text((W / 2, H / 2), "CALDER WORKS", font=ImageFont.truetype(F, 22), fill=(222, 222, 216), anchor="mm")
+        arr = np.asarray(im, float)
+    arr = arr + rng.normal(0, 3, arr.shape[:2] + (1,))
+    out = io.BytesIO()
+    Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def third_pass(W):
+    """R16-4, the keepsakes that were still boxes: the Sacred Heart in its frame, the parish
+    calendar, Walter's lunch pail and her pill organiser."""
+    # Sacred Heart: 0.30 x 0.40 m print behind glass in a dark oak frame, 25 mm deep, facing +x.
+    fw, fh, bar = 0.38, 0.48, 0.035
+    write(W("sacred_heart"), [
+        ("frame", frame_x(fw, fh, bar, 0.025), mat("dark oak", (0.20, 0.12, 0.06), 0.45)),
+        ("print", [face_x(fw - 2 * bar + 0.004, fh - 2 * bar + 0.004, 0.012, bar - 0.002)], mat("litho paper", (1, 1, 1), 0.8),
+         print_png("heart")),
+        ("glass", [face_x(fw - 2 * bar + 0.004, fh - 2 * bar + 0.004, 0.018, bar - 0.002)],
+         mat("picture glass", (0.9, 0.92, 0.9), 0.08, alpha=0.12)),
+        ("back", [moved(box(0.004, fh, fw, 0.0), (0.002, 0, 0))], mat("backing board", (0.35, 0.28, 0.2), 0.9)),
+    ])
+    # Parish calendar: 0.34 x 0.45 m card on a nail, the bottom curling 1 cm off the wall.
+    cw, chh = 0.34, 0.45
+    p, i, uv = face_x(cw, chh, 0.0)
+    rows = 12
+    ys = np.linspace(0, chh, rows + 1)
+    P, U, I = [], [], []
+    for k, y in enumerate(ys):
+        off = 0.004 + 0.010 * (1 - y / chh) ** 3
+        P += [[off, y, cw / 2], [off, y, -cw / 2]]
+        U += [[0, 1 - y / chh], [1, 1 - y / chh]]
+        if k:
+            a = 2 * (k - 1)
+            I += [[a, a + 1, a + 3], [a, a + 3, a + 2]]
+    sheet = (np.array(P), np.array(I), np.array(U))
+    write(W("parish_calendar"), [
+        ("card", [sheet], mat("calendar card", (1, 1, 1), 0.85), print_png("calendar")),
+        ("nail", [moved(turned(tube_x(0.0015, 0.012), 0), (0.0, chh + 0.006, 0))], mat("nail", (0.4, 0.4, 0.38), 0.4, metal=1.0)),
+    ])
+    # Walter's lunch pail: a black dome-top box, 0.28 x 0.17 x 0.18 m, wire handle, the label tape.
+    L, Wd, Hb = 0.28, 0.18, 0.13
+    base = box(L, Hb, Wd, 0.0)
+    th = np.linspace(0, np.pi, 17)
+    P, I = [], []
+    for k, t in enumerate(th):        # the half-cylinder lid along x
+        y, z = Hb + 0.065 * np.sin(t), (Wd / 2) * np.cos(t)
+        P += [[-L / 2, y, z], [L / 2, y, z]]
+        if k:
+            a = 2 * (k - 1)
+            I += [[a, a + 2, a + 3], [a, a + 3, a + 1]]
+    n = len(P)
+    for sx in (-L / 2, L / 2):        # the two lid ends
+        c = len(P)
+        P.append([sx, Hb, 0.0])
+        for t in th:
+            P.append([sx, Hb + 0.065 * np.sin(t), (Wd / 2) * np.cos(t)])
+        for k in range(len(th) - 1):
+            I.append([c, c + 1 + k, c + 2 + k] if sx > 0 else [c, c + 2 + k, c + 1 + k])
+    lid = (np.array(P), np.array(I))
+    handle = [moved(box(0.006, 0.03, 0.006, Hb + 0.064), (sx, 0, 0)) for sx in (-0.08, 0.08)] + \
+        [moved(box(0.166, 0.006, 0.006, Hb + 0.094), (0, 0, 0))]
+    tape = face_x(0.13, 0.022, 0.0)
+    tape = (tape[0] @ np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]]) + np.array([0, Hb * 0.5, Wd / 2 + 0.0015]),) + tape[1:]
+    write(W("lunch_pail"), [
+        ("pail", [base, lid], mat("black enamel", (0.03, 0.03, 0.035), 0.42, metal=0.6)),
+        ("handle", handle, mat("wire", (0.55, 0.55, 0.52), 0.35, metal=1.0)),
+        ("tape", [tape], mat("label tape", (1, 1, 1), 0.3), print_png("tape")),
+    ])
+    # Pill organiser: seven wells under hinged lids, raised S M T W T F S. Sunday shut.
+    WELL, D, Hh = 0.034, 0.06, 0.02
+    wells, lids = [], []
+    for k in range(7):
+        cx = (3 - k) * WELL      # Sunday on the viewer's left (the organiser faces -z)
+        wells.append(moved(box(WELL - 0.003, Hh, D, 0.0), (cx, 0, 0)))
+        if k == 0:
+            lids.append(moved(box(WELL - 0.002, 0.004, D - 0.002, Hh), (cx, 0, 0)))
+        else:
+            lids.append(moved(box(WELL - 0.002, 0.048, 0.004, Hh), (cx, 0, D / 2 - 0.002)))
+    letters = [moved(box(0.008, 0.0012, 0.010, Hh + 0.004), (3 * WELL, 0, 0))]
+    write(W("pill_organiser"), [
+        ("wells", wells, mat("lilac plastic", (0.62, 0.52, 0.74), 0.3)),
+        ("lids", lids, mat("lilac lid", (0.70, 0.60, 0.82), 0.25, alpha=0.82)),
+        ("sunday", letters, mat("raised letter", (0.50, 0.40, 0.62), 0.3)),
+    ])
+
+
+def tube_x(r, length, seg=10):
+    """A thin rod along +x from 0 to length (a nail)."""
+    t = np.linspace(0, 2 * np.pi, seg, endpoint=False)
+    P = [[x, r * np.cos(a), r * np.sin(a)] for x in (0.0, length) for a in t]
+    I = []
+    for k in range(seg):
+        a, b = k, (k + 1) % seg
+        I += [[a, b, seg + b], [a, seg + b, seg + a]]
+    return np.array(P, float), np.array(I)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     W = lambda n: os.path.join(OUT, n + ".glb")  # noqa: E731
@@ -538,6 +739,7 @@ def main():
         ("tissue", [place(tuft, (0, 0.085, 0))], mat("tissue", (0.92, 0.92, 0.90), 0.95)),
     ])
     second_pass(W)
+    third_pass(W)
 
 
 if __name__ == "__main__":
