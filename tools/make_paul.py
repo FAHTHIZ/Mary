@@ -45,6 +45,7 @@ import base64
 import io
 import json
 import os
+import sys
 import struct
 import subprocess
 import tempfile
@@ -880,6 +881,9 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "wb") as f:
         f.write(out)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import level_crouch  # the stock kneel floats one boot; plant both (D-99)
+    level_crouch.level(OUT, "R")
     print(f"wrote {os.path.relpath(OUT, ROOT)} ({len(out) / 1e6:.1f} MB)")
 
 

@@ -5,7 +5,8 @@
 
 Headless: Paul is placed on the upstairs floor and on the eighth stair tread (facing down), the
 opening is skipped, and after three seconds every Foot bone of "Paul FP Rig" and "Paul Rig" must be
-7.5 cm (+-3 cm: the ankle above the sole) over the top of the floor or tread straight under it,
+7.5 cm (+-3 cm: the ankle above the sole) over the top of the floor or tread straight under it
+(crouched, the kneeling back foot may instead stand on its toes: toe joint on the floor, heel up),
 and within 30 cm of its body sideways. Crouched, the eyes drop to 1.08 m and, as standing,
 stay at least 15 cm from every torso joint of the body they look down at. Exit 1 on a failure.
 """
@@ -31,7 +32,10 @@ function P:update(dt)
         local rp = r.world_position
         for _, e in f do
             local p = e.world_position
-            table.insert(out, string.format("%s,%.4f,%.4f,%.4f,%.4f", rn, p.x - rp.x, p.y, p.z, p.z - rp.z))
+            local toe = {}
+            find(e, "Toe" .. string.sub(e.name, 5), toe)
+            local ty = if toe[1] then toe[1].world_position.y else p.y
+            table.insert(out, string.format("%s,%.4f,%.4f,%.4f,%.4f,%.4f", rn, p.x - rp.x, p.y, p.z, p.z - rp.z, ty))
         end
     end
     -- Crouched or not, the camera is never inside his torso: the nearest of these joints.
@@ -40,7 +44,7 @@ function P:update(dt)
     local f = {}
     for _, n in { "Spine", "Chest", "Neck", "UpperArm.L", "UpperArm.R" } do find(scene.find("Paul FP Rig"), n, f) end
     for _, e in f do near = math.min(near, vector.magnitude(e.world_position - eye)) end
-    table.insert(out, string.format("EYE,%.4f,%.4f,0,0", near, eye.y))
+    table.insert(out, string.format("EYE,%.4f,%.4f,0,0,0", near, eye.y))
     self.entity.name = "PROBE|" .. table.concat(out, ";")
 end
 return P
@@ -97,7 +101,7 @@ def main():
                              ("crouch", (6.0, UP, 2.6), True)):
         errs, feet = run(a.victus, pos, hold)
         bad += errs != 0
-        for rig, dx, y, z, dz in feet:
+        for rig, dx, y, z, dz, ty in feet:
             if rig == "EYE":
                 near, eye_h = float(dx), float(y) - pos[1]
                 want = 1.08 if hold else 1.68
@@ -107,9 +111,15 @@ def main():
                 continue
             dx, y, z = float(dx), float(y), float(z)
             g = ground(pos[0] + dx, z)
-            ok = abs(y - g - ANKLE) < 0.03 and abs(dx) < 0.3
+            ty = float(ty)
+            flat = abs(y - g - ANKLE) < 0.03
+            # Kneeling (Crouch_Idle), the back foot stands on its toes, heel up: the toe joint is on
+            # the floor and the ankle 10-20 cm over it.
+            toes = hold and abs(ty - g - 0.03) < 0.03 and 0.08 < y - g < 0.20
+            ok = (flat or toes) and abs(dx) < 0.3
             bad += not ok
-            print(f"{'PASS' if ok else 'FAIL'} {label:6s} {rig:12s} foot {y:.3f} over ground {g:.3f} (+{y - g:.3f}) dx {dx:+.2f}")
+            how = "on its toes" if toes and not flat else "flat"
+            print(f"{'PASS' if ok else 'FAIL'} {label:6s} {rig:12s} foot {y:.3f} over ground {g:.3f} (+{y - g:.3f}) toe +{ty - g:.3f} {how} dx {dx:+.2f}")
     sys.exit(1 if bad else 0)
 
 
