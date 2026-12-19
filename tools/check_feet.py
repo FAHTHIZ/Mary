@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""R16-7: Paul's boots stand on what is under them (VICTUS foot placement on both rigs).
+
+    python3 tools/check_feet.py [--victus PATH]
+
+Headless: Paul is placed on the upstairs floor and on the eighth stair tread (facing down), the
+opening is skipped, and after three seconds every Foot bone of "Paul FP Rig" and "Paul Rig" must be
+7.5 cm (+-3 cm: the ankle above the sole) over the top of the floor or tread straight under it,
+and within 30 cm of its body sideways. Exit 1 on a failure.
+"""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RISER, TREAD, Z0, UP = 0.197, 0.254, 0.9, 0.197 * 14
+ANKLE = 0.075
+
+PROBE = r'''
+local P = {}
+local function find(e, name, out)
+    if e.name == name then table.insert(out, e) end
+    for _, c in e:children() do find(c, name, out) end
+end
+function P:update(dt)
+    local out = {}
+    for _, rn in { "Paul FP Rig", "Paul Rig" } do
+        local r = scene.find(rn)
+        local f = {}
+        find(r, "Foot.L", f); find(r, "Foot.R", f)
+        local rp = r.world_position
+        for _, e in f do
+            local p = e.world_position
+            table.insert(out, string.format("%s,%.4f,%.4f,%.4f,%.4f", rn, p.x - rp.x, p.y, p.z, p.z - rp.z))
+        end
+    end
+    self.entity.name = "PROBE|" .. table.concat(out, ";")
+end
+return P
+'''
+
+
+def ground(x, z):
+    """Top of the floor or stair tread under (x, z) (the stairs: x 3-4, z 0.9-4.2)."""
+    if 3.0 < x < 4.0 and Z0 <= z < 4.2:
+        return RISER * (int((z - Z0) / TREAD) + 1)
+    return UP
+
+
+def run(victus, pos):
+    with tempfile.TemporaryDirectory() as td:
+        proj = Path(td) / "game"
+        shutil.copytree(ROOT / "game", proj, ignore=shutil.ignore_patterns(".victus", "build"))
+        (proj / "assets/scripts/feetprobe.luau").write_text(PROBE)
+        op = proj / "assets/scripts/opening.luau"
+        op.write_text(op.read_text().replace("Opening.disabled", "true"))
+        sp = proj / "scenes/house.vscene"
+        s = json.loads(sp.read_text())
+        for e in s["entities"]:
+            if e["name"] == "Paul":
+                e["components"]["Transform"]["position"] = list(pos)
+                e["components"]["Transform"]["rotation"] = [0, 0, 0, 1]   # facing -z: down the stairs
+        s["entities"].append({"uuid": str(uuid.uuid4()), "name": "Probe", "components": {
+            "Transform": {"position": [0, 0, 0], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1]},
+            "Script": {"script": "scripts/feetprobe.luau", "enabled": True, "properties": {}}}})
+        sp.write_text(json.dumps(s))
+        subprocess.run([victus, "import", str(proj)], check=True, stdout=subprocess.DEVNULL)
+        out = Path(td) / "o.vscene"
+        r = subprocess.run([victus, "simulate", str(proj), "--frames", "180", "--save", str(out)],
+                           capture_output=True, text=True, env=dict(os.environ, VICTUS_NO_AUDIO="1"))
+        errs = re.search(r"(\d+) script errors", r.stdout)
+        name = next(e["name"] for e in json.loads(out.read_text())["entities"] if e["name"].startswith("PROBE|"))
+        return int(errs.group(1)) if errs else -1, [l.split(",") for l in name[6:].split(";")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--victus", default=os.environ.get("VICTUS", shutil.which("victus") or "victus"))
+    a = ap.parse_args()
+    bad = 0
+    for label, pos in (("floor", (6.0, UP, 2.6)), ("stairs", (3.5, RISER * 8 + 0.02, Z0 + 7.5 * TREAD))):
+        errs, feet = run(a.victus, pos)
+        bad += errs != 0
+        for rig, dx, y, z, dz in feet:
+            dx, y, z = float(dx), float(y), float(z)
+            g = ground(pos[0] + dx, z)
+            ok = abs(y - g - ANKLE) < 0.03 and abs(dx) < 0.3
+            bad += not ok
+            print(f"{'PASS' if ok else 'FAIL'} {label:6s} {rig:12s} foot {y:.3f} over ground {g:.3f} (+{y - g:.3f}) dx {dx:+.2f}")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

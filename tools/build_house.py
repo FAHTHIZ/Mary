@@ -30,6 +30,7 @@ STOREY = RISER * N_RISERS            # 2.758 m floor to floor
 CEIL = 2.54                          # 8 ft 4 in clear ceiling
 JOIST = STOREY - CEIL                # 0.218 m floor structure (2x10 joists + boards)
 UP = STOREY                          # upstairs floor level
+PAUL_LAYER = 1   # his capsule: the feet's ground probes (FootPlacement mask) do not see it
 CELLAR_RISER = 0.216
 N_CELLAR = 10
 CELLAR = -CELLAR_RISER * N_CELLAR    # -2.16 m
@@ -1039,7 +1040,7 @@ ent("Director", {"Script": {"script": "scripts/director.luau", "enabled": True, 
 player = ent("Paul", {
     "CharacterController": {"radius": 0.23, "height": 1.80, "max_slope": 40, "step_height": 0.22,
                             "gravity_scale": 1, "mass": 82, "push_force": 60, "air_control": 0.0,
-                            "layer": 0, "mask": 65535},
+                            "layer": PAUL_LAYER, "mask": 65535},
     "Script": {"script": "scripts/paul.luau", "enabled": True, "properties": {}},
 }, (6.0, UP + 0.02, 2.6), rot=quat_y(180), tags=["player"])
 eyes = ent("Paul's Eyes", {
@@ -1334,12 +1335,44 @@ HEAD_TURN = {"Head": {"IKConstraint": {
     "solver": "look_at", "enabled": False, "weight": 0, "target": None, "target_position": [0, 0, 0],
     "pole": None, "match_rotation": False, "chain_length": 1, "iterations": 1, "tolerance": 0.001,
     "max_extension": 0.995, "aim_axis": [0, 0, 1], "max_angle": 75, "max_bend": 180}}}
+# R16-7: his feet on the ground he stands on (VICTUS foot placement, ADR-0163). On the stairs the
+# headless body stands 24 cm behind his eyes, over the next tread: the probes find that tread and the
+# legs bend to it instead of the boots sinking in. The capsule is on PAUL_LAYER, outside the mask.
+LEG_IK = {"IKConstraint": {
+    "solver": "two_bone", "enabled": True, "weight": 1, "target": None, "target_position": [0, 0, 0],
+    "pole": None, "match_rotation": False, "chain_length": 2, "iterations": 10, "tolerance": 0.001,
+    "max_extension": 0.995, "aim_axis": [0, 0, 1], "max_angle": 90, "max_bend": 180},
+    "FootContact": {"enabled": True, "lock": True}}
+FEET = {"Foot.L": LEG_IK, "Foot.R": LEG_IK}
+
+
+def plant_feet(root):
+    hips = next(e["uuid"] for e in entities if e["name"] == "Hips" and ancestor(e, root))
+    find_uuid(root)["components"]["FootPlacement"] = {
+        "enabled": True, "pelvis": hips, "probe_up": 0.45, "probe_down": 0.45, "max_pelvis_drop": 0.25,
+        "smoothing": 12, "align_to_ground": True, "max_slope": 40, "lock_feet": True, "lock_speed": 0.3,
+        "lock_height": 0.12, "release_distance": 0.25, "mask": 65535 & ~(1 << PAUL_LAYER)}
+
+
+def find_uuid(u):
+    return next(e for e in entities if e["uuid"] == u)
+
+
+def ancestor(e, root):
+    while e.get("parent"):
+        if e["parent"] == root:
+            return True
+        e = find_uuid(e["parent"])
+    return False
+
+
 prig = skinned_rig("Paul Rig", PAUL_GLB, pbody, (0, 0, 0), quat_y(PAUL_FACING), range(6), "reflection_only",
-                   tags=["paul_rig"], joints={**TORCH_IK, **HEAD_TURN})
+                   tags=["paul_rig"], joints={**TORCH_IK, **HEAD_TURN, **FEET})
+plant_feet(prig)
 scripted(prig, "scripts/reflection_face.luau")
 fpbody = ent("Paul FP Body", {}, (0, 0, PAUL_FP_BACK), parent=player, tags=["paul_fp_body"])
-skinned_rig("Paul FP Rig", PAUL_GLB, fpbody, (0, 0, 0), quat_y(PAUL_FACING), range(2, 7), "main_only",
-            tags=["paul_rig"], joints=TORCH_IK)
+plant_feet(skinned_rig("Paul FP Rig", PAUL_GLB, fpbody, (0, 0, 0), quat_y(PAUL_FACING), range(2, 7), "main_only",
+                       tags=["paul_rig"], joints={**TORCH_IK, **FEET}))
 
 # --- HUD additions: the fade and the title cards (scripts/ui_fx.luau)
 ent("Fade", {"UiPanel": {"color": [0, 0, 0, 1], "corner_radius": 0, "border_color": [0, 0, 0, 0], "border_width": 0},

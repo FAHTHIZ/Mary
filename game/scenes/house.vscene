@@ -49740,7 +49740,7 @@
      "mass": 82,
      "push_force": 60,
      "air_control": 0.0,
-     "layer": 0,
+     "layer": 1,
      "mask": 65535
     },
     "Script": {
@@ -51819,6 +51819,21 @@
     "Tags": {
      "tags": "paul_rig"
     },
+    "FootPlacement": {
+     "enabled": true,
+     "pelvis": "f3b719e5-e3c5-5e1a-98f5-8f4d3c592418",
+     "probe_up": 0.45,
+     "probe_down": 0.45,
+     "max_pelvis_drop": 0.25,
+     "smoothing": 12,
+     "align_to_ground": true,
+     "max_slope": 40,
+     "lock_feet": true,
+     "lock_speed": 0.3,
+     "lock_height": 0.12,
+     "release_distance": 0.25,
+     "mask": 65533
+    },
     "Script": {
      "script": "scripts/reflection_face.luau",
      "enabled": true,
@@ -53674,6 +53689,34 @@
    "uuid": "c83806d1-8da3-592b-8d14-5841a73144d8",
    "name": "Foot.L",
    "components": {
+    "IKConstraint": {
+     "solver": "two_bone",
+     "enabled": true,
+     "weight": 1,
+     "target": null,
+     "target_position": [
+      0,
+      0,
+      0
+     ],
+     "pole": null,
+     "match_rotation": false,
+     "chain_length": 2,
+     "iterations": 10,
+     "tolerance": 0.001,
+     "max_extension": 0.995,
+     "aim_axis": [
+      0,
+      0,
+      1
+     ],
+     "max_angle": 90,
+     "max_bend": 180
+    },
+    "FootContact": {
+     "enabled": true,
+     "lock": true
+    },
     "Transform": {
      "position": [
       0,
@@ -53799,6 +53842,34 @@
    "uuid": "74fd1cc4-84d9-58d3-9b03-1b5fc46e0b62",
    "name": "Foot.R",
    "components": {
+    "IKConstraint": {
+     "solver": "two_bone",
+     "enabled": true,
+     "weight": 1,
+     "target": null,
+     "target_position": [
+      0,
+      0,
+      0
+     ],
+     "pole": null,
+     "match_rotation": false,
+     "chain_length": 2,
+     "iterations": 10,
+     "tolerance": 0.001,
+     "max_extension": 0.995,
+     "aim_axis": [
+      0,
+      0,
+      1
+     ],
+     "max_angle": 90,
+     "max_bend": 180
+    },
+    "FootContact": {
+     "enabled": true,
+     "lock": true
+    },
     "Transform": {
      "position": [
       0,
@@ -54000,6 +54071,21 @@
     },
     "Tags": {
      "tags": "paul_rig"
+    },
+    "FootPlacement": {
+     "enabled": true,
+     "pelvis": "dae08fd9-f68c-5a9a-bafd-3c8b2f70556f",
+     "probe_up": 0.45,
+     "probe_down": 0.45,
+     "max_pelvis_drop": 0.25,
+     "smoothing": 12,
+     "align_to_ground": true,
+     "max_slope": 40,
+     "lock_feet": true,
+     "lock_speed": 0.3,
+     "lock_height": 0.12,
+     "release_distance": 0.25,
+     "mask": 65533
     }
    },
    "parent": "849f9a22-64d6-5911-a593-8d3b26c908a7"
@@ -55782,6 +55868,34 @@
    "uuid": "832c87d9-8d7a-52fa-a862-45593d5ff98d",
    "name": "Foot.L",
    "components": {
+    "IKConstraint": {
+     "solver": "two_bone",
+     "enabled": true,
+     "weight": 1,
+     "target": null,
+     "target_position": [
+      0,
+      0,
+      0
+     ],
+     "pole": null,
+     "match_rotation": false,
+     "chain_length": 2,
+     "iterations": 10,
+     "tolerance": 0.001,
+     "max_extension": 0.995,
+     "aim_axis": [
+      0,
+      0,
+      1
+     ],
+     "max_angle": 90,
+     "max_bend": 180
+    },
+    "FootContact": {
+     "enabled": true,
+     "lock": true
+    },
     "Transform": {
      "position": [
       0,
@@ -55907,6 +56021,34 @@
    "uuid": "f3e8dedd-3ab2-5599-94ba-435f59f43f3c",
    "name": "Foot.R",
    "components": {
+    "IKConstraint": {
+     "solver": "two_bone",
+     "enabled": true,
+     "weight": 1,
+     "target": null,
+     "target_position": [
+      0,
+      0,
+      0
+     ],
+     "pole": null,
+     "match_rotation": false,
+     "chain_length": 2,
+     "iterations": 10,
+     "tolerance": 0.001,
+     "max_extension": 0.995,
+     "aim_axis": [
+      0,
+      0,
+      1
+     ],
+     "max_angle": 90,
+     "max_bend": 180
+    },
+    "FootContact": {
+     "enabled": true,
+     "lock": true
+    },
     "Transform": {
      "position": [
       0,
