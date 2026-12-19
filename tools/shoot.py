@@ -168,7 +168,7 @@ def main():
                 if e["name"] == "Paul FP Body" and body and len(BODY_SHOTS[n]) > 6:   # paul_rig.luau Rig.fp_back
                     k = min(1, max(0, (1.68 - BODY_SHOTS[n][6]) / (1.68 - 1.08)))
                     d = min(1, max(0, (-BODY_SHOTS[n][4] - 20) / 50))
-                    c["Transform"]["position"][2] += 0.12 * k * d * d * (3 - 2 * d)
+                    c["Transform"]["position"][2] += k * (0.065 + 0.055 * d * d * (3 - 2 * d))
                 if e["name"] == "Paul's Eyes" and body:
                     c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
                     if len(BODY_SHOTS[n]) > 6:

@@ -63,7 +63,13 @@ function Paul:start()
     self.lag = Lag.new()
     -- His body (paul_rig.luau): the mirror copy under "Paul Body", the headless one his eyes see.
     self.fp_body = self.entity:find_child("Paul FP Body")
-    self.rigs = { self.entity:find_child("Paul Rig"), self.entity:find_child("Paul FP Rig") }
+    -- The two rigs sit under their bodies (find_child looks at direct children only: before D-98 this
+    -- found neither, so his body stood in Idle whatever he did).
+    self.rigs = {}
+    for _, pair in { { self.mirror_body, "Paul Rig" }, { self.fp_body, "Paul FP Rig" } } do
+        local r = pair[1] and pair[1].valid and pair[1]:find_child(pair[2])
+        if r and r.valid then table.insert(self.rigs, r) end
+    end
     self.fp_shown = true
     self.feel = Feel.new()   -- trauma shake, turn inertia, footfall, breath (camera_feel.luau)
     self.hall_watched = 0
@@ -213,7 +219,8 @@ end
 function Paul:body(dt)
     local v = self.vel
     local speed = vector.magnitude(vector.create(v.x, 0, v.z))
-    Rig.drive(self.rigs, speed, self.crouched)
+    local vx, vz = Rig.planar(v, self.entity.forward, self.entity.right, self.crouched)
+    Rig.drive(self.rigs, speed, self.crouched, vx, vz)
     if speed > 0.15 and self.entity.grounded then
         local before = self.stride_t
         self.stride_t += speed * dt / self.stride

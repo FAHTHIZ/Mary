@@ -71,12 +71,26 @@ end
 
 function T.the_crouched_body_slides_back_looking_down()
     assert(Rig.fp_back(-80, 0) == 0, "standing: unchanged")
-    assert(Rig.fp_back(-10, 1) == 0, "crouched, level: unchanged")
+    assert(math.abs(Rig.fp_back(-10, 1) - Rig.CROUCH_BASE) < 1e-9, "crouched, level: the base slide")
     assert(math.abs(Rig.fp_back(-70, 1) - Rig.CROUCH_BACK) < 1e-9)
     local a, b = Rig.fp_back(-35, 1), Rig.fp_back(-50, 1)
-    assert(a > 0 and b > a and b < Rig.CROUCH_BACK)
+    assert(a > Rig.CROUCH_BASE and b > a and b < Rig.CROUCH_BACK)
     assert(math.abs(Rig.fp_back(-70, 0.5) - Rig.CROUCH_BACK / 2) < 1e-9, "eases with the crouch")
     assert(Rig.fp_back(0 / 0, 1) == 0)
+end
+
+function T.planar_velocity_is_in_his_own_frame()
+    local fwd, right = vector.create(0, 0, 1), vector.create(-1, 0, 0)   -- facing +z
+    local x, z = Rig.planar(vector.create(0, 0, 1.1), fwd, right, false)
+    assert(math.abs(x) < 1e-5 and math.abs(z - 1.1) < 1e-5, "ahead (vectors are float32)")
+    x, z = Rig.planar(vector.create(0, 0, -0.77), fwd, right, false)
+    assert(z < -0.7, "backing up")
+    x, z = Rig.planar(vector.create(-1.0, 0, 0), fwd, right, false)
+    assert(math.abs(x - 1.0) < 1e-5 and math.abs(z) < 1e-5, "to his right")
+    x, z = Rig.planar(vector.create(0.03, 0, 0.03), fwd, right, false)
+    assert(x == 0 and z == 0, "still")
+    x, z = Rig.planar(vector.create(0, 0, 3), fwd, right, true)
+    assert(math.abs(z - Rig.CROUCH_WALK) < 1e-5, "never past the crouch walk")
 end
 
 return T
