@@ -64012,6 +64012,4968 @@
    }
   },
   {
+   "uuid": "cb99e959-26f9-52c9-993c-564ef5971c9b",
+   "name": "Nightstand Tumbler Glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7aeb5dc4-81d1-47d0-a6bd-2b8c6814f359",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.33,
+      3.458,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6ac39e94-b4e3-57be-adee-de1c0eb1d4cd",
+   "name": "Nightstand Tumbler Water",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7aeb5dc4-81d1-47d0-a6bd-2b8c6814f359",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.02,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.33,
+      3.458,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "05a53965-d5d3-5867-95d8-bdb19645441e",
+   "name": "Nightstand Pill Bottle 1 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.6,
+      3.458,
+      0.655
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "07d69e72-173b-5043-af98-ff047fb06ee5",
+   "name": "Nightstand Pill Bottle 1 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.6,
+      3.458,
+      0.655
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8f9b35bb-06bc-5f57-a4cf-8d6c982db523",
+   "name": "Nightstand Pill Bottle 1 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.6,
+      3.458,
+      0.655
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "04180589-9571-55ac-ab2c-fc0a88c22722",
+   "name": "Nightstand Pill Bottle 2 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.645,
+      3.458,
+      0.69
+     ],
+     "rotation": [
+      0,
+      0.3420201433256687,
+      0,
+      0.9396926207859084
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c05342af-da1b-5289-a06a-3dee96bb4161",
+   "name": "Nightstand Pill Bottle 2 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.645,
+      3.458,
+      0.69
+     ],
+     "rotation": [
+      0,
+      0.3420201433256687,
+      0,
+      0.9396926207859084
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c0924854-64b6-5db1-9faf-a4d18f507669",
+   "name": "Nightstand Pill Bottle 2 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.645,
+      3.458,
+      0.69
+     ],
+     "rotation": [
+      0,
+      0.3420201433256687,
+      0,
+      0.9396926207859084
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "48846d9d-2252-5dd1-9136-829a266d1b06",
+   "name": "Nightstand Pill Bottle 3 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.598,
+      3.458,
+      0.725
+     ],
+     "rotation": [
+      0,
+      0.8191520442889918,
+      0,
+      0.5735764363510462
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "51881723-6481-5a11-a777-c16347923617",
+   "name": "Nightstand Pill Bottle 3 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.598,
+      3.458,
+      0.725
+     ],
+     "rotation": [
+      0,
+      0.8191520442889918,
+      0,
+      0.5735764363510462
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b1edcb40-87f0-5297-bca9-9426f80d0384",
+   "name": "Nightstand Pill Bottle 3 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.598,
+      3.458,
+      0.725
+     ],
+     "rotation": [
+      0,
+      0.8191520442889918,
+      0,
+      0.5735764363510462
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "331e0227-fa12-5c58-94c7-3162f88c156e",
+   "name": "Call Bell Dome",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3d002e4f-d558-496b-b848-f3f6970525cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.62,
+      3.458,
+      0.955
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "75c6f286-6fd5-5800-b27c-778d5009d172",
+   "name": "Call Bell Base",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3d002e4f-d558-496b-b848-f3f6970525cd",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.62,
+      3.458,
+      0.955
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1dd45b06-bdf4-5666-8850-2600067719eb",
+   "name": "Call Bell Plunger",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "3d002e4f-d558-496b-b848-f3f6970525cd",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 1.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.62,
+      3.458,
+      0.955
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ebc16816-3dff-56a5-9a8b-4fe6ea44c6e5",
+   "name": "Dresser Vigil Candle Glass",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ea3b80f8-246c-42f4-b4ca-1ef3a96cb1c8",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.618,
+      0.39
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f925aabe-cb72-55e0-b051-87b3782bfbfa",
+   "name": "Dresser Vigil Candle Wax",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ea3b80f8-246c-42f4-b4ca-1ef3a96cb1c8",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.69,
+      3.618,
+      0.39
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7805727b-d332-5a18-acbc-9f55bf157c58",
+   "name": "Dresser Lotion Bottle",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "931461d7-25c5-4ad7-b69f-89a8c5ff29da",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.6,
+      3.618,
+      0.78
+     ],
+     "rotation": [
+      0,
+      0.6087614290087207,
+      0,
+      0.7933533402912352
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ec3027ba-fade-579b-8ba0-843d9de12fc7",
+   "name": "Dresser Lotion Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "931461d7-25c5-4ad7-b69f-89a8c5ff29da",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.6,
+      3.618,
+      0.78
+     ],
+     "rotation": [
+      0,
+      0.6087614290087207,
+      0,
+      0.7933533402912352
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "871a3666-53e6-5ae8-8b3e-64c7912f1af8",
+   "name": "Dresser Pill Bottle 1 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.8,
+      3.618,
+      0.74
+     ],
+     "rotation": [
+      0,
+      0.13052619222005157,
+      0,
+      0.9914448613738104
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "499f730d-86be-5275-ad4b-2ff2ae7590c3",
+   "name": "Dresser Pill Bottle 1 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.8,
+      3.618,
+      0.74
+     ],
+     "rotation": [
+      0,
+      0.13052619222005157,
+      0,
+      0.9914448613738104
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eacac05b-bf1a-50e1-ae81-9613979711d1",
+   "name": "Dresser Pill Bottle 1 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.8,
+      3.618,
+      0.74
+     ],
+     "rotation": [
+      0,
+      0.13052619222005157,
+      0,
+      0.9914448613738104
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ee5163c-2fc4-5a35-8809-a736eb7d2232",
+   "name": "Dresser Pill Bottle 2 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.845,
+      3.618,
+      0.79
+     ],
+     "rotation": [
+      0,
+      0.984807753012208,
+      0,
+      -0.1736481776669303
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "491a44bb-9119-575e-a455-f4f2d196aaa5",
+   "name": "Dresser Pill Bottle 2 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.845,
+      3.618,
+      0.79
+     ],
+     "rotation": [
+      0,
+      0.984807753012208,
+      0,
+      -0.1736481776669303
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a8edd63a-ccb0-5730-a7c7-ac967e35d821",
+   "name": "Dresser Pill Bottle 2 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.845,
+      3.618,
+      0.79
+     ],
+     "rotation": [
+      0,
+      0.984807753012208,
+      0,
+      -0.1736481776669303
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b28922d2-a8e9-5e6f-897d-edc12ec8bfff",
+   "name": "Kitchen Saucer Saucer",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "c8c5d870-59af-403c-adbb-5e50555de9cb",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.76,
+      7.25
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a719263e-6f01-5879-8771-e34a3237db8f",
+   "name": "Kitchen Mug Mug",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f217756-0b76-4269-a073-6ab21b8f0e6d",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.766,
+      7.25
+     ],
+     "rotation": [
+      0,
+      0.8660254037844386,
+      0,
+      0.5000000000000001
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b11cf1d4-f982-5684-a4d5-00d487ec97f5",
+   "name": "Kitchen Mug Coffee",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f217756-0b76-4269-a073-6ab21b8f0e6d",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.766,
+      7.25
+     ],
+     "rotation": [
+      0,
+      0.8660254037844386,
+      0,
+      0.5000000000000001
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "79b8d779-5494-5c4d-8e82-de5b4f49ab08",
+   "name": "Kitchen Bowl Bowl",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "aea08354-8a30-4212-ab38-5d4b26bc51a3",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.88,
+      0.76,
+      7.22
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d04aa4e2-f7a3-557d-a68f-9594314a8ac0",
+   "name": "Kitchen Pill Bottle 1 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.76,
+      6.72
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "da33ea31-5395-535b-ad89-c3a54d98f684",
+   "name": "Kitchen Pill Bottle 1 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.76,
+      6.72
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0e7b29df-d920-5d50-95ee-fa44b7db00ec",
+   "name": "Kitchen Pill Bottle 1 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.76,
+      6.72
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1a775a60-de37-50a9-acfc-813957cecdf1",
+   "name": "Kitchen Pill Bottle 2 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      0.76,
+      6.76
+     ],
+     "rotation": [
+      0,
+      0.573576436351046,
+      0,
+      0.8191520442889918
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "92f283ff-718f-59c9-bf27-2cb6e9fb737b",
+   "name": "Kitchen Pill Bottle 2 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      0.76,
+      6.76
+     ],
+     "rotation": [
+      0,
+      0.573576436351046,
+      0,
+      0.8191520442889918
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f63866a5-5379-5fae-9f71-6c5b073e7e11",
+   "name": "Kitchen Pill Bottle 2 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      0.76,
+      6.76
+     ],
+     "rotation": [
+      0,
+      0.573576436351046,
+      0,
+      0.8191520442889918
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "11742351-fff8-5c4c-a248-d7fcc9ed4677",
+   "name": "Kitchen Pill Bottle 3 Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.22,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.76,
+      6.71
+     ],
+     "rotation": [
+      0,
+      0.9659258262890683,
+      0,
+      0.25881904510252074
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d8771f0-13a1-5b3c-9bb0-d50795326a74",
+   "name": "Kitchen Pill Bottle 3 Cap",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.76,
+      6.71
+     ],
+     "rotation": [
+      0,
+      0.9659258262890683,
+      0,
+      0.25881904510252074
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "36650633-7312-5ea3-916e-331b5b8bdae8",
+   "name": "Kitchen Pill Bottle 3 Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b7da7dff-0e57-404d-a3b1-8c5eb2c75fec",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.55,
+      0.76,
+      6.71
+     ],
+     "rotation": [
+      0,
+      0.9659258262890683,
+      0,
+      0.25881904510252074
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "91fda85d-eace-5573-a51e-aeec68559678",
+   "name": "Front Room Candy Dish Dish",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "478c23ab-c563-479d-97a4-0bcbbe5c363d",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.82,
+      0.85,
+      4.62
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b84f31af-182c-5857-9110-46b3abdfe323",
+   "name": "Front Room Candy Dish Candy",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "478c23ab-c563-479d-97a4-0bcbbe5c363d",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.82,
+      0.85,
+      4.62
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ec53c2d3-edcb-5fb7-9bf6-97522e41444f",
+   "name": "Front Room Mug Mug",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f217756-0b76-4269-a073-6ab21b8f0e6d",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.18,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.24,
+      0.42,
+      0.39
+     ],
+     "rotation": [
+      0,
+      -0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b5098ddf-2f3d-52ac-8f26-4c5874aab99b",
+   "name": "Front Room Mug Coffee",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "4f217756-0b76-4269-a073-6ab21b8f0e6d",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.24,
+      0.42,
+      0.39
+     ],
+     "rotation": [
+      0,
+      -0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "13748698-1488-5c11-9001-a86fe85bf0c0",
+   "name": "Front Room Newspaper Paper",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "dde0516c-2950-4e0f-aa7b-6e473b2e7b45",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.95,
+      0.42,
+      0.52
+     ],
+     "rotation": [
+      0,
+      0.08715574274765817,
+      0,
+      0.9961946980917455
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dbed4915-e023-5222-a18f-165e36793c94",
+   "name": "Kitchen Newspaper Paper",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "dde0516c-2950-4e0f-aa7b-6e473b2e7b45",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.92,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.245,
+      0.76,
+      7.3
+     ],
+     "rotation": [
+      0,
+      0.6755902076156602,
+      0,
+      0.737277336810124
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "49222c29-87a0-549a-b597-ad9588768b09",
+   "name": "Kitchen Mail White",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "13ec2b14-6e4f-42d0-9447-31dd78c624e2",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.73,
+      0.914,
+      9.56
+     ],
+     "rotation": [
+      0,
+      0.6427876096865393,
+      0,
+      0.766044443118978
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5d7fd890-c756-54ff-9a6f-f3d625e837f3",
+   "name": "Kitchen Mail Manila",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "13ec2b14-6e4f-42d0-9447-31dd78c624e2",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.88,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.73,
+      0.914,
+      9.56
+     ],
+     "rotation": [
+      0,
+      0.6427876096865393,
+      0,
+      0.766044443118978
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ad9f83ba-d114-562e-805e-54e3e6ef0da6",
+   "name": "Kitchen Mail Blue",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "13ec2b14-6e4f-42d0-9447-31dd78c624e2",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.73,
+      0.914,
+      9.56
+     ],
+     "rotation": [
+      0,
+      0.6427876096865393,
+      0,
+      0.766044443118978
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "030a40fb-c0f4-504b-a992-f772e356aba1",
+   "name": "Tissue Box Box",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "8c118ca8-f796-45f1-8feb-5fd80b68e3b5",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.49,
+      3.458,
+      2.845
+     ],
+     "rotation": [
+      0,
+      0.026176948307873153,
+      0,
+      0.9996573249755573
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "012d9d0f-5617-551c-abe7-8dbecb97198b",
+   "name": "Tissue Box Tissue",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "8c118ca8-f796-45f1-8feb-5fd80b68e3b5",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.49,
+      3.458,
+      2.845
+     ],
+     "rotation": [
+      0,
+      0.026176948307873153,
+      0,
+      0.9996573249755573
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5d93f896-1a9e-50b8-9f7d-35adf1c50bc8",
+   "name": "Switch 1 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0585,
+      1.22,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4255ce8f-526a-57d6-9298-d61fae65c1a7",
+   "name": "Switch 1 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0655,
+      1.236,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f7eb8769-d326-53b0-a7cb-930c596e327f",
+   "name": "Switch 1 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0655,
+      1.204,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "42babcf3-5ea8-5a62-bfd9-6b34dfd7cee8",
+   "name": "Switch 2 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.9415,
+      1.22,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c2eb7ed1-6aca-5822-93c7-eff2b5672739",
+   "name": "Switch 2 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.9345,
+      1.236,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "20de4c0f-2fc6-522b-ae59-bb966e4c8af5",
+   "name": "Switch 2 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.9345,
+      1.204,
+      1.14
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "856f4bd2-c05f-51ed-a71a-34caf2f787b3",
+   "name": "Outlet 1 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0585,
+      0.3,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15f86301-7d09-597a-9a0a-66f72a3ea4b3",
+   "name": "Outlet 1 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0635,
+      0.32,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f7c41c57-ff05-57bf-a526-b282b78c2416",
+   "name": "Outlet 1 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0635,
+      0.27999999999999997,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "89fc4670-27a2-59c7-9a2e-828c73a41a32",
+   "name": "Switch 3 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0585,
+      1.22,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "64929859-af60-568c-adcd-e770aa95ead6",
+   "name": "Switch 3 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0655,
+      1.236,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f6f1b691-b94c-52f1-a257-5e3251112ab5",
+   "name": "Switch 3 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0655,
+      1.204,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a1763fae-34ef-5dd7-96b7-9bd745c35950",
+   "name": "Switch 4 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.9415,
+      1.22,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "08af7be9-ac98-5d9b-a3c4-94d89961f22d",
+   "name": "Switch 4 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.9345,
+      1.236,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "14a52e6e-8e09-55c3-8f42-083c9e65abc1",
+   "name": "Switch 4 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.9345,
+      1.204,
+      4.89
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.008,
+      0.014,
+      0.014
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3cbd2b0d-a0aa-5949-82ac-372c39b7c849",
+   "name": "Outlet 2 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0585,
+      0.3,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ffdc92c5-d4d9-541a-a9cf-5fe5c02596d6",
+   "name": "Outlet 2 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0635,
+      0.32,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "07176efa-bf56-5f19-9e25-eb1ee3051603",
+   "name": "Outlet 2 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0635,
+      0.27999999999999997,
+      1.6666666666666667
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "baf232a4-4883-50ad-991f-90be1a08d0a8",
+   "name": "Switch 5 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.22,
+      5.0585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "303dfefe-1c1b-5d39-8b49-c94ad0300037",
+   "name": "Switch 5 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.236,
+      5.0655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4ba7b2b4-7c52-5c04-9d2c-dae5594f1c65",
+   "name": "Switch 5 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.204,
+      5.0655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86799e79-3f94-5f39-b7a9-027e8132ffa6",
+   "name": "Switch 6 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.22,
+      4.9415
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "507f0418-6828-5709-b93d-28f3c46533b1",
+   "name": "Switch 6 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.236,
+      4.9345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f6410672-2d4e-54e6-9bc0-b180653c7610",
+   "name": "Switch 6 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.99,
+      1.204,
+      4.9345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "912afc14-32f0-5f80-a646-c1dac87f77a9",
+   "name": "Outlet 3 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.1,
+      0.3,
+      5.0585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "53b944e1-24fd-5e97-aa1f-fe1b6d8c8461",
+   "name": "Outlet 3 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.1,
+      0.32,
+      5.0635
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03,
+      0.026,
+      0.004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "29c00414-3653-57a5-ac6b-f56da6deefd4",
+   "name": "Outlet 3 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.1,
+      0.27999999999999997,
+      5.0635
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03,
+      0.026,
+      0.004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6021caef-2578-5215-ba00-bc3fc418f310",
+   "name": "Outlet 4 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0585,
+      3.058,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b85043f4-135f-5503-9f3c-229e6d1012e4",
+   "name": "Outlet 4 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0635,
+      3.078,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ade40bf9-0b30-5281-b3b1-cbd7fe287e37",
+   "name": "Outlet 4 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.0635,
+      3.038,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dbe18bf4-e9f2-52d5-8d0f-1b40ceeadc32",
+   "name": "Outlet 5 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0585,
+      3.058,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0cd9f2ed-9dc1-5a80-bee6-a6e48ba4c970",
+   "name": "Outlet 5 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0635,
+      3.078,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "42c4b476-e18e-5fc4-a21b-275f450fe9e5",
+   "name": "Outlet 5 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.0635,
+      3.038,
+      1.4000000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "642d9dd4-1614-5b26-bcdd-85be06bef9f9",
+   "name": "Switch 7 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9779999999999998,
+      4.258500000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3449866a-6afa-5d50-ae59-ac2ba12a9f37",
+   "name": "Switch 7 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9939999999999998,
+      4.2655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "249df0f2-59aa-5626-a89b-7505dd35fa1b",
+   "name": "Switch 7 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9619999999999997,
+      4.2655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "19c11688-16ea-5509-8faa-15ff07fdcbcf",
+   "name": "Switch 8 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9779999999999998,
+      4.1415
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cd9a8469-8f3e-5394-89e7-cd651ebe0114",
+   "name": "Switch 8 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9939999999999998,
+      4.1345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "831ba75c-e8ec-5173-8444-cd689e84922a",
+   "name": "Switch 8 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.5900000000000003,
+      3.9619999999999997,
+      4.1345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9c68bb16-9a95-5c19-a31f-6ccfafb750a5",
+   "name": "Outlet 6 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0,
+      3.058,
+      4.258500000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4adef5c8-2740-5071-9be5-a458069cf531",
+   "name": "Outlet 6 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0,
+      3.078,
+      4.2635000000000005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03,
+      0.026,
+      0.004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e69c9982-0142-5861-a919-ca9a243e0814",
+   "name": "Outlet 6 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0,
+      3.038,
+      4.2635000000000005
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03,
+      0.026,
+      0.004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "897334aa-2aab-5772-bdb1-ed8b828575c1",
+   "name": "Switch 9 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9779999999999998,
+      4.258500000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "26ada028-d116-595a-b62a-150b60e7be1e",
+   "name": "Switch 9 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9939999999999998,
+      4.2655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "09d47dc7-4abe-5405-b8b7-6b1d048faa44",
+   "name": "Switch 9 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9619999999999997,
+      4.2655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3a667f51-2799-58c6-9485-9a8c385b4d14",
+   "name": "Switch 10 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9779999999999998,
+      4.1415
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "05755746-3483-5b5e-b3f2-1a6c09ff5610",
+   "name": "Switch 10 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9939999999999998,
+      4.1345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5680664b-3151-566e-9b2d-97152cd77f06",
+   "name": "Switch 10 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.99,
+      3.9619999999999997,
+      4.1345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ba7a46d9-61a3-5a2c-a076-62f97fd8ae52",
+   "name": "Switch 11 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9779999999999998,
+      5.3585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "468e7d18-4f5f-5379-92cb-5b21b06f05cb",
+   "name": "Switch 11 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9939999999999998,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ed165d3b-c3aa-58b6-a7dd-c9959b93ecfc",
+   "name": "Switch 11 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9619999999999997,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5b014c9e-a356-52ac-a308-bf1b5596f518",
+   "name": "Switch 12 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9779999999999998,
+      5.241499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fa55a97c-9608-53bf-8a86-4444705c54f4",
+   "name": "Switch 12 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9939999999999998,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f4d4fdc3-178a-5b1a-a9c6-b1dfc4b336c1",
+   "name": "Switch 12 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.29,
+      3.9619999999999997,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b6a5e169-3ba4-564b-8bd2-ae23285ac334",
+   "name": "Switch 13 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9779999999999998,
+      5.3585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2708076d-667f-5267-b753-cabb3a0aae5e",
+   "name": "Switch 13 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9939999999999998,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "207218b1-77d6-52f1-971c-6ecbaee331bd",
+   "name": "Switch 13 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9619999999999997,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "31212f37-7cd0-5aa8-bf8a-268fa2709c63",
+   "name": "Switch 14 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9779999999999998,
+      5.241499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f9e912a8-54ff-50fe-9d35-95dd4eda8402",
+   "name": "Switch 14 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9939999999999998,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "56b857e3-88d7-5626-a2e2-78ce9b45abc5",
+   "name": "Switch 14 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.41,
+      3.9619999999999997,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "54ecd581-20d4-5952-b79a-af659fb8f0ec",
+   "name": "Switch 15 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9779999999999998,
+      5.3585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c04be0a5-54ac-5555-81f0-473c6cd7ad80",
+   "name": "Switch 15 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9939999999999998,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "32bc58bd-6ad7-5ab9-82ba-7dbe4d0cde4a",
+   "name": "Switch 15 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9619999999999997,
+      5.3655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cae52453-efd3-5e3a-b5d6-2ed02d05da36",
+   "name": "Switch 16 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9779999999999998,
+      5.241499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6de9f1f9-6798-538c-94e6-d573574f3dbc",
+   "name": "Switch 16 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9939999999999998,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e36d8bae-1b47-51fd-be9d-4ab680d286b8",
+   "name": "Switch 16 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.59,
+      3.9619999999999997,
+      5.2345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "17234166-87db-5ab8-b04b-a77b5c3b1f56",
+   "name": "Outlet 7 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.4585,
+      3.058,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "77cc1366-e526-5016-86e2-5cac2b20dbc3",
+   "name": "Outlet 7 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.4635,
+      3.078,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7e73a522-162c-5351-b2ce-a0883c85f71d",
+   "name": "Outlet 7 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.4635,
+      3.038,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86e07354-64a6-55bb-bfc9-4250f0a010dd",
+   "name": "Outlet 8 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.4585,
+      3.058,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.006,
+      0.114,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b9c18a3b-ad73-5204-9c92-aa44c91be5ed",
+   "name": "Outlet 8 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.4635,
+      3.078,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "90b76cc8-6e1c-5654-a7f8-dba9e2584d57",
+   "name": "Outlet 8 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.78,
+      0.74,
+      0.64,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.4635,
+      3.038,
+      6.866666666666666
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.004,
+      0.026,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f0505542-1e46-516a-bc0c-e70fa44302a0",
+   "name": "Switch 17 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.22,
+      6.0585
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ca28a392-fb00-52c7-8f32-2b8ff338904b",
+   "name": "Switch 17 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.236,
+      6.0655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c329c729-f39b-5fb5-9803-6afbd0657f7a",
+   "name": "Switch 17 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.204,
+      6.0655
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c907e1e5-18ab-5a7a-8985-3db0e1457d5b",
+   "name": "Switch 18 Plate",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.5,
+      0.39,
+      0.22,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.35,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.22,
+      5.9415
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.114,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eac2ed4f-2787-57fb-8ae0-53ddd68debc3",
+   "name": "Switch 18 Part 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.86,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.236,
+      5.9345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "793b0c7b-0474-595b-bcf9-c253858e9b84",
+   "name": "Switch 18 Part 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.04,
+      0.04,
+      0.04,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.2299999999999995,
+      1.204,
+      5.9345
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.014,
+      0.014,
+      0.008
+     ]
+    }
+   }
+  },
+  {
    "uuid": "66153bf5-5c26-5eb5-9344-087bf3d09ff1",
    "name": "Evil Banana eb_cellar_shelf",
    "components": {
@@ -70697,6 +75659,240 @@
    }
   },
   {
+   "uuid": "f1b2d50b-aa87-5efc-8d98-c3dd95949b03",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.465000000000001,
+      0.42500000000000004,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.930000000000002,
+      0.47000000000000003,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0f1882f2-1e7f-5791-8ddd-a4c18aea6847",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.6850000000000005,
+      0.42500000000000004,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      3.2299999999999986,
+      0.47000000000000003,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "34b8538e-3350-5fba-93f8-220fda64796c",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.48500000000000026,
+      1.445,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9700000000000005,
+      1.5699999999999998,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "26ac9402-27fc-5f8b-8489-8dbb03304694",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.4600000000000017,
+      1.445,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9000000000000004,
+      1.5699999999999998,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d99837a2-5e98-5ffa-9ac1-f15c6f23f3ce",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.58999999999999,
+      1.445,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9999999999999787,
+      1.5699999999999998,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e10c8713-e9c9-5838-9ce3-ff7a9478b7cb",
+   "name": "Trim Wallpaper trellis Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.7149999999999785,
+      1.445,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1700000000000426,
+      1.5699999999999998,
+      0.002
+     ]
+    }
+   }
+  },
+  {
    "uuid": "ba150a71-eb9f-5d39-b184-dea312f7281e",
    "name": "Trim Casing Back Wall G -",
    "components": {
@@ -74597,6 +79793,123 @@
    }
   },
   {
+   "uuid": "2a3fc3f1-dd9e-53ce-bdd1-bfa1f3301623",
+   "name": "Trim Wallpaper trellis West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      0.42500000000000004,
+      2.4699999999999913
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      0.47000000000000003,
+      4.939999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "927ff118-027c-5824-831c-81fbee60841d",
+   "name": "Trim Wallpaper trellis West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      1.445,
+      0.9400000000000006
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      1.5699999999999998,
+      1.8800000000000012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1ef6bae2-a9dd-597c-af1e-61c38666d62a",
+   "name": "Trim Wallpaper trellis West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      1.445,
+      3.9299999999999926
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      1.5699999999999998,
+      2.0199999999999805
+     ]
+    }
+   }
+  },
+  {
    "uuid": "fdb67be5-c8f6-5f59-91b9-756d2d3d7076",
    "name": "Trim Casing East Wall G -",
    "components": {
@@ -75762,6 +81075,123 @@
       0.02200000000000024,
       0.040000000000000036,
       4.939999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "66021a19-4c30-5fda-8fea-9806a40239e2",
+   "name": "Trim Wallpaper trellis East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.2985,
+      0.42500000000000004,
+      2.4699999999999913
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      0.47000000000000003,
+      4.939999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "673427ac-9de4-5afc-8f9d-dfca5660b74f",
+   "name": "Trim Wallpaper trellis East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.2985,
+      1.445,
+      0.9400000000000006
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      1.5699999999999998,
+      1.8800000000000012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "633e3992-bec8-50dc-b2f5-c396af778dba",
+   "name": "Trim Wallpaper trellis East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.2985,
+      1.445,
+      3.9299999999999926
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      1.5699999999999998,
+      2.0199999999999805
      ]
     }
    }
@@ -78570,6 +84000,123 @@
       3.2499999999999982,
       0.040000000000000036,
       0.022
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "db804914-c668-5718-9e53-0542b9dcc198",
+   "name": "Trim Wallpaper rose Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      1.475000000000001,
+      3.183,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.950000000000002,
+      0.4700000000000002,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d6ece353-ee4d-5069-b8e0-b7addcad6e41",
+   "name": "Trim Wallpaper rose Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.48500000000000026,
+      4.202999999999999,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9700000000000005,
+      1.5699999999999994,
+      0.002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "52db2860-ac42-5bd8-be26-6e7d6ebccea3",
+   "name": "Trim Wallpaper rose Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.4800000000000018,
+      4.202999999999999,
+      0.0015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9400000000000004,
+      1.5699999999999994,
+      0.002
      ]
     }
    }
@@ -82553,6 +88100,201 @@
    }
   },
   {
+   "uuid": "2716591d-aba5-5e7a-9cc2-92c4e18086d5",
+   "name": "Trim Wallpaper rose West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      3.183,
+      2.07
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      0.4700000000000002,
+      4.14
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "227c8859-1094-5db7-859e-275e934741b7",
+   "name": "Trim Wallpaper stripe West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      3.183,
+      4.749999999999987
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      0.4700000000000002,
+      0.9799999999999791
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71881eb0-d2c0-52bf-a740-69e3a80c5eb7",
+   "name": "Trim Wallpaper rose West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      4.202999999999999,
+      0.9400000000000006
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      1.5699999999999994,
+      1.8800000000000012
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "23b5dbb6-9bfe-540d-8595-4e4bcbd724ae",
+   "name": "Trim Wallpaper rose West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      4.202999999999999,
+      3.530000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      1.5699999999999994,
+      1.2199999999999975
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3b9874d2-662d-5015-8428-af92f39ff647",
+   "name": "Trim Wallpaper stripe West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.0015,
+      4.202999999999999,
+      4.749999999999987
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002,
+      1.5699999999999994,
+      0.9799999999999791
+     ]
+    }
+   }
+  },
+  {
    "uuid": "c7f65a05-1767-5939-b325-760dc6ee09c0",
    "name": "Trim Casing East Wall U -",
    "components": {
@@ -83801,6 +89543,84 @@
    }
   },
   {
+   "uuid": "6971c9b4-0154-56d0-b985-706a23cfec04",
+   "name": "Trim Wallpaper stripe East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.2985,
+      3.183,
+      4.749999999999987
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      0.4700000000000002,
+      0.9799999999999791
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bc3f3e3c-4d68-53c5-bc16-747dc020f36f",
+   "name": "Trim Wallpaper stripe East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      7.2985,
+      4.202999999999999,
+      4.749999999999987
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      1.5699999999999994,
+      0.9799999999999791
+     ]
+    }
+   }
+  },
+  {
    "uuid": "82a923ef-1156-5280-876a-b570dc8451fb",
    "name": "Trim Casing Front Room E Wall +",
    "components": {
@@ -84264,6 +90084,84 @@
       0.021999999999999797,
       0.040000000000000036,
       0.7399999999999842
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "26754925-a846-50e6-96d6-26fdf8fab14c",
+   "name": "Trim Wallpaper stripe Front Room E Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.0565,
+      0.42500000000000004,
+      1.2400000000000007
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.47000000000000003,
+      0.3400000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "20483301-9f80-5e01-bed4-922dfe6d4d57",
+   "name": "Trim Wallpaper stripe Front Room E Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.0565,
+      1.445,
+      1.8800000000000012
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      1.5699999999999998,
+      1.5800000000000012
      ]
     }
    }
@@ -84815,6 +90713,162 @@
    }
   },
   {
+   "uuid": "9455b281-4497-5cd5-9490-be9df5f403f8",
+   "name": "Trim Wallpaper trellis Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      0.42500000000000004,
+      1.1600000000000006
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.47000000000000003,
+      0.18000000000000016
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d784fa14-0029-5c6f-81c2-575968128d2b",
+   "name": "Trim Wallpaper trellis Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      0.42500000000000004,
+      1.870000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.47000000000000003,
+      0.5600000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "45fd4273-530a-56f6-be49-3610ce05cd9b",
+   "name": "Trim Wallpaper trellis Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      0.42500000000000004,
+      4.489999999999992
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.47000000000000003,
+      0.0799999999999983
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d52c6c2f-0576-5990-98fa-d7813c93ecf4",
+   "name": "Trim Wallpaper trellis Front Room E Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      1.445,
+      3.0199999999999916
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      1.5699999999999998,
+      3.8599999999999817
+     ]
+    }
+   }
+  },
+  {
    "uuid": "283adaa3-4ec7-524d-8891-bf6f7def8ceb",
    "name": "Trim Casing Dining W Wall +",
    "components": {
@@ -85361,6 +91415,162 @@
    }
   },
   {
+   "uuid": "6d08c1d0-bb44-5611-900a-dfdcf4fbf089",
+   "name": "Trim Wallpaper trellis Dining W Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.0565,
+      0.42500000000000004,
+      1.8950000000000014
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      0.47000000000000003,
+      3.7900000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ec13727b-1ef0-560b-8f4c-921d97202472",
+   "name": "Trim Wallpaper trellis Dining W Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.0565,
+      0.42500000000000004,
+      4.889999999999984
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      0.47000000000000003,
+      0.11999999999999744
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c61e06af-f35f-5291-85d5-ab16bea5f9c1",
+   "name": "Trim Wallpaper trellis Dining W Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.0565,
+      1.445,
+      1.8850000000000013
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      1.5699999999999998,
+      3.7700000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f5bd81ab-d1ef-5452-bf20-c8bc41ff53ab",
+   "name": "Trim Wallpaper trellis Dining W Wall +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.0565,
+      1.445,
+      4.8999999999999835
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.002000000000000668,
+      1.5699999999999998,
+      0.09999999999999787
+     ]
+    }
+   }
+  },
+  {
    "uuid": "7b8b25c9-e9ca-5ecf-b888-a8b878fc81e7",
    "name": "Trim Casing Dining W Wall -",
    "components": {
@@ -85785,6 +91995,84 @@
       0.021999999999999797,
       0.040000000000000036,
       0.7399999999999842
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fe48ec6d-78f2-50e8-b906-02cdd6219e99",
+   "name": "Trim Wallpaper stripe Dining W Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.9435,
+      0.42500000000000004,
+      0.7050000000000004
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.47000000000000003,
+      1.4100000000000008
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7582ac54-8656-5bf2-a034-7e27f6780558",
+   "name": "Trim Wallpaper stripe Dining W Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.9435,
+      1.445,
+      1.3350000000000009
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      1.5699999999999998,
+      2.6700000000000017
      ]
     }
    }
@@ -86726,6 +93014,162 @@
    }
   },
   {
+   "uuid": "526317b2-3abe-58d2-aa96-ad2b70c430aa",
+   "name": "Trim Wallpaper trellis Kitchen S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.44500000000000023,
+      0.42500000000000004,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8900000000000005,
+      0.47000000000000003,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1183b7fa-b10f-59cc-9377-221a508d675a",
+   "name": "Trim Wallpaper trellis Kitchen S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.4400000000000017,
+      0.42500000000000004,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0200000000000007,
+      0.47000000000000003,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c994aa84-0de0-547a-9d3a-4b78372618ec",
+   "name": "Trim Wallpaper trellis Kitchen S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.4350000000000002,
+      1.445,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8700000000000004,
+      1.5699999999999998,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d9d71b9-0d48-5131-a80c-82441037fb3a",
+   "name": "Trim Wallpaper trellis Kitchen S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.4500000000000015,
+      1.445,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0000000000000007,
+      1.5699999999999998,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
    "uuid": "89f7fc54-6fd7-53da-bbd3-a828dff6503d",
    "name": "Trim Casing Kitchen S Wall Hall +",
    "components": {
@@ -87584,6 +94028,162 @@
    }
   },
   {
+   "uuid": "3382ea15-6367-518a-8f7f-259aca56c00a",
+   "name": "Trim Wallpaper trellis Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.3999999999999915,
+      0.42500000000000004,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6999999999999851,
+      0.47000000000000003,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a881438f-1e8c-5020-94c6-2b5689f2b5f2",
+   "name": "Trim Wallpaper trellis Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.924999999999972,
+      0.42500000000000004,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7500000000000542,
+      0.47000000000000003,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2b8820d5-96cd-55ef-b2fb-06f06bae9d03",
+   "name": "Trim Wallpaper trellis Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.3999999999999915,
+      1.445,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6999999999999851,
+      1.5699999999999998,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "55078627-3b9a-559c-bfd3-e9c27992f7a5",
+   "name": "Trim Wallpaper trellis Kitchen S Wall E -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "1bfe3808-160d-5cd4-81f1-c787f71f1e95",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.924999999999972,
+      1.445,
+      4.9435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7500000000000542,
+      1.5699999999999998,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
    "uuid": "ed9ef23c-c4bd-571e-9a9c-a18e5ee3233a",
    "name": "Trim Baseboard Stairwell W +",
    "components": {
@@ -88007,6 +94607,123 @@
      "scale": [
       0.021999999999999797,
       0.040000000000000036,
+      4.1499999999999995
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9106fb93-c9f8-538a-8eb1-57aace26769a",
+   "name": "Trim Wallpaper rose Stairwell W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      3.183,
+      0.155
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.4700000000000002,
+      0.31
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "95ab1436-9d53-5afe-9a6a-dd38da7fc24b",
+   "name": "Trim Wallpaper rose Stairwell W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      3.183,
+      3.3000000000000007
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      0.4700000000000002,
+      1.6999999999999975
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9417a94e-f0e0-5c93-bf6a-cfdf9db2e737",
+   "name": "Trim Wallpaper rose Stairwell W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.9435,
+      4.202999999999999,
+      2.0749999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0019999999999997797,
+      1.5699999999999994,
       4.1499999999999995
      ]
     }
@@ -88988,6 +95705,162 @@
    }
   },
   {
+   "uuid": "8b0d37aa-7df3-5f57-81f9-408b1a6d88db",
+   "name": "Trim Wallpaper stripe Hall S Wall W +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.7450000000000004,
+      3.183,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4900000000000009,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "502a19c3-7227-52e5-9d36-e56c2ec003d6",
+   "name": "Trim Wallpaper stripe Hall S Wall W +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.765000000000001,
+      3.183,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.469999999999998,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "89b1f42e-0586-5052-87ec-1d7f22f41cfb",
+   "name": "Trim Wallpaper stripe Hall S Wall W +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.7350000000000004,
+      4.202999999999999,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4700000000000009,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d434e64-d6f9-5a81-9f9a-ccd714c81ee5",
+   "name": "Trim Wallpaper stripe Hall S Wall W +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.7750000000000012,
+      4.202999999999999,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.44999999999999796,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
    "uuid": "beaad7ed-fcc2-5476-9125-61f1ff6da698",
    "name": "Trim Casing Hall S Wall W -",
    "components": {
@@ -89412,6 +96285,162 @@
       2.950000000000002,
       0.040000000000000036,
       0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4394d3e4-5432-5381-9a69-941cfd5797ce",
+   "name": "Trim Wallpaper rose Hall S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.7450000000000004,
+      3.183,
+      4.1435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4900000000000009,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "68164b8f-c06c-5225-b9fc-5210fcbeee96",
+   "name": "Trim Wallpaper rose Hall S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.740000000000002,
+      3.183,
+      4.1435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.41999999999999993,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0aa3d42a-4f84-5362-b641-e87497f91f76",
+   "name": "Trim Wallpaper rose Hall S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.7350000000000004,
+      4.202999999999999,
+      4.1435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.4700000000000009,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8239c184-acb9-5ecb-960a-679d99f361af",
+   "name": "Trim Wallpaper rose Hall S Wall W -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8160a87d-0381-56df-831e-2040edc6cd62",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.7500000000000018,
+      4.202999999999999,
+      4.1435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3999999999999999,
+      1.5699999999999994,
+      0.002000000000000668
      ]
     }
    }
@@ -89958,6 +96987,162 @@
       3.3,
       0.040000000000000036,
       0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6db098da-a717-547b-b81f-3ea7f8eab354",
+   "name": "Trim Wallpaper stripe Hall S Wall E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.45499999999999,
+      3.183,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9099999999999806,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ac394349-b64b-53a8-8473-be17d814bb6d",
+   "name": "Trim Wallpaper stripe Hall S Wall E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.614999999999979,
+      3.183,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.370000000000041,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "93974e96-8dc9-50dc-9fc8-f857586e97a7",
+   "name": "Trim Wallpaper stripe Hall S Wall E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      4.4449999999999905,
+      4.202999999999999,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.889999999999981,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f124b2fc-8f01-5c43-8b5a-b94f1388d2f4",
+   "name": "Trim Wallpaper stripe Hall S Wall E +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.624999999999979,
+      4.202999999999999,
+      4.2565
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3500000000000414,
+      1.5699999999999994,
+      0.002000000000000668
      ]
     }
    }
@@ -92805,6 +99990,357 @@
       7.3,
       0.040000000000000036,
       0.02200000000000024
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "709ff6cc-bb83-5a40-9e98-f8124994d472",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.5950000000000003,
+      3.183,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1900000000000006,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "097c167b-0882-5b02-8224-55e934c8b8fb",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.3400000000000016,
+      3.183,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.21999999999999975,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4f77102a-f35d-5fb7-b95d-175d842adfa0",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.929999999999997,
+      3.183,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.159999999999989,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4c8bf126-7f47-5519-a1c7-344a67faddcd",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      5.569999999999969,
+      3.183,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.0799999999999983,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c51e9668-430d-504e-afd7-6bdfcfa04bca",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.954999999999973,
+      3.183,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.6900000000000528,
+      0.4700000000000002,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4a1e78c9-1aa8-547e-a216-7a294144be08",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      0.5850000000000003,
+      4.202999999999999,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1700000000000006,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1999be46-1f5f-5993-9253-ceced2bb771d",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.3400000000000016,
+      4.202999999999999,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.17999999999999972,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "76a47516-2a3e-501e-8144-df502b3ffbff",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      3.9299999999999975,
+      4.202999999999999,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.1199999999999894,
+      1.5699999999999994,
+      0.002000000000000668
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "45a05d6f-2cfd-5d39-9bb5-cab90b218ba3",
+   "name": "Trim Wallpaper stripe Hall N Wall -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "fadab697-fde1-59a0-9985-56b9b3df33b2",
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 1.0,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      6.424999999999985,
+      4.202999999999999,
+      5.2435
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.7500000000000302,
+      1.5699999999999994,
+      0.002000000000000668
      ]
     }
    }

@@ -117,9 +117,17 @@ the 1920s for a mill family, furnished by Mary in the 1950s and 60s, with a 1979
 
 1. DONE: camera feel (trauma shake, inertia and roll, footfall, breath).
 2. DONE: five-panel door leaves with knobs, escutcheons, keyholes and hinges.
-3. Hardware everywhere: switch plates and outlets by each door, register grilles.
-4. Clutter pass, room by room, to reference density (mail, newspapers, cups, pill bottles,
-   ashtray, rosary, TV Guide, glasses, tissues). Use CC0 scans (Poly Haven) where they exist.
+3. PARTLY DONE: push-button switch plates (brass, pearl and black buttons) 1.22 m up on the
+   latch side of every interior door, both faces, and a duplex outlet 0.30 m up on each long
+   partition (tools/build_house.py switches_and_outlets). Still to do: register grilles.
+4. PARTLY DONE: first clutter pass (tools/make_clutter.py, our own meshes): pill bottles, a
+   water tumbler, the call bell, tissues, vigil candle and lotion in Mary's room; mug, saucer,
+   bowl, newspaper (procedural front page), mail and pills in the kitchen; candy dish, mug and
+   paper in the front room. Still to do: dining room, bathroom, Paul's room, the hall, ashtray,
+   rosary, TV Guide.
+4a. DONE: period wallpaper (tools/make_wallpaper.py): rose sprig in Mary's room, trellis in the
+   front room and dining room, stripe in the hall and stairs, at one 20.5 in roll width per
+   repeat, between the baseboard and the picture rail, with seams and ageing.
 5. Built-ins: the dining-room china cabinet and the front-room fireplace with a mantel.
 6. 1998 layers: carpet upstairs, storm windows, basement panelling.
 7. Light you can see: enable local volumetric fog on lamp cones and the window spill.

@@ -13,6 +13,7 @@ This is the greybox: correct sizes, correct collision, correct light values, pla
 Art replaces the meshes later without moving the colliders.
 """
 import json
+import struct
 import math
 import os
 import re
@@ -1736,6 +1737,111 @@ def dress_rooms():
 dress_rooms()
 
 
+# --- the small things (research/17 section 2): every reference house has 20 to 60 objects on its
+# surfaces; Mary's had a handful. Our own meshes (tools/make_clutter.py), one renderer per part, no
+# collider (nothing here is in the way), no lightmap; see-through parts cast no shadow.
+def clutter(name, rel, at, yaw=0.0):
+    g = _gltf_nodes_glb(rel)
+    for k, m in enumerate(g["meshes"]):
+        mt = g["materials"][m["primitives"][0]["material"]]
+        clear = mt.get("alphaMode") == "BLEND"
+        ent(f"{name} {m['name'].title()}", {"MeshRenderer": {
+            "mesh": asset_uuid(rel), "mesh_index": k, "material": None, "base_color": [1, 1, 1, 1],
+            "metallic": mt["pbrMetallicRoughness"]["metallicFactor"],
+            "roughness": mt["pbrMetallicRoughness"]["roughnessFactor"],
+            "cast_shadows": not clear, "visible": True, "lightmapped": False}}, at, rot=quat_y(yaw))
+
+
+def _gltf_nodes_glb(rel):
+    with open(os.path.join(ROOT, "game", "assets", rel), "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        return json.loads(f.read(n))
+
+
+def clutter_pass():
+    C = "models/clutter/"
+    # Mary's nightstand (top 0.70): the lamp in the middle, her glasses and Paul's note at the
+    # front. Behind them, the water glass, three of her prescriptions, and the bell she rings.
+    y = UP + 0.70
+    clutter("Nightstand Tumbler", C + "tumbler.glb", (1.33, y, 0.70))
+    for k, (x, z, yw) in enumerate(((1.60, 0.655, 0), (1.645, 0.69, 40), (1.598, 0.725, 110))):
+        clutter(f"Nightstand Pill Bottle {k + 1}", C + "pill_bottle.glb", (x, y, z), yw)
+    clutter("Call Bell", C + "call_bell.glb", (1.62, y, 0.955))
+    # Her dresser (top 0.86): the vigil light in front of the Infant of Prague, lotion, two more
+    # bottles from the hospice pharmacy.
+    y = UP + 0.86
+    clutter("Dresser Vigil Candle", C + "vigil_candle.glb", (2.69, y, 0.39))
+    clutter("Dresser Lotion", C + "lotion.glb", (2.60, y, 0.78), 75)
+    clutter("Dresser Pill Bottle 1", C + "pill_bottle.glb", (2.80, y, 0.74), 15)
+    clutter("Dresser Pill Bottle 2", C + "pill_bottle.glb", (2.845, y, 0.79), 200)
+    # The kitchen table (top 0.76): Paul's breakfast he never finished, and more of her pills.
+    y = 0.76
+    clutter("Kitchen Saucer", C + "saucer.glb", (2.55, y, 7.25))
+    clutter("Kitchen Mug", C + "mug.glb", (2.55, y + 0.006, 7.25), 120)
+    clutter("Kitchen Bowl", C + "bowl.glb", (1.88, y, 7.22))
+    for k, (x, z, yw) in enumerate(((2.45, 6.72, 0), (2.50, 6.76, 70), (2.55, 6.71, 150))):
+        clutter(f"Kitchen Pill Bottle {k + 1}", C + "pill_bottle.glb", (x, y, z), yw)
+    # The front room: the candy dish on the Zenith, a second mug on the ottoman.
+    clutter("Front Room Candy Dish", C + "candy_dish.glb", (0.82, 0.85, 4.62))
+    clutter("Front Room Mug", C + "mug.glb", (2.24, 0.42, 0.39), -30)
+    clutter("Front Room Newspaper", C + "newspaper.glb", (1.95, 0.42, 0.52), 10)
+    # The day's paper at Paul's end of the kitchen table, the mail by the answering machine, and
+    # the tissues on the oxygen concentrator where Mary can reach them.
+    clutter("Kitchen Newspaper", C + "newspaper.glb", (2.245, 0.76, 7.30), 85)
+    clutter("Kitchen Mail", C + "envelopes.glb", (1.73, 0.914, 9.56), 80)
+    clutter("Tissue Box", C + "tissue_box.glb", (1.49, UP + 0.70, 2.845), 3)
+
+
+clutter_pass()
+
+
+def switches_and_outlets():
+    """research/17 section 5: a 1920s house was wired with push-button switches (pearl button on
+    top for on, black below for off) on a brass plate 70 x 114 mm, 48 in up beside the latch side
+    of each door, and a few duplex outlets 12 in up. Interior partitions only; both faces. Plates
+    are flat on the plaster, over the wallpaper; no collider, no shadow, not lightmapped."""
+    BRASS, IVORY, PEARL, BLACK = [0.50, 0.39, 0.22, 1], [0.78, 0.74, 0.64, 1], [0.88, 0.86, 0.80, 1], [0.04, 0.04, 0.04, 1]
+    n_sw = n_out = 0
+
+    def plate(label, axis, w, u, y, side, pw, ph, color, metal, parts):
+        # u along the wall, side = +1/-1 face; parts: (du, dy, size, depth, color)
+        off = side * (INT / 2 + 0.0035)
+        for k, (du, dy, sz_u, sz_y, dep, col, met) in enumerate([(0, 0, pw, ph, 0.006, color, metal)] + parts):
+            n = off + side * (0.003 + dep / 2) if k else off
+            pos = (u + du, y + dy, n + w) if axis == "x" else (n + w, y + dy, u + du)
+            sc = (sz_u, sz_y, dep) if axis == "x" else (dep, sz_y, sz_u)
+            ent(f"{label} {'Plate' if k == 0 else 'Part ' + str(k)}", {"MeshRenderer": {
+                "primitive": "cube", "material": None, "base_color": col, "metallic": met,
+                "roughness": 0.35 if met else 0.5, "cast_shadows": False, "visible": True,
+                "lightmapped": False}}, pos, scale=sc)
+
+    for axis, name, w, a0, a1, y0, h, t, openings in WALLS:
+        if abs(t - INT) > 1e-6:
+            continue
+        for (o, ow, sill, top) in openings:
+            if sill != 0 or abs(top - DOOR_H) > 1e-6:
+                continue
+            for u in (o + ow + 0.16, o - 0.16):
+                if a0 + 0.06 < u < a1 - 0.06:
+                    for side in (1, -1):
+                        n_sw += 1
+                        plate(f"Switch {n_sw}", axis, w, u, y0 + 1.22, side, 0.070, 0.114, BRASS, 0.9,
+                              [(0, 0.016, 0.014, 0.014, 0.008, PEARL, 0.0),
+                               (0, -0.016, 0.014, 0.014, 0.008, BLACK, 0.0)])
+                    break
+        # one duplex outlet per wall run, a third of the way along, on the +side face, clear of doors
+        u = a0 + (a1 - a0) / 3
+        if a1 - a0 > 1.2 and not any(o - 0.2 < u < o + ow + 0.2 for (o, ow, _, _) in openings):
+            n_out += 1
+            plate(f"Outlet {n_out}", axis, w, u, y0 + 0.30, 1, 0.070, 0.114, IVORY, 0.0,
+                  [(0, 0.020, 0.030, 0.026, 0.004, IVORY, 0.0), (0, -0.020, 0.030, 0.026, 0.004, IVORY, 0.0)])
+    print(f"switches and outlets: {n_sw} switch plates, {n_out} outlets")
+
+
+switches_and_outlets()
+
+
 # --- the Evil Banana tributes (ROADMAP G-45; design/SECRET_CONTENT_AND_VOID_ENDING.md). Eight
 # small mascot objects from tools/make_banana.py: a yellow body (the interactable, scripts/
 # collectible.luau) with its black marks as a child. Three upstairs, three on the ground floor,
@@ -1946,7 +2052,8 @@ def architectural_trim():
     def zone_at(p):
         return next((r for b, r in zones if inside(p, [b])), None)
 
-    n_pieces = [0]
+    n_pieces, n_papered = [0], [0.0]
+    PAPER = {"marys_room": "rose", "front_room": "trellis", "dining": "trellis", "hall": "stripe", "stairs": "stripe"}
     for (axis, wname, c, a0, a1, y0, h, t, openings) in WALLS:
         if wname.startswith("Cellar"):
             if not wname.startswith("Cellar Door Wall"):
@@ -2078,7 +2185,20 @@ def architectural_trim():
                         continue
                     col, mat, rough = style(rm)
                     piece("Picture Rail", r0, r1, y0 + RAIL_Y, y0 + RAIL_Y + RAIL_H, 0, RAIL_T, col, mat, rough)
-    print(f"architectural trim: {n_pieces[0]} pieces")
+                # Wallpaper (research/17 section 3; tools/make_wallpaper.py): papered from the base cap
+                # to the picture rail, painted plaster above it, as these rooms were. Two bands, so
+                # the windows (stool and apron down to 0.67 m) and the doors are each cut around.
+                win = [(ou - CASE_W - 0.03, ou + ow + CASE_W + 0.03) for (ou, ow, sill, top) in openings]
+                doors = [(ou - CASE_W - 0.01, ou + ow + CASE_W + 0.01) for (ou, ow, sill, top) in openings if sill <= 0.01]
+                lo, mid_y, hi = y0 + BASE_H + CAP_H, y0 + 0.66, y0 + RAIL_Y
+                for (ya, yb, spans) in ((lo, mid_y, doors), (mid_y, hi, win)):
+                    blocked[:] = spans
+                    for (r0, r1, rm) in runs((ya + yb) / 2, False):
+                        if rm in PAPER:
+                            piece(f"Wallpaper {PAPER[rm]}", r0, r1, ya, yb, 0.0005, 0.0025, [1, 1, 1, 1], None, 1.0)
+                            entities[-1]["components"]["MeshRenderer"]["lightmapped"] = True
+                            n_papered[0] += r1 - r0
+    print(f"architectural trim: {n_pieces[0]} pieces, {n_papered[0]:.1f} m of wallpaper bands")
 
 
 architectural_trim()
@@ -2100,6 +2220,10 @@ HOUSE_MATS = {
     "lino":     ("mary/lino_1979/lino_1979.vmat", 1 / 1.2192, 0.45, 1.0, 0.0),   # tools/make_lino.py
     "siding":   ("ambientcg/woodsiding008/woodsiding008.vmat", 0.6, 0.8, 1.2, 0.4),
     "brick":    ("ambientcg/bricks085/bricks085.vmat", 0.8, 0.9, 1.0, 0.3),
+    # tools/make_wallpaper.py: one texture is one 20.5 in roll width, so the seams fall every 52 cm.
+    "paper_rose":    ("mary/wallpaper_rose/wallpaper_rose.vmat", 1 / 0.5207, 1.0, 0.8, 0.0),
+    "paper_trellis": ("mary/wallpaper_trellis/wallpaper_trellis.vmat", 1 / 0.5207, 1.0, 0.8, 0.0),
+    "paper_stripe":  ("mary/wallpaper_stripe/wallpaper_stripe.vmat", 1 / 0.5207, 1.0, 0.8, 0.0),
 }
 MAT_DIR = os.path.join(ROOT, "game", "assets", "materials", "house")
 
@@ -2146,6 +2270,8 @@ def surface_for(name, mr):
         return "floor"
     if n.startswith("bathroom tile"):
         return "tile"
+    if n.startswith("trim wallpaper "):
+        return "paper_" + n.split()[2]
     if n.startswith("kitchen lino"):
         return "lino"
     if n.startswith(("roof ceiling", "rim ")):
@@ -2170,6 +2296,8 @@ for e in entities:
             "concrete": [0.30, 0.29, 0.27], "tile": [0.78, 0.55, 0.56], "lino": [0.40, 0.36, 0.27],
             "floor": [0.22, 0.15, 0.09]}.get(key, mr["base_color"][:3])
     mr["base_color"] = [round(min(1.6, max(0.05, w / max(a, 1e-3))), 3) for w, a in zip(want, alb)] + [1]
+    if key.startswith("paper_"):
+        mr["base_color"] = [1, 1, 1, 1]   # the paper's own colours, no tint
     mr["material"] = HOUSE_UUID[key]
     mr["roughness"] = HOUSE_MATS[key][2]
 
