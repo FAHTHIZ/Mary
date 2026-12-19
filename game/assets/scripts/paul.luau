@@ -6,7 +6,8 @@
 --   The capsule is the body: radius 0.23 m, 1.80 m tall, steps up to 0.22 m (a 7 3/4 in riser
 --   is 0.197 m). Crouching really shrinks the capsule to 1.20 m, and he will not stand up if
 --   there is no room above him.
---   Head bob is 1.5 cm vertical, 0.8 cm sideways, one cycle every two steps (0.7 m stride).
+--   Head bob is 1.5 cm vertical, 0.8 cm sideways, one cycle every two steps (0.7 m stride); on top
+--   of it camera_feel.luau adds the trauma shake, turn inertia and roll, footfall and breath.
 --   Footsteps are played from the stride, not a timer, so speed and sound always agree.
 --
 -- Controls (game/victus.project): WASD / left stick move, mouse / right stick look,
@@ -24,6 +25,7 @@ local Posture = require("scripts/posture")
 local Interp = require("scripts/interp")
 local Listen = require("scripts/listen")
 local Lag = require("scripts/reflection_lag")
+local Feel = require("scripts/camera_feel")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -56,6 +58,7 @@ function Paul:start()
     self.eyes = self.entity:find_child("Paul's Eyes")
     self.mirror_body = self.entity:find_child("Paul Body")   -- his reflection (reflection_lag.luau)
     self.lag = Lag.new()
+    self.feel = Feel.new()   -- trauma shake, turn inertia, footfall, breath (camera_feel.luau)
     self.hall_watched = 0
     local r = self.entity.rotation
     self.yaw = if typeof(r) == "vector" then r.y else 180
@@ -184,6 +187,7 @@ function Paul:footstep()
     local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2)
     audio.play(clip, { volume = vol, pitch = 0.95 + math.random() * 0.1, bus = "Sfx", position = p })
     local hurrying = not self.crouched and Controls.action("hurry")
+    Feel.step(self.feel, if self.crouched then 0.4 elseif hurrying then 1.4 else 1)
     events.emit("sound", { kind = if hurrying then "hurry_step" else "step", position = p,
         volume = if hurrying then 1.0 else vol * 0.6, source = "paul" })
     -- The Blanke echo (AUDIO_DESIGN.md 4.1): every step is played again 1.2 m behind him,
@@ -230,10 +234,10 @@ function Paul:body(dt)
     local amp = math.clamp(speed / self.walk_speed, 0, 1.3) * (S.bob_scale or 1)   -- Options: head bob
     local bob_y = math.abs(math.sin(phase)) * self.bob_up * amp
     local bob_x = math.sin(phase) * self.bob_side * amp
-    local stress = Nerve.stress()
-    local t = time.now()
-    local sway_p = math.sin(t * 0.7) * 0.4 * stress + math.sin(t * 1.9) * 0.15 * stress
-    local sway_r = math.sin(t * 0.5 + 1.3) * 0.6 * stress
+    -- Trauma shake, head inertia and roll on turns, footfall, standing breath, noise sway.
+    local fp, fy, fr, fdy = Feel.update(self.feel, dt, { yaw = self.yaw, stress = Nerve.stress(),
+        breath = if speed < 0.15 then self.lung.phase else nil, bob = S.bob_scale or 1,
+        shake = S.shake_scale or S.bob_scale or 1 })
     local back = 0
     local free = S.body_control == nil or S.body_control == "free"
     if Controls.action("look_back") and not S.holding_hand and free then
@@ -249,8 +253,8 @@ function Paul:body(dt)
         local r = math.rad(self.yaw)
         local c, sn = math.cos(r), math.sin(r)
         local lx, lz = o.x * c - o.z * sn, o.x * sn + o.z * c
-        self.eyes.position = vector.create(bob_x + lx, self.eye_y + bob_y - 0.015 + o.y, lz)
-        self.eyes.rotation = vector.create(self.pitch + sway_p, back, sway_r)
+        self.eyes.position = vector.create(bob_x + lx, self.eye_y + bob_y - 0.015 + o.y + fdy, lz)
+        self.eyes.rotation = vector.create(self.pitch + fp, back + fy, fr)
     end
 end
 
@@ -501,7 +505,11 @@ function Paul:on_event(name, payload)
         self.lung.catch = Breath.catch(payload and payload.seconds or 0, d)
     end
     if name == "scare" then
-        S.add_nerve(-(payload and payload.nerve or 8))
+        local n = payload and payload.nerve or 8
+        S.add_nerve(-n)
+        Feel.add_trauma(self.feel, math.clamp(n / 30, 0.2, 0.75))   -- a flinch, scaled by the fright
+    elseif name == "camera_trauma" then
+        Feel.add_trauma(self.feel, payload and payload.amount or 0.3)   -- a slam, a fall, a bang
     elseif name == "relief" then
         S.add_nerve(payload and payload.nerve or 4)
     elseif name == "unexplained" then
