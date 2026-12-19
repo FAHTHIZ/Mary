@@ -3,7 +3,7 @@
 **Status:** Official working title locked  
 **Previous working title:** MARY  
 **Studio/label:** Evil Banana  
-**Engine:** VICTUS (proprietary engine)  
+**Engine:** VICTUS (in-house, open source under Apache-2.0)  
 **Genre:** First-person psychological survival horror  
 **Repository:** `FAHTHIZ/Mary`
 
@@ -23,7 +23,7 @@ This is the project's locked working title, not a claim that trademark clearance
 
 ## 2. Official short description
 
-**MARY: THE HOUSE OF ORRIS** is a first-person psychological survival horror game built with the proprietary VICTUS engine. Set during one terrifying night in the Orris family home, it combines intimate family drama, environmental storytelling, unsettling encounters, immersive audio, and a focus on visual fidelity and performance.
+**MARY: THE HOUSE OF ORRIS** is a first-person psychological survival horror game built with VICTUS, the studio's own open-source engine. Set during one terrifying night in the Orris family home, it combines intimate family drama, environmental storytelling, unsettling encounters, immersive audio, and a focus on visual fidelity and performance.
 
 Keep public descriptions accurate to the current build. Do not claim features, visual quality, platform support, or release dates that have not been implemented and verified.
 
@@ -36,7 +36,7 @@ Initial page contents:
 - A concise, honest game description and development status.
 - One or two genuine screenshots captured from the current game build.
 - A clear notice that the game is in development and no playable demo is available yet.
-- A short introduction to VICTUS as the proprietary engine powering the project.
+- A short introduction to VICTUS as the in-house, open-source engine powering the project.
 - Development updates/devlogs as meaningful milestones are reached.
 
 Do not upload a fake, placeholder, or AI-generated image and present it as actual gameplay. Use real screenshots from the repository/build. If suitable screenshots are not ready, wait until they are.
