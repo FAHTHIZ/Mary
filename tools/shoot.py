@@ -33,6 +33,7 @@ SHOTS = {
     "west_window":  (1.2, 1.5, 2.4, 90, 0),
     "street_window": (1.5, UP + 1.5, 0.9, 0, -6),
     "street":       (6.0, 1.2, -6.0, 75, 2),
+    "back_stoop": (5.2, 1.1, 13.4, 20, -12),          # D-95: the back stoop, steps and rail from the yard
     "storm_window": (5.6, UP + 1.45, 1.1, 0, -4),      # Paul's front window: the storm sash behind the wood one
     "hall_carpet":  (0.9, UP + 1.55, 4.75, -90, -30),   # the hall carpet and runner, looking east
     "sacred_heart": (1.3, 1.55, 3.49, 90, -4),       # the framed print on the front-room west wall
