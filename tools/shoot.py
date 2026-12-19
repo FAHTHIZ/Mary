@@ -22,6 +22,10 @@ BODY_SHOTS = {
     "paul_mirror": (3.65, UP, 4.35, 180, -2),       # in the hall mirror
     "paul_hands":  (3.6, 0.0, 6.6, 0, -40),         # front hall, looking down the length of him
     "paul_torch":  (3.6, 0.0, 6.6, 0, -24),         # the torch in his hand, lit, down the hall (D-82)
+    # R16-7 (D-93, D-94): on the eighth tread looking down the stairs, and crouched in his room.
+    # Optional: the clip his rigs hold and the eye height (scripts are off, so nothing crouches him).
+    "paul_stairs": (3.5, 0.197 * 8, 2.805, 0, -62),
+    "paul_crouch": (6.0, UP, 2.6, 180, -70, "Crouch_Idle", 1.08),
 }
 SHOTS = {
     # R16-8, windows that look out: 1416 through the front-room west window, the street from Mary's
@@ -116,7 +120,7 @@ def main():
     a = ap.parse_args()
     w, h = a.size.split("x")
     os.makedirs(a.out, exist_ok=True)
-    SHOTS.update({k: (x, y + 1.68, z, yaw, pitch) for k, (x, y, z, yaw, pitch) in BODY_SHOTS.items()})
+    SHOTS.update({k: (v[0], v[1] + 1.68, v[2], v[3], v[4]) for k, v in BODY_SHOTS.items()})
     names = [n for n in SHOTS if not a.only or n in a.only.split(",")]
     with tempfile.TemporaryDirectory() as td:
         game = Path(td) / "game"
@@ -146,7 +150,7 @@ def main():
                     continue
                 body = n in BODY_SHOTS
                 if e["name"] == "Paul" and body:
-                    x, y, z, yaw, _ = BODY_SHOTS[n]
+                    x, y, z, yaw = BODY_SHOTS[n][:4]
                     c["Transform"]["position"] = [x, y, z]
                     c["Transform"]["rotation"] = quat(yaw, 0)
                 if "MeshRenderer" in c and c["MeshRenderer"].get("layer") == "main_only" and not body \
@@ -157,8 +161,13 @@ def main():
                     c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
                 if a.torch and e["name"] == "Torch Beam":
                     c["Light"]["intensity"] = 0.9 * (0.25 + 0.75 * 0.62 ** 3)
+                if "Animator" in c and body and len(BODY_SHOTS[n]) > 5 and e["name"] in ("Paul Rig", "Paul FP Rig"):
+                    c["Animator"]["controller"] = None
+                    c["Animator"]["clip"] = BODY_SHOTS[n][5]
                 if e["name"] == "Paul's Eyes" and body:
                     c["Transform"]["rotation"] = quat(0, BODY_SHOTS[n][4])
+                    if len(BODY_SHOTS[n]) > 6:
+                        c["Transform"]["position"][1] = BODY_SHOTS[n][6]
                 elif e["name"] == "Paul's Eyes":
                     x, y, z, yaw, pitch = SHOTS[n]
                     e.pop("parent", None)
