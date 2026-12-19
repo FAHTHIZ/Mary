@@ -111,7 +111,7 @@ At 0–15, Paul is not "insane" and nothing supernatural is unlocked. He is a fr
 | Standing still / being in her room | +0.02/s / +0.01/s |
 | Holding her hand | +0.12/s, but the camera is soft-locked and the hallway is behind you |
 | Cold water on his face at the kitchen or bathroom sink (`fixtures.luau`) | +15, once every 10 min |
-| A cigarette on the back porch (Marlboro, 3 minutes of real time) | +25, once. It costs 3 minutes away from her. (Not built yet: no cigarettes in the house.) |
+| A cigarette on the back porch (Marlboro, 3 minutes of real time) | +25, once. It costs 3 minutes away from her. His pack and Bic are on the kitchen counter by the back door; Interact on the stoop rail lights it. Going back inside early stubs it out for the share smoked (`cigarette.luau`, `marlboros.luau`). |
 | Tess on the phone: Mary knows her voice (before 2:23) | +12, once |
 | Counting sober days out loud (Speak while alone, Nerve < 40) | +5, once per Stage |
 | The bottom does not hold: below 25, adrenaline fades | +0.06/s |

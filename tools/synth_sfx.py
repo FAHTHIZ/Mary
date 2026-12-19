@@ -12,6 +12,9 @@ a small speaker driven by a square wave (415, 310, 252 and 209 Hz, the classic t
 band-limited by the cone, with a soft click on. The buzz is 42 Hz for 1.2 s.
 salt_pour.wav: table salt running from a canister spout onto floorboards (salt.luau): a dense
 hiss of tiny grain ticks, high-passed, 0.5 s, looped by the script while he pours.
+lighter.wav, cig_draw.wav, cig_exhale.wav: the cigarette on the back porch (marlboros.luau): a
+Bic's wheel scraping the flint, the spark, and the butane catching; one draw on a cigarette (the
+paper and tobacco crackling under a slow breath in); and the long breath out into the cold.
 """
 import os, wave
 import numpy as np
@@ -105,6 +108,66 @@ def salt_pour(seed=11, seconds=0.5):
     return y / max(1e-9, np.max(np.abs(y))) * 0.5
 
 
+def _band(x, lo, hi):
+    y = x - one_pole_sweep(x, lo, lo, 0.01)
+    return one_pole_sweep(y, hi, hi, 0.01)
+
+
+def lighter(seed=1984):
+    """A disposable lighter: the steel wheel dragged over the flint (a 70 ms burst of rough
+    scrape), a bright spark tick, then the gas: a soft band-limited rush that settles into a
+    low flutter for half a second and stops when his thumb comes off."""
+    rng = np.random.default_rng(seed)
+    n = int(1.1 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    m = int(0.07 * SR)
+    scrape = rng.standard_normal(m) * (1 + 0.8 * np.sign(np.sin(2 * np.pi * 140 * t[:m])))
+    x[int(0.02 * SR):int(0.02 * SR) + m] += _band(scrape, 1500, 7000) * np.hanning(m) * 1.2
+    i = int(0.095 * SR)
+    k = np.arange(int(0.004 * SR))
+    x[i:i + len(k)] += rng.standard_normal(len(k)) * np.exp(-k / (0.0006 * SR)) * 2.2
+    gas = rng.standard_normal(n)
+    gas = _band(gas, 250, 2400) * (1 + 0.25 * np.sin(2 * np.pi * 11 * t))
+    env = np.clip((t - 0.1) / 0.05, 0, 1) * np.clip((0.95 - t) / 0.08, 0, 1)
+    x += gas * env * 0.35
+    return x / max(1e-9, np.max(np.abs(x))) * 0.55
+
+
+def cig_draw(seed=77, seconds=1.8):
+    """A draw: air pulled through the filter (a narrow breathy hiss that swells and falls) and
+    the ember eating paper, a sparse crackle of tiny pops that thickens at the top of the breath."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    shape = np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 1.5
+    air = _band(rng.standard_normal(n), 900, 4200) * shape * 0.18
+    pops = np.zeros(n)
+    for c in rng.choice(n - 200, int(70 * seconds), replace=False):
+        if rng.random() < shape[c] * 0.9:
+            k = np.arange(int(rng.integers(30, 120)))
+            pops[c:c + len(k)] += rng.standard_normal(len(k)) * np.exp(-k / 12) * rng.uniform(0.3, 1)
+    pops = _band(pops, 2500, 11000)
+    x = air + pops * 0.6
+    return x / max(1e-9, np.max(np.abs(x))) * 0.4
+
+
+def cig_exhale(seed=31, seconds=2.6):
+    """The breath out, long and through pursed lips: low, wide, no voice."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    env = np.clip(t / 0.25, 0, 1) * np.clip((seconds - t) / 1.4, 0, 1) ** 1.3
+    x = _band(rng.standard_normal(n), 300, 2200) * env
+    return x / max(1e-9, np.max(np.abs(x))) * 0.3
+
+
+def cigarette_sounds():
+    write("lighter.wav", lighter())
+    write("cig_draw.wav", cig_draw())
+    write("cig_exhale.wav", cig_exhale())
+
+
 def toy_tone(hz, seconds=0.5):
     n = int(seconds * SR)
     t = np.arange(n) / SR
@@ -131,10 +194,14 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["salt"]:
         write("salt_pour.wav", salt_pour())
         sys.exit(0)
+    if sys.argv[1:] == ["cigarette"]:
+        cigarette_sounds()
+        sys.exit(0)
     if sys.argv[1:] == ["toy"]:
         toy_sounds()
         sys.exit(0)
     toy_sounds()
+    cigarette_sounds()
     write("paralysis_onset.wav", paralysis_onset())
     write("cloth_take.wav", cloth(5, 0.6, 3500, False))
     write("cloth_drop.wav", cloth(6, 0.6, 2500, True))

@@ -823,6 +823,23 @@ box("Porch", 1.8, -0.4, -2.4, 5.2, 0.0, -EXT, [0.4, 0.38, 0.36, 1], "planks")
 for i in range(2):
     box(f"Porch Step {i + 1}", 2.6, -0.4, -2.4 - 0.254 * (i + 1), 4.4, -0.4 + 0.197 * (1 - i) - 0.197, -2.4 - 0.254 * i,
         [0.4, 0.38, 0.36, 1], "paving")
+# The back stoop (GAME_DESIGN 4.1, the cigarette): the kitchen door let out onto a 60 cm drop.
+# A 1.9 x 1.2 m deck of painted planks at floor height on the back of the foundation, two
+# 20 cm steps down to the yard, and a 2x4 rail on its open east side that he leans on to smoke
+# (scripts/marlboros.luau: "Back Stoop Rail" is the interactable).
+STOOP_Z0 = D + EXT / 2 + 0.012          # out from the clapboard skin
+STOOP_Z1 = STOOP_Z0 + 1.2
+STOOP_X0, STOOP_X1 = 2.75, 4.65
+box("Back Stoop", STOOP_X0, -0.6, STOOP_Z0, STOOP_X1, 0.0, STOOP_Z1, [0.4, 0.38, 0.36, 1], "planks")
+for i in range(2):
+    box(f"Back Stoop Step {i + 1}", 3.0, -0.6, STOOP_Z1 + 0.254 * i, 4.35, -0.2 * (i + 1), STOOP_Z1 + 0.254 * (i + 1),
+        [0.4, 0.38, 0.36, 1], "planks")
+for k, z in enumerate((STOOP_Z0 + 0.05, STOOP_Z1 - 0.05)):
+    box(f"Back Stoop Post {k + 1}", STOOP_X1 - 0.09, 0.0, z - 0.045, STOOP_X1, 0.92, z + 0.045, [0.78, 0.76, 0.70, 1], "planks")
+box("Back Stoop Rail", STOOP_X1 - 0.095, 0.92, STOOP_Z0, STOOP_X1 + 0.005, 0.96, STOOP_Z1, [0.78, 0.76, 0.70, 1], "planks",
+    tags=["interactable", "stoop_rail"])
+box("Back Stoop Mid Rail", STOOP_X1 - 0.07, 0.45, STOOP_Z0 + 0.09, STOOP_X1 - 0.02, 0.54, STOOP_Z1 - 0.09,
+    [0.78, 0.76, 0.70, 1], "planks")
 # The yard is cut around the foundation walls' outer faces (0.4 m beyond the house): a single
 # slab ran through the cellar at -0.6 m and left 1.54 m of headroom (tools/validate_scene.py).
 FOUND = 0.4
@@ -918,6 +935,11 @@ for _n, _b in (("Mary's Room", (0, UP, 0, 3.0, UP + CEIL, 4.2)), ("Paul's Room",
                ("Kitchen", (0, 0, 5.0, W, CEIL, D)), ("Cellar", (0, CELLAR, 0, W, -JOIST, D))):
     room_probe("Reflection Probe " + _n, *_b)
 trigger("Zone Outside", -15, -1, -17, 22, 6, -EXT - 0.01, "outside")
+# Out the back door: the stoop is its own room (the cigarette); the rest of the back yard is outside.
+trigger("Zone Back Porch", STOOP_X0, -1, STOOP_Z0, STOOP_X1 + 0.3, 3, STOOP_Z1, "back_porch")
+trigger("Zone Back Yard", -15, -1, STOOP_Z1 + 0.01, 22, 6, D + 8, "outside")
+trigger("Zone Back Yard W", -15, -1, STOOP_Z0, STOOP_X0 - 0.01, 6, STOOP_Z1 + 0.01, "outside")
+trigger("Zone Back Yard E", STOOP_X1 + 0.31, -1, STOOP_Z0, 22, 6, STOOP_Z1 + 0.01, "outside")
 
 # --- ambience emitters (placeholders until the field recordings exist: AUDIO_DESIGN.md)
 audio("Concentrator Hum", "audio/amb/concentrator.wav", 1.5, UP + 0.4, 2.85, 0.6)
@@ -2495,6 +2517,22 @@ ent("Salt Canister Lid", {"MeshRenderer": {**renderer([0.88, 0.88, 0.86, 1], Non
 ent("Salt Canister Spout", {"MeshRenderer": {**renderer([0.62, 0.62, 0.60, 1], "metal", 0.3, 0.8, lightmapped=False,
                                                         shadows=False), "primitive": "cube"}},
     (0.28, 0.53, 0), scale=(0.22, 0.02, 0.16), parent=salt)
+# Paul's Marlboros (GAME_DESIGN 4.1; scripts/marlboros.luau): a soft pack of Reds lying flat at
+# the back-door end of the counter, a red Bic on it. 5.5 x 8.8 x 2.2 cm; the red flip-top band
+# covers the top 40% of the pack's face. The ember is a tiny warm point light, off until lit.
+pack = ent("Marlboro Pack", {"MeshRenderer": {**renderer([0.93, 0.92, 0.88, 1], None, 0.6, lightmapped=False),
+                                              "primitive": "cube"},
+                             "Script": {"script": "scripts/marlboros.luau", "enabled": True, "properties": {}}},
+           (2.50, 0.914 + 0.011, 9.84), rot=quat_y(14), scale=(0.055, 0.022, 0.088), tags=["interactable", "cigarettes"])
+ent("Marlboro Pack Top", {"MeshRenderer": {**renderer([0.62, 0.06, 0.07, 1], None, 0.55, lightmapped=False, shadows=False),
+                                           "primitive": "cube"}},
+    (0, 0.02, 0.30), scale=(1.01, 1.0, 0.40), parent=pack)
+ent("Marlboro Pack Bic", {"MeshRenderer": {**renderer([0.70, 0.08, 0.06, 1], None, 0.3, lightmapped=False, shadows=False),
+                                           "primitive": "cube"}},
+    (0.1, 0.8, -0.05), scale=(0.45, 0.6, 0.92), parent=pack)
+ent("Cigarette Ember", {"Light": {"type": "point", "color": [1.0, 0.45, 0.12, 1], "intensity": 0, "range": 1.5,
+                                  "shadows": False, "radius": 0.004, "inner_angle_degrees": 20, "outer_angle_degrees": 30}},
+    (3.7, 1.5, STOOP_Z0 + 0.6))
 # One grain of the trail (a flat white fleck, 1.6 x 1.2 cm, 2 mm high), hidden: salt.luau copies
 # its renderer for every point it pours. No collider, no shadow, not lightmapped.
 ent("Salt Grain", {"MeshRenderer": {**renderer([0.92, 0.92, 0.90, 1], None, 0.8, lightmapped=False, shadows=False),

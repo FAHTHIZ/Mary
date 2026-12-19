@@ -18,7 +18,7 @@ Nerve.APNOEA_LONG = 20
 function Nerve.drift(lux, room, holding, unexplained, moving, distress_away)
     local d = 0
     if distress_away then d -= Nerve.DISTRESS_AWAY end
-    if room == "outside" then d -= Nerve.OUTSIDE end
+    if room == "outside" or room == "back_porch" then d -= Nerve.OUTSIDE end
     if lux < 1 then d -= 0.10 elseif lux < 5 then d -= 0.03 elseif lux > 30 then d += 0.02 end
     if room == "cellar" then d -= 0.08 end
     if room == "marys_room" then d += 0.01 end

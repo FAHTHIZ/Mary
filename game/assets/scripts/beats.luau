@@ -18,7 +18,7 @@ end
 
 function Beats:on_event(name, p)
     if name == "shotgun" then
-        local inside = S.room ~= "outside" and S.room ~= "porch"
+        local inside = S.room ~= "outside" and S.room ~= "porch" and S.room ~= "back_porch"
         audio.play("audio/sfx/shotgun_real.wav", {
             volume = Settings.sting(if inside then 0.35 else 0.9, S.vigil), bus = "Sfx", position = Beats.PRUITT, priority = 220,
         })

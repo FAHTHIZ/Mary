@@ -37738,6 +37738,576 @@
    }
   },
   {
+   "uuid": "4ff74664-1969-52f4-b25a-a834c3cf92c8",
+   "name": "Back Stoop",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.7,
+      -0.3,
+      10.687
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.9000000000000004,
+      0.6,
+      1.1999999999999993
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "39443f4f-72e6-5366-a668-f7078eef468b",
+   "name": "Back Stoop Step 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.675,
+      -0.4,
+      11.413999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3499999999999996,
+      0.39999999999999997,
+      0.25399999999999956
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ed11ae8c-030b-5de3-946e-99a516db2353",
+   "name": "Back Stoop Step 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.675,
+      -0.5,
+      11.668
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.3499999999999996,
+      0.19999999999999996,
+      0.25399999999999956
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d486f7eb-d3c5-523e-b03a-b610531c5462",
+   "name": "Back Stoop Post 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.263,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.605,
+      0.46,
+      10.137
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08999999999999986,
+      0.92,
+      0.08999999999999986
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b0ae8039-f3a4-5b4a-a74b-ec30ae6e3d7c",
+   "name": "Back Stoop Post 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.263,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.605,
+      0.46,
+      11.236999999999998
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08999999999999986,
+      0.92,
+      0.08999999999999986
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f74a206e-37d1-504b-8192-1cdb6ff4bfd9",
+   "name": "Back Stoop Rail",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.263,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.605,
+      0.94,
+      10.687
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.09999999999999964,
+      0.039999999999999925,
+      1.1999999999999993
+     ]
+    },
+    "Tags": {
+     "tags": "interactable stoop_rail"
+    }
+   }
+  },
+  {
+   "uuid": "ab8e483c-2ec1-5212-bd28-08fe78abcfac",
+   "name": "Back Stoop Mid Rail",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      1.263,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.605,
+      0.495,
+      10.687
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.09000000000000002,
+      1.0199999999999996
+     ]
+    }
+   }
+  },
+  {
    "uuid": "7fe36906-7fd8-5bb3-9cdf-c249cd4eae9f",
    "name": "Yard",
    "components": {
@@ -48399,6 +48969,230 @@
       37,
       7,
       16.84
+     ]
+    },
+    "Tags": {
+     "tags": "room_zone"
+    }
+   }
+  },
+  {
+   "uuid": "fbf298ab-47ef-5dff-bef8-76f6d6ec5b02",
+   "name": "Zone Back Porch",
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": true,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "Script": {
+     "script": "scripts/room_zone.luau",
+     "enabled": true,
+     "properties": {
+      "room": "back_porch"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.85,
+      1.0,
+      10.687
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.2,
+      4,
+      1.1999999999999993
+     ]
+    },
+    "Tags": {
+     "tags": "room_zone"
+    }
+   }
+  },
+  {
+   "uuid": "48c261bc-4d60-5238-bdeb-3ac8645edbad",
+   "name": "Zone Back Yard",
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": true,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "Script": {
+     "script": "scripts/room_zone.luau",
+     "enabled": true,
+     "properties": {
+      "room": "outside"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      2.5,
+      14.648499999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      37,
+      7,
+      6.703000000000001
+     ]
+    },
+    "Tags": {
+     "tags": "room_zone"
+    }
+   }
+  },
+  {
+   "uuid": "3b4f9c32-4c81-5208-9d43-ef20920a6a6a",
+   "name": "Zone Back Yard W",
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": true,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "Script": {
+     "script": "scripts/room_zone.luau",
+     "enabled": true,
+     "properties": {
+      "room": "outside"
+     }
+    },
+    "Transform": {
+     "position": [
+      -6.13,
+      2.5,
+      10.692
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      17.740000000000002,
+      7,
+      1.209999999999999
+     ]
+    },
+    "Tags": {
+     "tags": "room_zone"
+    }
+   }
+  },
+  {
+   "uuid": "2175c5d6-73e4-5082-b4d4-4debfd32a1a0",
+   "name": "Zone Back Yard E",
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": true,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "Script": {
+     "script": "scripts/room_zone.luau",
+     "enabled": true,
+     "properties": {
+      "room": "outside"
+     }
+    },
+    "Transform": {
+     "position": [
+      13.48,
+      2.5,
+      10.692
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      17.04,
+      7,
+      1.209999999999999
      ]
     },
     "Tags": {
@@ -99902,6 +100696,172 @@
     }
    },
    "parent": "6cbc2ea1-1802-5c70-b32e-ba2ce09be0a8"
+  },
+  {
+   "uuid": "39042254-b1b7-55bd-bf63-3fcdf96373a7",
+   "name": "Marlboro Pack",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.93,
+      0.92,
+      0.88,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/marlboros.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      2.5,
+      0.925,
+      9.84
+     ],
+     "rotation": [
+      0,
+      0.12186934340514748,
+      0,
+      0.992546151641322
+     ],
+     "scale": [
+      0.055,
+      0.022,
+      0.088
+     ]
+    },
+    "Tags": {
+     "tags": "interactable cigarettes"
+    }
+   }
+  },
+  {
+   "uuid": "65dc3ec6-9a4b-52a2-959a-e6f77e7c9786",
+   "name": "Marlboro Pack Top",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.62,
+      0.06,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.02,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.01,
+      1.0,
+      0.4
+     ]
+    }
+   },
+   "parent": "39042254-b1b7-55bd-bf63-3fcdf96373a7"
+  },
+  {
+   "uuid": "73150804-b600-57f4-8199-7195054b5e88",
+   "name": "Marlboro Pack Bic",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.08,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.1,
+      0.8,
+      -0.05
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.45,
+      0.6,
+      0.92
+     ]
+    }
+   },
+   "parent": "39042254-b1b7-55bd-bf63-3fcdf96373a7"
+  },
+  {
+   "uuid": "5e6237a8-ecc2-59a7-bdd8-5e95ac030efc",
+   "name": "Cigarette Ember",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.45,
+      0.12,
+      1
+     ],
+     "intensity": 0,
+     "range": 1.5,
+     "shadows": false,
+     "radius": 0.004,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Transform": {
+     "position": [
+      3.7,
+      1.5,
+      10.687
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   {
    "uuid": "d2b1d675-b9e2-50fa-8951-e56654d199ed",

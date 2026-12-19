@@ -72,7 +72,7 @@ end
 
 function Atmo:mix(dt)
     local st = self.storm
-    local outside = S.room == "outside"
+    local outside = S.room == "outside" or S.room == "back_porch"
     -- Stage V and her apnoeas: the storm steps back (her silence is the loudest thing).
     local want = 1
     if S.stage == 5 then want = 0.55 end
@@ -124,7 +124,7 @@ function Atmo:play(list)
             local at = self:outside_point(1)
             audio.play(Storm.pick(self.storm, "gust", GUSTS), { volume = 0.25 + 0.4 * ev.strength, bus = "Ambient",
                 position = at, pitch = 0.9 + Storm.rng(self.storm) * 0.2 })
-            if ev.strength > 0.6 and S.room ~= "outside" then
+            if ev.strength > 0.6 and S.room ~= "outside" and S.room ~= "back_porch" then
                 audio.play(Storm.pick(self.storm, "rattle", RATTLES), { volume = 0.3 * ev.strength, bus = "Sfx",
                     position = self:outside_point(-0.2) })
                 -- A gust the player hears behind him is evidence of nothing. It still counts.
