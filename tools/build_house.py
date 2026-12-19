@@ -1479,6 +1479,8 @@ def devotion_and_care():
             "metallic": mt, "roughness": rg, "cast_shadows": True, "visible": True, "lightmapped": False}},
             (2.69 - (0.035 if nm == "Orb" else 0), top + dy, 0.57), scale=sc)
     box("Chux Pads", 2.50, top, 0.95, 2.88, top + 0.11, 1.28, [0.80, 0.86, 0.92, 1], solid=False, rough=0.35, tags=K)
+    # The box stays as the interact volume; what you see is the sleeve (tools/make_clutter.py).
+    find("Chux Pads")["components"]["MeshRenderer"]["visible"] = False
     # Get-well cards from the parish, standing open on her dresser behind the Infant.
     for k, (cx, cz, cw) in enumerate(((2.86, 0.50, 0.11), (2.87, 0.66, 0.13), (2.85, 0.82, 0.10))):
         box(f"Get-well Card {k + 1}", cx - 0.004, top, cz - cw / 2, cx + 0.004, top + 0.15, cz + cw / 2,
@@ -1713,6 +1715,13 @@ def dress_rooms():
             max(zh + d * 0.50, zh + d * 0.62), [0.86, 0.84, 0.78, 1], solid=False, rough=0.9)
         box(f"{who} Pillow", x0 + 0.18, y1, min(zh + d * 0.12, zh + d * 0.45), x1 - 0.18, y1 + 0.12,
             max(zh + d * 0.12, zh + d * 0.45), [0.88, 0.86, 0.80, 1], solid=False, rough=0.9)
+        # Cloth, not boxes (research/16 R16-4): each piece draws the rounded, crowned cushion mesh
+        # (tools/make_clutter.py soft_block) scaled to its box; probe-lit like the other soft goods.
+        # (A blanket with a woven material keeps its box: the cushion has no UVs for the pattern.)
+        for part in ("Mattress", "Turned Sheet", "Pillow") + (() if vmat else ("Blanket",)):
+            mr = find(f"{who} {part}")["components"]["MeshRenderer"]
+            mr.pop("primitive", None)
+            mr["mesh"], mr["mesh_index"], mr["lightmapped"] = asset_uuid("models/clutter/soft_block.glb"), 0, False
 
     # --- Tess's room (the back bedroom): her bed made up since 1987, and twelve years of storage.
     piece("Tess's Bed", "old_bed_frame/old_bed_frame.gltf", 180, 6.15, UP, 7.75, 7.20, UP + 1.10, 9.90)
@@ -1792,6 +1801,42 @@ def clutter_pass():
     clutter("Kitchen Mail", C + "envelopes.glb", (1.73, 0.914, 9.56), 80)
     clutter("Tissue Box", C + "tissue_box.glb", (1.49, UP + 0.70, 2.845), 3)
 
+    # Second pass (research/17 section 5 item 4). Her rosary in a loose loop at the front of the
+    # dresser, before the Infant of Prague, where Paul set it down after the priest's visit; the
+    # crucifix lies out towards the vigil light.
+    clutter("Chux Pads Sleeve", C + "chux_pack.glb", (2.69, UP + 0.86, 1.115))
+    clutter("Dresser Rosary", C + "rosary.glb", (2.52, UP + 0.86, 0.69), 90)
+    # Walter's ashtray, washed and never used again, by his reading lamp; the week's listings on
+    # the floor by his recliner, where they slid off the arm.
+    clutter("Walter's Ashtray", C + "ashtray.glb", (2.70, 0.55, 1.50))
+    clutter("Front Room TV Listings", C + "tv_listings.glb", (1.45, 0.0, 1.55), 32)
+    # The bathroom: a glass shelf on chrome brackets under the medicine cabinet (the sink's rim is
+    # too narrow to hold anything but the soap) with her denture cup and the toothbrushes.
+    sy = UP + 1.20
+    box("Bathroom Shelf Glass", 1.62, sy, 9.83, 2.18, sy + 0.006, 9.945, [0.80, 0.86, 0.84, 1], solid=False, rough=0.05)
+    mr = entities[-1]["components"]["MeshRenderer"]
+    mr["cast_shadows"], mr["lightmapped"] = False, False
+    for k, x in enumerate((1.66, 2.14)):
+        box(f"Bathroom Shelf Bracket {k + 1}", x - 0.004, sy - 0.05, 9.86, x + 0.004, sy, 9.945, [0.72, 0.72, 0.70, 1],
+            "metal", solid=False, rough=0.25)
+        entities[-1]["components"]["MeshRenderer"]["lightmapped"] = False
+    clutter("Denture Cup", C + "denture_cup.glb", (1.76, sy + 0.006, 9.89))
+    clutter("Bathroom Toothbrushes", C + "toothbrushes.glb", (2.03, sy + 0.006, 9.89))
+    clutter("Sink Soap", C + "soap_dish.glb", (2.17, UP + 0.842, 9.725), 90)
+    # The dining table, which nobody eats at now: the hospice binder and its pen, open to the
+    # medication sheet the nurse fills in, at the place nearest the kitchen.
+    clutter("Hospice Binder", C + "binder.glb", (5.93, 0.76, 2.08), 25)
+    # The baby monitor receiver is a modelled case (the box stays for its scripts, hidden).
+    find("Monitor Receiver Body")["components"]["MeshRenderer"]["visible"] = False
+    clutter("Monitor Receiver", C + "monitor_receiver.glb", (5.80, UP + 0.6, 0.4995))
+    # Paul's room: three tapes by the baby monitor, the paperback face down on his blanket.
+    clutter("Paul's Cassettes", C + "cassettes.glb", (5.96, UP + 0.60, 0.65), 10)
+    clutter("Paul's Paperback", C + "paperback.glb", (6.62, UP + 0.585, 1.55), 74)
+    # The upstairs hall: the clean laundry between the linen closet and Tess's door, never put away.
+    box("Laundry Basket", 3.42, UP, 4.97, 4.02, UP + 0.28, 5.24, [0.8, 0.8, 0.8, 1])
+    find("Laundry Basket")["components"]["MeshRenderer"]["visible"] = False
+    clutter("Laundry", C + "laundry_basket.glb", (3.72, UP + 0.006, 5.105))
+
 
 clutter_pass()
 
@@ -1840,6 +1885,43 @@ def switches_and_outlets():
 
 
 switches_and_outlets()
+
+
+def registers():
+    """research/17 section 5 item 3: the warm-air registers the cellar's gravity furnace feeds
+    through its leaders (story bible: the furnace and the radiators both heat the house). A
+    cast-iron floor register of the period: a 10 x 14 in face with a raised frame and louvres, the
+    dark duct below seen between them. Flush on the floor, no collider (it is walked over), not
+    lightmapped, no shadow."""
+    IRON, DUCT = [0.10, 0.09, 0.085, 1], [0.008, 0.008, 0.008, 1]
+
+    def part(label, pos, sc, col, rough, metal):
+        ent(label, {"MeshRenderer": {"primitive": "cube", "material": None, "base_color": col,
+                                     "metallic": metal, "roughness": rough, "cast_shadows": False,
+                                     "visible": True, "lightmapped": False}}, pos, scale=sc)
+
+    def register(name, cx, y, cz, w=0.254, d=0.356, along="z"):
+        # w across the louvres, d along them; along: the axis the louvres run on
+        sw, sd = (w, d) if along == "z" else (d, w)
+        part(f"{name} Duct", (cx, y + 0.0012, cz), (sw - 0.03, 0.002, sd - 0.03), DUCT, 1.0, 0.0)
+        f = 0.018
+        for k, (dx, dz, ex, ez) in enumerate(((0, (sd - f) / 2, sw, f), (0, -(sd - f) / 2, sw, f),
+                                             ((sw - f) / 2, 0, f, sd), (-(sw - f) / 2, 0, f, sd))):
+            part(f"{name} Frame {k + 1}", (cx + dx, y + 0.004, cz + dz), (ex, 0.008, ez), IRON, 0.55, 0.6)
+        n = 9
+        for k in range(n):
+            u = -(w - 2 * f) / 2 + (k + 0.5) * (w - 2 * f) / n
+            pos = (cx + u, y + 0.003, cz) if along == "z" else (cx, y + 0.003, cz + u)
+            sc = (0.006, 0.006, d - 2 * f) if along == "z" else (d - 2 * f, 0.006, 0.006)
+            part(f"{name} Louvre {k + 1}", pos, sc, IRON, 0.55, 0.6)
+
+    register("Front Room Register", 2.84, 0.0, 0.62)
+    register("Dining Room Register", 4.24, 0.0, 4.05)
+    register("Paul's Room Register", 4.26, UP, 3.40, along="x")
+    print("registers: 3")
+
+
+registers()
 
 
 # --- the Evil Banana tributes (ROADMAP G-45; design/SECRET_CONTENT_AND_VOID_ENDING.md). Eight

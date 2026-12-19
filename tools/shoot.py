@@ -52,6 +52,13 @@ SHOTS = {
     "salt":         (1.55, 1.45, 9.05, 130, -30),
     "eb_dining":    (6.10, 1.25, 1.50, 130, -35),
     "void_paul":    (38.70, -30 + 1.68, 0.35, -90, -12),
+    # The second clutter pass and the registers (research/17 section 5 items 3 and 4).
+    "rosary":       (2.05, UP + 1.25, 0.95, -60, -42),
+    "bath_shelf":   (1.9, UP + 1.50, 9.15, 180, -18),
+    "binder":       (6.55, 1.30, 1.45, 135, -38),
+    "pauls_stand":  (5.55, UP + 1.15, 1.25, -35, -40),
+    "laundry":      (3.70, UP + 1.50, 4.05, 180, -42),
+    "walter_table": (2.25, 1.35, 2.75, 10, -32),
     "void_wide":    (41.80, -30 + 1.45, -1.50, 138, -12),
 }
 

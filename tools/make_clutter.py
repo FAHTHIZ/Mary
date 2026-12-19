@@ -24,6 +24,31 @@ with an embedded material (mesh index = part), so build_house.py places one rend
                 county, a blue window envelope (0 white, 1 manila, 2 blue)
   tissue_box    a flat tissue box, pale blue, with a tuft of tissue standing out of it (0 box,
                 1 tissue)
+  rosary        Mary's black wooden rosary, five decades and the pendant, dropped in a loose loop
+                with the crucifix lying out of it (0 beads, 1 chain, 2 crucifix)
+  ashtray       Walter's heavy round smoked-glass ashtray, washed and kept on his table since 1984
+                (0 glass)
+  tv_listings   the week's TV listings magazine (a regional "TV Week", ours: the cover is drawn
+                here), 135 x 190 mm, a little curled (0 paper)
+  denture_cup   a pale blue denture cup with its snap lid; Mary's dentures have been out since the
+                stroke (0 cup, 1 lid)
+  toothbrushes  a pressed-glass tumbler with two toothbrushes, his and hers (0 glass, 1 red brush,
+                2 blue brush, 3 bristles)
+  soap_dish     a white ceramic soap dish with a worn bar of pink soap (0 dish, 1 soap)
+  binder        the hospice care binder: a blue three-ring binder with the agency's label, and a
+                ballpoint lying on it (0 binder, 1 label, 2 pen)
+  cassettes     three cassette cases, stacked a little crooked (0 cases, 1 inlay cards)
+  paperback     a paperback lying open face down (0 cover, 1 pages)
+  chux_pack     the hospice's underpads in their plastic sleeve, soft-cornered and a little
+                pillowed, 380 x 110 x 330 mm, with the printed panel on top (0 sleeve, 1 panel)
+  monitor_receiver the baby monitor's receiver on Paul's nightstand: a cream case 160 x 140 x 80 mm
+                with soft corners, a speaker grille, the volume wheel and a telescoping antenna; the
+                five sound lights stay separate boxes that baby_monitor.luau lights (0 case,
+                1 grille, 2 antenna, 3 wheel)
+  soft_block    a unit cushion (1 x 1 x 1, centred) with rounded corners and a slight crown, scaled
+                per use for mattresses, blankets, turned sheets and pillows (0 cloth)
+  laundry_basket a white plastic laundry basket with folded towels and a sheet (0 basket, 1 towels,
+                2 sheet)
 """
 import json, os, struct, sys
 import numpy as np
@@ -232,6 +257,217 @@ def newsprint_png():
     return out.getvalue()
 
 
+def sphere(r, c, seg=10):
+    rows = [(-r, 0.0, 0.0)] + [(r * np.sin(t - np.pi / 2), r * np.cos(t - np.pi / 2), r * np.cos(t - np.pi / 2))
+                               for t in np.linspace(0.35, np.pi - 0.35, 5)] + [(r, 0.0, 0.0)]
+    p, i = loft(rows, 2.0, seg)
+    return p + np.array(c), i
+
+
+def strip(points, w, h):
+    """A thin flat ribbon (width w, thickness h) along a polyline in the xz plane at y."""
+    pts = np.array(points, float)
+    P, I = [], []
+    for k, q in enumerate(pts):
+        d = pts[min(k + 1, len(pts) - 1)] - pts[max(k - 1, 0)]
+        d[1] = 0
+        d /= max(np.linalg.norm(d), 1e-9)
+        n = np.array([-d[2], 0.0, d[0]]) * w / 2
+        for off in (-n, n):
+            P.append(q + off)
+            P.append(q + off + np.array([0, h, 0]))
+    for k in range(len(pts) - 1):
+        a = 4 * k
+        b = a + 4
+        I += [[a + 1, b + 1, a + 3], [a + 3, b + 1, b + 3],      # top
+              [a, a + 2, b], [a + 2, b + 2, b],                  # bottom
+              [a, b, a + 1], [a + 1, b, b + 1],                  # side
+              [a + 2, a + 3, b + 2], [a + 3, b + 3, b + 2]]      # other side
+    return np.array(P, float), np.array(I)
+
+
+def cover_png(kind):
+    """Printed covers, ours. kind: 'tv' (the week's listings) or 'binder' (the agency label)."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    rng = np.random.default_rng(1121)
+    if kind == "tv":
+        W, H = 270, 380
+        im = Image.new("RGB", (W, H), (226, 220, 204))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, W, 66], fill=(168, 32, 30))
+        d.text((W / 2, 34), "TV WEEK", font=ImageFont.truetype(F, 40), fill=(245, 240, 228), anchor="mm")
+        d.text((W / 2, 82), "NOV. 21 - 27, 1998   CALUMET EDITION", font=ImageFont.truetype(R, 11), fill=(40, 36, 34), anchor="mm")
+        # the cover photo: a smiling sitcom family, seen as soft colour blobs
+        ph = Image.new("RGB", (230, 210), (70, 92, 128))
+        pd = ImageDraw.Draw(ph)
+        for k in range(4):
+            cx = 30 + k * 56 + rng.uniform(-6, 6)
+            pd.ellipse([cx - 18, 40, cx + 18, 84], fill=(196, 150, 120))
+            pd.rectangle([cx - 26, 84, cx + 26, 210], fill=tuple(int(v) for v in rng.uniform(60, 200, 3)))
+        im.paste(ph, (20, 96))
+        d.text((W / 2, 330), "THANKSGIVING", font=ImageFont.truetype(F, 22), fill=(168, 32, 30), anchor="mm")
+        d.text((W / 2, 356), "Parades, football, and the movies", font=ImageFont.truetype(R, 12), fill=(40, 36, 34), anchor="mm")
+    elif kind == "chux":
+        W, H = 300, 260
+        im = Image.new("RGB", (W, H), (236, 240, 244))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, W, 54], fill=(40, 92, 150))
+        d.text((W / 2, 28), "UNDERPADS", font=ImageFont.truetype(F, 30), fill=(245, 248, 250), anchor="mm")
+        d.text((W / 2, 86), "Disposable  -  Heavy Absorbency", font=ImageFont.truetype(R, 15), fill=(30, 40, 60), anchor="mm")
+        d.text((W / 2, 128), "23 x 36 in", font=ImageFont.truetype(F, 26), fill=(40, 92, 150), anchor="mm")
+        d.text((W / 2, 170), "10 PADS", font=ImageFont.truetype(F, 20), fill=(30, 40, 60), anchor="mm")
+        d.text((W / 2, 220), "Single patient use. Lakeshore Medical Supply", font=ImageFont.truetype(R, 11), fill=(70, 80, 90), anchor="mm")
+    else:
+        W, H = 220, 120
+        im = Image.new("RGB", (W, H), (238, 236, 226))
+        d = ImageDraw.Draw(im)
+        d.rectangle([4, 4, W - 5, H - 5], outline=(40, 60, 110), width=2)
+        d.text((W / 2, 30), "LAKESHORE HOSPICE", font=ImageFont.truetype(F, 17), fill=(30, 50, 100), anchor="mm")
+        d.text((W / 2, 56), "Plan of Care", font=ImageFont.truetype(R, 14), fill=(30, 30, 30), anchor="mm")
+        d.text((W / 2, 86), "ORRIS, MARY   NURSE: LORRAINE", font=ImageFont.truetype(R, 11), fill=(30, 30, 30), anchor="mm")
+    arr = np.asarray(im, float) + rng.normal(0, 3, (H, W, 1))
+    arr[0:3, 0:3] = arr[H // 2, 2]
+    out = io.BytesIO()
+    Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def second_pass(W):
+    """research/17 section 5 item 4, second clutter pass: Mary's rosary, Walter's ashtray, the TV
+    listings, the bathroom shelf, the hospice binder, Paul's tapes and paperback, the laundry."""
+    rng = np.random.default_rng(1943)
+    # The rosary: 59 beads of 6 mm on a loose oval loop (a dropped chain lies as an irregular
+    # closed curve), the centre medal, five pendant beads and a 38 mm crucifix.
+    t = np.linspace(0, 2 * np.pi, 160, endpoint=False)
+    loop = np.stack([0.085 * np.cos(t) + 0.012 * np.sin(3 * t), np.zeros_like(t),
+                     0.050 * np.sin(t) + 0.008 * np.cos(2 * t)], 1)
+    seg_len = np.linalg.norm(np.diff(np.vstack([loop, loop[:1]]), axis=0), axis=1)
+    s_ = np.concatenate([[0], np.cumsum(seg_len)])[:-1]
+    L = s_[-1] + seg_len[-1]
+    beads, big = [], set([0]) | {1 + 11 * k for k in range(1, 5)}
+    for k in range(59):
+        q = loop[np.searchsorted(s_, L * k / 59.0) % len(loop)]
+        r = 0.0042 if k in big else 0.0031
+        beads.append(sphere(r, (q[0], r, q[2])))
+    tail = [(0.085 + 0.012 * k, 0, 0.004 * k) for k in range(1, 6)]
+    for k, q in enumerate(tail):
+        beads.append(sphere(0.0042 if k in (0, 4) else 0.0031, (q[0], 0.0035, q[2])))
+    chain = strip(np.vstack([loop, loop[:1], np.array(tail)]) + np.array([0, 0.0028, 0]), 0.0012, 0.0008)
+    cx = 0.085 + 0.012 * 5 + 0.022
+    crucifix = [box(0.038, 0.003, 0.007, 0.0)[:2], box(0.007, 0.003, 0.022, 0.0)[:2]]
+    crucifix = [(crucifix[0][0] + np.array([cx, 0, 0.026 * 0.0]), crucifix[0][1]),
+                (crucifix[1][0] + np.array([cx + 0.006, 0, 0.0]), crucifix[1][1])]
+    medal = loft([(0.0, 0.0, 0.0), (0.0, 0.007, 0.009), (0.0018, 0.007, 0.009), (0.0018, 0.0, 0.0)], 2.0, 20)
+    write(W("rosary"), [
+        ("beads", beads, mat("black wood beads", (0.035, 0.028, 0.024), 0.35)),
+        ("chain", [chain, place(medal, (0.085, 0, 0))], mat("silvered chain", (0.62, 0.62, 0.60), 0.35, metal=1.0)),
+        ("crucifix", crucifix, mat("silvered crucifix", (0.62, 0.62, 0.60), 0.3, metal=1.0)),
+    ])
+    write(W("ashtray"), [("glass", [vessel([(0.0, 0.050), (0.004, 0.058), (0.030, 0.062), (0.034, 0.060)], 0.012, 0.016, seg=64)],
+                          mat("smoked glass", (0.30, 0.26, 0.20), 0.05, alpha=0.7))])
+    write(W("tv_listings"), [("paper", [box(0.135, 0.003, 0.190, uv_side=(0.003, 0.003))],
+                              mat("magazine stock", (1, 1, 1), 0.6), cover_png("tv"))])
+    write(W("denture_cup"), [
+        ("cup", [vessel([(0.0, 0.034), (0.004, 0.037), (0.070, 0.039)], 0.002, 0.003)], mat("blue plastic", (0.52, 0.66, 0.78), 0.4)),
+        ("lid", [tube(0.0415, 0.068, 0.080, seg=40)], mat("white plastic", (0.86, 0.86, 0.84), 0.45)),
+    ])
+
+    def brush(lean_yaw):
+        """A toothbrush standing in the glass, leaning on its rim: a flattened handle, a neck, and
+        a head with its bristle block on the side facing out (vertical in local space, then tilted)."""
+        T = dict(tilt=(11, lean_yaw))
+        handle = place(loft([(0.0, 0.0, 0.0), (0.0, 0.0050, 0.0035), (0.005, 0.0062, 0.0045), (0.105, 0.0060, 0.0042),
+                             (0.130, 0.0032, 0.0026), (0.150, 0.0040, 0.0028), (0.178, 0.0042, 0.0028),
+                             (0.181, 0.0, 0.0)], 2.6, 16), (0, 0.008, 0), **T)
+        p_, i_ = box(0.0045, 0.026, 0.010, 0.0)[:2]
+        bristles = place((p_ + np.array([0.0055, 0.155, 0.0]), i_), (0, 0.008, 0), **T)
+        return handle, bristles
+    red_h, red_b = brush(30)
+    blue_h, blue_b = brush(200)
+    write(W("toothbrushes"), [
+        ("glass", [vessel([(0.0, 0.028), (0.004, 0.030), (0.095, 0.034)], 0.0028, 0.010)], mat("glass", (0.78, 0.86, 0.82), 0.04, alpha=0.5)),
+        ("red brush", [red_h], mat("red plastic", (0.55, 0.08, 0.07), 0.3)),
+        ("blue brush", [blue_h], mat("blue plastic", (0.10, 0.22, 0.50), 0.3)),
+        ("bristles", [red_b, blue_b], mat("nylon bristles", (0.90, 0.90, 0.88), 0.7)),
+    ])
+    write(W("soap_dish"), [
+        ("dish", [loft([(0.0, 0.0, 0.0), (0.0, 0.050, 0.035), (0.004, 0.058, 0.042), (0.014, 0.064, 0.047),
+                        (0.016, 0.060, 0.043), (0.008, 0.050, 0.034), (0.006, 0.0, 0.0)], 2.6, 48)],
+         mat("white ceramic", (0.86, 0.85, 0.82), 0.12)),
+        ("soap", [loft([(0.006, 0.0, 0.0), (0.006, 0.036, 0.022), (0.012, 0.040, 0.025), (0.020, 0.036, 0.022),
+                        (0.022, 0.0, 0.0)], 2.6, 32)], mat("pink soap", (0.78, 0.52, 0.50), 0.45)),
+    ])
+    write(W("binder"), [
+        ("binder", [box(0.290, 0.042, 0.305)], mat("blue vinyl", (0.10, 0.16, 0.34), 0.45)),
+        ("label", [box(0.150, 0.0006, 0.082, 0.042)], mat("label", (1, 1, 1), 0.8), cover_png("binder")),
+        ("pen", [place(tube(0.0042, -0.07, 0.07, seg=12), (0.04, 0.0462, 0.11), swap_xy=True)],
+         mat("white ballpoint", (0.82, 0.82, 0.80), 0.35)),
+    ])
+    cases, inlays = [], []
+    for k in range(3):
+        c = turned(box(0.109, 0.017, 0.070, 0.017 * k), rng.uniform(-8, 8), (rng.uniform(-0.006, 0.006), 0, rng.uniform(-0.004, 0.004)))
+        cases.append(c[:2])
+        inlays.append(turned(box(0.100, 0.0004, 0.062, 0.017 * k + 0.0172), 0, (float(c[0][:, 0].mean()), 0, float(c[0][:, 2].mean())))[:2])
+    write(W("cassettes"), [("cases", cases, mat("clear case", (0.80, 0.82, 0.82), 0.05, alpha=0.45)),
+                           ("inlays", inlays, mat("inlay card", (0.70, 0.50, 0.30), 0.7))])
+    # A paperback open face down: two halves tented 8 degrees off the bed, the page block between.
+    halves, pages = [], []
+    for sgn in (-1, 1):
+        b = box(0.108, 0.004, 0.175, 0.0)[:2]
+        p = b[0] + np.array([sgn * 0.054, 0, 0])
+        a = np.radians(8) * sgn
+        x = p[:, 0]
+        p = np.stack([x * np.cos(a), p[:, 1] + np.abs(x) * np.sin(abs(a)), p[:, 2]], 1)
+        halves.append((p, b[1]))
+        q = box(0.104, 0.010, 0.170, 0.002)[:2]
+        qq = q[0] + np.array([sgn * 0.052, 0, 0])
+        qq = np.stack([qq[:, 0] * np.cos(a), qq[:, 1] + np.abs(qq[:, 0]) * np.sin(abs(a)) - 0.008, qq[:, 2]], 1)
+        pages.append((qq + np.array([0, 0.004, 0]), q[1]))
+    write(W("paperback"), [("cover", halves, mat("cover", (0.55, 0.12, 0.08), 0.5)),
+                           ("pages", pages, mat("pages", (0.86, 0.82, 0.70), 0.9))])
+    # The baby monitor receiver: origin at the centre of its footprint, front to +z.
+    case = loft([(0.0, 0.0, 0.0), (0.0, 0.074, 0.034), (0.006, 0.080, 0.040), (0.128, 0.080, 0.040),
+                 (0.137, 0.074, 0.034), (0.140, 0.060, 0.022), (0.140, 0.0, 0.0)], 6.0, 48)
+    slots = [box(0.090, 0.004, 0.002, 0.0)[:2] for _ in range(6)]
+    slots = [(sl[0] + np.array([-0.012, 0.022 + 0.011 * k, 0.0405]), sl[1]) for k, sl in enumerate(slots)]
+    antenna = [tube(0.0045, 0.138, 0.150, seg=12), tube(0.0028, 0.150, 0.300, seg=10)]
+    antenna = [(a[0] + np.array([0.060, 0.0, -0.020]), a[1]) for a in antenna]
+    wheel = place(tube(0.014, -0.003, 0.003, seg=24), (0.081, 0.050, 0.010), swap_xy=True)
+    write(W("monitor_receiver"), [("case", [case], mat("cream plastic", (0.80, 0.77, 0.68), 0.5)),
+                                  ("grille", slots, mat("grille", (0.03, 0.03, 0.03), 0.6)),
+                                  ("antenna", antenna, mat("chrome", (0.75, 0.75, 0.74), 0.2, metal=1.0)),
+                                  ("wheel", [wheel], mat("wheel", (0.25, 0.24, 0.22), 0.5))])
+    # The cushion: rounded in plan (superellipse 8) and crowned, so scaled flat it is a mattress or a
+    # blanket, scaled tall it is a pillow.
+    rows = [(-0.5, 0.0, 0.0), (-0.5, 0.42, 0.42), (-0.47, 0.485, 0.485), (-0.38, 0.5, 0.5), (0.30, 0.5, 0.5),
+            (0.42, 0.48, 0.48), (0.48, 0.42, 0.42), (0.50, 0.30, 0.30), (0.50, 0.0, 0.0)]
+    write(W("soft_block"), [("cloth", [loft(rows, 8.0, 64)], mat("cloth", (1, 1, 1), 0.9))])
+    # The underpads: a pillowed sleeve (a superellipse loft, fuller in the middle of its height)
+    # and the printed panel lying on its top.
+    sleeve = loft([(0.0, 0.0, 0.0), (0.0, 0.180, 0.155), (0.012, 0.188, 0.163), (0.055, 0.192, 0.167),
+                   (0.098, 0.188, 0.163), (0.110, 0.180, 0.155), (0.110, 0.0, 0.0)], 5.0, 64)
+    write(W("chux_pack"), [("sleeve", [sleeve], mat("plastic sleeve", (0.80, 0.84, 0.90), 0.28)),
+                           ("panel", [box(0.300, 0.0006, 0.260, 0.110)], mat("printed panel", (1, 1, 1), 0.35), cover_png("chux"))])
+    # The laundry basket: a rounded-rectangle tub, 0.58 x 0.40 x 0.27, flared, and inside it towels
+    # folded in thirds and a sheet folded on top.
+    basket = loft([(0.0, 0.0, 0.0), (0.0, 0.26, 0.17), (0.012, 0.27, 0.18), (0.25, 0.29, 0.20), (0.27, 0.295, 0.205),
+                   (0.272, 0.28, 0.19), (0.03, 0.255, 0.165), (0.025, 0.0, 0.0)], 4.0, 64)
+    def folded(w, h, d, y0):
+        """Folded cloth: a soft-cornered, slightly crowned slab (the cushion profile, sized)."""
+        rows = [(0.0, 0.0, 0.0), (0.0, 0.46, 0.46), (0.06, 0.49, 0.49), (0.25, 0.5, 0.5), (0.70, 0.5, 0.5),
+                (0.90, 0.47, 0.47), (1.0, 0.36, 0.36), (1.0, 0.0, 0.0)]
+        p_, i_ = loft([(y, a, b) for y, a, b in rows], 7.0, 48)
+        return p_ * np.array([w, h, d]) + np.array([0, y0, 0]), i_
+    towels = [turned(folded(0.34, 0.045, 0.22, 0.03 + 0.045 * k), rng.uniform(-6, 6), (-0.08 + 0.02 * k, 0, 0.0))[:2] for k in range(3)]
+    sheet = turned(folded(0.40, 0.06, 0.26, 0.165), 4, (0.06, 0, 0.0))[:2]
+    write(W("laundry_basket"), [("basket", [basket], mat("white plastic", (0.84, 0.84, 0.80), 0.45)),
+                                ("towels", towels, mat("terry towel", (0.62, 0.70, 0.62), 0.95)),
+                                ("sheet", [sheet], mat("cotton sheet", (0.86, 0.85, 0.80), 0.9))])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     W = lambda n: os.path.join(OUT, n + ".glb")  # noqa: E731
@@ -301,6 +537,7 @@ def main():
         ("box", [box(0.235, 0.090, 0.120)], mat("printed card", (0.58, 0.66, 0.74), 0.7)),
         ("tissue", [place(tuft, (0, 0.085, 0))], mat("tissue", (0.92, 0.92, 0.90), 0.95)),
     ])
+    second_pass(W)
 
 
 if __name__ == "__main__":
