@@ -72,11 +72,11 @@ function Epi:run(step)
     elseif k == "mary_dies" then
         if S.mary.alive then events.emit("mary_died", { how = "end", clock = S.clock }) end
         -- Her eyes rest half open from here on, until he closes them (last_offices.luau).
-        if LO.applies(self.ending) and not S.offices then S.offices = LO.new() end
+        if LO.applies(self.ending) and not S.offices then S.offices = LO.new(self.ending) end
     elseif k == "offices" then
         -- Last offices (last_offices.luau): the body back, at her bedside, for as long as he wants.
         S.cinematic = nil
-        S.offices = S.offices or LO.new()
+        S.offices = S.offices or LO.new(self.ending)
         self.offices_on = true
         self.offices_hit = false
         Voice.show(LO.OPEN, 5)
@@ -161,7 +161,7 @@ function Epi:on_event(name, p)
         self.steps = Endings.script(p.ending)
         self.ending = p.ending
         -- ENOUGH: she has been dead for minutes already, eyes as they were left.
-        if not S.mary.alive and LO.applies(p.ending) and not S.offices then S.offices = LO.new() end
+        if not S.mary.alive and LO.applies(p.ending) and not S.offices then S.offices = LO.new(self.ending) end
         self.i = 0
         self.wait = 0
         log.info("epilogue: " .. tostring(p.ending))

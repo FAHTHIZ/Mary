@@ -114,6 +114,20 @@ function T.ends_when_he_sits_or_at_three_twenty_five()
     assert(has(ev, "end") and st2.why == "clock")
 end
 
+function T.sweetheart_closed_in_the_room_open_in_every_mirror()
+    local st = LO.new("SWEETHEART")
+    run(st, 30.2, { hold = true, at_face = true, r = 1 })
+    local lid, look = LO.view(st, false)
+    assert(lid == 1 and look == "closed")
+    lid, look = LO.view(st, true)
+    assert(lid == LO.HALF and look == "paul", "in glass they are open, on him")
+    -- Any other ending: glass shows what the room shows.
+    local st2 = LO.new("PALKO")
+    run(st2, 30.2, { hold = true, at_face = true, r = 1 })
+    lid, look = LO.view(st2, true)
+    assert(lid == 1 and look == "closed")
+end
+
 function T.every_caption_is_short()
     for k, v in LO.CAPTION do assert(#v < 90, k) end
 end

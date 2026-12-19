@@ -34,8 +34,9 @@ LO.SKIP = { ALONE = true, VOID = true }
 function LO.applies(ending) return ending ~= nil and not LO.SKIP[ending] end
 
 -- At death the eyes are not shut: they rest a little open (most do).
-function LO.new()
-    return { eyes = "half", lid = LO.HALF, progress = 0, reopen_at = nil, reopens = 0, t = 0,
+-- ending: SWEETHEART keeps one thing for the glass (see view()).
+function LO.new(ending)
+    return { glass = ending == "SWEETHEART", eyes = "half", lid = LO.HALF, progress = 0, reopen_at = nil, reopens = 0, t = 0,
              jaw = false, rice = false, washed = 0, washing = 0, done = false, why = nil }
 end
 
@@ -45,6 +46,15 @@ function LO.shut(st) return st.eyes == "closed" end
 
 -- Where the open eyes point: past him (Grip.past), never at him.
 function LO.looking(st) if LO.shut(st) then return "closed" end return "past" end
+
+-- What he sees, given whether he is looking into glass right now (S.looking_at_mirror).
+-- SWEETHEART: closed in the room, open in every mirror. Whenever he sees her in a reflection her
+-- eyes are open, and on him; turn round and they are shut, the way he left them.
+-- -> lids (0..1 closed), looking ("closed" | "past" | "paul")
+function LO.view(st, in_glass)
+    if st.glass and in_glass and LO.shut(st) then return LO.HALF, "paul" end
+    return st.lid, LO.looking(st)
+end
 
 local function lid_target(st)
     if st.eyes == "closed" then return 1 end
