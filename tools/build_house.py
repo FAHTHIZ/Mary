@@ -1854,6 +1854,8 @@ def dress_rooms():
             mr = find(f"{who} {part}")["components"]["MeshRenderer"]
             mr.pop("primitive", None)
             mr["mesh"], mr["mesh_index"], mr["lightmapped"] = asset_uuid("models/clutter/soft_block.glb"), 0, False
+        mr = find(f"{who} Pillow")["components"]["MeshRenderer"]
+        mr["mesh"] = asset_uuid("models/clutter/pillow.glb")    # slept on, lumpy (make_clutter pillow_bag)
 
     # --- Tess's room (the back bedroom): her bed made up since 1987, and twelve years of storage.
     piece("Tess's Bed", "old_bed_frame/old_bed_frame.gltf", 180, 6.15, UP, 7.75, 7.20, UP + 1.10, 9.90)

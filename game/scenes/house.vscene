@@ -72067,7 +72067,7 @@
      "cast_shadows": true,
      "visible": true,
      "lightmapped": false,
-     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh": "dc9b810a-d61e-47e6-b776-559c6a18974a",
      "mesh_index": 0
     },
     "Transform": {
@@ -72227,7 +72227,7 @@
      "cast_shadows": true,
      "visible": true,
      "lightmapped": false,
-     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh": "dc9b810a-d61e-47e6-b776-559c6a18974a",
      "mesh_index": 0
     },
     "Transform": {

@@ -360,6 +360,33 @@ def cassette_png(k):
     return out.getvalue()
 
 
+def pillow_bag(n=36, seed=11):
+    """Unit pillow (x, z in -0.5..0.5, y in -0.5..0.5): two quilted halves meeting at a seam."""
+    rng = np.random.default_rng(seed)
+    u = np.linspace(-0.5, 0.5, n)
+    X, Z = np.meshgrid(u, u, indexing="ij")
+    full = np.sqrt(np.clip(1 - np.abs(2 * X) ** 3, 0, 1)) * np.sqrt(np.clip(1 - np.abs(2 * Z) ** 3, 0, 1))
+    lumps = np.zeros_like(X)
+    for _ in range(7):
+        cx, cz, r, a = rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35), rng.uniform(0.08, 0.2), rng.uniform(-0.12, 0.16)
+        lumps += a * np.exp(-((X - cx) ** 2 + (Z - cz) ** 2) / (2 * r * r))
+    dent = 0.35 * np.exp(-((X - 0.06) ** 2 / 0.03 + (Z + 0.04) ** 2 / 0.05))
+    top = np.clip(full * (1 + lumps) - dent * full, 0.02 * full, None) * 0.5
+    bot = -full * (1 + 0.3 * lumps) * 0.42
+    P, I = [], []
+    for k, H in enumerate((top, bot)):
+        base = len(P)
+        P += [[X[i, j], H[i, j] + (0.04 if k == 1 else 0.0), Z[i, j]] for i in range(n) for j in range(n)]
+        for i in range(n - 1):
+            for j in range(n - 1):
+                a, b, c, d = base + i * n + j, base + i * n + j + 1, base + (i + 1) * n + j + 1, base + (i + 1) * n + j
+                I += [[a, b, c], [a, c, d]] if k == 0 else [[a, c, b], [a, d, c]]
+    P = np.array(P, float)
+    P[:, 1] -= (P[:, 1].max() + P[:, 1].min()) / 2
+    P[:, 1] /= (P[:, 1].max() - P[:, 1].min())
+    return P, np.array(I)
+
+
 def second_pass(W):
     """research/17 section 5 item 4, second clutter pass: Mary's rosary, Walter's ashtray, the TV
     listings, the bathroom shelf, the hospice binder, Paul's tapes and paperback, the laundry."""
@@ -473,6 +500,10 @@ def second_pass(W):
     rows = [(-0.5, 0.0, 0.0), (-0.5, 0.42, 0.42), (-0.47, 0.485, 0.485), (-0.38, 0.5, 0.5), (0.30, 0.5, 0.5),
             (0.42, 0.48, 0.48), (0.48, 0.42, 0.42), (0.50, 0.30, 0.30), (0.50, 0.0, 0.0)]
     write(W("soft_block"), [("cloth", [loft(rows, 8.0, 64)], mat("cloth", (1, 1, 1), 0.9))])
+    # A slept-on pillow (R16-4: the pillows were the same tidy cushion as the mattress): a unit
+    # bag, full in the middle and pinched to the seam all round, with uneven lumps in the fill and
+    # the hollow of a head off-centre. Scaled to the pillow box, like soft_block.
+    write(W("pillow"), [("cloth", [pillow_bag()], mat("cloth", (1, 1, 1), 0.9))])
     # The underpads: a pillowed sleeve (a superellipse loft, fuller in the middle of its height)
     # and the printed panel lying on its top.
     sleeve = loft([(0.0, 0.0, 0.0), (0.0, 0.180, 0.155), (0.012, 0.188, 0.163), (0.055, 0.192, 0.167),
