@@ -361,9 +361,33 @@ def body_heightfield(B, verts):
     yy, xx = np.mgrid[-r:r + 1, -r:r + 1] * 0.01
     cone = -1.1 * np.hypot(xx, yy)
     h = ndimage.grey_dilation(h, structure=cone)
+    # A bedspread is not shrink-wrap: the weight hanging over both sides pulls it taut across her,
+    # so in section it bridges from shin to shin (and thigh to thigh) and falls to the mattress in
+    # a long slope, close to the upper convex hull of what is under it. Between the supports it
+    # sags a little (a quarter of the gap, at most 2 cm) rather than following each leg down.
+    hull = np.array([_upper_hull_row(G.x, row) for row in h])
+    gap = hull - h
+    h = hull - np.minimum(0.25 * gap, 0.02)
+    # Along her length it is pulled by the foot hang the same way, more gently.
+    h = np.maximum(h, ndimage.gaussian_filter(h, (3.0, 0.8)))
     h = ndimage.gaussian_filter(h, 1.2) + 0.004
     G.h = np.maximum(h, BED_TOP)
     return G
+
+
+def _upper_hull_row(x, y):
+    """The upper convex hull of the points (x[i], y[i]), sampled back at every x."""
+    hull = []
+    for p in zip(x, y):
+        while len(hull) >= 2:
+            (x1, y1), (x2, y2) = hull[-2], hull[-1]
+            if (x2 - x1) * (p[1] - y1) - (y2 - y1) * (p[0] - x1) >= 0:
+                hull.pop()
+            else:
+                break
+        hull.append(p)
+    hx, hy = zip(*hull)
+    return np.interp(x, hx, hy)
 
 
 def grid_mesh(nu, nv, pos_fn):
