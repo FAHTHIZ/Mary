@@ -37,7 +37,7 @@ with an embedded material (mesh index = part), so build_house.py places one rend
   soap_dish     a white ceramic soap dish with a worn bar of pink soap (0 dish, 1 soap)
   binder        the hospice care binder: a blue three-ring binder with the agency's label, and a
                 ballpoint lying on it (0 binder, 1 label, 2 pen)
-  cassettes     three cassette cases, stacked a little crooked (0 cases, 1 inlay cards)
+  cassettes     three home-dubbed cassettes in their cases, stacked a little crooked, J-cards up
   paperback     a paperback lying open face down (0 cover, 1 pages)
   chux_pack     the hospice's underpads in their plastic sleeve, soft-cornered and a little
                 pillowed, 380 x 110 x 330 mm, with the printed panel on top (0 sleeve, 1 panel)
@@ -335,6 +335,31 @@ def cover_png(kind):
     return out.getvalue()
 
 
+def cassette_png(k):
+    """Paul's tapes, ours: three home-dubbed cassettes, the J-cards in his marker hand."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    R = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"
+    W, H = 330, 210
+    paper = [(232, 226, 205), (205, 216, 230), (236, 214, 200)][k]
+    ink = [(25, 25, 80), (20, 20, 20), (130, 20, 20)][k]
+    title = ["MIX  OCT 98", "DAD'S CAR", "SIDE A: NIGHT"][k]
+    sub = ["drive back to Calder", "WJOB polka hr '79", "do not tape over"][k]
+    im = Image.new("RGB", (W, H), (40, 42, 44))           # the smoked edge
+    d = ImageDraw.Draw(im)
+    d.rectangle([8, 8, W - 9, H - 9], fill=paper)
+    for y in range(70, H - 20, 22):                         # ruled lines
+        d.line([20, y, W - 20, y], fill=(170, 170, 190), width=1)
+    d.text((24, 22), title, font=ImageFont.truetype(R, 30), fill=ink)
+    d.text((26, 74), sub, font=ImageFont.truetype(R, 18), fill=ink)
+    d.rectangle([8, 8, 24, H - 9], fill=tuple(int(c * 0.8) for c in paper))   # the spine fold
+    rng = np.random.default_rng(30 + k)
+    arr = np.asarray(im, float) + rng.normal(0, 2.5, (H, W, 1))
+    out = io.BytesIO()
+    Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
 def second_pass(W):
     """research/17 section 5 item 4, second clutter pass: Mary's rosary, Walter's ashtray, the TV
     listings, the bathroom shelf, the hospice binder, Paul's tapes and paperback, the laundry."""
@@ -406,13 +431,16 @@ def second_pass(W):
         ("pen", [place(tube(0.0042, -0.07, 0.07, seg=12), (0.04, 0.0462, 0.11), swap_xy=True)],
          mat("white ballpoint", (0.82, 0.82, 0.80), 0.35)),
     ])
-    cases, inlays = [], []
+    # The engine alpha-tests blended glTF (cutoff 0.5), so a 45 % clear case vanished and left
+    # three brown cards. Each case is now one glossy box whose top is the J-card seen through
+    # the lid (cassette_png) and whose edges are the smoked hinge and spine.
+    cases = []
     for k in range(3):
-        c = turned(box(0.109, 0.017, 0.070, 0.017 * k), rng.uniform(-8, 8), (rng.uniform(-0.006, 0.006), 0, rng.uniform(-0.004, 0.004)))
-        cases.append(c[:2])
-        inlays.append(turned(box(0.100, 0.0004, 0.062, 0.017 * k + 0.0172), 0, (float(c[0][:, 0].mean()), 0, float(c[0][:, 2].mean())))[:2])
-    write(W("cassettes"), [("cases", cases, mat("clear case", (0.80, 0.82, 0.82), 0.05, alpha=0.45)),
-                           ("inlays", inlays, mat("inlay card", (0.70, 0.50, 0.30), 0.7))])
+        c = turned(box(0.109, 0.017, 0.070, 0.017 * k, uv_side=(0.004, 0.004)), rng.uniform(-8, 8),
+                   (rng.uniform(-0.006, 0.006), 0, rng.uniform(-0.004, 0.004)))
+        cases.append(c)
+    write(W("cassettes"), [(f"case {k + 1}", [c], mat("cassette case", (1, 1, 1), 0.1), cassette_png(k))
+                           for k, c in enumerate(cases)])
     # A paperback open face down: two halves tented 8 degrees off the bed, the page block between.
     halves, pages = [], []
     for sgn in (-1, 1):
@@ -694,7 +722,7 @@ def label_png(kind):
                       else ("ABD PADS", "5 in x 9 in  sterile  20 pads"))
         d.text((W / 2, 74), big, font=ImageFont.truetype(F, 26), fill=(30, 30, 30), anchor="mm")
         d.text((W / 2, 112), small, font=ImageFont.truetype(R, 15), fill=(60, 60, 60), anchor="mm")
-        d.text((W / 2, 140), "Lakeshore Hospice  RM", font=ImageFont.truetype(R, 12), fill=(120, 40, 40), anchor="mm")
+        d.text((W / 2, 140), "Lakeshore Hospice  M. ORRIS", font=ImageFont.truetype(R, 12), fill=(120, 40, 40), anchor="mm")
     arr = np.asarray(im, float) + rng.normal(0, 2.5, (im.size[1], im.size[0], 1))
     out = io.BytesIO()
     Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
