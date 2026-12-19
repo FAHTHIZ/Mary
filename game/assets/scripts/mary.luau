@@ -264,7 +264,8 @@ function Mary:breathe(dt)
     self.breath_t = 60 / per_min * (0.85 + math.random() * 0.3)
     -- The chest under the quilt: a rise over the inhale, a slower fall (shallower as she goes).
     self.rise_t, self.rise_len = 0, math.min(self.breath_t, 3.2)
-    self.rise_depth = ({ restless = 0.0045, normal = 0.004, irregular = 0.003, rattle = 0.0025, agonal = 0.006 })[mode]
+    -- Metres over her lower ribs: shallow and quick when restless, deep heaving gasps when agonal.
+    self.rise_depth = ({ restless = 0.008, normal = 0.009, irregular = 0.007, rattle = 0.006, agonal = 0.013 })[mode]
     self.cycle += 1
     if mode == "irregular" and self.cycle % 9 == 0 then
         self.apnoea = 10 + math.random() * 15
@@ -426,23 +427,46 @@ function Mary:on_event(name, p)
     end
 end
 
+-- One breath's lift as a share of its depth: up over the first 40 % (the inhale), a slower fall.
+function Mary.breath_lift(u)
+    if u < 0 or u >= 1 then return 0 end
+    if u < 0.4 then return math.sin(u / 0.4 * math.pi / 2) end
+    return 0.5 + 0.5 * math.cos((u - 0.4) / 0.6 * math.pi)
+end
+
+-- The "Breath" blend shape (tools/make_mary.py breath_field, D-97): her ribs and belly rise
+-- under the gown, sheet and quilt together; the bedspread's hem and sides stay where they lie.
+Mary.BREATH_DEPTH = 0.012   -- the target's lift at weight 1 (make_mary.py BREATH_DEPTH)
+Mary.BREATH_PARTS = { "Mary Skin", "Mary Gown", "Mary Quilt", "Mary Sheet" }
+
 function Mary:chest_motion(dt)
     if #self.chest == 0 then return end
     local h = 0
     if S.mary.alive and self.rise_len then
         self.rise_t += dt
-        local u = self.rise_t / self.rise_len
-        if u < 1 then h = (self.rise_depth or 0.004) * (if u < 0.4 then math.sin(u / 0.4 * math.pi / 2) else 0.5 + 0.5 * math.cos((u - 0.4) / 0.6 * math.pi)) end
+        h = (self.rise_depth or 0.008) * Mary.breath_lift(self.rise_t / self.rise_len)
     end
     local pull = self.pull or 0
     if math.abs(h - self.rise) < 1e-5 and math.abs(pull - (self.pulled or 0)) < 1e-5 then return end
     self.rise, self.pulled = h, pull
+    if not self.breath_parts then
+        self.breath_parts = {}
+        for _, n in Mary.BREATH_PARTS do
+            local e = scene.find(n)
+            if e and e.valid then table.insert(self.breath_parts, e) end
+        end
+    end
+    local w = h / Mary.BREATH_DEPTH
+    local morphed = #self.breath_parts > 0
+    for _, e in self.breath_parts do
+        if not e:set_morph_weight("Breath", w) then morphed = false end
+    end
     for _, c in self.chest do
-        local p = c.e.position
         -- Her head lies towards -Z: the covers drawn up travel that way, and lift a little over her chest.
         local dz = if c.cover then -pull else 0
         local dy = if c.cover then pull * 0.2 else 0
-        c.e.position = vector.create(p.x, c.y + h + dy, c.z + dz)
+        local lift = if morphed then 0 else h     -- an old mary.glb without the target: the whole part
+        c.e.position = vector.create(c.e.position.x, c.y + lift + dy, c.z + dz)
     end
 end
 

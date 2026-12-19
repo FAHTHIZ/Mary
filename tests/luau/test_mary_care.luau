@@ -53,4 +53,17 @@ function T.intonation_reads_her_state()
     assert(id == "mary_pain" and vol < 1)
 end
 
+function T.a_breath_rises_fast_and_falls_slowly()
+    assert(Mary.breath_lift(0) == 0 and Mary.breath_lift(1) == 0 and Mary.breath_lift(-0.1) == 0)
+    assert(math.abs(Mary.breath_lift(0.4) - 1) < 1e-9, "the top of the breath at 40 %")
+    assert(Mary.breath_lift(0.2) > Mary.breath_lift(0.8), "the fall is slower than the rise")
+    local prev = 1
+    for k = 41, 99 do
+        local v = Mary.breath_lift(k / 100)
+        assert(v <= prev + 1e-12); prev = v
+    end
+    -- At the deepest (agonal) breath the target stays inside its authored range.
+    assert(0.013 / Mary.BREATH_DEPTH <= 1.1)
+end
+
 return T

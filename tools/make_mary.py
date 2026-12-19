@@ -58,8 +58,11 @@ ORIGIN = np.array([0.705, BED_TOP, 1.615])  # mattress top centre (build_house.p
 MATTRESS = dict(x0=0.280, x1=1.130, z0=0.670, z1=2.560)
 HEIGHT = 1.58
 HAIR_SHELLS = 6
+PART_MORPHS = {}  # part name -> {blend shape name: (position deltas, normal deltas)} (the "Breath" target)
 VCOL = {}   # part name -> (V, 4) linear vertex colour, written as COLOR_0
 MORPH_OUT = {}  # blend shape name -> (position deltas, normal deltas) on the Skin part
+BREATH_DEPTH = 0.012   # metres at weight 1: the "Breath" target's peak lift over her ribs
+BREATH_PARTS = ("Skin", "Gown", "Quilt", "Sheet")
 AGE = 67
 
 
@@ -319,6 +322,26 @@ def build_body():
 
 
 # ---- parts ------------------------------------------------------------------------------------
+
+
+def breath_field(P, clav_z):
+    """The "Breath" blend shape (D-97): how far each point rises at the top of a breath, in metres
+    (house space). A dying woman breathes with her ribs and her belly, not with the bedspread:
+    the lift peaks over the lower ribs 16 cm below the clavicles, a second smaller swell over the
+    belly (diaphragm), nothing at the collarbones, the hips or the legs. Across, it fades to
+    nothing 28 cm either side of her midline, so the arms lying on the quilt ride up a little and
+    the quilt's sides and hem do not move. Skin, gown, sheet and quilt share the one field, so no
+    layer moves through another."""
+    P = np.asarray(P, float)
+    u = P[:, 2] - clav_z
+    def bump(x, c, h):
+        t = np.clip(np.abs(x - c) / h, 0, 1)
+        return np.cos(t * np.pi / 2) ** 2
+    wz = np.maximum(bump(u, 0.16, 0.17), 0.7 * bump(u, 0.36, 0.14))
+    wx = bump(P[:, 0] - ORIGIN[0], 0.0, 0.28)
+    d = np.zeros_like(P)
+    d[:, 1] = BREATH_DEPTH * wz * wx
+    return d
 
 
 def smooth01(t):
@@ -1005,14 +1028,16 @@ def write_glb(path, meshes):
         ind = add(np.asarray(tri, np.uint32).reshape(-1), 5125, "SCALAR", 34963)
         prim = {"attributes": attrs, "indices": ind}
         mesh = {"name": name, "primitives": [prim]}
-        if name == "Skin" and MORPH_OUT:
+        targets = dict(MORPH_OUT) if name == "Skin" else {}
+        targets.update(PART_MORPHS.get(name, {}))
+        if targets:
             prim["targets"] = []
-            for tname, (dp, dn) in MORPH_OUT.items():
+            for tname, (dp, dn) in targets.items():
                 moved = np.flatnonzero((np.abs(dp).max(1) > 1e-6) | (np.abs(dn).max(1) > 1e-4))
                 prim["targets"].append({"POSITION": sparse(len(pos), moved, dp, True),
                                         "NORMAL": sparse(len(pos), moved, dn)})
-            mesh["extras"] = {"targetNames": list(MORPH_OUT)}
-            mesh["weights"] = [0.0] * len(MORPH_OUT)
+            mesh["extras"] = {"targetNames": list(targets)}
+            mesh["weights"] = [0.0] * len(targets)
         jm.append(mesh)
         nodes.append({"mesh": k, "name": name})
     gl = {"asset": {"version": "2.0", "generator": "Mary tools/make_mary.py"}, "scene": 0,
@@ -1260,6 +1285,7 @@ def assemble(B, size):
             "face": B.head_rigid(M.eye_mid[None] + [0, -0.03, 0.04])[0].tolist(),
             "hand_L": H[np.flatnonzero(B.w_hand > 0.5)][H[np.flatnonzero(B.w_hand > 0.5), 0] > ORIGIN[0]].mean(0).tolist(),
             "chest": [ORIGIN[0], float(chest(ORIGIN[0], z_edge - 0.02)), float(z_edge - 0.02)],
+            "clav_z": float(clav_z), "breath_depth": BREATH_DEPTH,
             "z_edge": float(z_edge), "origin": ORIGIN.tolist(), "neck_flexion_deg": B.neck_deg,
             "triangles": {k: int(len(r.tri)) for k, r in parts.items()}}
     return parts, info
@@ -1371,6 +1397,11 @@ def main(argv):
     print(f"neck flexion {B.neck_deg:.1f} deg")
     parts, info = assemble(B, a.size)
     order = ["Skin", "Lids", "Gown", "Hair", "Mouth", "Cannula", "Pillow", "Quilt", "Sheet"]
+    PART_MORPHS.clear()
+    for k in BREATH_PARTS:
+        dp = breath_field(parts[k].pos, info["clav_z"])
+        PART_MORPHS[k] = {"Breath": (dp, np.zeros_like(dp))}
+    print("breath: moved vertices", {k: int((PART_MORPHS[k]["Breath"][0][:, 1] > 1e-5).sum()) for k in BREATH_PARTS})
     meshes = [(k, parts[k].pos - ORIGIN, parts[k].nrm, parts[k].tan, parts[k].uv, parts[k].tri) for k in order]
     os.makedirs(MODELS, exist_ok=True)
     write_glb(os.path.join(MODELS, "mary.glb"), meshes)
