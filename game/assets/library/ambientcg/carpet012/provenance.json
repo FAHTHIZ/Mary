@@ -1,0 +1,124 @@
+{
+  "victus_library": 1,
+  "asset": {
+    "provider": "ambientcg",
+    "id": "Carpet012",
+    "name": "Carpet 012",
+    "type": "material",
+    "category": "Carpet",
+    "tags": [
+      "12",
+      "blue",
+      "carpet",
+      "dark",
+      "plain"
+    ],
+    "author": "ambientCG (Lennart Demes)",
+    "description": "A photo texture with PBR maps.",
+    "page_url": "https://ambientcg.com/a/Carpet012",
+    "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Carpet012.png",
+    "licence": {
+      "id": "CC0-1.0",
+      "name": "CC0 1.0 Universal (public domain dedication)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_use": true,
+      "modification": true,
+      "share_alike": false,
+      "redistribute_in_game": true,
+      "notes": "ambientCG assets are CC0. Suggested credit: \"Created using Carpet 012 from ambientCG.com\"."
+    },
+    "variants": [
+      {
+        "id": "1K-JPG",
+        "label": "1K-JPG (10.4 MB)",
+        "bytes": 10927502
+      },
+      {
+        "id": "2K-JPG",
+        "label": "2K-JPG (34.9 MB)",
+        "bytes": 36592838
+      },
+      {
+        "id": "4K-JPG",
+        "label": "4K-JPG (117.3 MB)",
+        "bytes": 122966618
+      },
+      {
+        "id": "8K-JPG",
+        "label": "8K-JPG (389.1 MB)",
+        "bytes": 407961805
+      },
+      {
+        "id": "1K-PNG",
+        "label": "1K-PNG (18.9 MB)",
+        "bytes": 19827728
+      },
+      {
+        "id": "2K-PNG",
+        "label": "2K-PNG (68.5 MB)",
+        "bytes": 71834238
+      },
+      {
+        "id": "4K-PNG",
+        "label": "4K-PNG (253.7 MB)",
+        "bytes": 266019029
+      },
+      {
+        "id": "8K-PNG",
+        "label": "8K-PNG (928.7 MB)",
+        "bytes": 973833838
+      }
+    ],
+    "extra": {
+      "data_type": "Material",
+      "downloads": {
+        "1K-JPG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_1K-JPG.zip",
+          "size": 10927502
+        },
+        "2K-JPG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_2K-JPG.zip",
+          "size": 36592838
+        },
+        "4K-JPG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_4K-JPG.zip",
+          "size": 122966618
+        },
+        "8K-JPG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_8K-JPG.zip",
+          "size": 407961805
+        },
+        "1K-PNG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_1K-PNG.zip",
+          "size": 19827728
+        },
+        "2K-PNG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_2K-PNG.zip",
+          "size": 71834238
+        },
+        "4K-PNG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_4K-PNG.zip",
+          "size": 266019029
+        },
+        "8K-PNG": {
+          "url": "https://ambientcg.com/get?file=Carpet012_8K-PNG.zip",
+          "size": 973833838
+        }
+      }
+    }
+  },
+  "variant": "1K-JPG",
+  "installed_at": "2026-12-19T06:59:45Z",
+  "files": [
+    "Carpet012_1K-JPG_Color.jpg",
+    "Carpet012_1K-JPG_Displacement.jpg",
+    "Carpet012_1K-JPG_NormalGL.jpg",
+    "carpet012_orm.png",
+    "carpet012.vmat"
+  ],
+  "source_urls": [
+    "https://ambientcg.com/get?file=Carpet012_1K-JPG.zip"
+  ],
+  "primary": "carpet012.vmat"
+}

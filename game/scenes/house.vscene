@@ -52035,6 +52035,90 @@
    }
   },
   {
+   "uuid": "b85cfca6-37d8-5350-93b3-504c1fc50f4c",
+   "name": "Hall Carpet",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.55,
+      0.44,
+      0.22,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.98,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      2.7640000000000002,
+      4.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      7.3,
+      0.01200000000000001,
+      1.0999999999999996
+     ]
+    },
+    "Tags": {
+     "tags": "carpet"
+    }
+   }
+  },
+  {
    "uuid": "3ac9e3ec-bf45-50a5-8768-f3372213f8b8",
    "name": "Hall Runner",
    "components": {
@@ -52056,7 +52140,7 @@
     "Transform": {
      "position": [
       3.7,
-      2.7625,
+      2.7715,
       4.75
      ],
      "rotation": [
@@ -52067,7 +52151,7 @@
      ],
      "scale": [
       6.6,
-      0.0029999999999996696,
+      0.0030000000000001137,
       0.5999999999999996
      ]
     }

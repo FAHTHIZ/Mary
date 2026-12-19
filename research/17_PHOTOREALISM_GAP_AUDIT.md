@@ -130,7 +130,8 @@ the 1920s for a mill family, furnished by Mary in the 1950s and 60s, with a 1979
    front room and dining room, stripe in the hall and stairs, at one 20.5 in roll width per
    repeat, between the baseboard and the picture rail, with seams and ageing.
 5. Built-ins: the dining-room china cabinet and the front-room fireplace with a mantel.
-6. 1998 layers: carpet upstairs, storm windows, basement panelling.
+6. PARTLY DONE (D-75): 1998 layers: carpet in the upstairs hall under the runner. Still to do:
+   storm windows, basement panelling.
 7. Light you can see: enable local volumetric fog on lamp cones and the window spill.
 8. Textures: 2K for the surfaces that fill the frame (walls, floors, doors).
 9. Mary's face (R16-6) and Paul's hands and body (R16-7).

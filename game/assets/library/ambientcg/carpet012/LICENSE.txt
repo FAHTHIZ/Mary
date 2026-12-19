@@ -1,0 +1,18 @@
+Carpet 012
+==========
+
+Provider:  ambientcg
+Source:    https://ambientcg.com/a/Carpet012
+Author:    ambientCG (Lennart Demes)
+Licence:   CC0 1.0 Universal (public domain dedication)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/
+Attribution required: no
+
+Credit line:
+  "Carpet 012" by ambientCG (Lennart Demes) (https://ambientcg.com/a/Carpet012), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/)
+
+Notes:
+  ambientCG assets are CC0. Suggested credit: "Created using Carpet 012 from ambientCG.com".
+
+Installed by the VICTUS Studio Asset Store. provenance.json in this folder records the exact
+files and download URLs. Keep this file with the asset.

@@ -43,6 +43,8 @@ Paul.bob_side = 0.008
 local STEP_CLIPS = {
     wood  = { "audio/sfx/step_wood_1.wav", "audio/sfx/step_wood_2.wav", "audio/sfx/step_wood_3.wav", "audio/sfx/step_wood_4.wav" },
     stair = { "audio/sfx/step_creak_1.wav", "audio/sfx/step_creak_2.wav", "audio/sfx/step_creak_3.wav" },
+    -- The hall carpet: the boards under the pad, heard through it (quieter and duller, below).
+    carpet = { "audio/sfx/step_wood_1.wav", "audio/sfx/step_wood_2.wav", "audio/sfx/step_wood_3.wav", "audio/sfx/step_wood_4.wav" },
     stone = { "audio/sfx/step_stone_1.wav", "audio/sfx/step_stone_2.wav", "audio/sfx/step_stone_3.wav" },
 }
 
@@ -176,16 +178,19 @@ function Paul:surface()
     -- From just above the feet (the controller origin), down past the floor surface.
     local hit = physics.raycast(self.entity.position + vector.create(0, 0.3, 0), vector.create(0, -1, 0), 0.6, nil, self.entity)
     if hit and hit.entity and hit.entity:has_tag("stair") then return "stair" end
+    if hit and hit.entity and hit.entity:has_tag("carpet") then return "carpet" end
     if S.room == "cellar" then return "stone" end
     return "wood"
 end
 
 function Paul:footstep()
-    local set = STEP_CLIPS[self:surface()]
+    local surface = self:surface()
+    local set = STEP_CLIPS[surface]
     local clip = set[math.random(1, #set)]
     local p = self.entity.position
-    local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2)
-    audio.play(clip, { volume = vol, pitch = 0.95 + math.random() * 0.1, bus = "Sfx", position = p })
+    local soft = if surface == "carpet" then 0.45 else 1
+    local vol = (if self.crouched then 0.35 else 0.8) * (0.9 + math.random() * 0.2) * soft
+    audio.play(clip, { volume = vol, pitch = (0.95 + math.random() * 0.1) * (if soft < 1 then 0.82 else 1), bus = "Sfx", position = p })
     local hurrying = not self.crouched and Controls.action("hurry")
     Feel.step(self.feel, if self.crouched then 0.4 elseif hurrying then 1.4 else 1)
     events.emit("sound", { kind = if hurrying then "hurry_step" else "step", position = p,

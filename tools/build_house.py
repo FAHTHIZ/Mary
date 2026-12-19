@@ -1524,7 +1524,12 @@ def devotion_and_care():
         else:        # open, standing up off the back hinge
             box(f"Pill Organiser Lid {k + 1}", a, top + 0.02, z1 - 0.004, b, top + 0.075, z1, [0.70, 0.62, 0.80, 1], solid=False, rough=0.3)
     # The plastic runner on the upstairs hall carpet, from her door to the bathroom's.
-    box("Hall Runner", 0.4, UP + 0.003, 4.45, 7.0, UP + 0.006, 5.05, [0.58, 0.55, 0.48, 1], solid=False, rough=0.12)
+    # The 1998 layer (research/17 §5 item 6): harvest-gold cut-pile carpet laid over the oak of
+    # the upstairs hall in the 1970s, and the plastic runner on it. Solid and tagged so his steps
+    # go soft (paul.luau surface "carpet").
+    box("Hall Carpet", 0.0, UP, 4.2, W, UP + 0.012, 5.3, [0.55, 0.44, 0.22, 1], "carpet", rough=0.98, tags=["carpet"])
+    entities[-1]["components"]["MeshRenderer"]["lightmapped"] = False
+    box("Hall Runner", 0.4, UP + 0.012, 4.45, 7.0, UP + 0.015, 5.05, [0.58, 0.55, 0.48, 1], solid=False, rough=0.12)
 
 
 devotion_and_care()
@@ -2300,6 +2305,7 @@ HOUSE_MATS = {
     "concrete": ("polyhaven/concrete_floor/concrete_floor.vmat", 0.35, 0.9, 1.0, 0.6),
     "tile":     ("polyhaven/square_tiles_02/square_tiles_02.vmat", 1.0, 0.35, 1.0, 0.0),
     "lino":     ("mary/lino_1979/lino_1979.vmat", 1 / 1.2192, 0.45, 1.0, 0.0),   # tools/make_lino.py
+    "carpet":   ("ambientcg/carpet012/carpet012.vmat", 1.6, 0.98, 0.7, 0.5),     # the 1970s hall carpet
     "siding":   ("ambientcg/woodsiding008/woodsiding008.vmat", 0.6, 0.8, 1.2, 0.4),
     "brick":    ("ambientcg/bricks085/bricks085.vmat", 0.8, 0.9, 1.0, 0.3),
     # tools/make_wallpaper.py: one texture is one 20.5 in roll width, so the seams fall every 52 cm.

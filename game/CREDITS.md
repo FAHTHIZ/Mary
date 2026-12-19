@@ -7,6 +7,7 @@ Entries marked **attribution required** must stay credited wherever the game is 
 ## ambientcg
 
 - "Bricks 085" by ambientCG (Lennart Demes) (https://ambientcg.com/a/Bricks085), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/) (`assets/library/ambientcg/bricks085`)
+- "Carpet 012" by ambientCG (Lennart Demes) (https://ambientcg.com/a/Carpet012), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/) (`assets/library/ambientcg/carpet012`)
 - "Painted Plaster 017" by ambientCG (Lennart Demes) (https://ambientcg.com/a/PaintedPlaster017), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/) (`assets/library/ambientcg/paintedplaster017`)
 - "Wood 095" by ambientCG (Lennart Demes) (https://ambientcg.com/a/Wood095), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/) (`assets/library/ambientcg/wood095`)
 - "Wood Floor 051" by ambientCG (Lennart Demes) (https://ambientcg.com/a/WoodFloor051), licensed under CC0 1.0 Universal (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/) (`assets/library/ambientcg/woodfloor051`)

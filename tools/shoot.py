@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UP = 0.197 * 14
 CELLAR = -2.16
 SHOTS = {
+    "hall_carpet":  (0.9, UP + 1.55, 4.75, -90, -30),   # the hall carpet and runner, looking east
     # name: (x, y, z, yaw deg (0 faces -z, 90 faces -x, 180 faces +z), pitch deg)
     "marys_room":   (2.6, UP + 1.6, 3.8, 35, -12),
     "hall_up":      (3.5, UP + 1.6, 9.0, 0, -6),
