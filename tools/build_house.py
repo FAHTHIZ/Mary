@@ -163,7 +163,72 @@ def door(name, hinge, along, y0, width=DOOR_W, open_deg=0.0, swing=1):
                   "collide_connected": False},
         "Script": {"script": "scripts/door.luau", "enabled": True, "properties": {"open_deg": open_deg}},
     }
-    return ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
+    leaf = ent(name, comps, pos, scale=scale, tags=["door", "interactable"])
+    door_leaf_detail(name, leaf, along, swing, leaf_w, DOOR_H - 0.02, leaf_t)
+    return leaf
+
+
+def door_leaf_detail(name, leaf, along, swing, w, h, t):
+    """research/17 section 3: a stock 1920s fir door is five-cross-panel (five horizontal
+    panels in a stile-and-rail frame), hung on two ball-tipped butts, with a mortise lock: a
+    knob on a tall escutcheon with a keyhole. The slab stays the collider; these are children of
+    the leaf (they swing with it), with no collider, shadow or lightmap. Offsets are in metres
+    and divided by the leaf's scale because the child inherits it."""
+    STILE, TOP, BOTTOM, MID, LOCK = 0.115, 0.115, 0.24, 0.075, 0.20
+    PROUD = 0.007                     # the frame stands proud of the recessed panels
+    FRAME = [0.33, 0.22, 0.13, 1]
+    BRASS = [0.52, 0.40, 0.21, 1]
+    IRON = [0.16, 0.14, 0.12, 1]
+    sw = (w, h, t) if along == "x" else (t, h, w)
+
+    def child(label, prim, u, y, n, su, sy, sn, color, mat=None, rough=0.55, metal=0.0):
+        # u along the leaf (latch side +), y up from the leaf centre, n out of the face.
+        lp = (u, y, n) if along == "x" else (n, y, u)
+        ls = (su, sy, sn) if along == "x" else (sn, sy, su)
+        mr = {"primitive": prim, "material": MAT.get(mat), "base_color": color, "metallic": metal,
+              "roughness": rough, "cast_shadows": False, "visible": True, "lightmapped": False}
+        ent(f"{name} {label}", {"MeshRenderer": mr},
+            tuple(lp[i] / sw[i] for i in range(3)), scale=tuple(ls[i] / sw[i] for i in range(3)), parent=leaf)
+
+    s_latch = swing        # +u toward the latch edge, in world-axis terms
+    panel_h = (h - TOP - BOTTOM - 4 * MID) / 5
+    rails = [(-h / 2 + BOTTOM / 2, BOTTOM)]
+    y = -h / 2 + BOTTOM
+    for i in range(5):
+        y += panel_h
+        if i < 4:
+            rails.append((y + MID / 2, MID))
+            y += MID
+    rails.append((h / 2 - TOP / 2, TOP))
+    for face in (1, -1):
+        n = face * (t / 2 + PROUD / 2)
+        tag = "Front" if face > 0 else "Back"
+        for side in (-1, 1):
+            child(f"{tag} Stile", "cube", side * (w / 2 - STILE / 2), 0, n, STILE, h, PROUD, FRAME, "planks")
+        for (yc, rh) in rails:
+            child(f"{tag} Rail", "cube", 0, yc, n, w - 2 * STILE, rh, PROUD, FRAME, "planks")
+        # The sticking: a small bead where each panel meets the frame (a shadow line).
+        for i in range(5):
+            yb = -h / 2 + BOTTOM + i * (panel_h + MID)
+            child(f"{tag} Panel Bead", "cube", 0, yb + panel_h - 0.004, face * (t / 2 + 0.002),
+                  w - 2 * STILE, 0.006, 0.004, [0.24, 0.16, 0.10, 1], None, 0.6)
+        # Mortise lock: escutcheon, knob on its shank, and a keyhole below it.
+        ku = s_latch * (w / 2 - 0.065)
+        ky = 0.91 - (h / 2 + 0.005)
+        child(f"{tag} Escutcheon", "cube", ku, ky - 0.035, face * (t / 2 + PROUD + 0.002), 0.048, 0.19, 0.004,
+              BRASS, None, 0.45, 1.0)
+        child(f"{tag} Keyhole", "cube", ku, ky - 0.085, face * (t / 2 + PROUD + 0.0045), 0.008, 0.02, 0.002,
+              [0.02, 0.02, 0.02, 1], None, 0.9)
+        child(f"{tag} Knob Shank", "cube", ku, ky, face * (t / 2 + PROUD + 0.025), 0.016, 0.016, 0.045,
+              BRASS, None, 0.4, 1.0)
+        child(f"{tag} Knob", "sphere", ku, ky, face * (t / 2 + PROUD + 0.055), 0.056, 0.056, 0.046,
+              BRASS, None, 0.32, 1.0)
+    # Two butts on the hinge edge, with their knuckles proud of the face the door swings to.
+    for yh in (h / 2 - 0.18, -h / 2 + 0.28):
+        child("Hinge Knuckle", "cylinder", -s_latch * (w / 2 + 0.006), yh, 0, 0.012, 0.09, 0.012, IRON, None, 0.5, 1.0)
+        for tip in (1, -1):
+            child("Hinge Tip", "sphere", -s_latch * (w / 2 + 0.006), yh + tip * 0.048, 0, 0.012, 0.01, 0.012,
+                  IRON, None, 0.5, 1.0)
 
 
 def fixture(name, x, y, z, kind, drop, kelvin, on):

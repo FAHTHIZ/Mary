@@ -18,6 +18,7 @@ SHOTS = {
     # name: (x, y, z, yaw deg (0 faces -z, 90 faces -x, 180 faces +z), pitch deg)
     "marys_room":   (2.6, UP + 1.6, 3.8, 35, -12),
     "hall_up":      (3.5, UP + 1.6, 9.0, 0, -6),
+    "marys_door":   (2.25, UP + 1.45, 5.2, 8, -14),    # the five-panel leaf, knob and hinges (research/17)
     "bathroom":     (2.2, UP + 1.6, 5.8, 160, -18),
     "stairs":       (3.5, 1.6, 5.2, 0, 22),
     "kitchen":      (5.3, 1.6, 7.2, 90, -12),
