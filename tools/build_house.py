@@ -1933,6 +1933,12 @@ def clutter_pass():
                "Pill Organiser", "Pill Organiser Lid Sunday") + tuple(f"Pill Organiser Lid {k}" for k in range(2, 8)):
         find(nm)["components"]["MeshRenderer"]["visible"] = False
     clutter("Sacred Heart Frame", C + "sacred_heart.glb", (0.0, 1.38, 3.49))
+    # The answering machine and the dressing supplies (make_clutter fourth_pass): the boxes stay
+    # as the interact volumes (the machine's LED is its child) and stop drawing.
+    clutter("Answering Machine Body", C + "answering_machine.glb", (2.325, 0.914, 9.6))
+    clutter("Dressing Supplies Stack", C + "dressing_supplies.glb", (2.75, UP + 1.02, 5.625))
+    for _n in ("Answering Machine", "Dressing Supplies"):
+        find(_n)["components"]["MeshRenderer"]["visible"] = False
     clutter("Parish Calendar Card", C + "parish_calendar.glb", (2.07, 1.25, 10.0), 90)
     clutter("Lunch Pail", C + "lunch_pail.glb", (2.84, 0.0, 9.77), 180)
     clutter("Pill Box", C + "pill_organiser.glb", (0.519, 0.914, 9.63))

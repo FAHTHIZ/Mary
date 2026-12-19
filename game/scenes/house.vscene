@@ -33332,7 +33332,7 @@
      "metallic": 0.0,
      "roughness": 0.85,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -49722,7 +49722,7 @@
      "metallic": 0.0,
      "roughness": 0.85,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Transform": {
@@ -76140,6 +76140,366 @@
       0.0,
       1.38,
       3.49
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "77d4ae25-b850-53b5-b8ae-4f6b783be431",
+   "name": "Answering Machine Body Body",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "368f60c1-870d-41af-bda9-680bfb3f0493",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.325,
+      0.914,
+      9.6
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d03d4d7f-ae27-5579-b4aa-751fb070ad53",
+   "name": "Answering Machine Body Lid",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "368f60c1-870d-41af-bda9-680bfb3f0493",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.325,
+      0.914,
+      9.6
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3cd6b4fc-e7e2-556f-b5c8-be163872f4ec",
+   "name": "Answering Machine Body Keys",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "368f60c1-870d-41af-bda9-680bfb3f0493",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.325,
+      0.914,
+      9.6
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "542ab7d5-d70e-5052-95ba-318f580d96a5",
+   "name": "Answering Machine Body Feet",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "368f60c1-870d-41af-bda9-680bfb3f0493",
+     "mesh_index": 3,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.325,
+      0.914,
+      9.6
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "932e7ddf-8289-5797-b60b-02090198b1ed",
+   "name": "Dressing Supplies Stack Cartons",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "123663f6-8ae6-462f-bdfa-9168904525e1",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.778,
+      5.625
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7a8c3a6b-54a5-512b-8be2-4dafe15f71ae",
+   "name": "Dressing Supplies Stack Gauze Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "123663f6-8ae6-462f-bdfa-9168904525e1",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.778,
+      5.625
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "838e0913-79a1-5567-b6f2-4c815796f860",
+   "name": "Dressing Supplies Stack Abd Label",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "123663f6-8ae6-462f-bdfa-9168904525e1",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.778,
+      5.625
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ae10d8f2-adcd-5ec9-ad51-c0c10928c073",
+   "name": "Dressing Supplies Stack Tape",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "123663f6-8ae6-462f-bdfa-9168904525e1",
+     "mesh_index": 3,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.778,
+      5.625
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2a98681b-0257-5f6e-9a93-943d9e73a973",
+   "name": "Dressing Supplies Stack Saline",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "123663f6-8ae6-462f-bdfa-9168904525e1",
+     "mesh_index": 4,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.75,
+      3.778,
+      5.625
      ],
      "rotation": [
       0,

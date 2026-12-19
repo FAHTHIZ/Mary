@@ -658,6 +658,83 @@ def third_pass(W):
     ])
 
 
+def label_png(kind):
+    """Printed plastic and card, ours. 'machine': the top of a 1990s microcassette answering
+    machine (counter window, keys, speaker grille), turned so it reads from the front;
+    'gauze', 'abd': the hospice supply cartons' fronts."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    rng = np.random.default_rng(10)
+    if kind == "machine":
+        W, H = 500, 400                       # 0.25 x 0.20 m
+        im = Image.new("RGB", (W, H), (26, 26, 28))
+        d = ImageDraw.Draw(im)
+        d.rectangle([24, 24, 250, 170], fill=(14, 14, 16), outline=(60, 60, 62), width=3)     # cassette lid
+        d.rectangle([60, 70, 214, 124], fill=(40, 34, 30))                                     # the tape behind it
+        for cx in (100, 174):
+            d.ellipse([cx - 16, 81, cx + 16, 113], fill=(225, 222, 210))
+        d.rectangle([300, 30, 470, 80], fill=(8, 8, 8), outline=(70, 70, 72), width=2)       # the counter
+        for k in range(14):                                                                    # speaker grille
+            d.line([300, 110 + k * 7, 470, 110 + k * 7], fill=(12, 12, 13), width=3)
+        keys = ["PLAY", "MEMO", "ANNC", "SKIP", "ERASE"]
+        for k, t in enumerate(keys):
+            x = 40 + k * 90
+            d.text((x + 30, 330), t, font=ImageFont.truetype(F, 18), fill=(190, 190, 186), anchor="mm")
+        d.text((136, 200), "TeleMate 1700", font=ImageFont.truetype(R, 20), fill=(150, 150, 150), anchor="mm")
+        im = im.rotate(180)
+    else:
+        W, H = 280, 160
+        im = Image.new("RGB", (W, H), (236, 236, 230))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, W, 30], fill=(30, 70, 140))
+        d.text((W / 2, 15), "MERIDIAN MEDICAL", font=ImageFont.truetype(F, 16), fill=(240, 240, 240), anchor="mm")
+        big, small = (("STERILE GAUZE", "4 in x 4 in  12-ply  25 pads") if kind == "gauze"
+                      else ("ABD PADS", "5 in x 9 in  sterile  20 pads"))
+        d.text((W / 2, 74), big, font=ImageFont.truetype(F, 26), fill=(30, 30, 30), anchor="mm")
+        d.text((W / 2, 112), small, font=ImageFont.truetype(R, 15), fill=(60, 60, 60), anchor="mm")
+        d.text((W / 2, 140), "Lakeshore Hospice  RM", font=ImageFont.truetype(R, 12), fill=(120, 40, 40), anchor="mm")
+    arr = np.asarray(im, float) + rng.normal(0, 2.5, (im.size[1], im.size[0], 1))
+    out = io.BytesIO()
+    Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def fourth_pass(W):
+    """R16-4: the answering machine on the kitchen counter and the hospice dressing supplies on
+    the linen-closet shelf, both still plain boxes."""
+    # The machine: 0.25 x 0.054 x 0.20, front to -z; the printed top, a smoked lid over the
+    # cassette, and five raised keys along the front. The red LED stays the scene's own box.
+    w, h, d = 0.25, 0.054, 0.20
+    keys = [moved(box(0.05, 0.006, 0.018, h), (-w / 2 + 0.031 + k * 0.045, 0, -d / 2 + 0.032)) for k in range(5)]
+    write(W("answering_machine"), [
+        ("body", [box(w, h, d, 0.0, uv_side=(0.995, 0.995))], mat("black plastic", (1, 1, 1), 0.45), label_png("machine")),
+        ("lid", [moved(box(0.112, 0.003, 0.072, h), (0.0612, 0, 0.0515))], mat("smoked lid", (0.03, 0.03, 0.035), 0.08)),
+        ("keys", keys, mat("grey keys", (0.30, 0.30, 0.31), 0.5)),
+        ("feet", [moved(box(0.02, 0.003, 0.02, -0.003), (sx * 0.1, 0, sz * 0.08)) for sx in (-1, 1) for sz in (-1, 1)],
+         mat("rubber", (0.02, 0.02, 0.02), 0.9)),
+    ])
+    # The supplies: two cartons with their printed fronts to -z, a roll of paper tape on its side,
+    # and a saline bottle. 0.3 x 0.1 x 0.25 m of shelf.
+    def carton(cw, ch, cd, at, kind):
+        b = moved(box(cw, ch, cd, 0.0), at)
+        f = face_x(cw - 0.002, ch - 0.002, 0.0, 0.001)
+        f = turned(f, 90, (at[0], at[1], at[2] - cd / 2 - 0.0008))
+        return b, f, kind
+    c1 = carton(0.14, 0.085, 0.10, (-0.07, 0.0, -0.04), "gauze")
+    c2 = carton(0.13, 0.06, 0.09, (-0.065, 0.085, -0.035), "abd")
+    write(W("dressing_supplies"), [
+        ("cartons", [c1[0], c2[0]], mat("white card", (0.86, 0.86, 0.82), 0.8)),
+        ("gauze label", [c1[1]], mat("printed card", (1, 1, 1), 0.7), label_png("gauze")),
+        ("abd label", [c2[1]], mat("printed card", (1, 1, 1), 0.7), label_png("abd")),
+        ("tape", [place(tube(0.025, -0.0125, 0.0125, seg=24), (0.065, 0.025, -0.06), swap_xy=False, tilt=(90, 90))],
+         mat("paper tape", (0.88, 0.86, 0.80), 0.85)),
+        ("saline", [place(tube(0.022, 0.0, 0.11, seg=24), (0.11, 0, 0.05)), place(tube(0.009, 0.11, 0.13, seg=16), (0.11, 0, 0.05))],
+         mat("saline bottle", (0.80, 0.84, 0.86), 0.3)),
+    ])
+
+
 def tube_x(r, length, seg=10):
     """A thin rod along +x from 0 to length (a nail)."""
     t = np.linspace(0, 2 * np.pi, seg, endpoint=False)
@@ -740,6 +817,7 @@ def main():
     ])
     second_pass(W)
     third_pass(W)
+    fourth_pass(W)
 
 
 if __name__ == "__main__":

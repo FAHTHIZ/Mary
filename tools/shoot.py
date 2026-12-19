@@ -17,6 +17,8 @@ CELLAR = -2.16
 SHOTS = {
     # R16-8, windows that look out: 1416 through the front-room west window, the street from Mary's
     # front window, and the street itself (the Buick, the parkway elm, 1416's porch light).
+    "answering_machine": (2.33, 1.40, 9.05, 180, -48),   # the machine on the counter (R16-4)
+    "dressing_supplies": (2.75, UP + 1.35, 4.95, 180, -28),  # the linen-closet shelf
     "west_window":  (1.2, 1.5, 2.4, 90, 0),
     "street_window": (1.5, UP + 1.5, 0.9, 0, -6),
     "street":       (6.0, 1.2, -6.0, 75, 2),
