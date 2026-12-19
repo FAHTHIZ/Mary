@@ -6,11 +6,11 @@
     1,
     1
   ],
-  "base_color_texture": "ea9a3584-aa79-4542-a2ba-74c1d7bf93a7",
+  "base_color_texture": "319d1abc-6681-461e-90f5-dfac010d6853",
   "metallic": 0,
   "roughness": 0.78,
-  "metallic_roughness_texture": "2873b980-8d65-4b2b-ac34-392889b69dd1",
-  "normal_texture": "0e687cfa-bf7d-4bdb-b92e-a9f376dab24b",
+  "metallic_roughness_texture": "6db7f04a-0443-401a-8136-a2b429b3fa31",
+  "normal_texture": "d1ec32bb-12be-4ea2-ab6e-01c82239a0e3",
   "normal_scale": 1.0,
   "emissive": [
     0,

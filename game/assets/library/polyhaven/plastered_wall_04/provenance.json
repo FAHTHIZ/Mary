@@ -52,23 +52,23 @@
       }
     ],
     "extra": {
-      "downloads": 83715
+      "downloads": 83814
     }
   },
-  "variant": "",
-  "installed_at": "2026-12-18T00:50:12Z",
+  "variant": "2k",
+  "installed_at": "2026-12-19T07:07:45Z",
   "files": [
-    "plastered_wall_04_color_1k.jpg",
-    "plastered_wall_04_height_1k.jpg",
-    "plastered_wall_04_normal_1k.jpg",
-    "plastered_wall_04_orm_1k.jpg",
+    "plastered_wall_04_color_2k.jpg",
+    "plastered_wall_04_height_2k.jpg",
+    "plastered_wall_04_normal_2k.jpg",
+    "plastered_wall_04_orm_2k.jpg",
     "plastered_wall_04.vmat"
   ],
   "source_urls": [
-    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_diff_1k.jpg",
-    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_nor_gl_1k.jpg",
-    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_arm_1k.jpg",
-    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_disp_1k.jpg"
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_04/plastered_wall_04_diff_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_04/plastered_wall_04_nor_gl_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_04/plastered_wall_04_arm_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_04/plastered_wall_04_disp_2k.jpg"
   ],
   "primary": "plastered_wall_04.vmat"
 }

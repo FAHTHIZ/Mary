@@ -154,17 +154,17 @@
       }
     }
   },
-  "variant": "",
-  "installed_at": "2026-12-18T00:49:39Z",
+  "variant": "2K-JPG",
+  "installed_at": "2026-12-19T07:07:54Z",
   "files": [
-    "Wood095_1K-JPG_Color.jpg",
-    "Wood095_1K-JPG_Displacement.jpg",
-    "Wood095_1K-JPG_NormalGL.jpg",
+    "Wood095_2K-JPG_Color.jpg",
+    "Wood095_2K-JPG_Displacement.jpg",
+    "Wood095_2K-JPG_NormalGL.jpg",
     "wood095_orm.png",
     "wood095.vmat"
   ],
   "source_urls": [
-    "https://ambientcg.com/get?file=Wood095_1K-JPG.zip"
+    "https://ambientcg.com/get?file=Wood095_2K-JPG.zip"
   ],
   "primary": "wood095.vmat"
 }

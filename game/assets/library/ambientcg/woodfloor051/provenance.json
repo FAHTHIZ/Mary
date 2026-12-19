@@ -118,17 +118,17 @@
       }
     }
   },
-  "variant": "",
-  "installed_at": "2026-12-18T00:48:28Z",
+  "variant": "2K-JPG",
+  "installed_at": "2026-12-19T07:07:29Z",
   "files": [
-    "WoodFloor051_1K-JPG_Color.jpg",
-    "WoodFloor051_1K-JPG_Displacement.jpg",
-    "WoodFloor051_1K-JPG_NormalGL.jpg",
+    "WoodFloor051_2K-JPG_Color.jpg",
+    "WoodFloor051_2K-JPG_Displacement.jpg",
+    "WoodFloor051_2K-JPG_NormalGL.jpg",
     "woodfloor051_orm.png",
     "woodfloor051.vmat"
   ],
   "source_urls": [
-    "https://ambientcg.com/get?file=WoodFloor051_1K-JPG.zip"
+    "https://ambientcg.com/get?file=WoodFloor051_2K-JPG.zip"
   ],
   "primary": "woodfloor051.vmat"
 }

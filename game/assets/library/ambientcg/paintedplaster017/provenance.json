@@ -144,17 +144,17 @@
       }
     }
   },
-  "variant": "",
-  "installed_at": "2026-12-18T00:49:01Z",
+  "variant": "2K-JPG",
+  "installed_at": "2026-12-19T07:08:02Z",
   "files": [
-    "PaintedPlaster017_1K-JPG_Color.jpg",
-    "PaintedPlaster017_1K-JPG_Displacement.jpg",
-    "PaintedPlaster017_1K-JPG_NormalGL.jpg",
+    "PaintedPlaster017_2K-JPG_Color.jpg",
+    "PaintedPlaster017_2K-JPG_Displacement.jpg",
+    "PaintedPlaster017_2K-JPG_NormalGL.jpg",
     "paintedplaster017_orm.png",
     "paintedplaster017.vmat"
   ],
   "source_urls": [
-    "https://ambientcg.com/get?file=PaintedPlaster017_1K-JPG.zip"
+    "https://ambientcg.com/get?file=PaintedPlaster017_2K-JPG.zip"
   ],
   "primary": "paintedplaster017.vmat"
 }
