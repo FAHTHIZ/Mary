@@ -1,0 +1,75 @@
+name: Stills
+
+# Renders tools/shoot.py stills on free GitHub-hosted runners (software Vulkan, lavapipe),
+# one job per shot so they run side by side. Uses the latest VICTUS Linux release build.
+# Run: gh workflow run stills.yml -f shots=rosary,binder -f lights_on=true
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "Comma-separated shot names from tools/shoot.py"
+        required: true
+      lights_on:
+        description: "Pass --lights-on"
+        type: boolean
+        default: true
+      ref:
+        description: "Branch or commit to render (default main)"
+        default: "main"
+      quality:
+        description: "low, medium, high, ultra (empty = project setting)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shots: ${{ steps.p.outputs.shots }}
+    steps:
+      - id: p
+        run: echo "shots=$(python3 -c "import json,sys; print(json.dumps([s.strip() for s in sys.argv[1].split(',') if s.strip()]))" '${{ inputs.shots }}')" >> "$GITHUB_OUTPUT"
+
+  shoot:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shot: ${{ fromJSON(needs.plan.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install Mesa lavapipe and xvfb
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq mesa-vulkan-drivers libvulkan1 libgles2 libegl1 xvfb python3-numpy python3-pil
+      - name: VICTUS (latest Linux release build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/FAHTHIZ/VICTUS/actions/artifacts?name=release-linux-x86_64&per_page=10" --jq '[.artifacts[]|select(.expired==false)][0].id')
+          gh api "repos/FAHTHIZ/VICTUS/actions/artifacts/$id/zip" > victus.zip
+          mkdir -p "$RUNNER_TEMP/victus" && unzip -q victus.zip -d "$RUNNER_TEMP/victus"
+          cd "$RUNNER_TEMP/victus"
+          for t in *.tar.gz *.tar.xz *.tgz; do [ -f "$t" ] && tar xf "$t"; done
+          bin=$(find "$RUNNER_TEMP/victus" -type f -name victus -perm -u+x | head -1)
+          echo "VICTUS=$bin" >> "$GITHUB_ENV"
+          "$bin" --version || true
+      - name: Import and shoot
+        run: |
+          "$VICTUS" import game
+          args=(--victus "$VICTUS" --only "${{ matrix.shot }}")
+          [ "${{ inputs.lights_on }}" = "true" ] && args+=(--lights-on)
+          [ -n "${{ inputs.quality }}" ] && args+=(--quality "${{ inputs.quality }}")
+          xvfb-run -a python3 tools/shoot.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still-${{ matrix.shot }}
+          path: /tmp/mary_shots/*.png
+          retention-days: 7
