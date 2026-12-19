@@ -5404,7 +5404,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5488,7 +5488,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5572,7 +5572,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5656,7 +5656,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5740,7 +5740,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5824,7 +5824,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5908,7 +5908,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -5992,7 +5992,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6076,7 +6076,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6160,7 +6160,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6244,7 +6244,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6328,7 +6328,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6412,7 +6412,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6496,7 +6496,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -6580,7 +6580,7 @@
      "metallic": 0.0,
      "roughness": 0.02,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -36476,42 +36476,6 @@
    }
   },
   {
-   "uuid": "4c7099bd-9bb6-5711-a249-58d7089c25c6",
-   "name": "Ice Storm Night",
-   "components": {
-    "Light": {
-     "type": "directional",
-     "color": [
-      0.5,
-      0.55,
-      0.7,
-      1
-     ],
-     "intensity": 0.02,
-     "range": 10,
-     "shadows": false
-    },
-    "Transform": {
-     "position": [
-      0,
-      20,
-      0
-     ],
-     "rotation": [
-      -0.5,
-      0.0,
-      0.0,
-      0.866
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
    "uuid": "2354ec42-4779-5649-af94-a027ecdd8d96",
    "name": "Porch",
    "components": {
@@ -37175,7 +37139,7 @@
      "metallic": 0.0,
      "roughness": 0.05,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -37222,9 +37186,9 @@
     },
     "Transform": {
      "position": [
-      -3.55,
-      0.10999999999999999,
-      -10.5
+      -3.5,
+      0.09500000000000003,
+      -10.524999999999999
      ],
      "rotation": [
       0,
@@ -37233,9 +37197,9 @@
       1
      ],
      "scale": [
-      1.9,
-      1.42,
-      3.0
+      5.08,
+      1.3900000000000001,
+      1.8499999999999996
      ]
     },
     "Tags": {
@@ -37259,7 +37223,7 @@
      "metallic": 0.0,
      "roughness": 0.85,
      "cast_shadows": true,
-     "visible": true,
+     "visible": false,
      "lightmapped": true
     },
     "Collider": {
@@ -37611,18 +37575,18 @@
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
-     "material": null,
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
      "base_color": [
-      0.5,
-      0.5,
-      0.48,
+      1.6,
+      1.6,
+      1.6,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.35,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": true
+     "lightmapped": false
     },
     "Collider": {
      "shape": "box",
@@ -37690,23 +37654,2638 @@
    }
   },
   {
-   "uuid": "5d26d539-071f-5f7e-9710-ca2eabc9d9ef",
-   "name": "Neighbour House 1420",
+   "uuid": "eff111a1-0640-5e62-bfcc-b04b08192f1b",
+   "name": "Roof 1416 Shingles",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "2d26e0d3-3e9d-432e-9cb3-6ad9d41fb631",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -6.75,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cf45cfb7-f798-53f3-838f-53f3e0f3b76b",
+   "name": "Roof 1416 Fascia",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "2d26e0d3-3e9d-432e-9cb3-6ad9d41fb631",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -6.75,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8c86b8a3-fc63-5d63-9331-4b472064cf50",
+   "name": "Neighbour House 1416 Window E 2.0 0.3",
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.45,
-      0.46,
-      0.5,
+      0.015,
+      0.017,
+      0.02,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.05,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "afd6bc81-48c4-54c5-beb4-b43e124ecacb",
+   "name": "Neighbour House 1416 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "724490ba-cf52-582e-90d7-de87e50d417c",
+   "name": "Neighbour House 1416 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d8746582-f351-5b1b-9b94-0e9c8ea9115b",
+   "name": "Neighbour House 1416 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a99ec8e5-e862-583b-8161-83cfe36bc75d",
+   "name": "Neighbour House 1416 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8e9b6c70-f281-5c49-afa3-d9189947e156",
+   "name": "Neighbour House 1416 Window E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "37bd741c-c7b4-5875-9005-b9c2d67b8341",
+   "name": "Neighbour House 1416 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "96d6ed82-513b-52e8-bfac-cc617f49db14",
+   "name": "Neighbour House 1416 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "25cea877-64fd-53b1-9408-5a28e1a4262c",
+   "name": "Neighbour House 1416 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a9382f5c-55f2-51ce-825c-54e94691e94a",
+   "name": "Neighbour House 1416 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "079b1170-5923-58fb-9aa0-1554eb0b1853",
+   "name": "Neighbour House 1416 Window E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d56a369e-8bf0-55ca-b8f0-949c94e4624c",
+   "name": "Neighbour House 1416 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "61724c35-5fbc-544a-9c4d-7bd61975848a",
+   "name": "Neighbour House 1416 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4e11b590-16bd-556b-8b5e-50eac3cc0c9d",
+   "name": "Neighbour House 1416 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "59edae6a-b034-5b58-8e13-e344c2989db0",
+   "name": "Neighbour House 1416 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "de78b623-3ede-5f58-a7d9-43d4cb8b1b19",
+   "name": "Neighbour House 1416 Window E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "19ebc9bc-3ad0-573f-ac80-67a7efdf5eee",
+   "name": "Neighbour House 1416 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dbf3bae3-b408-5cb5-a85e-3b4ab9defa62",
+   "name": "Neighbour House 1416 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d9cb30fc-16ad-5591-9927-29ce2fd54a88",
+   "name": "Neighbour House 1416 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fb2146de-59e1-542b-8932-de433ba021c0",
+   "name": "Neighbour House 1416 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1de4ea84-d581-5f7b-81e7-c2fafe10a755",
+   "name": "Neighbour House 1416 Window E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "39d05d57-8020-5270-b596-0d1c12051b7f",
+   "name": "Neighbour House 1416 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "32da6d0f-0345-551d-a9ea-2026412ce20a",
+   "name": "Neighbour House 1416 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a6ce925e-599a-51e6-9a4e-71df97bebc8d",
+   "name": "Neighbour House 1416 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b732c100-3be2-57d7-9d97-04265319c577",
+   "name": "Neighbour House 1416 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b113bf8e-3275-5795-848a-2bd674db6167",
+   "name": "Neighbour House 1416 Window E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.9850000000000003,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.029999999999999805,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b8de42e0-3022-5e62-b19f-9d1b1df9182b",
+   "name": "Neighbour House 1416 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "75c495e2-a005-50ea-8e48-90235152254c",
+   "name": "Neighbour House 1416 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9618aeb2-6d16-5665-9cd8-6cf676525b59",
+   "name": "Neighbour House 1416 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9ad2ea71-6d5e-570e-ba08-7f1b13a605c6",
+   "name": "Neighbour House 1416 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -2.975,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999982,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c7eaa615-15c2-5815-ab76-960aa8dbb8b8",
+   "name": "Neighbour House 1416 Window W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "78989b53-5f7e-529d-a1ef-50035679c288",
+   "name": "Neighbour House 1416 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "29122d49-34a3-5471-bcc5-540a1393fc17",
+   "name": "Neighbour House 1416 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1f47ed0f-43df-5154-a276-5d07db938267",
+   "name": "Neighbour House 1416 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15e6c7c5-a770-540c-a937-226df9f10cda",
+   "name": "Neighbour House 1416 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7bef4bc0-ab66-558f-8e3c-fb3135bebf05",
+   "name": "Neighbour House 1416 Window W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dee7ab7e-d975-5972-96bc-83e208c06cb5",
+   "name": "Neighbour House 1416 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "395e8fd5-8901-57ce-86cf-23036c377651",
+   "name": "Neighbour House 1416 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f13c7652-b112-5499-98af-2f9a93ce1c95",
+   "name": "Neighbour House 1416 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3821c688-31df-528d-b789-d0d0afa5ef69",
+   "name": "Neighbour House 1416 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "55b01b1f-4260-5749-939c-55c720f012c5",
+   "name": "Neighbour House 1416 Window W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c325b4bf-0d9b-5487-85d5-56b2cf06f5d8",
+   "name": "Neighbour House 1416 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d0bf5205-c4a4-54ac-beab-ed0014466d72",
+   "name": "Neighbour House 1416 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "17a63e4b-9c48-544f-b70a-216970851ba0",
+   "name": "Neighbour House 1416 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "efd950e7-5d9e-5d4d-93f6-60979eb587e5",
+   "name": "Neighbour House 1416 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "58ca54ca-8f54-500b-9b96-07df0ca32502",
+   "name": "Neighbour House 1416 Window W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c25cd0ee-d41e-5dd4-873b-d810e97a1bbb",
+   "name": "Neighbour House 1416 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "402bf0e5-2ea5-5773-b3ae-19d82dccf5e0",
+   "name": "Neighbour House 1416 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "67963666-3f09-53df-a4be-65c6ae93f215",
+   "name": "Neighbour House 1416 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4216a70a-9fcd-5670-8fbe-5b9153d425d6",
+   "name": "Neighbour House 1416 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "30bd5fc5-ae6d-59e4-a676-8752615ec55c",
+   "name": "Neighbour House 1416 Window W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b51422bc-9e05-5d6f-bfb7-b4e47ed6fde7",
+   "name": "Neighbour House 1416 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5db07a1e-e437-5cfe-89dc-17bc65813c46",
+   "name": "Neighbour House 1416 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8e29122b-e116-5ed9-b026-0e20ea1ea151",
+   "name": "Neighbour House 1416 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c8ff47e6-13e7-50e6-b565-b6bb539aa8cf",
+   "name": "Neighbour House 1416 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "62c41bff-f9dc-59b0-a86a-32da9dd5cd98",
+   "name": "Neighbour House 1416 Window W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.515,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e46ddb07-fd4a-5f34-b12b-0727536a13c0",
+   "name": "Neighbour House 1416 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "58a603ec-8b65-5a74-8248-e72385468ae2",
+   "name": "Neighbour House 1416 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f91fa650-0989-5c21-9553-ecc05a40e35e",
+   "name": "Neighbour House 1416 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5819dd7a-785c-51ef-a789-9d2acd4ed0da",
+   "name": "Neighbour House 1416 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -10.525,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8a5cb165-3d7d-5023-ac5c-413181912382",
+   "name": "Neighbour House 1416 Window S -8.35 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -8.35,
+      0.9500000000000001,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.3,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9a4d6a44-5e33-5650-8860-3b224715949f",
+   "name": "Neighbour House 1416 Window S -8.35 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -8.35,
+      3.65,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.2999999999999998,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7d2a68ed-87f9-5436-97d5-7255899cae33",
+   "name": "Neighbour House 1416 Window S -5.95 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -5.95,
+      0.9500000000000001,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.3,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f4122949-7565-50ec-b192-7bca97a57b2b",
+   "name": "Neighbour House 1416 Window S -5.95 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -5.95,
+      3.65,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.2999999999999998,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b7f36918-b281-5ebb-a3ee-585e75a6e890",
+   "name": "Neighbour House 1416 Front Door",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.22,
+      0.1,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      -6.75,
+      0.625,
+      -0.02
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9000000000000004,
+      2.05,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5d26d539-071f-5f7e-9710-ca2eabc9d9ef",
+   "name": "Neighbour House 1420",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.6,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
     },
     "Collider": {
      "shape": "box",
@@ -37774,23 +40353,2560 @@
    }
   },
   {
-   "uuid": "425c1f7e-e514-5b03-8fd2-f904dc0ad9dd",
-   "name": "Pruitt House 1422",
+   "uuid": "f42d6822-d4f7-5a58-87c7-2dda636e7108",
+   "name": "Roof 1420 Shingles",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "17e97fba-ce8a-4008-8c93-b22a14ec6c47",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      11.25,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6dad31be-757b-5fa4-b5a9-1759f72cd0d8",
+   "name": "Roof 1420 Fascia",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "17e97fba-ce8a-4008-8c93-b22a14ec6c47",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      11.25,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "873b20af-0d00-5844-b1b4-d047d82d9f58",
+   "name": "Neighbour House 1420 Window E 2.0 0.3",
    "components": {
     "MeshRenderer": {
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.52,
-      0.48,
-      0.42,
+      0.015,
+      0.017,
+      0.02,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.85,
+     "roughness": 0.05,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "615c6a72-8bb7-5536-acc4-3c961716263d",
+   "name": "Neighbour House 1420 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ef298437-0a80-5a13-acf4-89737a35e1a8",
+   "name": "Neighbour House 1420 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "19622191-fd29-5743-b41e-627963c09a60",
+   "name": "Neighbour House 1420 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1494b1ea-2ca1-546e-993b-e29587468da2",
+   "name": "Neighbour House 1420 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cd90b568-c78e-5ac2-9eac-42e398f489e2",
+   "name": "Neighbour House 1420 Window E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c2f3d629-5e67-5387-978f-c972f3bab090",
+   "name": "Neighbour House 1420 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "103c0324-18b3-5d5a-b93c-063bc605bab6",
+   "name": "Neighbour House 1420 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "75262782-77c5-56f9-ab00-6d9d9dd89277",
+   "name": "Neighbour House 1420 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4c61bec7-43b9-5eb9-a515-6306e12b990b",
+   "name": "Neighbour House 1420 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ad38032f-9c9b-54ac-a677-7abe139d65fb",
+   "name": "Neighbour House 1420 Window E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3369c3ca-a97f-52c0-9197-fb72cbd5ca63",
+   "name": "Neighbour House 1420 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "183bd3c8-c972-515a-9bf3-ff164cd2c043",
+   "name": "Neighbour House 1420 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b529a4cd-5812-56b2-9379-b51fe9876889",
+   "name": "Neighbour House 1420 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0f58e5c4-59c1-545d-9949-162664819a4f",
+   "name": "Neighbour House 1420 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "60d5b83e-26c0-5056-9577-b385d1710430",
+   "name": "Neighbour House 1420 Window E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5e902420-9130-5a5f-b87e-632b0bdfc636",
+   "name": "Neighbour House 1420 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "477ffb3a-6884-5708-acce-5a41b10f3fb3",
+   "name": "Neighbour House 1420 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ef86077-778e-5023-adac-5bd636439e32",
+   "name": "Neighbour House 1420 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8d4ebb8a-1940-55d7-ae46-02b969aecb10",
+   "name": "Neighbour House 1420 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ae5c50af-c3af-532f-af1f-20f8b263bab7",
+   "name": "Neighbour House 1420 Window E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5c51402d-2601-5c5f-b2f9-9bd676b4c2ca",
+   "name": "Neighbour House 1420 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b4599c3b-2597-52c5-b717-258790783c1b",
+   "name": "Neighbour House 1420 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0a6b1809-b8e1-5325-96d7-972ad0e8b607",
+   "name": "Neighbour House 1420 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "67bbf234-055b-58eb-ab47-cdf8c6f8c4a7",
+   "name": "Neighbour House 1420 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3fc1ebf0-64e1-51b3-9bf6-715618eb3dff",
+   "name": "Neighbour House 1420 Window E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.015,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "22747680-5a6a-58fb-8c99-17bdc28755b7",
+   "name": "Neighbour House 1420 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "11afb46f-bb60-5395-8736-b5507d2b80ee",
+   "name": "Neighbour House 1420 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0b758ed6-46fe-5080-bff3-a40e5a466ae7",
+   "name": "Neighbour House 1420 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "33de2ba3-f021-5238-b027-543e793325c5",
+   "name": "Neighbour House 1420 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.025,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "84a323c3-4015-523e-9972-0d0e24793d99",
+   "name": "Neighbour House 1420 Window W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b9e63a76-db58-57b9-afdd-ddb45e5618a2",
+   "name": "Neighbour House 1420 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5d4248fa-eb9c-577e-8b25-8e91cfce9d48",
+   "name": "Neighbour House 1420 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "246d9f65-c452-59f7-ae8f-6499087840c6",
+   "name": "Neighbour House 1420 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5c544aca-a785-5928-8f40-63dd308b9c79",
+   "name": "Neighbour House 1420 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5d136464-cc94-54d7-8886-bb69e6b18217",
+   "name": "Neighbour House 1420 Window W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "34392de9-49ce-5a15-aed6-d91291b9e584",
+   "name": "Neighbour House 1420 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "48b35efe-5d11-5dff-9b0a-8aabd40323c2",
+   "name": "Neighbour House 1420 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "56bb4816-6452-5ee1-8460-9b7f105fcaa7",
+   "name": "Neighbour House 1420 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a6578cc7-cc21-5b96-97f4-fbc4d7cef7a1",
+   "name": "Neighbour House 1420 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cc285968-1831-518b-ad98-d856874827b2",
+   "name": "Neighbour House 1420 Window W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ec754ff4-2254-577b-8ddc-d97c4561a910",
+   "name": "Neighbour House 1420 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d88a2e2-eb97-5d35-850f-db2d3b887d21",
+   "name": "Neighbour House 1420 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d6f1d5b-4f3d-50e9-aebf-615795d171e3",
+   "name": "Neighbour House 1420 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "33858119-cf89-5601-beb7-8ea0a24a45b6",
+   "name": "Neighbour House 1420 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9381641c-c651-59f5-a22a-1dcba59a7f83",
+   "name": "Neighbour House 1420 Window W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cb443cd6-2718-55df-815e-f1dd0cdcaf67",
+   "name": "Neighbour House 1420 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aeef5c92-a0b0-5988-bc26-8fa4db55ea63",
+   "name": "Neighbour House 1420 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1c986d39-5f0c-517e-a522-920ce6c37081",
+   "name": "Neighbour House 1420 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ebdea73d-de94-52da-95eb-dc9d53648c9a",
+   "name": "Neighbour House 1420 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15c5e048-ea21-5f37-b0c5-040cbb166e78",
+   "name": "Neighbour House 1420 Window W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cac7a8b9-4ab3-556d-9960-83fde71bd334",
+   "name": "Neighbour House 1420 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ee614ea7-5805-597f-bfc4-1a8cb03f4457",
+   "name": "Neighbour House 1420 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dceb150f-25b8-5bae-9e8d-d6ca16e9ec96",
+   "name": "Neighbour House 1420 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "22936920-8530-5cb1-9902-e786fdf1b381",
+   "name": "Neighbour House 1420 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "df6b144b-4958-5405-a518-d09862b7d6e9",
+   "name": "Neighbour House 1420 Window W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.485,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "190d07e0-76fd-545e-81a6-72ca98ebbf10",
+   "name": "Neighbour House 1420 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aa4db3e9-da8e-5ae8-adef-77c6e4a18496",
+   "name": "Neighbour House 1420 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "885cd87b-d115-5379-a778-8993a9b7829f",
+   "name": "Neighbour House 1420 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3dbbdbd9-068a-5844-863b-697b65d70e50",
+   "name": "Neighbour House 1420 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      9.475,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2d67a16d-c5e4-54c5-bb8d-35615ee9737f",
+   "name": "Neighbour House 1420 Window S 10.85 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      10.85,
+      0.9500000000000001,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.3,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2ae6716d-e6ce-57c9-806f-2afc0951fab3",
+   "name": "Neighbour House 1420 Window S 10.85 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      10.85,
+      3.65,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.2999999999999998,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "541b586a-0b44-57b7-b19a-96e8ca013229",
+   "name": "Neighbour House 1420 Front Door",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.22,
+      0.1,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      12.3,
+      0.625,
+      -0.02
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9000000000000004,
+      2.05,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "425c1f7e-e514-5b03-8fd2-f904dc0ad9dd",
+   "name": "Pruitt House 1422",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "990540ec-f0f6-535d-8f50-6f8e16c9437b",
+     "base_color": [
+      1.6,
+      1.6,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
     },
     "Collider": {
      "shape": "box",
@@ -37854,6 +42970,3277 @@
     },
     "Tags": {
      "tags": "boundary pruitt"
+    }
+   }
+  },
+  {
+   "uuid": "81fd0d15-a705-5ba7-a2f1-de14764aa8e4",
+   "name": "Roof 1422 Shingles",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "24518260-1826-4414-a6ad-9125508c3e76",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      15.2,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "de25271e-ca19-57ca-ad8b-6733e8cac9e3",
+   "name": "Roof 1422 Fascia",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "24518260-1826-4414-a6ad-9125508c3e76",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      15.2,
+      5.5,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "64e98d5b-270c-52aa-84b9-b2f5835b572f",
+   "name": "Pruitt House 1422 Window E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "16449b1c-08c3-53d6-bca1-a5690b96f8d3",
+   "name": "Pruitt House 1422 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9bb0a3d2-ad2b-5130-bbd5-f1db5917c51d",
+   "name": "Pruitt House 1422 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "723b5d42-ecff-58c5-b5ee-c28ecce800ac",
+   "name": "Pruitt House 1422 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4e3d021a-becb-5460-b2f4-3d28c9eccc86",
+   "name": "Pruitt House 1422 Casing E 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6f7e9600-27e2-5694-bbb4-1a3e82908ebd",
+   "name": "Pruitt House 1422 Window E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f4bbaa69-3ccf-5c57-a79b-fb765f6f9928",
+   "name": "Pruitt House 1422 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "239cbdae-9f4b-53b5-b628-86eba355ba24",
+   "name": "Pruitt House 1422 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1a32c9f9-b065-58d4-96c0-ac7bf6eb500d",
+   "name": "Pruitt House 1422 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "765c362a-a9a9-5f28-82ad-97603b2fef2b",
+   "name": "Pruitt House 1422 Casing E 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "88f76846-d5c7-5a3c-8d1a-bf3d7a4f563f",
+   "name": "Pruitt House 1422 Window E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f473c092-3116-5b49-b5a0-307b1887f81b",
+   "name": "Pruitt House 1422 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "621f9af1-449a-58c4-bd56-a87a8bc66207",
+   "name": "Pruitt House 1422 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "65e59ac5-abb9-5b24-980e-3677b350b967",
+   "name": "Pruitt House 1422 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d264f77c-d7bc-5c5a-8b65-c841797f76dc",
+   "name": "Pruitt House 1422 Casing E 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e8027a5f-f732-51b6-b58c-df507015120a",
+   "name": "Pruitt House 1422 Window E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "28b97070-0339-58e3-a952-d1b373cf3392",
+   "name": "Pruitt House 1422 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4e93af34-ac0f-57eb-a6bf-ae7ca6023ee6",
+   "name": "Pruitt House 1422 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b3ad19e8-efe8-5b08-9528-fdd53662574b",
+   "name": "Pruitt House 1422 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "66689fc7-080c-5fa1-965f-ba27cc05a046",
+   "name": "Pruitt House 1422 Casing E 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71536c49-0ac8-56c6-8294-85b82dc69e37",
+   "name": "Pruitt House 1422 Window E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7bbd4b9f-1d10-5e7b-8876-ff0a369411f9",
+   "name": "Pruitt House 1422 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "33787743-5a95-592f-b832-210b600634b8",
+   "name": "Pruitt House 1422 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6f42aed9-ba2a-50b0-95d9-90aaaf8d614a",
+   "name": "Pruitt House 1422 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "324e2288-e29d-5427-b400-fa2b59595a78",
+   "name": "Pruitt House 1422 Casing E 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0b54aaa4-e2a6-5d80-95db-823989c9080b",
+   "name": "Pruitt House 1422 Window E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.815,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.030000000000001137,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ab1bb8e7-fd10-5439-b912-4aeab38cd2a8",
+   "name": "Pruitt House 1422 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a7586e7c-642b-54e6-9128-192064d4a134",
+   "name": "Pruitt House 1422 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5e45ba49-9de1-5280-8ecf-a2cb80384c7a",
+   "name": "Pruitt House 1422 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "32bf183b-37f3-5c14-85dd-f657f4bbcb01",
+   "name": "Pruitt House 1422 Casing E 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.825000000000003,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7150a3a7-678c-5a7f-bd4c-db531cba8621",
+   "name": "Pruitt House 1422 Window W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      0.9500000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fdfd967b-f4b8-54b6-a834-9f11446afe32",
+   "name": "Pruitt House 1422 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6854e350-ed28-5527-a3f2-5c1485f53d86",
+   "name": "Pruitt House 1422 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "674dd097-b467-5237-88ff-0592c4da4734",
+   "name": "Pruitt House 1422 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.25,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7aeaaba0-6e66-5cc7-a064-4269fa491454",
+   "name": "Pruitt House 1422 Casing W 2.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      1.6400000000000001,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "386f90da-acd6-5df7-ade3-15310d13e612",
+   "name": "Pruitt House 1422 Window W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      3.65,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.7999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d1f615be-8816-5c08-abcf-95d4d4d11f5c",
+   "name": "Pruitt House 1422 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      1.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5f474ea1-fc3e-5444-8c83-09704b7fb96e",
+   "name": "Pruitt House 1422 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      2.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6aab1aa5-dee0-5458-bdda-8761988c49b4",
+   "name": "Pruitt House 1422 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      2.95,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "49373995-8e4d-5294-93da-6cc695762fac",
+   "name": "Pruitt House 1422 Casing W 2.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      4.34,
+      2.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.96
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eeb0dc5d-86bb-561b-ab5a-cf8e026cfb34",
+   "name": "Pruitt House 1422 Window W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      0.9500000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "db302d76-dae9-5e89-ba1b-89b97df8782e",
+   "name": "Pruitt House 1422 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86dc0b67-3538-5ae6-a739-07dc835454da",
+   "name": "Pruitt House 1422 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4f35fde1-4a62-5a59-90da-0d51a64183df",
+   "name": "Pruitt House 1422 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.25,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "75b5b0ca-c839-5081-8bc3-02be8ec65700",
+   "name": "Pruitt House 1422 Casing W 5.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      1.6400000000000001,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b0627c7e-0e0f-5fe1-8125-087ccba3d089",
+   "name": "Pruitt House 1422 Window W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      3.65,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1ba63065-a4c5-5f43-a125-0e5e97ccb0ba",
+   "name": "Pruitt House 1422 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      4.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e5e86ee6-ff65-55ae-a8be-c4655f57fb72",
+   "name": "Pruitt House 1422 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      5.44
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "93db915c-84fb-5a31-97ea-c1e5a2fc19b5",
+   "name": "Pruitt House 1422 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      2.95,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c7745ffb-c07f-5398-ad99-27ca9ca360b3",
+   "name": "Pruitt House 1422 Casing W 5.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      4.34,
+      5.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ba0d3f05-d0f7-5cda-a11f-2aa07d231b9d",
+   "name": "Pruitt House 1422 Window W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      0.9500000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.3,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "caffb38d-83f9-5a41-9f02-4ec6112ca619",
+   "name": "Pruitt House 1422 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ff77d9f9-dd30-53ac-9972-3031c67f1c37",
+   "name": "Pruitt House 1422 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.9500000000000001,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.3,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "df6ee9bb-cd24-513f-9554-f663f03e4f9d",
+   "name": "Pruitt House 1422 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      0.25,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.1,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7f068576-f8a5-52e1-b75a-bd2225203569",
+   "name": "Pruitt House 1422 Casing W 8.0 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      1.6400000000000001,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.07999999999999985,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e71c0679-5493-54ca-9742-c9b32def3c31",
+   "name": "Pruitt House 1422 Window W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.585,
+      3.65,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02999999999999936,
+      1.2999999999999998,
+      0.8000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8c1f52d8-c6fa-51a0-8686-77152171412c",
+   "name": "Pruitt House 1422 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      7.56
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e9d34911-1e9d-5fb0-b343-b1f637c298dd",
+   "name": "Pruitt House 1422 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      3.65,
+      8.440000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      1.2999999999999998,
+      0.08000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a77883c1-2761-5038-9b56-c5bcc3de6ab1",
+   "name": "Pruitt House 1422 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      2.95,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.10000000000000009,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ee0e337b-df95-52ee-933c-a1bb98c4b52a",
+   "name": "Pruitt House 1422 Casing W 8.0 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      13.575,
+      4.34,
+      8.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.05000000000000071,
+      0.08000000000000007,
+      0.9600000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0291ffee-c5e0-53f6-934b-b35644e44e9d",
+   "name": "Pruitt House 1422 Window S 14.799999999999999 0.3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      14.799999999999999,
+      0.9500000000000001,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.3,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "28d9f6a9-1a24-52d0-bf3b-72b2fbc13701",
+   "name": "Pruitt House 1422 Window S 14.799999999999999 3.0",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.015,
+      0.017,
+      0.02,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.05,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      14.799999999999999,
+      3.65,
+      -0.015
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8000000000000007,
+      1.2999999999999998,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7c53553d-0950-5d88-9fb2-d0bae2ec40c3",
+   "name": "Pruitt House 1422 Front Door",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.22,
+      0.1,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.25,
+      0.625,
+      -0.02
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.9000000000000004,
+      2.05,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3370e45c-fb8a-5f16-b2b6-9c73d0d3c4c1",
+   "name": "Porch Light 1416",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.3926,
+      0.0947,
+      1
+     ],
+     "intensity": 10.5,
+     "range": 9,
+     "shadows": false,
+     "radius": 0.03,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 700,
+      "on": true
+     }
+    },
+    "Transform": {
+     "position": [
+      -6.0,
+      1.75,
+      -0.18
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "1fcc2949-acb1-5e86-b2fc-b2bc281c1ba5",
+   "name": "Parkway Elm Bark",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6376c40a-7842-4445-b32d-38356690ca39",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -1.8,
+      -0.6,
+      -8.8
+     ],
+     "rotation": [
+      0,
+      0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "88bfdd4b-bc39-5fbb-bd26-0d0a75f26d9d",
+   "name": "Parkway Elm Trunk",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.085,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      -1.8000000000000003,
+      0.95,
+      -8.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8400000000000001,
+      3.1,
+      0.8399999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5bd10be8-0246-5411-a926-e5fe4fab6490",
+   "name": "Back Maple Bark",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "60180c74-6973-4227-a5b4-c266f34b0fbc",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.5,
+      -0.6,
+      15.0
+     ],
+     "rotation": [
+      0,
+      0.8191520442889918,
+      0,
+      0.5735764363510462
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6a61517a-49e5-51e7-b53c-ef5b096d1479",
+   "name": "Back Maple Trunk",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.085,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      5.5,
+      0.95,
+      15.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5399999999999991,
+      3.1,
+      0.5399999999999991
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "872cd1bb-3b42-57b3-bf04-c734ed189ac2",
+   "name": "Back Maple 1416 Bark",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "60180c74-6973-4227-a5b4-c266f34b0fbc",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -6.5,
+      -0.6,
+      14.0
+     ],
+     "rotation": [
+      0,
+      0.8191520442889917,
+      0,
+      -0.5735764363510462
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8075474a-52e2-50ba-8626-2196045f1977",
+   "name": "Back Maple 1416 Trunk",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.085,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      -6.5,
+      0.95,
+      14.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5399999999999991,
+      3.1,
+      0.5399999999999991
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1bf7a6f7-c1ab-588c-b456-932539c497c0",
+   "name": "Parkway Elm 1420 Bark",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6376c40a-7842-4445-b32d-38356690ca39",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      11.5,
+      -0.6,
+      -8.8
+     ],
+     "rotation": [
+      0,
+      0.984807753012208,
+      0,
+      -0.1736481776669303
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b255adbc-14c8-58ce-9cc2-e9dacd6038b5",
+   "name": "Parkway Elm 1420 Trunk",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.085,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      11.5,
+      0.95,
+      -8.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.8399999999999999,
+      3.1,
+      0.8399999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "af7cf684-c50e-503d-a5b4-e544c81fb00a",
+   "name": "Fallen Elm Crown Bark",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "56d1f675-7225-421a-b70f-fa10daa3c590",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.12,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      17.6,
+      -0.6,
+      -16.0
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "94a4b2e4-a750-5670-8090-0ac7046fc196",
+   "name": "Utility Pole",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "a3e1f0c2-6b7d-4e58-9c14-2f8b5d7e0a33",
+     "base_color": [
+      0.22,
+      0.17,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      16.35,
+      4.5,
+      -8.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.3000000000000007,
+      10.2,
+      0.3000000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d75d2caf-18c5-5018-9f9a-fa484da1d6f2",
+   "name": "Utility Pole Crossarm",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "a3e1f0c2-6b7d-4e58-9c14-2f8b5d7e0a33",
+     "base_color": [
+      0.24,
+      0.19,
+      0.13,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.25,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      16.35,
+      8.975000000000001,
+      -8.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.5000000000000018,
+      0.15000000000000036,
+      0.14000000000000057
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "12c1e7bc-bc8b-5b0c-9ba5-b97a880365b1",
+   "name": "Downed Service Drop Cable",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6dc582c3-fac8-4b72-915d-b6d90d04aa63",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      16.35,
+      -0.6,
+      -8.85
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -41097,7 +49484,7 @@
       1.0,
       1
      ],
-     "intensity": 0,
+     "intensity": 0.02,
      "range": 10,
      "shadows": true
     },
@@ -45526,7 +53913,30 @@
      "fog_density": 0.03,
      "fog_max_opacity": 0.9,
      "fog_from_sky": false,
-     "lightmap": "lighting/night.vlightmap"
+     "lightmap": "lighting/night.vlightmap",
+     "volumetric_fog": true,
+     "volumetric_density": 0.01,
+     "volumetric_height": 0,
+     "volumetric_falloff": 0,
+     "volumetric_albedo": [
+      0.9,
+      0.85,
+      0.78,
+      1
+     ],
+     "volumetric_anisotropy": 0.55,
+     "volumetric_distance": 24,
+     "volumetric_sun": 1.0,
+     "volumetric_ambient": 0.4,
+     "volumetric_local_lights": 1.0,
+     "volumetric_temporal": 0.9,
+     "volumetric_noise": 0.6,
+     "volumetric_noise_scale": 0.6,
+     "volumetric_wind": [
+      0.025,
+      0.008,
+      0.012
+     ]
     },
     "Script": {
      "script": "scripts/bounce.luau",
@@ -45538,6 +53948,206 @@
       0,
       0,
       0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aaf625f8-ac12-5997-a400-3961bdf506aa",
+   "name": "Dust Mary's Room",
+   "components": {
+    "FogVolume": {
+     "size": [
+      3.0,
+      2.5,
+      4.2
+     ],
+     "density": 0.14,
+     "albedo": [
+      0.9,
+      0.84,
+      0.75,
+      1
+     ],
+     "edge_fade": 0.15,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.008,
+      2.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "71fe67ea-30c5-5a88-9137-093e67e4f518",
+   "name": "Dust Front Room",
+   "components": {
+    "FogVolume": {
+     "size": [
+      3.0,
+      2.5,
+      5.0
+     ],
+     "density": 0.08,
+     "albedo": [
+      0.9,
+      0.84,
+      0.75,
+      1
+     ],
+     "edge_fade": 0.15,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      1.25,
+      2.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c063ce05-bf91-5d5f-8bd0-f7f77eb22ed3",
+   "name": "Dust Kitchen",
+   "components": {
+    "FogVolume": {
+     "size": [
+      7.3,
+      2.5,
+      5.0
+     ],
+     "density": 0.08,
+     "albedo": [
+      0.9,
+      0.84,
+      0.75,
+      1
+     ],
+     "edge_fade": 0.15,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      1.25,
+      7.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bd06ef92-a0af-567d-9563-06be50824dcb",
+   "name": "Dust Paul's Room",
+   "components": {
+    "FogVolume": {
+     "size": [
+      3.3,
+      2.5,
+      4.2
+     ],
+     "density": 0.06,
+     "albedo": [
+      0.9,
+      0.84,
+      0.75,
+      1
+     ],
+     "edge_fade": 0.15,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      5.65,
+      4.008,
+      2.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3f076a28-f087-54f4-a137-0e019e163306",
+   "name": "Dust Cellar",
+   "components": {
+    "FogVolume": {
+     "size": [
+      7.3,
+      2.1,
+      10.0
+     ],
+     "density": 0.2,
+     "albedo": [
+      0.9,
+      0.84,
+      0.75,
+      1
+     ],
+     "edge_fade": 0.15,
+     "visible": true
+    },
+    "Transform": {
+     "position": [
+      3.65,
+      -1.1,
+      5.0
      ],
      "rotation": [
       0,
@@ -52131,16 +60741,16 @@
      "primitive": "cube",
      "material": null,
      "base_color": [
-      0.58,
-      0.55,
-      0.48,
+      0.6,
+      0.49,
+      0.26,
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.12,
+     "roughness": 0.22,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": true
+     "lightmapped": false
     },
     "Transform": {
      "position": [
@@ -67850,6 +76460,606 @@
       0.519,
       0.914,
       9.63
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "263dc48a-ceb7-5868-9944-ceca242f4e77",
+   "name": "Ice Front G 1.1 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      0.76,
+      -0.082
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "47a2eec5-d3e3-5c69-8cd3-d280da60bcf1",
+   "name": "Ice Front G 5.2 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6000000000000005,
+      0.76,
+      -0.082
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "938c224e-4d19-5f2d-82c2-52d76d5854a7",
+   "name": "Ice Back G 1.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      0.76,
+      10.081999999999999
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a432f6d6-d864-5ea2-810e-e75b554b0d31",
+   "name": "Ice Back G 5.5 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      0.76,
+      10.081999999999999
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "80b7814e-8f0e-5c77-aa06-c4836b5f4b4f",
+   "name": "Ice West G 2.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.082,
+      0.76,
+      2.4
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "498e277a-22cc-5043-89fe-5315286bc2b6",
+   "name": "Ice West G 7.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.082,
+      0.76,
+      7.4
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5fcd998f-5a11-544a-84b1-3716a281edea",
+   "name": "Ice East G Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.382,
+      0.76,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c792e3a4-d7b6-59be-b2cb-449627924460",
+   "name": "Ice Front U 1.1 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      3.518,
+      -0.082
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "90545eae-f8b5-50aa-a89c-728e281e823e",
+   "name": "Ice Front U 5.2 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6000000000000005,
+      3.518,
+      -0.082
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0b3b7180-e69d-59ef-8845-20fe1dd23165",
+   "name": "Ice Front U 3.1 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      3.518,
+      -0.082
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7bc952c2-b59f-592c-9cb5-8f98d94ebf69",
+   "name": "Ice Back U 1.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      3.518,
+      10.081999999999999
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a74c57f6-60bf-58de-8101-abbec2678152",
+   "name": "Ice Back U 5.5 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      3.518,
+      10.081999999999999
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "07d170e4-8094-5d5b-b572-b6223fba0cfd",
+   "name": "Ice West U 2.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.082,
+      3.518,
+      2.4
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bc95f665-0482-5832-b823-2384f7d3c1f0",
+   "name": "Ice West U 7.0 Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.082,
+      3.518,
+      7.4
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9fa6b15f-2f8a-5f8b-85e8-6ec7e14608d0",
+   "name": "Ice East U Glaze",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f6edd18d-d83a-4a67-9b3f-aa565dfc888e",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.04,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.382,
+      3.518,
+      2.4
      ],
      "rotation": [
       0,

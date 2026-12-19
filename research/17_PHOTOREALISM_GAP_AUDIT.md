@@ -133,6 +133,6 @@ the 1920s for a mill family, furnished by Mary in the 1950s and 60s, with a 1979
 6. PARTLY DONE (D-75, D-76): 1998 layers: carpet in the upstairs hall under the runner, aluminium
    storm windows on all fifteen exterior windows. Basement panelling is
    not built: the story bible's cellar is fieldstone, and the 1943 scene plays there.
-7. Light you can see: enable local volumetric fog on lamp cones and the window spill.
+7. DONE (D-79): Light you can see: volumetric fog lit by the lamps, thicker per room.
 8. DONE (D-77): Textures: 2K for the surfaces that fill the frame (walls, floors, doors).
 9. Mary's face (R16-6) and Paul's hands and body (R16-7).

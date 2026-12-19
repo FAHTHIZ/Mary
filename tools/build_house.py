@@ -367,6 +367,25 @@ def mirror(name, cx, cy, cz, facing, w, h, reflectance=0.9, tint=(0.95, 0.95, 0.
     return ent(name, comps, (cx, cy, cz), rot=quat_y(yaw), tags=(tags or []) + ["mirror"])
 
 
+def clutter(name, rel, at, yaw=0.0):
+    g = _gltf_nodes_glb(rel)
+    for k, m in enumerate(g["meshes"]):
+        mt = g["materials"][m["primitives"][0]["material"]]
+        clear = mt.get("alphaMode") == "BLEND"
+        ent(f"{name} {m['name'].title()}", {"MeshRenderer": {
+            "mesh": asset_uuid(rel), "mesh_index": k, "material": None, "base_color": [1, 1, 1, 1],
+            "metallic": mt["pbrMetallicRoughness"]["metallicFactor"],
+            "roughness": mt["pbrMetallicRoughness"]["roughnessFactor"],
+            "cast_shadows": not clear, "visible": True, "lightmapped": False}}, at, rot=quat_y(yaw))
+
+
+def _gltf_nodes_glb(rel):
+    with open(os.path.join(ROOT, "game", "assets", rel), "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        return json.loads(f.read(n))
+
+
 def trigger(name, x0, y0, z0, x1, y1, z1, room):
     comps = {"Collider": collider(trigger=True),
              "Script": {"script": "scripts/room_zone.luau", "enabled": True, "properties": {"room": room}}}
@@ -431,6 +450,21 @@ for (y0, tag) in ((0.0, "G"), (UP, "U")):
     for a in (2.0, 7.0):
         box(f"Window West {tag} {a}", -EXT / 2 - 0.003, y0 + 0.76, a, -EXT / 2 + 0.003, y0 + 2.08, a + 0.8, GLASS, rough=0.02, tags=["glass"])
     box(f"Window East {tag}", W + EXT / 2 - 0.003, y0 + 0.76, 2.0, W + EXT / 2 + 0.003, y0 + 2.08, 2.8, GLASS, rough=0.02, tags=["glass"])
+# R16-8: the glass boxes keep their colliders and "glass" tags but stop drawing, so the windows
+# look out on the yard; the Pane mirrors below blend their reflection over it by reflectance, the
+# way a real pane does. On the outside of each, the freezing rain's glaze (models/exterior/ice_pane.glb).
+for _e in entities:
+    if _e["name"].startswith("Window ") and "glass" in _e["components"].get("Tags", {}).get("tags", ""):
+        _e["components"]["MeshRenderer"]["visible"] = False
+ICE_PANES = []
+for (y0, tag) in ((0.0, "G"), (UP, "U")):
+    for a in (1.1, 5.2) + ((3.1,) if tag == "U" else ()):
+        ICE_PANES.append((f"Ice Front {tag} {a}", (a + 0.4, y0 + 0.76, -EXT / 2 - 0.007), 90))
+    for a in (1.0, 5.5):
+        ICE_PANES.append((f"Ice Back {tag} {a}", (a + 0.4, y0 + 0.76, D + EXT / 2 + 0.007), -90))
+    for a in (2.0, 7.0):
+        ICE_PANES.append((f"Ice West {tag} {a}", (-EXT / 2 - 0.007, y0 + 0.76, a + 0.4), 180))
+    ICE_PANES.append((f"Ice East {tag}", (W + EXT / 2 + 0.007, y0 + 0.76, 2.4), 0))
 # At night, with the lights on inside, each pane is a dark mirror: about 4 % from the glass at
 # normal incidence plus the black outside, so a faint, greenish reflection over near black.
 NIGHT_PANE = dict(reflectance=0.22, tint=(0.80, 0.86, 0.84), haze=0.08, fallback=(0.006, 0.007, 0.009))
@@ -741,9 +775,9 @@ ent("Mill Floodlight", {"Light": {"type": "spot", "color": [1.0, 0.42, 0.04, 1],
                                   "shadows": True, "radius": 0.5, "inner_angle_degrees": 25,
                                   "outer_angle_degrees": 40}},
     (3.5, 9, D + 40), rot=[0.0, 0.0, 0.0, 1.0])
-ent("Ice Storm Night", {"Light": {"type": "directional", "color": [0.5, 0.55, 0.7, 1], "intensity": 0.02,
-                                  "range": 10, "shadows": False}}, (0, 20, 0),
-    rot=[-0.5, 0.0, 0.0, 0.866])
+# The overcast night sky is the "Lightning" light at rest (below): VICTUS draws only the first
+# directional light in a scene, so a separate night light here kept the strobe from ever lighting
+# the yard (found by the R16-8 flash stills).
 
 # --- outside: porch, Ondrej Street, the boundaries (PHYSICAL_REALISM.md rule 3.2)
 box("Porch", 1.8, -0.4, -2.4, 5.2, 0.0, -EXT, [0.4, 0.38, 0.36, 1], "planks")
@@ -760,8 +794,11 @@ box("Yard W", -15, -0.62, -FOUND, -FOUND, -0.6, D + FOUND, YARD_C, "grass")
 box("Yard E", W + FOUND, -0.62, -FOUND, 22, -0.6, D + FOUND, YARD_C, "grass")
 box("Sidewalk", -15, -0.6, -9.5, 22, -0.55, -8, ICE, "paving", rough=0.1)
 box("Ondrej Street", -15, -0.75, -17, 22, -0.6, -9.5, [0.12, 0.12, 0.13, 1], "paving", rough=0.08)
-box("Buick LeSabre (iced)", -4.5, -0.6, -12.0, -2.6, 0.82, -7.0 + -2.0, [0.42, 0.10, 0.10, 1], "metal", rough=0.05,
+# Walter's 1992 LeSabre at the kerb, nose east (5.08 x 1.85 m): the box is its collider and the
+# thing Paul interacts with; models/exterior/buick.glb is what draws (tools/make_exterior.py).
+box("Buick LeSabre (iced)", -6.04, -0.6, -11.45, -0.96, 0.79, -9.6, [0.42, 0.10, 0.10, 1], "metal", rough=0.05,
     tags=["car", "interactable"])
+entities[-1]["components"]["MeshRenderer"]["visible"] = False
 # East: the fallen elm across the street, and the downed line arcing on the ice.
 box("Fallen Elm", 17.0, -0.6, -18.0, 18.2, 0.8, D + 6, [0.25, 0.2, 0.15, 1], "bark", tags=["boundary"])
 marker("Downed Line", 16.4, -0.5, -13.0, ["boundary", "hazard_arc"], "scripts/arcing_line.luau")
@@ -770,9 +807,47 @@ box("Freight Train", -16.5, -0.6, -40.0, -13.5, 3.9, 40.0, [0.20, 0.16, 0.13, 1]
 # Fences between yards; the Pruitt house two doors down.
 box("Fence W", -13.4, -0.6, -8.0, -13.35, 0.62, D + 8, [0.6, 0.6, 0.62, 1], "metal")
 box("Fence N", -13.4, -0.6, D + 8, 17.0, 0.62, D + 8.05, [0.6, 0.6, 0.62, 1], "metal")
-box("Neighbour House 1416", -10.5, -0.6, 0, -3.0, 5.5, 10, [0.5, 0.5, 0.48, 1], tags=["boundary"])
-box("Neighbour House 1420", 9.5, -0.6, 0, 13.0, 5.5, 10, [0.45, 0.46, 0.5, 1], tags=["boundary"])
-box("Pruitt House 1422", 13.6, -0.6, 0, 16.8, 5.5, 10, [0.52, 0.48, 0.42, 1], tags=["boundary", "pruitt"])
+# The neighbours (R16-8): clapboard boxes under hipped asphalt roofs, with cased windows, a front
+# door and a porch light left on at 1416. Siding goes on in the material pass below.
+NEIGHBOURS = [("Neighbour House 1416", "1416", -10.5, -3.0, [0.78, 0.76, 0.70, 1], ["boundary"]),
+              ("Neighbour House 1420", "1420", 9.5, 13.0, [0.62, 0.68, 0.74, 1], ["boundary"]),
+              ("Pruitt House 1422", "1422", 13.6, 16.8, [0.80, 0.72, 0.58, 1], ["boundary", "pruitt"])]
+for _nm, _no, _x0, _x1, _col, _tg in NEIGHBOURS:
+    box(_nm, _x0, -0.6, 0, _x1, 5.5, 10, _col, tags=_tg)
+    clutter(f"Roof {_no}", f"models/exterior/roof_{_no}.glb", ((_x0 + _x1) / 2, 5.5, 5.0))
+    _faces = [("E", _x1, +1), ("W", _x0, -1)]
+    for _f, _x, _s in _faces:          # side windows: two storeys, three bays
+        for _z in (2.0, 5.0, 8.0):
+            for _y in (0.3, 3.0):
+                box(f"{_nm} Window {_f} {_z} {_y}", _x, _y, _z - 0.4, _x + _s * 0.03, _y + 1.3, _z + 0.4,
+                    [0.015, 0.017, 0.02, 1], solid=False, rough=0.05)
+                for _a, _b, _c, _d in ((-0.48, -0.4, 0, 1.3), (0.4, 0.48, 0, 1.3), (-0.48, 0.48, -0.1, 0), (-0.48, 0.48, 1.3, 1.38)):
+                    box(f"{_nm} Casing {_f} {_z} {_y}", _x, _y + _c, _z + _a, _x + _s * 0.05, _y + _d, _z + _b,
+                        [0.7, 0.7, 0.68, 1], solid=False, rough=0.5)
+    _cx = (_x0 + _x1) / 2
+    for _xx in ((_cx - 1.6, _cx + 0.8) if _x1 - _x0 > 5 else (_cx - 0.4,)):   # front windows (facing -z)
+        for _y in (0.3, 3.0):
+            box(f"{_nm} Window S {_xx} {_y}", _xx - 0.4, _y, -0.03, _xx + 0.4, _y + 1.3, 0.0,
+                [0.015, 0.017, 0.02, 1], solid=False, rough=0.05)
+    box(f"{_nm} Front Door", _cx - 0.45 if _x1 - _x0 > 5 else _cx + 0.6, -0.4, -0.04,
+        (_cx - 0.45 if _x1 - _x0 > 5 else _cx + 0.6) + 0.9, 1.65, 0.0, [0.22, 0.10, 0.08, 1], solid=False, rough=0.3)
+# 1416's porch light, left on for the storm: a 60 W bulb in a frosted jelly jar by the door.
+bulb("Porch Light 1416", -6.75 + 0.75, 1.75, -0.18, lumens=700, kelvin=2700, on=True, shadows=False)
+# The trees, bare in November and glazed: the parkway elm, the back-yard maples, the one that came
+# down across the east end of Ondrej Street. Trunks are colliders; the crowns are only drawn.
+for _nm, _rel, _x, _z, _yw in (("Parkway Elm", "elm", -1.8, -8.8, 30), ("Back Maple", "maple", 5.5, 15.0, 110),
+                               ("Back Maple 1416", "maple", -6.5, 14.0, 250), ("Parkway Elm 1420", "elm", 11.5, -8.8, 200)):
+    clutter(_nm, f"models/exterior/{_rel}.glb", (_x, -0.6, _z), _yw)
+    _r = 0.42 if _rel == "elm" else 0.27
+    box(f"{_nm} Trunk", _x - _r, -0.6, _z - _r, _x + _r, 2.5, _z + _r, [0.1, 0.085, 0.07, 1], rough=0.2)
+    entities[-1]["components"]["MeshRenderer"]["visible"] = False
+clutter("Fallen Elm Crown", "models/exterior/fallen_elm.glb", (17.6, -0.6, -16.0), 0)
+entities[[e["name"] for e in entities].index("Fallen Elm")]["components"]["MeshRenderer"]["visible"] = False
+# The utility pole on the east parkway, its crossarm, and the service drop down on the ice where
+# the Downed Line marker arcs (scripts/arcing_line.luau).
+box("Utility Pole", 16.2, -0.6, -9.0, 16.5, 9.6, -8.7, [0.22, 0.17, 0.12, 1], "bark", rough=0.25)
+box("Utility Pole Crossarm", 15.1, 8.9, -8.92, 17.6, 9.05, -8.78, [0.24, 0.19, 0.13, 1], "bark", solid=False, rough=0.25)
+clutter("Downed Service Drop", "models/exterior/downed_line.glb", (16.35, -0.6, -8.85), 0)
 
 # --- room zones (for Nerve, the Director, audio and endings)
 trigger("Zone Mary's Room", 0, UP, 0, 3.0, UP + CEIL, 4.2, "marys_room")
@@ -1000,8 +1075,9 @@ for name, clip, x, y, z, mx in (
 audio("Wind Bed", "audio/amb/wind_bed.wav", 3.65, UP + 3.5, 5.0, 0.0, min_d=4, max_d=40)
 audio("Wind Eaves", "audio/amb/wind_eaves.wav", 6.9, UP + CEIL + 0.2, 9.8, 0.0, min_d=1, max_d=10)
 audio("Gutter Drip", "audio/amb/gutter_drip.wav", 7.35, 1.9, 9.9, 0.0, min_d=0.5, max_d=8)
-# Lightning: a second moonless directional light, off except for the strobe (atmosphere.luau).
-ent("Lightning", {"Light": {"type": "directional", "color": [0.78, 0.84, 1.0, 1], "intensity": 0,
+# Lightning: the scene's one directional light. At rest it is the storm's faint sky glow (0.02);
+# atmosphere.luau strobes it up by 3.5 per unit of flash.
+ent("Lightning", {"Light": {"type": "directional", "color": [0.78, 0.84, 1.0, 1], "intensity": 0.02,
                             "range": 10, "shadows": True}}, (0, 30, 0), rot=quat_mul(quat_y(35), quat_x(-62)))
 ent("Atmosphere", {"Script": {"script": "scripts/atmosphere.luau", "enabled": True, "properties": {}}}, (0, 0, 0))
 
@@ -1170,9 +1246,29 @@ env = {
     # Bounce light baked by tools/bake_house.py (re-run it after any change to the house);
     # scripts/bounce.luau swaps it for the bake that matches the lamps that are lit.
     "lightmap": "lighting/night.vlightmap",
+    # Dust in the lamp light (research/16 R16-9, research/17 §5 item 7): a thin, even volumetric
+    # haze lit by the point and spot lights, broken into slow drifting patches; the FogVolumes
+    # below thicken it where a nursed-in room has stale air. The exp² fog above stays for distance.
+    "volumetric_fog": True, "volumetric_density": 0.01, "volumetric_height": 0, "volumetric_falloff": 0,
+    "volumetric_albedo": [0.9, 0.85, 0.78, 1], "volumetric_anisotropy": 0.55, "volumetric_distance": 24,
+    "volumetric_sun": 1.0, "volumetric_ambient": 0.4, "volumetric_local_lights": 1.0,
+    "volumetric_temporal": 0.9, "volumetric_noise": 0.6, "volumetric_noise_scale": 0.6,
+    "volumetric_wind": [0.025, 0.008, 0.012],
 }
 ent("Environment", {"Environment": env, "Script": {"script": "scripts/bounce.luau", "enabled": True, "properties": {}}},
     (0, 0, 0))
+
+# Stale air: a box of thicker dust per lived-in room (centre, size, density). Eight at most are
+# drawn, nearest the camera first.
+DUST = [
+    ("Dust Mary's Room", (1.5, UP + 1.25, 2.1), (3.0, 2.5, 4.2), 0.14),
+    ("Dust Front Room", (1.5, 1.25, 2.5), (3.0, 2.5, 5.0), 0.08),
+    ("Dust Kitchen", (3.65, 1.25, 7.5), (7.3, 2.5, 5.0), 0.08),
+    ("Dust Paul's Room", (5.65, UP + 1.25, 2.1), (3.3, 2.5, 4.2), 0.06),
+    ("Dust Cellar", (3.65, -1.1, 5.0), (7.3, 2.1, 10.0), 0.2)]
+for _nm, _c, _sz, _d in DUST:
+    ent(_nm, {"FogVolume": {"size": list(_sz), "density": _d, "albedo": [0.9, 0.84, 0.75, 1],
+                            "edge_fade": 0.15, "visible": True}}, _c)
 
 # --- furniture: photoscanned CC0 models (Poly Haven) where the greybox had boxes. The box keeps
 # its collider and stops drawing; the model is fitted inside it (uniform scale, standing on its
@@ -1534,7 +1630,10 @@ def devotion_and_care():
     # go soft (paul.luau surface "carpet").
     box("Hall Carpet", 0.0, UP, 4.2, W, UP + 0.012, 5.3, [0.55, 0.44, 0.22, 1], "carpet", rough=0.98, tags=["carpet"])
     entities[-1]["components"]["MeshRenderer"]["lightmapped"] = False
-    box("Hall Runner", 0.4, UP + 0.012, 4.45, 7.0, UP + 0.015, 5.05, [0.58, 0.55, 0.48, 1], solid=False, rough=0.12)
+    # Clear vinyl, so what shows is the carpet under it with the vinyl's sheen: the carpet texture,
+    # a touch lighter, at vinyl roughness (it was an opaque pale slab, research/17 §5 item 6).
+    box("Hall Runner", 0.4, UP + 0.012, 4.45, 7.0, UP + 0.015, 5.05, [0.60, 0.49, 0.26, 1], "carpet", solid=False, rough=0.22)
+    entities[-1]["components"]["MeshRenderer"]["lightmapped"] = False
 
 
 devotion_and_care()
@@ -1759,25 +1858,6 @@ dress_rooms()
 # --- the small things (research/17 section 2): every reference house has 20 to 60 objects on its
 # surfaces; Mary's had a handful. Our own meshes (tools/make_clutter.py), one renderer per part, no
 # collider (nothing here is in the way), no lightmap; see-through parts cast no shadow.
-def clutter(name, rel, at, yaw=0.0):
-    g = _gltf_nodes_glb(rel)
-    for k, m in enumerate(g["meshes"]):
-        mt = g["materials"][m["primitives"][0]["material"]]
-        clear = mt.get("alphaMode") == "BLEND"
-        ent(f"{name} {m['name'].title()}", {"MeshRenderer": {
-            "mesh": asset_uuid(rel), "mesh_index": k, "material": None, "base_color": [1, 1, 1, 1],
-            "metallic": mt["pbrMetallicRoughness"]["metallicFactor"],
-            "roughness": mt["pbrMetallicRoughness"]["roughnessFactor"],
-            "cast_shadows": not clear, "visible": True, "lightmapped": False}}, at, rot=quat_y(yaw))
-
-
-def _gltf_nodes_glb(rel):
-    with open(os.path.join(ROOT, "game", "assets", rel), "rb") as f:
-        f.read(12)
-        n, _ = struct.unpack("<II", f.read(8))
-        return json.loads(f.read(n))
-
-
 def clutter_pass():
     C = "models/clutter/"
     # Mary's nightstand (top 0.70): the lamp in the middle, her glasses and Paul's note at the
@@ -1859,6 +1939,8 @@ def clutter_pass():
 
 
 clutter_pass()
+for _nm, _at, _yw in ICE_PANES:
+    clutter(_nm, "models/exterior/ice_pane.glb", _at, _yw)
 
 
 def switches_and_outlets():
@@ -2452,6 +2534,14 @@ for e in list(entities):
     sid = box(f"Siding {n}", *b, color=[1.0, 1.0, 1.0, 1], solid=False, rough=0.8)
     mr = entities[-1]["components"]["MeshRenderer"]
     mr["material"], mr["lightmapped"] = HOUSE_UUID["siding"], False
+
+# The neighbours' houses take the same clapboard, tinted to their paint (the box is the house).
+_by_name = {e["name"]: e for e in entities}
+for _nm, _no, _x0, _x1, _col, _tg in NEIGHBOURS:
+    mr = _by_name[_nm]["components"]["MeshRenderer"]
+    alb = HOUSE_ALBEDO["siding"]
+    mr["material"], mr["lightmapped"], mr["roughness"] = HOUSE_UUID["siding"], False, 0.35
+    mr["base_color"] = [round(min(1.6, w / max(a, 1e-3)), 3) for w, a in zip(_col[:3], alb)] + [1]
 
 scene = {"format": "victus.scene", "version": 1, "name": "1418 Ondrej Street", "entities": entities}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -15,6 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 UP = 0.197 * 14
 CELLAR = -2.16
 SHOTS = {
+    # R16-8, windows that look out: 1416 through the front-room west window, the street from Mary's
+    # front window, and the street itself (the Buick, the parkway elm, 1416's porch light).
+    "west_window":  (1.2, 1.5, 2.4, 90, 0),
+    "street_window": (1.5, UP + 1.5, 0.9, 0, -6),
+    "street":       (6.0, 1.2, -6.0, 75, 2),
     "storm_window": (5.6, UP + 1.45, 1.1, 0, -4),      # Paul's front window: the storm sash behind the wood one
     "hall_carpet":  (0.9, UP + 1.55, 4.75, -90, -30),   # the hall carpet and runner, looking east
     "sacred_heart": (1.3, 1.55, 3.49, 90, -4),       # the framed print on the front-room west wall
@@ -83,6 +88,7 @@ def main():
     ap.add_argument("--size", default="960x540")
     ap.add_argument("--quality", default="", help="low, medium, high, ultra (default: project setting)")
     ap.add_argument("--report", action="store_true", help="also write <shot>.json, the rendering path")
+    ap.add_argument("--flash", action="store_true", help="hold a lightning flash (atmosphere.luau's peak, 3.5)")
     ap.add_argument("--lights-on", action="store_true", help="switch every house lamp on (art review)")
     a = ap.parse_args()
     w, h = a.size.split("x")
@@ -110,6 +116,8 @@ def main():
                 sc = c.pop("Script", None)
                 if a.lights_on and "Light" in c and sc and "lumens" in sc.get("properties", {}):
                     c["Light"]["intensity"] = sc["properties"]["lumens"] * 0.015
+                if a.flash and e["name"] == "Lightning":
+                    c["Light"]["intensity"] = 0.02 + 3.5
                 if "UiRect" in c or e.get("parent") in hud:
                     continue
                 if e["name"] == "Paul's Eyes":

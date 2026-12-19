@@ -165,7 +165,7 @@ function Atmo:lightning(dt)
     end
     S.outside_lux = math.max(400 * k, Storm.outside_lux(self.storm))
     if self.light and self.light.valid then
-        local v = 3.5 * k
+        local v = 0.02 + 3.5 * k        -- the sky glow at rest; the only directional light
         if v ~= self.light_v then
             self.light_v = v
             self.light:set("Light", { intensity = v })

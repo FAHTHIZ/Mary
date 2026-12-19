@@ -13,6 +13,14 @@ on:
         description: "Pass --lights-on"
         type: boolean
         default: true
+      flash:
+        description: "Pass --flash (hold a lightning flash)"
+        type: boolean
+        default: false
+      report:
+        description: "Pass --report (upload the rendering-path JSON too)"
+        type: boolean
+        default: false
       ref:
         description: "Branch or commit to render (default main)"
         default: "main"
@@ -66,10 +74,14 @@ jobs:
           "$VICTUS" import game
           args=(--victus "$VICTUS" --only "${{ matrix.shot }}")
           [ "${{ inputs.lights_on }}" = "true" ] && args+=(--lights-on)
+          [ "${{ inputs.flash }}" = "true" ] && args+=(--flash)
+          [ "${{ inputs.report }}" = "true" ] && args+=(--report)
           [ -n "${{ inputs.quality }}" ] && args+=(--quality "${{ inputs.quality }}")
           xvfb-run -a python3 tools/shoot.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: still-${{ matrix.shot }}
-          path: /tmp/mary_shots/*.png
+          path: |
+            /tmp/mary_shots/*.png
+            /tmp/mary_shots/*.json
           retention-days: 7
