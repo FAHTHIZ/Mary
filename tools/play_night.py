@@ -53,9 +53,9 @@ SCENARIOS = {
     "ENOUGH":     {"early": "S.mary.enough = true; S.mary.enough_t = S.clock", "late": "S.room = 'marys_room'"},
     "SWEETHEART": {"late": "S.room = 'hall'; S.looking_at_mirror = true; S.gaze = 80"},
     "ALONE":      {"late": "S.room = 'kitchen'; S.holding_hand = false; S.lost_seconds = 0"},
-    "VIGIL":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.looking_at_mirror = false; "
+    "VIGIL":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.__probe_face = true; S.looking_at_mirror = false; "
                            "S.tenderness = 70; S.gaze = 10; S.lost_seconds = 0; S.mic = true; S.answer = 'SPOKE_NAME'; S.hummed_stage5 = 30"},
-    "PALKO":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.looking_at_mirror = false; "
+    "PALKO":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.__probe_face = true; S.looking_at_mirror = false; "
                            "S.tenderness = 70; S.gaze = 10; S.lost_seconds = 0; S.mic = false"},
     "STRANGER":   {"late": "S.room = 'marys_room'; S.holding_hand = false; S.looking_at_face = false; S.looking_at_mirror = false; "
                            "S.tenderness = 20; S.gaze = 10; S.lost_seconds = 0"},
@@ -94,7 +94,7 @@ function Probe:update(dt)
         S.posture = { until_t = time.now() + 4, at = if m and m.valid then m.world_position else nil }
     end
     -- In Stage IV he sits holding her hand between tasks, so her hand can close (X03).
-    S.__probe_hold = not S.over and S.stage == 4
+    S.__probe_hold = (not S.over and S.stage == 4) or (S.offices ~= nil and not S.offices.done)
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
     -- Her face (mary_face.luau, R16-6): which blend shapes the engine really shows, and how far
     -- her jaw has opened.
@@ -162,6 +162,21 @@ def run(victus, name, sc, scale, frames):
         old = 'Controls.action("hold")'
         assert old in ssrc, "salt pour input not found"
         salt.write_text(ssrc.replace(old, '(S.__probe_pour or Controls.action("hold"))', 1))
+        # Last offices (G-29): the same Hold closes her eyes; the night runs 60x but the room's
+        # seconds are real, so the probe's 30 s of fingertips are cut to 4.
+        epi = proj / "assets/scripts/epilogue.luau"
+        esrc = epi.read_text()
+        old = 'hold = Controls.action("hold")'
+        assert old in esrc, "offices hold input not found"
+        esrc = esrc.replace(old, 'hold = S.__probe_hold or Controls.action("hold")', 1)
+        # (The probe's eyes are not really on her face: the scenario says where they are.)
+        old = "at_face = in_room and S.looking_at_face"
+        assert old in esrc, "offices at_face not found"
+        epi.write_text(esrc.replace(old, "at_face = S.__probe_face or (in_room and S.looking_at_face)", 1))
+        lo = proj / "assets/scripts/last_offices.luau"
+        lsrc, n = re.subn(r"LO\.CLOSE_SECONDS = 30\b", "LO.CLOSE_SECONDS = 4", lo.read_text())
+        assert n == 1, "CLOSE_SECONDS line not found"
+        lo.write_text(lsrc)
         (proj / "assets/scripts/probe.luau").write_text(PROBE.replace("{EARLY}", sc.get("early", "")).replace("{TICK}", sc.get("tick", "")))
         scene_path = proj / "scenes/house.vscene"
         scene = json.loads(scene_path.read_text())
@@ -209,6 +224,9 @@ def main():
         # Last offices (G-29): the bedside after her death in every ending but ALONE (and VOID).
         offices = "last_offices" in r.get("fired", [])
         ok = ok and offices == (name not in ("ALONE", "VOID"))
+        # With her hand held and his eyes on her face (PALKO, VIGIL), the probe's Hold closes her eyes.
+        if name in ("PALKO", "VIGIL"):
+            ok = ok and "offices_closed" in r.get("fired", [])
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "

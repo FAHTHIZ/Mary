@@ -142,6 +142,7 @@ function Epi:offices(dt)
     for _, e in ev do
         local cap = LO.CAPTION[e]
         if cap then Voice.show(cap, 3.5) end
+        if e == "closed" then S.fired["offices_closed"] = true end
         if e == "jaw" then
             S.mary.jaw_supported = true
             events.emit("offices_placed", { name = c, what = "towel" })
