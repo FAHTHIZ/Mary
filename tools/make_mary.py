@@ -746,6 +746,57 @@ def skin_maps(tx, P, N, M):
     return col, nrm, np.stack([ao, np.clip(rough, 0.25, 0.9), np.zeros(n)], 1)
 
 
+def loose_sleeves(Gp, H, B):
+    """research/15 P7: a flannel nightgown's sleeves are not a second skin. Cut for a looser arm,
+    they stand 1-1.6 cm off it (most at the elbow), lying on the bedspread they slump: snug along
+    the top where the cloth hangs from, full at the sides, flattened underneath; the extra length
+    gathers in soft rings at the inside of the elbow and above the cuff, and the cuff itself closes
+    in to the wrist. Measured from each arm bone's axis in the posed body (arms on the quilt)."""
+    out = Gp.copy()
+    rig = B.rig
+    up = np.array([0.0, 1.0, 0.0])
+    for t in ("L", "R"):
+        sh = rig.head_tail(H, f"upperarm01.{t}")[0]
+        el = rig.head_tail(H, f"lowerarm01.{t}")[0]
+        wr = rig.head_tail(H, f"wrist.{t}")[0]
+        side = np.sign(sh[0] - ORIGIN[0])
+        av = np.flatnonzero((B.w_arm > 0.35) & (np.sign(H[:, 0] - ORIGIN[0]) == side))
+        if not len(av):
+            continue
+        L1, L2 = np.linalg.norm(el - sh), np.linalg.norm(wr - el)
+        best = None
+        for a, b, s0 in ((sh, el, 0.0), (el, wr, L1)):
+            d = b - a
+            u = np.clip(((H[av] - a) @ d) / (d @ d), 0, 1)
+            q = a + u[:, None] * d
+            dist = np.linalg.norm(H[av] - q, axis=1)
+            cand = (dist, q, s0 + u * np.linalg.norm(d))
+            if best is None:
+                best = cand
+            else:
+                m = cand[0] < best[0]
+                best = (np.where(m, cand[0], best[0]), np.where(m[:, None], cand[1], best[1]),
+                        np.where(m, cand[2], best[2]))
+        dist, q, sl = best
+        r = Gp[av] - q
+        rl = np.maximum(np.linalg.norm(r, axis=1), 1e-6)
+        rn = r / rl[:, None]
+        cuff = L1 + L2 - 0.04                       # the hem (gown_flag: 4 cm above the wrist)
+        taper = smooth01((cuff - sl) / 0.05)        # the cuff closes in
+        elbow = np.exp(-((sl - L1) / 0.07) ** 2)
+        loose = (0.010 + 0.006 * elbow) * (0.6 + 0.4 * smooth01((sl - 0.03) / 0.08))   # snug at the shoulder seam
+        h = rn @ up
+        slump = 0.35 + 0.65 * (1 - np.abs(h)) ** 0.7 # snug on top, full at the sides
+        slump = np.where(h < -0.3, slump * 0.55, slump)                                  # flattened on the quilt
+        ang = np.arctan2(rn @ np.cross(up, (wr - sh) / np.linalg.norm(wr - sh)), h)
+        gather = (0.35 * elbow + 0.25 * np.exp(-((sl - (cuff - 0.06)) / 0.05) ** 2) + 0.12)
+        folds = 0.0035 * gather * np.sin(sl * 2 * np.pi / 0.042 + 1.6 * ang + 0.8 * side)
+        extra = (loose * slump + folds) * taper
+        w = smooth01((B.w_arm[av] - 0.35) / 0.3)
+        out[av] = Gp[av] + rn * (extra * w)[:, None]
+    return out
+
+
 def gown_maps(tx, P, N):
     """Cotton flannel, washed-out powder blue, a small white sprig print, soft fuzz. Not rose: under
     the warm lamp a pink gown read as bare skin (design/PRODUCTION_BIBLE.md section 7.1)."""
@@ -1071,6 +1122,7 @@ def assemble(B, size):
     rng_f = bake.fbm(B.rest, 22, 3, seed=41)
     off = 0.0045 + 0.0035 * (rng_f * 0.5 + 0.5) + 0.003 * (B.w_arm > 0.5)
     Gp = H + Nh * off[:, None]
+    Gp = loose_sleeves(Gp, H, B)
     # Flannel does not follow the anatomy: relax the shell (Laplacian smoothing over the gown faces).
     gv = np.unique(B.f[gown_faces])
     nb = [[] for _ in range(nv)]
@@ -1098,7 +1150,7 @@ def assemble(B, size):
         Hs[gv] = np.where((torso & ~edge[gv])[:, None], 0.4 * Hs[gv] + 0.6 * avg, Hs[gv])
     for it in range(36):
         avg = np.array([Gp[nb[v]].mean(0) if nb[v] else Gp[v] for v in gv])
-        k = np.where(torso, 0.6, 0.35 if it < 8 else 0.0)
+        k = np.where(torso, 0.6, 0.2 if it < 4 else 0.0)   # sleeves: keep the folds (loose_sleeves)
         # The hems: smoothed only along themselves (a clean line, not pulled off the skin).
         rim = cnt[gv] < 4
         ravg = np.array([Gp[[u for u in nb[v] if cnt[u] < 4]].mean(0) if rim[i] and any(cnt[u] < 4 for u in nb[v]) else Gp[v]
