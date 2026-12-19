@@ -38227,6 +38227,84 @@
    }
   },
   {
+   "uuid": "782b0b2a-e63b-55b0-84ad-919a96de155f",
+   "name": "Stoop Coffee Can",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.55,
+      0.08,
+      0.06,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.45,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.46,
+      0.07,
+      11.126999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.103,
+      0.14,
+      0.103
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3cca4f6b-f4b7-526e-9ef0-4b37b92b7a2f",
+   "name": "Stoop Coffee Can Rim",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.7,
+      0.7,
+      0.68,
+      1
+     ],
+     "metallic": 0.9,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      4.46,
+      0.137,
+      11.126999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.105,
+      0.008,
+      0.105
+     ]
+    }
+   }
+  },
+  {
    "uuid": "ab8e483c-2ec1-5212-bd28-08fe78abcfac",
    "name": "Back Stoop Mid Rail",
    "components": {

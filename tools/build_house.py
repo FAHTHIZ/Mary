@@ -838,6 +838,14 @@ for k, z in enumerate((STOOP_Z0 + 0.05, STOOP_Z1 - 0.05)):
     box(f"Back Stoop Post {k + 1}", STOOP_X1 - 0.09, 0.0, z - 0.045, STOOP_X1, 0.92, z + 0.045, [0.78, 0.76, 0.70, 1], "planks")
 box("Back Stoop Rail", STOOP_X1 - 0.095, 0.92, STOOP_Z0, STOOP_X1 + 0.005, 0.96, STOOP_Z1, [0.78, 0.76, 0.70, 1], "planks",
     tags=["interactable", "stoop_rail"])
+# His ashtray out here: a 13 oz Folgers can by the corner post, half full of butts and rainwater
+# gone to ice. 10.3 cm across, 14 cm tall; red, with a lid ring of bare tin.
+ent("Stoop Coffee Can", {"MeshRenderer": {**renderer([0.55, 0.08, 0.06, 1], "metal", 0.45, 0.6, lightmapped=False),
+                                          "primitive": "cylinder"}},
+    (STOOP_X1 - 0.19, 0.07, STOOP_Z1 - 0.16), scale=(0.103, 0.14, 0.103))
+ent("Stoop Coffee Can Rim", {"MeshRenderer": {**renderer([0.70, 0.70, 0.68, 1], "metal", 0.3, 0.9, lightmapped=False,
+                                                         shadows=False), "primitive": "cylinder"}},
+    (STOOP_X1 - 0.19, 0.137, STOOP_Z1 - 0.16), scale=(0.105, 0.008, 0.105))
 box("Back Stoop Mid Rail", STOOP_X1 - 0.07, 0.45, STOOP_Z0 + 0.09, STOOP_X1 - 0.02, 0.54, STOOP_Z1 - 0.09,
     [0.78, 0.76, 0.70, 1], "planks")
 # The yard is cut around the foundation walls' outer faces (0.4 m beyond the house): a single

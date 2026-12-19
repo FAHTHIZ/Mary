@@ -81,7 +81,7 @@ function Pack:finish(ev)
     if ev.finished then
         S.fire("cigarette_finished")
         self:play("cig_exhale.wav", 0.35)
-        Voice.show("He grinds it out on the step and pockets the butt.", 3.0)
+        Voice.show("He grinds it out on the rail and drops it in the Folgers can.", 3.0)
     else
         S.fire("cigarette_stubbed")
         Voice.show("He pinches it out at the door. Half of it, wasted.", 3.0)
