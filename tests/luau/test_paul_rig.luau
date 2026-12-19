@@ -69,4 +69,14 @@ function T.torch_rests_below_and_ahead_and_points_with_the_pitch()
     assert(math.abs((level.y - crouch.y) - 0.6) < 1e-4, "drops with the eyes")
 end
 
+function T.the_crouched_body_slides_back_looking_down()
+    assert(Rig.fp_back(-80, 0) == 0, "standing: unchanged")
+    assert(Rig.fp_back(-10, 1) == 0, "crouched, level: unchanged")
+    assert(math.abs(Rig.fp_back(-70, 1) - Rig.CROUCH_BACK) < 1e-9)
+    local a, b = Rig.fp_back(-35, 1), Rig.fp_back(-50, 1)
+    assert(a > 0 and b > a and b < Rig.CROUCH_BACK)
+    assert(math.abs(Rig.fp_back(-70, 0.5) - Rig.CROUCH_BACK / 2) < 1e-9, "eases with the crouch")
+    assert(Rig.fp_back(0 / 0, 1) == 0)
+end
+
 return T

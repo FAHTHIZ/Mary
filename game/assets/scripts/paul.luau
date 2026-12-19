@@ -268,6 +268,13 @@ function Paul:body(dt)
         self.eyes.rotation = vector.create(self.pitch + fp, back + fy, fr)
         -- For the torch in his hand (flashlight.luau, paul_rig.luau).
         S.view_pitch, S.eye_y = self.pitch, self.eye_y
+        -- Crouched and looking down, his body slides back off the near plane (paul_rig.luau).
+        if self.fp_body and self.fp_body.valid then
+            self.fp_back0 = self.fp_back0 or self.fp_body.position.z
+            local crouch = math.clamp((self.eye_height - self.eye_y) / (self.eye_height - self.crouch_eye_height), 0, 1)
+            local p = self.fp_body.position
+            self.fp_body.position = vector.create(p.x, p.y, self.fp_back0 + Rig.fp_back(self.pitch + fp, crouch))
+        end
     end
 end
 

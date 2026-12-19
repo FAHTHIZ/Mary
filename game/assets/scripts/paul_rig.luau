@@ -76,4 +76,15 @@ function Rig.torch_pose(pitch, eye_y)
     return grip + rot_x(vector.create(0, 0, -Rig.TORCH_GRIP), pitch)
 end
 
+-- How much further back (m) the first-person body sits, crouched and looking down. Crouched, his
+-- belly and the sweater hem come up under the eyes; looking down past 20 degrees the near plane
+-- cut the hem into a thin band across the view (the paul_crouch still, D-96). Games with a
+-- full first-person body slide it back with pitch; this slides it up to 12 cm by 70 degrees down.
+Rig.CROUCH_BACK = 0.12
+function Rig.fp_back(pitch, crouch)
+    if type(pitch) ~= "number" or pitch ~= pitch then return 0 end
+    local down = math.clamp((-pitch - 20) / 50, 0, 1)
+    return Rig.CROUCH_BACK * math.clamp(crouch or 0, 0, 1) * down * down * (3 - 2 * down)
+end
+
 return Rig
