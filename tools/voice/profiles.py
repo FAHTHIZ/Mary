@@ -74,6 +74,14 @@ PROFILES = {
         "breathiness": 0.15, "nerve": False, "channel": "room", "breath_level": 0.10,
         "body": "female", "formant": 1.16, "range": 1.3, "tremor_st": 0.15, "breath_rate": 1.25, "jitter_st": 0.1,
     },
+    "developer": {
+        # The VOID room's anonymous developer: a flat, tired, ordinary voice in a small quiet room.
+        "voices": [("am_eric", 0.5), ("am_liam", 0.5)],
+        "speed": 0.96, "pitch": 1.0,
+        "jitter": 0.004, "shimmer": 0.05, "tremor_hz": 0.0, "tremor_depth": 0.0,
+        "breathiness": 0.06, "nerve": False, "channel": "room", "breath_level": 0.08,
+        "body": "male", "formant": 1.02, "range": 0.8, "jitter_st": 0.05,
+    },
 }
 
 # Fear scales instability. Shaken and breaking voices have more jitter and shimmer, a fast

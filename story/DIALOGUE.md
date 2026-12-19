@@ -13,6 +13,7 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 - **The Sweetheart:** Paul's own voice, whispered, close, behind the left ear.
 - **Kayla (borrowed):** Kayla Orris, 7. Heard as the Sweetheart's borrowed voice; once, in the ENOUGH ending, herself at 15 (2006).
 - **Young Mary, 1943:** Mary Kostelnik, 12, in 1943.
+- **The developer (VOID):** An anonymous developer at Evil Banana, fictional: not modelled on anyone real. Thirties, at a desk far too late, tired, dry, deadpan. Talks to the monitor, then to Paul, as if Paul were a bug.
 
 ## Paul
 
@@ -251,3 +252,25 @@ Markup: [breath] normal inhale, [shaky] shaky inhale, [exhale] audible exhale, [
 
 - **`young_mary_q`**, 1943, the cellar stairs: "[shaky] Who's that?"
 - **`young_mary_palko`**, VIGIL ending only: "[breath] Palko."
+
+## The developer (VOID)
+
+- **`void_dev_monitor`**, VOID: to the monitor, before he notices Paul: "[exhale] When the hell is this game going to be finished?"
+- **`void_dev_notice`**, VOID: he turns and sees Paul: "[pause 400] Wait. [pause 300] You're not supposed to be in this build."
+
+## Paul
+
+**`paul_void_who`**: VOID: Paul, to the developer (his mother's only line)
+
+| Nerve | Line |
+|---|---|
+| steady | Who's that? |
+| shaken | [breath] Who's-- who's that? |
+| breaking | [shaky] Who's that? |
+
+
+## The developer (VOID)
+
+- **`void_dev_same`**, VOID: the answer: "I was about to ask you the same thing."
+- **`void_dev_eight`**, VOID: he sees the bananas: "[pause 300] You found all eight. [pause 400] Of course you did."
+- **`void_dev_thanks`**, VOID: back to the keyboard: "Fine. Thanks for playing. [pause 300] Now let me finish this thing."

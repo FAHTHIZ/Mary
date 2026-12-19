@@ -41,7 +41,8 @@ function Lamp:lit()
 end
 
 function Lamp:apply()
-    local l = self.level
+    -- S.house_light: 1 always, except the VOID ritual's ten-second darkening (salt.luau).
+    local l = self.level * (S.house_light or 1)
     self.entity:set("Light", { intensity = self.lumens * self.LUMEN_TO_INTENSITY * l })
     if self.shade then
         -- The fabric (0.85, 0.72, 0.52) lit from inside by a 2700 K bulb; strength as in the

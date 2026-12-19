@@ -1669,7 +1669,178 @@ def dress_rooms():
 
 
 dress_rooms()
+
+
+# --- the Evil Banana tributes (ROADMAP G-45; design/SECRET_CONTENT_AND_VOID_ENDING.md). Eight
+# small mascot objects from tools/make_banana.py: a yellow body (the interactable, scripts/
+# collectible.luau) with its black marks as a child. Three upstairs, three on the ground floor,
+# two in the cellar; never on Mary, in medical equipment or among care supplies. Placement map:
+# design/SECRET_CONTENT_AND_VOID_ENDING.md section 11.
+def _quat_mul(a, b):
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz]
+
+
+def _quat_x(deg):
+    r = math.radians(deg) / 2
+    return [math.sin(r), 0, 0, math.cos(r)]
+
+
+BANANA_YELLOW = [0.86, 0.66, 0.06, 1]
+BANANA_MARKS = [0.015, 0.013, 0.012, 1]
+
+
+def evil_banana(eid, stitches, form, pos, yaw=0.0, lie=False, rough=0.5, metal=0.0, color=BANANA_YELLOW):
+    rot = quat_y(yaw)
+    if lie:   # lying face up on a surface: the front (+z) turned to +y
+        rot = _quat_mul(rot, _quat_x(-90))
+    flat = form == "flat"
+    body = asset_uuid("models/evil_banana_flat.glb" if flat else "models/evil_banana_figure.glb")
+    marks = asset_uuid(f"models/evil_banana_{'flat_' if flat else ''}marks_{stitches}.glb")
+    name = f"Evil Banana {eid}"
+    mr = {"mesh": body, "mesh_index": 0, "material": None, "base_color": color, "metallic": metal,
+          "roughness": rough, "cast_shadows": True, "visible": True, "lightmapped": False}
+    root = ent(name, {"MeshRenderer": mr, "Script": {"script": "scripts/collectible.luau", "enabled": True,
+                                                       "properties": {"id": eid}}},
+               pos, rot=rot, tags=["interactable", "evil_banana"])
+    mk = dict(mr, mesh=marks, base_color=BANANA_MARKS, roughness=0.7, metallic=0.0, cast_shadows=False)
+    ent(name + " Marks", {"MeshRenderer": mk}, (0, 0, 0), parent=root)
+    return root
+
+
+# Cellar (2)
+evil_banana("eb_cellar_shelf", 1, "figure", (0.50, CELLAR + 1.10, 9.00), yaw=90, rough=0.6)
+evil_banana("eb_furnace", 2, "figure", (3.40, CELLAR, 5.74), yaw=0, rough=0.3, metal=0.2)
+# Ground floor (3)
+evil_banana("eb_kitchen_counter", 3, "flat", (2.6005, 0.36, 9.75), yaw=90, rough=0.4)
+evil_banana("eb_front_clock", 4, "figure", (0.43, 0.85, 4.47), yaw=90, rough=0.6)
+evil_banana("eb_dining_tea", 5, "figure", (5.47, 0.76, 2.06), yaw=-30, rough=0.15, color=[0.90, 0.74, 0.20, 1])
+# Upstairs (3): Tess's shelf, the linen closet (shelf 3's front edge, clear of the dressing
+# supplies on shelf 2), Paul's box of old things.
+evil_banana("eb_tess_shelf", 6, "flat", (3.62, UP + 1.1305, 8.90), yaw=90, lie=True, rough=0.95)
+evil_banana("eb_linen_closet", 7, "flat", (3.15, UP + 1.445, 5.3995), yaw=180, rough=0.9)
+evil_banana("eb_pauls_box", 8, "figure", (4.42, UP + 0.62, 0.35), yaw=90, rough=0.6)
 model_in("Cellar Oil Lamp", PH + "vintage_oil_lamp/vintage_oil_lamp.gltf", 0, at=(0.3, CELLAR + 1.26, 9.3), size=(0.15, 0.32, 0.15), fit="height")
+
+
+# --- The VOID ritual (design/SECRET_CONTENT_AND_VOID_ENDING.md section 6; scripts/salt.luau).
+# Her salt: a round 26 oz canister of table salt (blue paper, white lid with a metal pour spout),
+# the kind every American kitchen had, on the counter between the pill box and the sink. It is
+# the only salt in the house; nothing spawns salt into his hand. 8.4 cm across, 13.7 cm tall.
+SALT_AT = (0.76, 0.914, 9.80)
+salt = ent("Salt Canister", {"MeshRenderer": {**renderer([0.10, 0.22, 0.52, 1], None, 0.6, lightmapped=False),
+                                              "primitive": "cylinder"},
+                             "Script": {"script": "scripts/salt.luau", "enabled": True, "properties": {}}},
+           (SALT_AT[0], SALT_AT[1] + 0.0685, SALT_AT[2]), scale=(0.084, 0.137, 0.084), tags=["interactable", "salt"])
+ent("Salt Canister Label", {"MeshRenderer": {**renderer([0.86, 0.84, 0.78, 1], None, 0.7, lightmapped=False, shadows=False),
+                                             "primitive": "cylinder"}},
+    (0, 0.0, 0), scale=(1.006, 0.42, 1.006), parent=salt)
+ent("Salt Canister Lid", {"MeshRenderer": {**renderer([0.88, 0.88, 0.86, 1], None, 0.5, lightmapped=False, shadows=False),
+                                           "primitive": "cylinder"}},
+    (0, 0.51, 0), scale=(1.0, 0.03, 1.0), parent=salt)
+ent("Salt Canister Spout", {"MeshRenderer": {**renderer([0.62, 0.62, 0.60, 1], "metal", 0.3, 0.8, lightmapped=False,
+                                                        shadows=False), "primitive": "cube"}},
+    (0.28, 0.53, 0), scale=(0.22, 0.02, 0.16), parent=salt)
+# One grain of the trail (a flat white fleck, 1.6 x 1.2 cm, 2 mm high), hidden: salt.luau copies
+# its renderer for every point it pours. No collider, no shadow, not lightmapped.
+ent("Salt Grain", {"MeshRenderer": {**renderer([0.92, 0.92, 0.90, 1], None, 0.8, lightmapped=False, shadows=False),
+                                    "primitive": "sphere", "visible": False}},
+    (SALT_AT[0], SALT_AT[1] + 0.001, SALT_AT[2]), scale=(0.07, 0.004, 0.05))
+
+
+def void_room():
+    """The VOID room (SECRET_CONTENT_AND_VOID_ENDING.md section 7): one ordinary small office
+    in nothing, far from the house. A desk, a monitor, a keyboard, a chair, and an anonymous
+    developer (tools/make_developer.py), five poses as children of "Developer", one shown at a
+    time by the VOID script. The eight Evil Banana figures stand in a row at the desk's left end.
+    Lit by the monitor and a desk lamp only; the walls are lost in the dark beyond them."""
+    O = (40.0, -30.0, 0.0)                      # developer origin: floor under the seat, facing +z
+    ox, oy, oz = O
+    DARKW = [0.10, 0.10, 0.11, 1]
+    box("Void Floor", ox - 2.5, oy - 0.2, oz - 2.5, ox + 2.5, oy, oz + 2.5, [0.16, 0.15, 0.14, 1], rough=0.8)
+    box("Void Wall N", ox - 2.5, oy, oz + 1.6, ox + 2.5, oy + 2.6, oz + 1.7, DARKW)
+    box("Void Wall S", ox - 2.5, oy, oz - 2.5, ox + 2.5, oy + 2.6, oz - 2.4, DARKW)
+    box("Void Wall E", ox + 2.4, oy, oz - 2.5, ox + 2.5, oy + 2.6, oz + 2.5, DARKW)
+    box("Void Wall W", ox - 2.5, oy, oz - 2.5, ox - 2.4, oy + 2.6, oz + 2.5, DARKW)
+    box("Void Ceiling", ox - 2.5, oy + 2.6, oz - 2.5, ox + 2.5, oy + 2.7, oz + 2.5, DARKW)
+    DESK_TOP = 0.74
+    box("Void Desk", ox - 0.75, oy + DESK_TOP - 0.03, oz + 0.30, ox + 0.75, oy + DESK_TOP, oz + 1.05,
+        [0.30, 0.22, 0.15, 1], "planks", rough=0.55)
+    for fx in (-1, 1):
+        box(f"Void Desk Leg {fx:+d}", ox + fx * 0.72 - 0.025, oy, oz + 0.33, ox + fx * 0.72 + 0.025, oy + DESK_TOP - 0.03,
+            oz + 1.02, [0.12, 0.12, 0.12, 1], "metal", solid=False, rough=0.4)
+    # The monitor: a 24-inch panel on a stand, its screen lit (the code editor, seen as light).
+    box("Void Monitor Stand", ox - 0.10, oy + DESK_TOP, oz + 0.82, ox + 0.10, oy + DESK_TOP + 0.012, oz + 0.96,
+        [0.08, 0.08, 0.08, 1], solid=False, rough=0.4)
+    box("Void Monitor Neck", ox - 0.025, oy + DESK_TOP, oz + 0.90, ox + 0.025, oy + DESK_TOP + 0.16, oz + 0.93,
+        [0.08, 0.08, 0.08, 1], solid=False, rough=0.4)
+    box("Void Monitor", ox - 0.29, oy + DESK_TOP + 0.10, oz + 0.86, ox + 0.29, oy + DESK_TOP + 0.45, oz + 0.89,
+        [0.05, 0.05, 0.05, 1], solid=False, rough=0.35)
+    scr = box("Void Monitor Screen", ox - 0.275, oy + DESK_TOP + 0.115, oz + 0.858, ox + 0.275, oy + DESK_TOP + 0.435,
+              oz + 0.861, [0.02, 0.02, 0.03, 1], solid=False, rough=0.2)
+    mr = next(e for e in entities if e["uuid"] == scr)["components"]["MeshRenderer"]
+    mr.update({"override_emissive": True, "emissive": [0.55, 0.65, 0.85, 1], "emissive_strength": 1.6, "lightmapped": False})
+    ent("Void Monitor Light", {"Light": {"type": "point", "color": [0.62, 0.72, 0.95, 1], "intensity": 1.6, "range": 3.0,
+                                         "shadows": False, "radius": 0.2}}, (ox, oy + DESK_TOP + 0.28, oz + 0.75))
+    box("Void Keyboard", ox - 0.22, oy + DESK_TOP, oz + 0.36, ox + 0.22, oy + DESK_TOP + 0.022, oz + 0.50,
+        [0.10, 0.10, 0.11, 1], solid=False, rough=0.5)
+    box("Void Mouse", ox + 0.30, oy + DESK_TOP, oz + 0.40, ox + 0.36, oy + DESK_TOP + 0.03, oz + 0.50,
+        [0.10, 0.10, 0.11, 1], solid=False, rough=0.4)
+    ent("Void Mug", {"MeshRenderer": {**renderer([0.80, 0.78, 0.74, 1], None, 0.3, lightmapped=False), "primitive": "cylinder"}},
+        (ox - 0.48, oy + DESK_TOP + 0.05, oz + 0.55), scale=(0.08, 0.10, 0.08))
+    box("Void Papers", ox - 0.70, oy + DESK_TOP, oz + 0.62, ox - 0.42, oy + DESK_TOP + 0.01, oz + 0.98,
+        [0.85, 0.84, 0.80, 1], solid=False, rough=0.9)
+    # The desk lamp: a warm 40 W bulb low over the left end, on the figures.
+    bulb("Void Desk Lamp", ox + 0.55, oy + DESK_TOP + 0.42, oz + 0.85, lumens=450, kelvin=3000, on=True, shadows=True)
+    # The chair: an ordinary office chair, five-star base, gas column, seat and back.
+    SEAT = 0.47
+    box("Void Chair Seat", ox - 0.24, oy + SEAT - 0.07, oz - 0.24, ox + 0.24, oy + SEAT, oz + 0.22, [0.08, 0.08, 0.09, 1],
+        solid=False, rough=0.8)
+    box("Void Chair Back", ox - 0.22, oy + SEAT + 0.08, oz - 0.30, ox + 0.22, oy + SEAT + 0.62, oz - 0.24, [0.08, 0.08, 0.09, 1],
+        solid=False, rough=0.8)
+    box("Void Chair Column", ox - 0.025, oy + 0.08, oz - 0.025, ox + 0.025, oy + SEAT - 0.07, oz + 0.025, [0.2, 0.2, 0.2, 1],
+        "metal", solid=False, rough=0.3)
+    for k in range(5):
+        a = math.radians(k * 72)
+        cx, cz = ox + 0.15 * math.sin(a), oz + 0.15 * math.cos(a)
+        ent(f"Void Chair Leg {k + 1}", {"MeshRenderer": {**renderer([0.12, 0.12, 0.12, 1], None, 0.4, lightmapped=False),
+                                                      "primitive": "cube"}},
+            (cx, oy + 0.06, cz), rot=quat_y(math.degrees(a)), scale=(0.04, 0.03, 0.30))
+    # The developer (five poses; the VOID script shows one at a time).
+    dev = ent("Developer", {}, O, tags=["developer"])
+    dev_mesh = asset_uuid("models/developer.glb")
+    for k, pose in enumerate(("typing", "rubbing", "slumped", "noticing", "looking")):
+        ent("Developer " + pose, {"MeshRenderer": {"mesh": dev_mesh, "mesh_index": k, "material": None,
+                                                    "base_color": [1, 1, 1, 1], "metallic": 0.0, "roughness": 0.75,
+                                                    "cast_shadows": True, "visible": pose == "typing",
+                                                    "lightmapped": False}}, (0, 0, 0), parent=dev)
+    # The eight, in a row at the left end of the desk (his left, +x), facing him.
+    for k in range(8):
+        evil_banana_prop(f"Void Banana {k + 1}", k + 1, (ox + 0.30 + 0.05 * k, oy + DESK_TOP, oz + 0.62 + 0.012 * (k % 2)))
+    # Paul's mark: standing to the developer's right (-x), facing him, 1.3 m away.
+    marker("Void Paul Mark", ox - 1.30, oy, oz + 0.35, ["void_mark"], rot_y=-90)
+    # Nothing here is in the house's lightmaps (bake_house.py): lit live, by its own two lights.
+    for e in entities:
+        mr = e["components"].get("MeshRenderer")
+        if mr and e["name"].startswith("Void "):
+            mr["lightmapped"] = False
+
+
+def evil_banana_prop(name, stitches, pos, yaw=180.0):
+    """A plain display figure (no script, no interaction): the void room's eight."""
+    rot = quat_y(yaw)
+    body = asset_uuid("models/evil_banana_figure.glb")
+    marks = asset_uuid(f"models/evil_banana_marks_{stitches}.glb")
+    mr = {"mesh": body, "mesh_index": 0, "material": None, "base_color": BANANA_YELLOW, "metallic": 0.0,
+          "roughness": 0.5, "cast_shadows": True, "visible": True, "lightmapped": False}
+    root = ent(name, {"MeshRenderer": mr}, pos, rot=rot)
+    ent(name + " Marks", {"MeshRenderer": dict(mr, mesh=marks, base_color=BANANA_MARKS, roughness=0.7, cast_shadows=False)},
+        (0, 0, 0), parent=root)
+
+
+void_room()
 
 # --- architectural trim (research/15 P2). A 1920s Foursquare has stained fir trim: baseboards with a
 # cap and a shoe, flat casings with a head and a cap around every door and window, window stools

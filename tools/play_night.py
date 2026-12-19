@@ -22,6 +22,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+VOID_TICK = r'''
+    if not self.void_setup and S.paul_script and S.salt_script and self.t > 0.5 then
+        self.void_setup = true
+        local C = require("scripts/collection")
+        S.eb_profile = C.new()
+        for _, it in C.ITEMS do C.add(S.eb_profile, it.id) end
+        S.paul_script:teleport(vector.create(5.0, 2.758, 2.85), 0)
+        S.salt_script:take()
+    end
+    if self.void_setup and not S.ritual and not S.void and S.clock >= S.at(3, 2, 30) and not self.poured then
+        S.__probe_pour = true
+        S.paul_script.yaw += 90 * dt
+        if (self.turned or 0) > 400 then self.poured = true; S.__probe_pour = false end
+        self.turned = (self.turned or 0) + 90 * dt
+    elseif S.ritual then
+        S.__probe_pour = false
+    end
+    self.dbg = (self.dbg or 0) - dt
+    if self.dbg <= 0 then
+        self.dbg = 5
+        local ss, p = S.salt_script or {trail={pts={}}}, S.paul and S.paul.position
+        S.__dbg = S.__dbg or {}; table.insert(S.__dbg, string.format("VOIDDBG %s st=%s carry=%s pour=%s pts=%s room=%s pos=%s body=%s cin=%s hand=%s rit=%s",
+            S.clock_text(), tostring(ss.state), tostring(S.carrying), tostring(ss.pouring), #ss.trail.pts .. "s" .. tostring(ss.trail.stroke) .. "y" .. tostring(S.paul_script and S.paul_script.yaw),
+            tostring(S.room), tostring(p), tostring(S.body_control), tostring(S.cinematic), tostring(S.holding_hand), tostring(S.ritual)))
+    end
+'''
+
 SCENARIOS = {
     "ENOUGH":     {"early": "S.mary.enough = true; S.mary.enough_t = S.clock", "late": "S.room = 'marys_room'"},
     "SWEETHEART": {"late": "S.room = 'hall'; S.looking_at_mirror = true; S.gaze = 80"},
@@ -32,6 +59,10 @@ SCENARIOS = {
                            "S.tenderness = 70; S.gaze = 10; S.lost_seconds = 0; S.mic = false"},
     "STRANGER":   {"late": "S.room = 'marys_room'; S.holding_hand = false; S.looking_at_face = false; S.looking_at_mirror = false; "
                            "S.tenderness = 20; S.gaze = 10; S.lost_seconds = 0"},
+    # The secret: all eight found, the salt in his hand, in his room from 3:00. At 3:02:30 he turns
+    # on the spot pouring until the ring closes, then stands in it. Real time (scale 1) from 3:00,
+    # so the five minutes and the ten seconds are the real ones; the ending must be VOID, before 3:10.
+    "VOID":       {"start_at": 3720, "scale": 1, "frames": int((10 * 60 + 90) * 60), "tick": VOID_TICK},
 }
 
 WRAP = r'''
@@ -50,6 +81,7 @@ local Probe = {}
 function Probe:start() self.t = 0; self.early_done = false; self.credits_at = -1; self.errs = 0 end
 function Probe:update(dt)
     self.t += dt
+    {TICK}
     if not self.early_done and S.clock >= S.at(2, 30) then
         self.early_done = true
         {EARLY}
@@ -69,7 +101,7 @@ function Probe:update(dt)
     table.sort(fired)
     self.entity.name = "PROBE|" .. tostring(S.ending or S.__probe_ending or "none") .. "|" .. tostring(S.over == true)
         .. "|" .. string.format("%.1f", self.credits_at) .. "|" .. S.clock_text() .. "|" .. tostring(S.mary.alive)
-        .. "|" .. table.concat(fired, ",") .. "|" .. self:backstage()
+        .. "|" .. table.concat(fired, ",") .. "|" .. self:backstage() .. "|" .. table.concat(S.__dbg or {}, ";")
 end
 -- research/08 C11: every consequence in the night's log has its act (scripts/acts.luau).
 function Probe:backstage()
@@ -90,9 +122,14 @@ def run(victus, name, sc, scale, frames):
         shutil.copytree(ROOT / "game", proj, ignore=shutil.ignore_patterns(".victus"))
         night = proj / "assets/scripts/night.luau"
         src = night.read_text()
-        src, n = re.subn(r"Night\.time_scale = 1\b", f"Night.time_scale = {scale}", src)
+        src, n = re.subn(r"Night\.time_scale = 1\b", f"Night.time_scale = {sc.get('scale', scale)}", src)
         assert n == 1, "time_scale line not found"
-        src = src.replace("\nfunction Night:finish()", WRAP.replace("{NAME}", name).replace("{LATE}", sc.get("late", "")) + "\nfunction Night:finish()", 1)
+        anchor = "\nfunction Night:finish(secret)"
+        assert anchor in src, "Night:finish line not found"
+        src = src.replace(anchor, WRAP.replace("{NAME}", name).replace("{LATE}", sc.get("late", "")) + anchor, 1)
+        if "start_at" in sc:
+            src, n = re.subn(r"Night\.start_at = 0\b", f"Night.start_at = {sc['start_at']}", src)
+            assert n == 1, "start_at line not found"
         night.write_text(src)
         # Nobody is there to press Begin on the pre-night screen (boot.luau).
         boot = proj / "assets/scripts/boot.luau"
@@ -105,7 +142,13 @@ def run(victus, name, sc, scale, frames):
         old = 'if hold and (at_mary or S.holding_hand) and S.room == "marys_room" then'
         assert old in psrc, "hand-hold line not found"
         paul.write_text(psrc.replace(old, "if S.__probe_hold or (" + old[3:-5] + ") then", 1))
-        (proj / "assets/scripts/probe.luau").write_text(PROBE.replace("{EARLY}", sc.get("early", "")))
+        # VOID: the probe holds Hold for him while it turns him (salt.luau's pour input).
+        salt = proj / "assets/scripts/salt.luau"
+        ssrc = salt.read_text()
+        old = 'Controls.action("hold")'
+        assert old in ssrc, "salt pour input not found"
+        salt.write_text(ssrc.replace(old, '(S.__probe_pour or Controls.action("hold"))', 1))
+        (proj / "assets/scripts/probe.luau").write_text(PROBE.replace("{EARLY}", sc.get("early", "")).replace("{TICK}", sc.get("tick", "")))
         scene_path = proj / "scenes/house.vscene"
         scene = json.loads(scene_path.read_text())
         scene["entities"].append({"uuid": str(uuid.uuid4()), "name": "Probe", "components": {
@@ -126,11 +169,11 @@ def run(victus, name, sc, scale, frames):
         probe = next((e["name"] for e in json.loads(out.read_text())["entities"] if e["name"].startswith("PROBE|")), None)
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
-        _, ending, over, cat, clock, alive, fired, backstage = probe.split("|")
+        _, ending, over, cat, clock, alive, fired, backstage, dbg = probe.split("|", 8)
         acts, cons, missing, beats, grips = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
                 "acts": acts, "consequences": cons, "unacted": missing, "posture_beats": beats, "grips": grips,
-                "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": r.stdout.strip()}
+                "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": (r.stdout + r.stderr).strip() + "\n" + dbg.replace(";", "\n")}
 
 
 def main():
@@ -145,7 +188,8 @@ def main():
     bad = 0
     for name, sc in SCENARIOS.items():
         if a.k and a.k not in name: continue
-        r = run(a.victus, name, sc, a.scale, frames)
+        f = a.frames or sc.get("frames", frames)
+        r = run(a.victus, name, sc, a.scale, f)
         ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
@@ -154,6 +198,8 @@ def main():
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))
+            for line in r.get("log", "").splitlines():
+                if "VOIDDBG" in line or "ritual" in line or "rror" in line: print("   ", line.strip()[:300])
             print("  ", r["log"][-1500:])
     return 1 if bad else 0
 

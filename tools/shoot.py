@@ -47,6 +47,11 @@ SHOTS = {
     "dining":       (6.9, 1.6, 0.4, 163, -12),      # the dining room and the china hutch (R16-4)
     "front_room_wide": (0.4, 1.6, 0.4, -144, -12),  # the sofa, the rug, the Zenith
     "tess_room":    (3.7, UP + 1.6, 5.6, -140, -14),
+    # G-45 (design/SECRET_CONTENT_AND_VOID_ENDING.md): the salt canister, a tribute, the VOID room.
+    "salt":         (1.55, 1.45, 9.05, 130, -30),
+    "eb_dining":    (6.10, 1.25, 1.50, 130, -35),
+    "void_paul":    (38.70, -30 + 1.68, 0.35, -90, -12),
+    "void_wide":    (41.80, -30 + 1.45, -1.50, 138, -12),
 }
 
 

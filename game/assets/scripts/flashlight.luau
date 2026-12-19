@@ -35,6 +35,7 @@ function Torch:update(dt)
         self.dip = 0.12 + math.random() * 0.3
     end
     if held_dead then out = 0 end
+    out *= S.house_light or 1   -- the VOID ritual's darkening (salt.luau); 1 otherwise
     if self.dip > 0 then
         self.dip -= dt
         out *= 0.35

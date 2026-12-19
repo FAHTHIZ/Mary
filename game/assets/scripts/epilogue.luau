@@ -20,6 +20,9 @@ function Epi:where(at)
         return (S.mary_face and S.mary_face.valid and S.mary_face.world_position) or S.mary_entity.world_position
     elseif at == "paul" and S.paul and S.paul.valid then
         return S.paul.position + vector.create(0, 1.6, 0)
+    elseif at == "developer" then
+        local d = scene.find("Developer")
+        if d and d.valid then return d.world_position + vector.create(0, 1.2, 0) end
     elseif at == "monitor" then
         local m = scene.find("Baby Monitor")
         if m and m.valid then return m.world_position end
@@ -47,6 +50,22 @@ function Epi:run(step)
         Ui.card("", nil, 0)
         Voice.show(step.text, step.t)
         self.wait = step.t + 0.5
+    elseif k == "void" then
+        -- The void room (build_house.py void_room()): restore what the darkening took and put
+        -- him on his mark facing the desk. Nothing else in the house is touched.
+        if S.salt_script then S.salt_script:restore() end
+        local mark = scene.find("Void Paul Mark")
+        if mark and mark.valid and S.paul_script then
+            S.paul_script:teleport(mark.world_position, mark.rotation.y)
+        end
+        S.room = "void"
+        audio.set_volume("Ambient", 0)   -- the storm and the house tone do not reach the void
+    elseif k == "dev" then
+        -- One pose of the developer at a time: "Developer <pose>" children (void_room()).
+        local d = scene.find("Developer")
+        if d and d.valid then
+            for _, c in d:children() do c:set_visible(c.name == "Developer " .. step.pose) end
+        end
     elseif k == "mary_dies" then
         if S.mary.alive then events.emit("mary_died", { how = "end", clock = S.clock }) end
     elseif k == "free" then

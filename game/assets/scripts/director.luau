@@ -88,6 +88,11 @@ function Director:update(dt)
     end
     S.tension = p.tension
     S.director_state = p.state
+    -- The VOID ritual's wait (salt.luau): the room stays quiet. No scares are started for it.
+    if S.ritual then
+        S.director_state = "RELAX"
+        return
+    end
 
     if not Pacing.may_start(p) then return end
     -- Section 3.3 rule 2: a long quiet ends in something that turns out to be nothing.

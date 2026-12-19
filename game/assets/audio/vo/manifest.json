@@ -774,5 +774,69 @@
   "variant": null,
   "seconds": 1.81,
   "text": "[breath] Palko."
+ },
+ {
+  "file": "void_dev_monitor.wav",
+  "id": "void_dev_monitor",
+  "speaker": "developer",
+  "variant": null,
+  "seconds": 3.72,
+  "text": "[exhale] When the hell is this game going to be finished?"
+ },
+ {
+  "file": "void_dev_notice.wav",
+  "id": "void_dev_notice",
+  "speaker": "developer",
+  "variant": null,
+  "seconds": 3.79,
+  "text": "[pause 400] Wait. [pause 300] You're not supposed to be in this build."
+ },
+ {
+  "file": "paul_void_who__breaking.wav",
+  "id": "paul_void_who",
+  "speaker": "paul",
+  "variant": "breaking",
+  "seconds": 2.68,
+  "text": "[shaky] Who's that?"
+ },
+ {
+  "file": "paul_void_who__shaken.wav",
+  "id": "paul_void_who",
+  "speaker": "paul",
+  "variant": "shaken",
+  "seconds": 3.63,
+  "text": "[breath] Who's-- who's that?"
+ },
+ {
+  "file": "paul_void_who__steady.wav",
+  "id": "paul_void_who",
+  "speaker": "paul",
+  "variant": "steady",
+  "seconds": 1.23,
+  "text": "Who's that?"
+ },
+ {
+  "file": "void_dev_same.wav",
+  "id": "void_dev_same",
+  "speaker": "developer",
+  "variant": null,
+  "seconds": 2.55,
+  "text": "I was about to ask you the same thing."
+ },
+ {
+  "file": "void_dev_eight.wav",
+  "id": "void_dev_eight",
+  "speaker": "developer",
+  "variant": null,
+  "seconds": 3.78,
+  "text": "[pause 300] You found all eight. [pause 400] Of course you did."
+ },
+ {
+  "file": "void_dev_thanks.wav",
+  "id": "void_dev_thanks",
+  "speaker": "developer",
+  "variant": null,
+  "seconds": 4.16,
+  "text": "Fine. Thanks for playing. [pause 300] Now let me finish this thing."
  }
 ]

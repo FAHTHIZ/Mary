@@ -7,7 +7,8 @@
     "earl": "Earl Pruitt, 71. Two doors down, on a cordless phone to his sister June in Kokomo. Caring for his wife Bev, who has advanced Alzheimer's. Heard only through the baby monitor.",
     "sweetheart": "Paul's own voice, whispered, close, behind the left ear.",
     "kayla": "Kayla Orris, 7. Heard as the Sweetheart's borrowed voice; once, in the ENOUGH ending, herself at 15 (2006).",
-    "young_mary": "Mary Kostelnik, 12, in 1943."
+    "young_mary": "Mary Kostelnik, 12, in 1943.",
+    "developer": "An anonymous developer at Evil Banana, fictional: not modelled on anyone real. Thirties, at a desk far too late, tired, dry, deadpan. Talks to the monitor, then to Paul, as if Paul were a bug."
   },
   "lines": [
     {"id": "paul_wake", "speaker": "paul", "when": "1:58, waking on his bed", "variants": {
@@ -135,6 +136,16 @@
     {"id": "kayla_dad_2006", "speaker": "kayla", "voice": "kayla_teen", "when": "ENOUGH ending, 2006: Kayla at 15 at the bathroom mirror, to her father in the hall", "filter": "room", "text": "[pause 400] Who's that, Dad?"},
 
     {"id": "young_mary_q", "speaker": "young_mary", "when": "1943, the cellar stairs", "text": "[shaky] Who's that?"},
-    {"id": "young_mary_palko", "speaker": "young_mary", "when": "VIGIL ending only", "text": "[breath] Palko."}
+    {"id": "young_mary_palko", "speaker": "young_mary", "when": "VIGIL ending only", "text": "[breath] Palko."},
+
+    {"id": "void_dev_monitor", "speaker": "developer", "when": "VOID: to the monitor, before he notices Paul", "text": "[exhale] When the hell is this game going to be finished?"},
+    {"id": "void_dev_notice", "speaker": "developer", "when": "VOID: he turns and sees Paul", "text": "[pause 400] Wait. [pause 300] You're not supposed to be in this build."},
+    {"id": "paul_void_who", "speaker": "paul", "when": "VOID: Paul, to the developer (his mother's only line)", "variants": {
+      "steady": "Who's that?",
+      "shaken": "[breath] Who's-- who's that?",
+      "breaking": "[shaky] Who's that?"}},
+    {"id": "void_dev_same", "speaker": "developer", "when": "VOID: the answer", "text": "I was about to ask you the same thing."},
+    {"id": "void_dev_eight", "speaker": "developer", "when": "VOID: he sees the bananas", "text": "[pause 300] You found all eight. [pause 400] Of course you did."},
+    {"id": "void_dev_thanks", "speaker": "developer", "when": "VOID: back to the keyboard", "text": "Fine. Thanks for playing. [pause 300] Now let me finish this thing."}
   ]
 }

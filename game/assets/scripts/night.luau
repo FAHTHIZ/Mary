@@ -139,6 +139,10 @@ function Night:on_event(name, payload)
         self:save()
     elseif name == "phone_dead" then
         S.phone_alive = false
+    elseif name == "void" and not self.finished and S.void and S.clock < S.at(3, 10) then
+        -- The one exception to the 3:10 verdict (SECRET_CONTENT_AND_VOID_ENDING.md section 6):
+        -- salt.luau raises it only after every precondition and the whole darkening succeeded.
+        self:finish("VOID")
     end
 end
 
@@ -153,9 +157,9 @@ function Night.resolve_ending()
     })
 end
 
-function Night:finish()
+function Night:finish(secret)
     self.finished = true
-    local ending = Night.resolve_ending()
+    local ending = secret or Night.resolve_ending()
     S.ending = ending
     events.emit("ending", { ending = ending, clock = S.clock })
     if save.available() then

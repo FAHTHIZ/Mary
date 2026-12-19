@@ -10,6 +10,8 @@ cloth_take.wav, cloth_drop.wav: a dish towel lifted, and set or fallen down (tow
 toy_tone_1..4.wav, toy_buzz.wav: the 1978 four-light memory toy on the title screen (toy.luau):
 a small speaker driven by a square wave (415, 310, 252 and 209 Hz, the classic toy's tones),
 band-limited by the cone, with a soft click on. The buzz is 42 Hz for 1.2 s.
+salt_pour.wav: table salt running from a canister spout onto floorboards (salt.luau): a dense
+hiss of tiny grain ticks, high-passed, 0.5 s, looped by the script while he pours.
 """
 import os, wave
 import numpy as np
@@ -87,6 +89,22 @@ def cloth(seed, seconds, peak_hz, thump):
     return out / max(1e-9, np.max(np.abs(out))) * 0.6
 
 
+def salt_pour(seed=11, seconds=0.5):
+    """Grains: thousands of sub-millisecond ticks at random, band-passed 3-9 kHz, even level so
+    the script can chain it. Placeholder until the Foley session."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    x = np.zeros(n)
+    idx = rng.integers(0, n - 40, int(seconds * 9000))
+    for k in range(24):
+        x[idx + k] += rng.standard_normal(len(idx)) * np.exp(-k / 5)
+    hp = x - one_pole_sweep(x, 3000, 3000, 0.01)
+    y = one_pole_sweep(hp, 9000, 9000, 0.01)
+    f = int(0.01 * SR)
+    y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y / max(1e-9, np.max(np.abs(y))) * 0.5
+
+
 def toy_tone(hz, seconds=0.5):
     n = int(seconds * SR)
     t = np.arange(n) / SR
@@ -110,6 +128,9 @@ def toy_sounds():
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["salt"]:
+        write("salt_pour.wav", salt_pour())
+        sys.exit(0)
     if sys.argv[1:] == ["toy"]:
         toy_sounds()
         sys.exit(0)
@@ -117,3 +138,4 @@ if __name__ == "__main__":
     write("paralysis_onset.wav", paralysis_onset())
     write("cloth_take.wav", cloth(5, 0.6, 3500, False))
     write("cloth_drop.wav", cloth(6, 0.6, 2500, True))
+    write("salt_pour.wav", salt_pour())

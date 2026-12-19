@@ -48012,6 +48012,734 @@
    }
   },
   {
+   "uuid": "66153bf5-5c26-5eb5-9344-087bf3d09ff1",
+   "name": "Evil Banana eb_cellar_shelf",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_cellar_shelf"
+     }
+    },
+    "Transform": {
+     "position": [
+      0.5,
+      -1.06,
+      9.0
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "6f120bf8-4513-561d-b49a-5f8cb12a65db",
+   "name": "Evil Banana eb_cellar_shelf Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "99c55f0e-0ed8-40c0-a04a-3f1f2e1d3d50",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "66153bf5-5c26-5eb5-9344-087bf3d09ff1"
+  },
+  {
+   "uuid": "310270d5-1aa3-56d5-b878-c3539da5657b",
+   "name": "Evil Banana eb_furnace",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.2,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_furnace"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.4,
+      -2.16,
+      5.74
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "7ca38565-d96f-5acb-8f7c-859d57f0eab2",
+   "name": "Evil Banana eb_furnace Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b8215a7c-599e-4b79-a1f1-2a89ff097c74",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "310270d5-1aa3-56d5-b878-c3539da5657b"
+  },
+  {
+   "uuid": "80a8a5e8-6323-5960-90c7-73ceb36e37c8",
+   "name": "Evil Banana eb_kitchen_counter",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "15466d9a-3e43-4c2e-8970-3313c21623cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_kitchen_counter"
+     }
+    },
+    "Transform": {
+     "position": [
+      2.6005,
+      0.36,
+      9.75
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "eea9ea3b-ff21-52d3-a37f-55df2907a38e",
+   "name": "Evil Banana eb_kitchen_counter Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "2dc854d5-f66d-47f5-b9fc-1f21682b4958",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "80a8a5e8-6323-5960-90c7-73ceb36e37c8"
+  },
+  {
+   "uuid": "f3f7b471-ec12-56b9-9f3f-2c9b357f4f28",
+   "name": "Evil Banana eb_front_clock",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_front_clock"
+     }
+    },
+    "Transform": {
+     "position": [
+      0.43,
+      0.85,
+      4.47
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "4ee8600a-b7e1-51b6-bd75-e82e2675eb7b",
+   "name": "Evil Banana eb_front_clock Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6d23f0a0-7be2-440d-8fbd-f7a3d04b78cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f3f7b471-ec12-56b9-9f3f-2c9b357f4f28"
+  },
+  {
+   "uuid": "6005f935-e7d6-532c-a9bd-fb88c6b9dfbf",
+   "name": "Evil Banana eb_dining_tea",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.9,
+      0.74,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.15,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_dining_tea"
+     }
+    },
+    "Transform": {
+     "position": [
+      5.47,
+      0.76,
+      2.06
+     ],
+     "rotation": [
+      0,
+      -0.25881904510252074,
+      0,
+      0.9659258262890683
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "45e36e31-7aea-5ef2-b146-97b3657d438c",
+   "name": "Evil Banana eb_dining_tea Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7cf09eaf-4811-4fee-908e-5ef03f715c7c",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "6005f935-e7d6-532c-a9bd-fb88c6b9dfbf"
+  },
+  {
+   "uuid": "d81afc70-1dc7-5aba-bca9-f099818fdec8",
+   "name": "Evil Banana eb_tess_shelf",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "15466d9a-3e43-4c2e-8970-3313c21623cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_tess_shelf"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.62,
+      3.8885,
+      8.9
+     ],
+     "rotation": [
+      -0.5,
+      0.5,
+      0.4999999999999999,
+      0.5000000000000001
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "1ae0cce2-c3c7-5b1f-a777-c134b79b45f6",
+   "name": "Evil Banana eb_tess_shelf Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "af57739c-369e-4ea2-bfe9-45c4f9298db3",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "d81afc70-1dc7-5aba-bca9-f099818fdec8"
+  },
+  {
+   "uuid": "0f2131b3-b4eb-52ef-baa8-b364ceeb0b42",
+   "name": "Evil Banana eb_linen_closet",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "15466d9a-3e43-4c2e-8970-3313c21623cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_linen_closet"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.15,
+      4.203,
+      5.3995
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "e17973d2-2b1e-59cc-a6fa-1450888418da",
+   "name": "Evil Banana eb_linen_closet Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "27f1a808-a821-4578-8b5a-da600e69fca8",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "0f2131b3-b4eb-52ef-baa8-b364ceeb0b42"
+  },
+  {
+   "uuid": "f685e0b8-13de-5b08-8147-be7ca8659ec9",
+   "name": "Evil Banana eb_pauls_box",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/collectible.luau",
+     "enabled": true,
+     "properties": {
+      "id": "eb_pauls_box"
+     }
+    },
+    "Transform": {
+     "position": [
+      4.42,
+      3.378,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "interactable evil_banana"
+    }
+   }
+  },
+  {
+   "uuid": "d6f2598b-38b0-5187-88ba-7fb29be3d493",
+   "name": "Evil Banana eb_pauls_box Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f4dfda4c-f95e-43c8-868e-bda8f86eb793",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "f685e0b8-13de-5b08-8147-be7ca8659ec9"
+  },
+  {
    "uuid": "940e666c-1437-526e-8086-910ade95aa36",
    "name": "Cellar Oil Lamp",
    "components": {
@@ -48154,6 +48882,2483 @@
     }
    },
    "parent": "940e666c-1437-526e-8086-910ade95aa36"
+  },
+  {
+   "uuid": "6cbc2ea1-1802-5c70-b32e-ba2ce09be0a8",
+   "name": "Salt Canister",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.22,
+      0.52,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.6,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Script": {
+     "script": "scripts/salt.luau",
+     "enabled": true,
+     "properties": {}
+    },
+    "Transform": {
+     "position": [
+      0.76,
+      0.9825,
+      9.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.084,
+      0.137,
+      0.084
+     ]
+    },
+    "Tags": {
+     "tags": "interactable salt"
+    }
+   }
+  },
+  {
+   "uuid": "590bf3b6-9b5c-54dd-a944-139edd977dd3",
+   "name": "Salt Canister Label",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.84,
+      0.78,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.006,
+      0.42,
+      1.006
+     ]
+    }
+   },
+   "parent": "6cbc2ea1-1802-5c70-b32e-ba2ce09be0a8"
+  },
+  {
+   "uuid": "49a9494c-c8d4-556e-85a9-f0724e3ba51f",
+   "name": "Salt Canister Lid",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.88,
+      0.88,
+      0.86,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0.51,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.0,
+      0.03,
+      1.0
+     ]
+    }
+   },
+   "parent": "6cbc2ea1-1802-5c70-b32e-ba2ce09be0a8"
+  },
+  {
+   "uuid": "ef334b56-a699-5ed5-a5ae-c8a0e0b4c287",
+   "name": "Salt Canister Spout",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.62,
+      0.62,
+      0.6,
+      1
+     ],
+     "metallic": 0.8,
+     "roughness": 0.3,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.28,
+      0.53,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.22,
+      0.02,
+      0.16
+     ]
+    }
+   },
+   "parent": "6cbc2ea1-1802-5c70-b32e-ba2ce09be0a8"
+  },
+  {
+   "uuid": "d2b1d675-b9e2-50fa-8951-e56654d199ed",
+   "name": "Salt Grain",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "sphere",
+     "material": null,
+     "base_color": [
+      0.92,
+      0.92,
+      0.9,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": false,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.76,
+      0.915,
+      9.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.07,
+      0.004,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4ae148f7-d90d-5fa5-aff4-6779f3f8f8a3",
+   "name": "Void Floor",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.16,
+      0.15,
+      0.14,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -30.1,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      5.0,
+      0.1999999999999993,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7e66488b-9a89-5821-92fa-f8297201896a",
+   "name": "Void Wall N",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -28.7,
+      1.65
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      5.0,
+      2.6000000000000014,
+      0.09999999999999987
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2d26653c-ff3a-5ad8-891a-c6f187980357",
+   "name": "Void Wall S",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -28.7,
+      -2.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      5.0,
+      2.6000000000000014,
+      0.10000000000000009
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4b32c3d7-149d-51d0-afe7-136c6cbd1f69",
+   "name": "Void Wall E",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      42.45,
+      -28.7,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.10000000000000142,
+      2.6000000000000014,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4dbdf944-2e26-5e59-9076-5e4907165801",
+   "name": "Void Wall W",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      37.55,
+      -28.7,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.10000000000000142,
+      2.6000000000000014,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b781c3e2-f24d-5408-ab6a-9ee5d7b73c76",
+   "name": "Void Ceiling",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -27.35,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      5.0,
+      0.09999999999999787,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "bdc25d54-988f-5f45-95bb-23cf4973e7e6",
+   "name": "Void Desk",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.486,
+      0.645,
+      0.94,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.275000000000002,
+      0.675
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.5,
+      0.030000000000001137,
+      0.75
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c54cfbf0-5750-5d83-a6b7-eee603e63754",
+   "name": "Void Desk Leg -1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      39.28,
+      -29.645000000000003,
+      0.675
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999716,
+      0.7099999999999973,
+      0.69
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b66edbc5-6232-58db-9cd7-b93abf2483e5",
+   "name": "Void Desk Leg +1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.72,
+      -29.645000000000003,
+      0.675
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999716,
+      0.7099999999999973,
+      0.69
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7c5ef959-9bcc-5cec-9f65-dd67018b1d5f",
+   "name": "Void Monitor Stand",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.254,
+      0.8899999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.20000000000000284,
+      0.012000000000000455,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7ad7b341-8a6b-5e9b-958d-73b14965f8bc",
+   "name": "Void Monitor Neck",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.08,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.18,
+      0.915
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999716,
+      0.16000000000000014,
+      0.030000000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2e5930a1-e337-54b2-82b7-6dec58147ca2",
+   "name": "Void Monitor",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.05,
+      0.05,
+      0.05,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.35,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -28.985,
+      0.875
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5799999999999983,
+      0.34999999999999787,
+      0.030000000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6c4d4294-030a-50aa-8f28-9513d5988fc3",
+   "name": "Void Monitor Screen",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.02,
+      0.02,
+      0.03,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.2,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false,
+     "override_emissive": true,
+     "emissive": [
+      0.55,
+      0.65,
+      0.85,
+      1
+     ],
+     "emissive_strength": 1.6
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -28.985000000000003,
+      0.8594999999999999
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5499999999999972,
+      0.3200000000000003,
+      0.0030000000000000027
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5012674f-7176-5938-8fd2-0a90fcee96f5",
+   "name": "Void Monitor Light",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      0.62,
+      0.72,
+      0.95,
+      1
+     ],
+     "intensity": 1.6,
+     "range": 3.0,
+     "shadows": false,
+     "radius": 0.2
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -28.98,
+      0.75
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0d983a5d-cb37-5b77-bdff-83213d208a14",
+   "name": "Void Keyboard",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.249000000000002,
+      0.43
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4399999999999977,
+      0.021999999999998465,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c4db7996-43a2-5133-b015-228cbcade278",
+   "name": "Void Mouse",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.1,
+      0.1,
+      0.11,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.33,
+      -29.245,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.060000000000002274,
+      0.030000000000001137,
+      0.09999999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4a44d07e-bb6b-572b-9ca2-57641a250c03",
+   "name": "Void Mug",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cylinder",
+     "material": null,
+     "base_color": [
+      0.8,
+      0.78,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      39.52,
+      -29.21,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08,
+      0.1,
+      0.08
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "dc11d13b-3aa9-53cb-ab75-cfc9c6d3ad25",
+   "name": "Void Papers",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.85,
+      0.84,
+      0.8,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.9,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      39.44,
+      -29.255000000000003,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.28000000000000114,
+      0.010000000000001563,
+      0.36
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "14434105-c172-5a32-873c-8bc366c46764",
+   "name": "Void Desk Lamp",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.449,
+      0.1569,
+      1
+     ],
+     "intensity": 6.75,
+     "range": 9,
+     "shadows": true,
+     "radius": 0.03,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Script": {
+     "script": "scripts/lamp.luau",
+     "enabled": true,
+     "properties": {
+      "lumens": 450,
+      "on": true
+     }
+    },
+    "Transform": {
+     "position": [
+      40.55,
+      -28.84,
+      0.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "lamp"
+    }
+   }
+  },
+  {
+   "uuid": "fb76cd2a-2c56-5cd9-97fc-80875a39f79c",
+   "name": "Void Chair Seat",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.09,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.565,
+      -0.009999999999999995
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.480000000000004,
+      0.07000000000000028,
+      0.45999999999999996
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "826a3a44-fb16-5a86-874b-6e9ea3e02d75",
+   "name": "Void Chair Back",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.08,
+      0.08,
+      0.09,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.18,
+      -0.27
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.4399999999999977,
+      0.5400000000000027,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0558bfce-3017-5e3d-84fc-3c919ebabd1c",
+   "name": "Void Chair Column",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.2,
+      0.2,
+      0.2,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.3,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.76,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04999999999999716,
+      0.3200000000000003,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4a1b3198-5872-5789-9abc-95b2c7182ea8",
+   "name": "Void Chair Leg 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.0,
+      -29.94,
+      0.15
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      0.04,
+      0.03,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "37b4d7b0-6eea-5016-a285-8d1578b3e937",
+   "name": "Void Chair Leg 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.14265847744427,
+      -29.94,
+      0.046352549156242116
+     ],
+     "rotation": [
+      0,
+      0.5877852522924731,
+      0,
+      0.8090169943749475
+     ],
+     "scale": [
+      0.04,
+      0.03,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "07b3e25f-fe37-5b7f-9d46-a0caee0f71d5",
+   "name": "Void Chair Leg 3",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.08816778784387,
+      -29.94,
+      -0.12135254915624209
+     ],
+     "rotation": [
+      0,
+      0.9510565162951535,
+      0,
+      0.30901699437494745
+     ],
+     "scale": [
+      0.04,
+      0.03,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "631639ed-abbe-582c-b5af-0c9d826c64b4",
+   "name": "Void Chair Leg 4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      39.91183221215613,
+      -29.94,
+      -0.12135254915624213
+     ],
+     "rotation": [
+      0,
+      0.9510565162951536,
+      0,
+      -0.30901699437494734
+     ],
+     "scale": [
+      0.04,
+      0.03,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "73d91a17-4b54-5668-bd56-1668bdafe69f",
+   "name": "Void Chair Leg 5",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.12,
+      0.12,
+      0.12,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.4,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      39.85734152255573,
+      -29.94,
+      0.04635254915624208
+     ],
+     "rotation": [
+      0,
+      0.5877852522924732,
+      0,
+      -0.8090169943749473
+     ],
+     "scale": [
+      0.04,
+      0.03,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "19d38234-e013-5aed-906b-fc5d59c0b16a",
+   "name": "Developer",
+   "components": {
+    "Transform": {
+     "position": [
+      40.0,
+      -30.0,
+      0.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "developer"
+    }
+   }
+  },
+  {
+   "uuid": "89882d2f-fab3-5659-90a4-1422c7c6c0fd",
+   "name": "Developer typing",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "44d63f00-6a65-569b-bbbf-71169daa3845",
+   "name": "Developer rubbing",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "cfe70066-01ce-5dbc-8e78-d2f6c4c3168d",
+   "name": "Developer slumped",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "9410b984-a7c7-5c61-9577-7f6e3769dbe6",
+   "name": "Developer noticing",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 3,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "d9e3da8e-595f-59a1-8ec5-dce7ddaa0c5b",
+   "name": "Developer looking",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "1e1e548c-5b46-44d9-9381-fb11079afe94",
+     "mesh_index": 4,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "19d38234-e013-5aed-906b-fc5d59c0b16a"
+  },
+  {
+   "uuid": "bcbdcceb-721a-5fe4-bf9d-f3bd023fcf3f",
+   "name": "Void Banana 1",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.3,
+      -29.26,
+      0.62
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ef863b7b-3de9-58f2-9e3c-5d473240c641",
+   "name": "Void Banana 1 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "99c55f0e-0ed8-40c0-a04a-3f1f2e1d3d50",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "bcbdcceb-721a-5fe4-bf9d-f3bd023fcf3f"
+  },
+  {
+   "uuid": "da89e457-509d-53d5-afd9-05c87f8c28ae",
+   "name": "Void Banana 2",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.349999999999994,
+      -29.26,
+      0.632
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "797b0f78-9575-57a9-9277-882ec4da2a27",
+   "name": "Void Banana 2 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "b8215a7c-599e-4b79-a1f1-2a89ff097c74",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "da89e457-509d-53d5-afd9-05c87f8c28ae"
+  },
+  {
+   "uuid": "4382b10c-d8a8-54e0-945c-f1819049fefb",
+   "name": "Void Banana 3",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.4,
+      -29.26,
+      0.62
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "75a505a5-33a2-57e2-a7b2-5dcc856311b1",
+   "name": "Void Banana 3 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "e2d9cb4b-394e-4398-882b-c0f52144e8c6",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "4382b10c-d8a8-54e0-945c-f1819049fefb"
+  },
+  {
+   "uuid": "337ea7cb-c03a-5300-92d6-4f6d17e5d1ee",
+   "name": "Void Banana 4",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.449999999999996,
+      -29.26,
+      0.632
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ab838de-9e2f-50d1-87d3-1eb1e1bbe72d",
+   "name": "Void Banana 4 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "6d23f0a0-7be2-440d-8fbd-f7a3d04b78cd",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "337ea7cb-c03a-5300-92d6-4f6d17e5d1ee"
+  },
+  {
+   "uuid": "dfffd72f-4a79-563d-8e9d-963aa850ba1a",
+   "name": "Void Banana 5",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.5,
+      -29.26,
+      0.62
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2c9a2d37-04e6-5f21-bc28-e5b5a68fd32c",
+   "name": "Void Banana 5 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "7cf09eaf-4811-4fee-908e-5ef03f715c7c",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "dfffd72f-4a79-563d-8e9d-963aa850ba1a"
+  },
+  {
+   "uuid": "b71608ed-34b1-5aa4-818b-4672e5a2d5e8",
+   "name": "Void Banana 6",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.55,
+      -29.26,
+      0.632
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "eab2b880-8615-5a7d-aef8-73b6efec4ac6",
+   "name": "Void Banana 6 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "63809fcc-495e-42ff-8667-6c7ae81f7d75",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "b71608ed-34b1-5aa4-818b-4672e5a2d5e8"
+  },
+  {
+   "uuid": "b7e1f52a-3c3c-5f34-ba20-5982e947415c",
+   "name": "Void Banana 7",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.599999999999994,
+      -29.26,
+      0.62
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7773ee2a-64a6-5752-aff2-46f7cabcf1e1",
+   "name": "Void Banana 7 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "72411cab-c4ea-41e7-9878-80b2ab982404",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "b7e1f52a-3c3c-5f34-ba20-5982e947415c"
+  },
+  {
+   "uuid": "a29fc986-c091-5cb8-bfe8-888c132f9fa4",
+   "name": "Void Banana 8",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "a5637f9f-6784-4380-b2c8-20bf9ba0797a",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.86,
+      0.66,
+      0.06,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      40.65,
+      -29.26,
+      0.632
+     ],
+     "rotation": [
+      0,
+      1.0,
+      0,
+      6.123233995736766e-17
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b481d1d5-dc63-5287-a3df-19abef40cade",
+   "name": "Void Banana 8 Marks",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "f4dfda4c-f95e-43c8-868e-bda8f86eb793",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      0.015,
+      0.013,
+      0.012,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.7,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "a29fc986-c091-5cb8-bfe8-888c132f9fa4"
+  },
+  {
+   "uuid": "a06dcaac-f3d3-55e1-9b39-7ad68fab9be9",
+   "name": "Void Paul Mark",
+   "components": {
+    "Transform": {
+     "position": [
+      38.7,
+      -30.0,
+      0.35
+     ],
+     "rotation": [
+      0,
+      -0.7071067811865475,
+      0,
+      0.7071067811865476
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "Tags": {
+     "tags": "void_mark"
+    }
+   }
   },
   {
    "uuid": "ddacee4e-d504-5f41-89dc-53844b845c4e",

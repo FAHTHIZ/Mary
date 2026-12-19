@@ -127,7 +127,43 @@ local SCRIPTS = {
     },
 }
 
-function Endings.script(ending) return SCRIPTS[ending] end
+-- VOID (design/SECRET_CONTENT_AND_VOID_ENDING.md section 7) is not one of the six and resolve()
+-- never returns it: it is written only by night.luau when salt.luau has completed the ritual,
+-- every precondition held and the ten-second darkening finished. It is not in Endings.ALL.
+local SECRET = {
+    VOID = {
+        { kind = "void" },                  -- he is in the void room; the black is still up
+        { kind = "lock", look = true },
+        { kind = "dev", pose = "typing" },
+        { kind = "fade", to = 0, t = 3 },
+        { kind = "wait", t = 3 },
+        { kind = "line", id = "void_dev_monitor", at = "developer" },
+        { kind = "dev", pose = "rubbing" },
+        { kind = "wait", t = 2.5 },
+        { kind = "dev", pose = "slumped" },
+        { kind = "wait", t = 3 },
+        { kind = "dev", pose = "noticing" },
+        { kind = "wait", t = 1.5 },
+        { kind = "line", id = "void_dev_notice", at = "developer" },
+        { kind = "wait", t = 0.6 },
+        { kind = "line", id = "paul_void_who", at = "paul" },
+        { kind = "wait", t = 0.4 },
+        { kind = "line", id = "void_dev_same", at = "developer" },
+        { kind = "wait", t = 1.2 },
+        { kind = "dev", pose = "looking" },
+        { kind = "line", id = "void_dev_eight", at = "developer" },
+        { kind = "wait", t = 1.0 },
+        { kind = "dev", pose = "typing" },
+        { kind = "line", id = "void_dev_thanks", at = "developer" },
+        { kind = "wait", t = 2.0 },
+        { kind = "fade", to = 1, t = 3 },
+        { kind = "card", text = "AN EVIL BANANA PRODUCTION", sub = "Thanks for finding us.", t = 5 },
+        { kind = "credits" },
+    },
+}
+Endings.SECRET = { "VOID" }
+
+function Endings.script(ending) return SCRIPTS[ending] or SECRET[ending] end
 
 -- Total length of a script in seconds (for tests and the telemetry file).
 function Endings.length(steps)

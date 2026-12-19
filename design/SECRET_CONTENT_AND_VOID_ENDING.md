@@ -196,3 +196,42 @@ Also provide: the placement map; the clue solution written for developers; the f
 This work is complete only when all eight pickups exist in the actual scene, the exact logo reference is in the repository, the clue chain is fair, progress persists correctly, the salt ring and wait are fully playable, the VOID scene works, and all ordinary endings pass regression tests.
 
 A markdown brief, placeholder mesh, screenshot or passing unit test alone is not proof that the complete feature works in the game. Keep the distinction clear: **designed, implemented, headless-tested, runtime-verified and playtested** are separate statuses.
+
+## 11. Implementation record
+
+### Status (December 19, 2026)
+
+| Part | Status |
+|---|---|
+| Eight physical tributes in the house (`tools/make_banana.py`, `build_house.py evil_banana()`) | Implemented, scene-validated |
+| Collection state in its own `profile` save slot (`scripts/collection.luau`, `scripts/collectible.luau`) | Implemented, unit-tested (`test_collection`) |
+| Clue chain (stitch counts 1-8 spell UPSTAIRS; ring and five-minute clues) | Implemented in the item texts |
+| Salt container, ring, five-minute wait, ten-second darkening (`scripts/salt.luau`, `scripts/ritual.luau`) | Implemented, unit-tested (`test_ritual`), end-to-end in `tools/play_night.py` (VOID scenario, real time from 3:00) |
+| VOID room and developer (`build_house.py void_room()`, `tools/make_developer.py`, `epilogue.luau`, `endings.luau`) | Implemented. The developer is a MakeHuman CC0 stand-in with vertex colours (hoodie, jeans, hair), not a textured likeness; five held poses, no animation blending |
+| Touch controls for pouring | Untested (Hold is the same action as the hand-hold, so it should map, but no device run) |
+| Blind discoverability playtest | Not yet run (no human playtest has happened; research/11 §4) |
+
+### The objects
+
+The mesh is ours (`tools/make_banana.py`, CC0): the upright curved banana of the logo, 7.5 cm, on a flat cut through its flower end, with a separate black marks mesh carrying the angular eye, its heavy brow and the stitches across the peel. The flat variant is the same silhouette as a 3.2 mm plate for the pin, sticker, patch and paper cut-out. The black marks are a child entity so the yellow body stays one material.
+
+Taking one: Interact, one caption (what Paul sees in his hand, which is where the clue is), a small dry sound at the object, and it is gone. No counter, no jingle, no banner. An item taken on an earlier night is not in the house on the next.
+
+### Placement map
+
+Positions are the object's origin in world metres (x east, y up, z north; `UP` = 2.758, `CELLAR` = -2.16).
+
+| # | ID | Room | Host | Position | Form | Clue | Why a careful player can find it |
+|---|---|---|---|---|---|---|---|
+| 1 | `eb_cellar_shelf` | Cellar | Canning shelf board, beside the oil lamp | (0.50, CELLAR+1.10, 9.00), faces the room | Carved figure | One stitch, U | The fuse can and the oil lamp bring every player to this shelf; it stands at eye level in the lamp's light |
+| 2 | `eb_furnace` | Cellar | Floor at the furnace's front foot | (3.40, CELLAR, 5.74) | Enamel figure | Two stitches, P | The furnace is the cellar's landmark and the route to the fuse box passes it; yellow on grey stone |
+| 3 | `eb_kitchen_counter` | Kitchen | Sticker on the counter's east end panel, low | (2.60, 0.36, 9.75), faces east | Flat sticker | Three stitches, S | Seen on the way to the back door and the fridge (the comfort kit), and from a crouch; the one that rewards looking low in a room the player already knows |
+| 4 | `eb_front_clock` | Front room | Behind the mantel clock on the Zenith | (0.43, 0.85, 4.47) | Figure | Four stitches, T; the clock face with hands five minutes apart (the wait) | Hidden from the room by the clock, seen from the side: rewards revisiting the TV (house memory moves the Zenith) from another angle |
+| 5 | `eb_dining_tea` | Dining room | Table top, beside the tea set | (5.47, 0.76, 2.06) | Glazed china figure | Five stitches, A | The only room that was empty before D-69; a yellow figure among white china reads at once |
+| 6 | `eb_tess_shelf` | Back bedroom | Lying on top of Tess's painted shelves | (3.62, UP+1.13, 8.90) | Felt patch | Six stitches, I | On the top of a waist-high shelf, below eye level, in a room with nothing else bright |
+| 7 | `eb_linen_closet` | Linen closet | Glued to the front edge of shelf 3 | (3.15, UP+1.445, 5.40), faces the door | Paper cut-out | Seven stitches, R; the ring of white grains (salt) | Every player opens this closet (towels, dressing, hat boxes); it sits at eye height facing the door, on a different shelf from the dressing supplies |
+| 8 | `eb_pauls_box` | Paul's room | On top of his stacked boxes by the window | (4.42, UP+0.62, 0.35) | Figure | Eight stitches, S | The night starts in this room; the boxes are by the window the opening turns him to |
+
+### Clue solution (developers only)
+
+Order the eight by their stitch count (the logo's own stitches, counted out from one to eight): U P S T A I R S. The paper cut-out has a ring of white grains drawn round its feet (salt, a closed ring). The figure behind the mantel clock has a clock face whose hands are five minutes apart (the wait). The room is Paul's childhood bedroom (`Zone Paul's Room`, x 4.0-7.3, z 0-4.2, upstairs), confirmed on the second floor in the current scene. The salt is the Morton Salt canister on the kitchen counter (0.76, 0.914, 9.80): take it, carry it upstairs, stand on clear floor in Paul's room (not on the rug, not where the door swings) and hold Hold while turning on the spot once. The ring must close with no gap, every grain 0.30-1.10 m from him.

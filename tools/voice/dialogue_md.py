@@ -3,7 +3,8 @@ import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 d = json.load(open(os.path.join(ROOT, "game", "data", "dialogue.json")))
 names = {"paul": "Paul", "mary": "Mary", "tess": "Tess", "earl": "Earl (crosstalk)",
-         "sweetheart": "The Sweetheart", "kayla": "Kayla (borrowed)", "young_mary": "Young Mary, 1943"}
+         "sweetheart": "The Sweetheart", "kayla": "Kayla (borrowed)", "young_mary": "Young Mary, 1943",
+         "developer": "The developer (VOID)"}
 out = ["# MARY: Dialogue Script", "",
        "Generated from `game/data/dialogue.json` by `tools/voice/dialogue_md.py`. Edit the JSON, not this file.", "",
        d["_format"], "", "## Speakers", ""]

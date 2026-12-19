@@ -23,6 +23,7 @@ local Breath = require("scripts/breath")
 local Posture = require("scripts/posture")
 local Interp = require("scripts/interp")
 local Listen = require("scripts/listen")
+local Lag = require("scripts/reflection_lag")
 
 local Paul = {}
 Paul.walk_speed = 1.1
@@ -53,6 +54,9 @@ function Paul:start()
     S.keep(self)   -- crash recovery (state.luau)
     self.listen = Listen.new()
     self.eyes = self.entity:find_child("Paul's Eyes")
+    self.mirror_body = self.entity:find_child("Paul Body")   -- his reflection (reflection_lag.luau)
+    self.lag = Lag.new()
+    self.hall_watched = 0
     local r = self.entity.rotation
     self.yaw = if typeof(r) == "vector" then r.y else 180
     self.pitch = 0
@@ -250,6 +254,42 @@ function Paul:body(dt)
     end
 end
 
+-- ---------------------------------------------------------------- the reflection lags (X04)
+-- Once in the night, looking into the hall mirror, he turns his head and his reflection turns a
+-- fraction late. Only the reflection_only body moves; the view and the controller never do.
+function Paul:reflection(dt)
+    local body = self.mirror_body
+    if not body or not body.valid then return end
+    local t = time.now()
+    Lag.record(self.lag, t, self.yaw)
+    local m = S.mirror_seen
+    local hall = m and m.valid and m:has_tag("hall_mirror")
+    if hall then
+        self.hall_watched += dt
+        self.hall_grace = 0.5          -- the eyes sample at an interval; a turn leaves the cone first
+    elseif (self.hall_grace or 0) > 0 then
+        self.hall_grace -= dt
+    else
+        self.hall_watched = 0
+    end
+    if not self.lag.active and Lag.should({
+        done = S.fired.reflection_lag ~= nil, stage = S.stage, state = S.director_state,
+        mirror = { hall_mirror = self.hall_watched > 0, covered = m and m.valid and m:has_tag("covered") },
+        watched = self.hall_watched, turn_rate = Lag.turn_rate(self.lag, 0.1),
+        paralysis = S.paralysis == true, cinematic = S.cinematic ~= nil, vigil = S.vigil == true,
+        power = S.power.upstairs ~= false,
+    }) and S.fire("reflection_lag") then
+        Lag.begin(self.lag, t)
+        S.events_log[#S.events_log].stage = S.stage
+        events.emit("unexplained", { kind = "reflection_lag", name = "Hall Mirror" })
+    end
+    local off = Lag.offset(self.lag, t, self.yaw)
+    if off ~= self.lag_off then
+        self.lag_off = off
+        body.rotation = vector.create(0, off, 0)
+    end
+end
+
 -- ---------------------------------------------------------------- interaction
 -- Picks the interactable nearest the centre of view within reach, with nothing solid in the
 -- way. No glow, no outline, no prompt text: a 4 px dot appears, nothing more.
@@ -308,7 +348,9 @@ function Paul:interact(dt)
     -- After the fuse (section 26): Hold with nothing in hand is holding his breath (with the
     -- mirror raised too: he can hold his breath and look).
     local active = Silence.active(S.power.upstairs)
-    local holding, gasped, give = Silence.breath(self.breath, dt, hold and not S.holding_hand and not at_mary, active)
+    -- With the salt in his hand, Hold is pouring it (salt.luau), not holding his breath.
+    local salt = S.salt_script and S.carrying ~= nil and S.carrying == S.salt_script.entity.name
+    local holding, gasped, give = Silence.breath(self.breath, dt, hold and not S.holding_hand and not at_mary and not salt, active)
     S.holding_breath = holding
     if holding then
         S.add_nerve(Silence.BREATH_NERVE * dt)
@@ -488,6 +530,7 @@ function Paul:update(dt)
     self:look(dt)
     self:move(dt)
     self:body(dt)
+    self:reflection(dt)
     if S.body_control == nil or S.body_control == "free" then
         self:interact(dt)
         self:speak(dt)   -- paralysed, he tries to shout and nothing comes out
@@ -525,6 +568,7 @@ end
 
 function Paul:teleport(pos, yaw)
     self.yaw = yaw
+    self.lag = Lag.new()   -- a cut is not a turn: the reflection never spins after it
     self.pitch = 0
     self.vel = vector.create(0, 0, 0)
     self.entity.position = pos

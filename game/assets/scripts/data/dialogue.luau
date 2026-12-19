@@ -49,4 +49,10 @@ L["kayla_daddy"] = { speaker = "kayla", text = "Who's that, Daddy?", clip = "aud
 L["kayla_dad_2006"] = { speaker = "kayla", text = "[pause 400] Who's that, Dad?", clip = "audio/vo/kayla_dad_2006.wav" }
 L["young_mary_q"] = { speaker = "young_mary", text = "[shaky] Who's that?", clip = "audio/vo/young_mary_q.wav" }
 L["young_mary_palko"] = { speaker = "young_mary", text = "[breath] Palko.", clip = "audio/vo/young_mary_palko.wav" }
+L["void_dev_monitor"] = { speaker = "developer", text = "[exhale] When the hell is this game going to be finished?", clip = "audio/vo/void_dev_monitor.wav" }
+L["void_dev_notice"] = { speaker = "developer", text = "[pause 400] Wait. [pause 300] You're not supposed to be in this build.", clip = "audio/vo/void_dev_notice.wav" }
+L["paul_void_who"] = { speaker = "paul", variants = { steady = { text = "Who's that?", clip = "audio/vo/paul_void_who__steady.wav" }, shaken = { text = "[breath] Who's-- who's that?", clip = "audio/vo/paul_void_who__shaken.wav" }, breaking = { text = "[shaky] Who's that?", clip = "audio/vo/paul_void_who__breaking.wav" } } }
+L["void_dev_same"] = { speaker = "developer", text = "I was about to ask you the same thing.", clip = "audio/vo/void_dev_same.wav" }
+L["void_dev_eight"] = { speaker = "developer", text = "[pause 300] You found all eight. [pause 400] Of course you did.", clip = "audio/vo/void_dev_eight.wav" }
+L["void_dev_thanks"] = { speaker = "developer", text = "Fine. Thanks for playing. [pause 300] Now let me finish this thing.", clip = "audio/vo/void_dev_thanks.wav" }
 return L
