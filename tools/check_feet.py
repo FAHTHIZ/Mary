@@ -6,7 +6,8 @@
 Headless: Paul is placed on the upstairs floor and on the eighth stair tread (facing down), the
 opening is skipped, and after three seconds every Foot bone of "Paul FP Rig" and "Paul Rig" must be
 7.5 cm (+-3 cm: the ankle above the sole) over the top of the floor or tread straight under it,
-and within 30 cm of its body sideways. Exit 1 on a failure.
+and within 30 cm of its body sideways. Crouched, the eyes drop to 1.08 m and, as standing,
+stay at least 15 cm from every torso joint of the body they look down at. Exit 1 on a failure.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, uuid
 from pathlib import Path
@@ -33,6 +34,13 @@ function P:update(dt)
             table.insert(out, string.format("%s,%.4f,%.4f,%.4f,%.4f", rn, p.x - rp.x, p.y, p.z, p.z - rp.z))
         end
     end
+    -- Crouched or not, the camera is never inside his torso: the nearest of these joints.
+    local eye = scene.find("Paul's Eyes").world_position
+    local near = 9
+    local f = {}
+    for _, n in { "Spine", "Chest", "Neck", "UpperArm.L", "UpperArm.R" } do find(scene.find("Paul FP Rig"), n, f) end
+    for _, e in f do near = math.min(near, vector.magnitude(e.world_position - eye)) end
+    table.insert(out, string.format("EYE,%.4f,%.4f,0,0", near, eye.y))
     self.entity.name = "PROBE|" .. table.concat(out, ";")
 end
 return P
@@ -46,13 +54,21 @@ def ground(x, z):
     return UP
 
 
-def run(victus, pos):
+def run(victus, pos, crouch=False):
     with tempfile.TemporaryDirectory() as td:
         proj = Path(td) / "game"
         shutil.copytree(ROOT / "game", proj, ignore=shutil.ignore_patterns(".victus", "build"))
         (proj / "assets/scripts/feetprobe.luau").write_text(PROBE)
         op = proj / "assets/scripts/opening.luau"
         op.write_text(op.read_text().replace("Opening.disabled", "true"))
+        boot = proj / "assets/scripts/boot.luau"   # nobody is there to press Begin
+        boot.write_text(boot.read_text().replace("Boot.disabled = false", "Boot.disabled = true", 1))
+        if crouch:   # he presses C once, as a player would (a held key in simulate is not one press)
+            pp = proj / "assets/scripts/paul.luau"
+            old = 'if free and Controls.pressed("crouch") then'
+            src = pp.read_text()
+            assert old in src, old
+            pp.write_text(src.replace(old, 'if free and (Controls.pressed("crouch") or not self.crouched) then', 1))
         sp = proj / "scenes/house.vscene"
         s = json.loads(sp.read_text())
         for e in s["entities"]:
@@ -77,10 +93,18 @@ def main():
     ap.add_argument("--victus", default=os.environ.get("VICTUS", shutil.which("victus") or "victus"))
     a = ap.parse_args()
     bad = 0
-    for label, pos in (("floor", (6.0, UP, 2.6)), ("stairs", (3.5, RISER * 8 + 0.02, Z0 + 7.5 * TREAD))):
-        errs, feet = run(a.victus, pos)
+    for label, pos, hold in (("floor", (6.0, UP, 2.6), None), ("stairs", (3.5, RISER * 8 + 0.02, Z0 + 7.5 * TREAD), None),
+                             ("crouch", (6.0, UP, 2.6), True)):
+        errs, feet = run(a.victus, pos, hold)
         bad += errs != 0
         for rig, dx, y, z, dz in feet:
+            if rig == "EYE":
+                near, eye_h = float(dx), float(y) - pos[1]
+                want = 1.08 if hold else 1.68
+                ok = near > 0.15 and abs(eye_h - want) < 0.10
+                bad += not ok
+                print(f"{'PASS' if ok else 'FAIL'} {label:6s} eyes {eye_h:.2f} m up, {near:.2f} m from the nearest torso joint")
+                continue
             dx, y, z = float(dx), float(y), float(z)
             g = ground(pos[0] + dx, z)
             ok = abs(y - g - ANKLE) < 0.03 and abs(dx) < 0.3
