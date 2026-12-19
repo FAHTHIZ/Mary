@@ -729,6 +729,23 @@ def label_png(kind):
     return out.getvalue()
 
 
+def pack_png():
+    """A red-roof flip-top pack face (the chevron, no wordmark): 55 x 87 mm."""
+    import io
+    from PIL import Image, ImageDraw
+    W, H = 110, 174
+    im = Image.new("RGB", (W, H), (236, 234, 228))
+    d = ImageDraw.Draw(im)
+    d.polygon([(0, 0), (W, 0), (W, 52), (W / 2, 82), (0, 52)], fill=(176, 22, 26))
+    d.line([(0, 40), (W, 40)], fill=(150, 150, 150), width=1)         # the lid line
+    d.rectangle([22, 120, 88, 150], outline=(60, 60, 60), width=2)    # the warning box
+    rng = np.random.default_rng(3)
+    arr = np.asarray(im, float) + rng.normal(0, 2.5, (H, W, 1))
+    out = io.BytesIO()
+    Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
 def fourth_pass(W):
     """R16-4: the answering machine on the kitchen counter and the hospice dressing supplies on
     the linen-closet shelf, both still plain boxes."""
@@ -742,6 +759,21 @@ def fourth_pass(W):
         ("keys", keys, mat("grey keys", (0.30, 0.30, 0.31), 0.5)),
         ("feet", [moved(box(0.02, 0.003, 0.02, -0.003), (sx * 0.1, 0, sz * 0.08)) for sx in (-1, 1) for sz in (-1, 1)],
          mat("rubber", (0.02, 0.02, 0.02), 0.9)),
+    ])
+    # Paul's pack on the back-porch rail, lying face up (the face to +y, top of the pack to -z),
+    # and Walter's coffee can with the butts of a month of nights in it.
+    write(W("cigarette_pack"), [
+        ("pack", [box(0.055, 0.022, 0.087, 0.0, uv_top=((0, 0), (1, 1)), uv_side=(0.5, 0.98))],
+         mat("pack card", (1, 1, 1), 0.55), pack_png()),
+    ])
+    rng = np.random.default_rng(1998)
+    butts = [place(tube(0.0038, -0.012, 0.012, seg=10), (rng.uniform(-0.03, 0.03), 0.10, rng.uniform(-0.03, 0.03)),
+                   tilt=(rng.uniform(70, 90), rng.uniform(0, 360))) for _ in range(9)]
+    write(W("coffee_can"), [
+        ("can", [vessel([(0.0, 0.050), (0.004, 0.052), (0.15, 0.052), (0.153, 0.051)], 0.0015, 0.004)],
+         mat("rusted tin", (0.30, 0.18, 0.10), 0.7, metal=0.6)),
+        ("ash", [disc(0.049, 0.09)], mat("ash", (0.22, 0.21, 0.20), 0.95)),
+        ("butts", butts, mat("filter", (0.78, 0.60, 0.38), 0.8)),
     ])
     # The supplies: two cartons with their printed fronts to -z, a roll of paper tape on its side,
     # and a saline bottle. 0.3 x 0.1 x 0.25 m of shelf.

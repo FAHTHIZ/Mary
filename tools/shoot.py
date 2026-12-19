@@ -19,6 +19,7 @@ SHOTS = {
     # front window, and the street itself (the Buick, the parkway elm, 1416's porch light).
     "answering_machine": (2.33, 1.40, 9.05, 180, -48),   # the machine on the counter (R16-4)
     "dressing_supplies": (2.75, UP + 1.35, 4.95, 180, -28),  # the linen-closet shelf
+    "back_porch":   (3.35, 1.55, 11.05, 90, -32),      # Paul's pack and the coffee can on the rail
     "west_window":  (1.2, 1.5, 2.4, 90, 0),
     "street_window": (1.5, UP + 1.5, 0.9, 0, -6),
     "street":       (6.0, 1.2, -6.0, 75, 2),

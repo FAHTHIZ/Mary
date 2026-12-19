@@ -36638,6 +36638,953 @@
    }
   },
   {
+   "uuid": "218718ec-4c7c-5ec1-8f69-41bebd356b17",
+   "name": "Back Porch",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.7,
+      -0.3,
+      10.975000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.6,
+      0.6,
+      1.6500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "64d27763-700f-5eed-9134-0428770f71f6",
+   "name": "Back Porch Step 1",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.8000000000000003,
+      -0.4,
+      11.927
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.2000000000000002,
+      0.39999999999999997,
+      0.25399999999999956
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "16221745-0698-5c83-ae47-c66dff8370bf",
+   "name": "Back Porch Step 2",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.648,
+      1.114,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      3.8000000000000003,
+      -0.5,
+      12.181000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1.2000000000000002,
+      0.19999999999999996,
+      0.25399999999999956
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ad4ccb45-dc60-5479-ad13-4a931224f8a5",
+   "name": "Back Porch Rail 2.45",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.43,
+      10.975000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08999999999999986,
+      0.86,
+      1.6500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e6434743-a6d0-5aeb-99f4-673e2ad3e7fe",
+   "name": "Back Porch Rail Cap 2.45",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.88,
+      10.975000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.13999999999999968,
+      0.040000000000000036,
+      1.6500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c85cefec-d32e-521b-ba6a-be983cd7f73d",
+   "name": "Back Porch Rail 4.95",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.95,
+      0.43,
+      10.975000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.08999999999999986,
+      0.86,
+      1.6500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "2b479407-ce3c-5ced-9af4-b7a49c565621",
+   "name": "Back Porch Rail Cap 4.95",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.95,
+      0.88,
+      10.975000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.14000000000000057,
+      0.040000000000000036,
+      1.6500000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cabb0d81-c5a6-5c07-b816-0942eb33b5ad",
+   "name": "Back Porch Rail N 2.4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.775,
+      0.43,
+      11.755
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.75,
+      0.86,
+      0.08999999999999986
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6e8ed222-8061-56cc-9bd2-809b67a19533",
+   "name": "Back Porch Rail Cap N 2.4",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      2.775,
+      0.88,
+      11.755
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.75,
+      0.040000000000000036,
+      0.129999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4958fe6f-a2b9-5d4c-8091-314f096a4f44",
+   "name": "Back Porch Rail N 4.45",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.725,
+      0.43,
+      11.755
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5499999999999998,
+      0.86,
+      0.08999999999999986
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "15d4ea6e-6a72-50bf-a83a-388195a765db",
+   "name": "Back Porch Rail Cap N 4.45",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "8f12bf33-65ae-5fe4-876c-914b18b175c4",
+     "base_color": [
+      0.68,
+      1.172,
+      1.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": false,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "RigidBody": {
+     "type": "static",
+     "mass": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "gravity_scale": 1,
+     "continuous": false,
+     "lock_rotation": false,
+     "start_awake": false,
+     "linear_velocity": [
+      0,
+      0,
+      0
+     ],
+     "angular_velocity": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Transform": {
+     "position": [
+      4.725,
+      0.88,
+      11.755
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.5499999999999998,
+      0.040000000000000036,
+      0.129999999999999
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fbf298ab-47ef-5dff-bef8-76f6d6ec5b02",
+   "name": "Zone Back Porch",
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "radius": 0.5,
+     "height": 1,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "friction": 0.6,
+     "restitution": 0,
+     "is_trigger": true,
+     "layer": 0,
+     "mask": 65535,
+     "mesh_asset": null,
+     "mesh_index": 0
+    },
+    "Script": {
+     "script": "scripts/room_zone.luau",
+     "enabled": true,
+     "properties": {
+      "room": "outside"
+     }
+    },
+    "Transform": {
+     "position": [
+      3.7,
+      0.8999999999999999,
+      11.275
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      2.6,
+      3.0,
+      2.25
+     ]
+    },
+    "Tags": {
+     "tags": "room_zone"
+    }
+   }
+  },
+  {
    "uuid": "7fe36906-7fd8-5bb3-9cdf-c249cd4eae9f",
    "name": "Yard",
    "components": {
@@ -46235,6 +47182,92 @@
       0.0,
       0,
       1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "39042254-b1b7-55bd-bf63-3fcdf96373a7",
+   "name": "Marlboro Pack",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.7,
+      0.1,
+      0.1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.85,
+     "cast_shadows": true,
+     "visible": false,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.915,
+      11.25
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.06000000000000005,
+      0.030000000000000027,
+      0.10000000000000142
+     ]
+    },
+    "Tags": {
+     "tags": "interactable cigarettes"
+    },
+    "Script": {
+     "script": "scripts/cigarette.luau",
+     "enabled": true,
+     "properties": {}
+    }
+   }
+  },
+  {
+   "uuid": "5e6237a8-ecc2-59a7-bdd8-5e95ac030efc",
+   "name": "Cigarette Ember",
+   "components": {
+    "Light": {
+     "type": "point",
+     "color": [
+      1.0,
+      0.32,
+      0.06,
+      1
+     ],
+     "intensity": 0,
+     "range": 1.5,
+     "shadows": false,
+     "radius": 0.005,
+     "inner_angle_degrees": 20,
+     "outer_angle_degrees": 30
+    },
+    "Transform": {
+     "position": [
+      2.6,
+      1.5,
+      11.0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
      ],
      "scale": [
       1,
@@ -75635,8 +76668,8 @@
    }
   },
   {
-   "uuid": "c14585e5-caed-5362-ab0e-0b109f9214c6",
-   "name": "Paul's Cassettes Cases",
+   "uuid": "f2ed807b-96b4-59e2-9632-d6a0ee61f8a8",
+   "name": "Paul's Cassettes Case 1",
    "components": {
     "MeshRenderer": {
      "mesh": "0fe3e59d-524f-4990-814f-3e37e417a940",
@@ -75649,8 +76682,8 @@
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.05,
-     "cast_shadows": false,
+     "roughness": 0.1,
+     "cast_shadows": true,
      "visible": true,
      "lightmapped": false
     },
@@ -75675,8 +76708,8 @@
    }
   },
   {
-   "uuid": "e01eb6f2-2462-5cfc-a077-4d31184a0a89",
-   "name": "Paul's Cassettes Inlays",
+   "uuid": "374bfef8-e28f-5937-b83a-05ee1c852f80",
+   "name": "Paul's Cassettes Case 2",
    "components": {
     "MeshRenderer": {
      "mesh": "0fe3e59d-524f-4990-814f-3e37e417a940",
@@ -75689,7 +76722,47 @@
       1
      ],
      "metallic": 0.0,
-     "roughness": 0.7,
+     "roughness": 0.1,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.96,
+      3.358,
+      0.65
+     ],
+     "rotation": [
+      0,
+      0.08715574274765817,
+      0,
+      0.9961946980917455
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5aa538c0-9b63-58f2-8acf-7af955859076",
+   "name": "Paul's Cassettes Case 3",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "0fe3e59d-524f-4990-814f-3e37e417a940",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.1,
      "cast_shadows": true,
      "visible": true,
      "lightmapped": false
@@ -76500,6 +77573,166 @@
       2.75,
       3.778,
       5.625
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "880171e4-ee46-5756-825e-9ebc31aed537",
+   "name": "Cigarette Pack Pack",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "cad97d20-d178-4b96-aa9d-ae8dfc4aa714",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.9,
+      11.25
+     ],
+     "rotation": [
+      0,
+      0.0697564737441253,
+      0,
+      0.9975640502598242
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ff807344-a07e-5ce3-b488-83c146ea1d77",
+   "name": "Coffee Can Ashtray Can",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ff2c411c-59a3-45af-a7f3-028f03817495",
+     "mesh_index": 0,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.6,
+     "roughness": 0.7,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.9,
+      10.85
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f432784c-7798-551e-a5f5-e9b2e1b06a9a",
+   "name": "Coffee Can Ashtray Ash",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ff2c411c-59a3-45af-a7f3-028f03817495",
+     "mesh_index": 1,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.9,
+      10.85
+     ],
+     "rotation": [
+      0,
+      0.0,
+      0,
+      1.0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "235f72cb-b551-5f02-bee9-c8d326adb80f",
+   "name": "Coffee Can Ashtray Butts",
+   "components": {
+    "MeshRenderer": {
+     "mesh": "ff2c411c-59a3-45af-a7f3-028f03817495",
+     "mesh_index": 2,
+     "material": null,
+     "base_color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.8,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      2.45,
+      0.9,
+      10.85
      ],
      "rotation": [
       0,

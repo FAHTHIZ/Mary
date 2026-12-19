@@ -784,6 +784,21 @@ box("Porch", 1.8, -0.4, -2.4, 5.2, 0.0, -EXT, [0.4, 0.38, 0.36, 1], "planks")
 for i in range(2):
     box(f"Porch Step {i + 1}", 2.6, -0.4, -2.4 - 0.254 * (i + 1), 4.4, -0.4 + 0.197 * (1 - i) - 0.197, -2.4 - 0.254 * i,
         [0.4, 0.38, 0.36, 1], "paving")
+# The back porch (GAME_DESIGN 4.1, the cigarette): a 2.6 x 1.65 m deck at floor height outside
+# the back door, two steps down to the yard, a rail with a 2x6 cap. The back door used to open
+# onto a 0.6 m drop. scripts/cigarette.luau keeps its deck box (Cig.PORCH) in step with this.
+BP_Z0, BP_Z1 = D + EXT, D + 1.8
+box("Back Porch", 2.4, -0.6, BP_Z0, 5.0, 0.0, BP_Z1, [0.4, 0.38, 0.36, 1], "planks")
+for i in range(2):
+    box(f"Back Porch Step {i + 1}", 3.2, -0.6, BP_Z1 + 0.254 * i, 4.4, -0.2 - 0.2 * i, BP_Z1 + 0.254 * (i + 1),
+        [0.4, 0.38, 0.36, 1], "planks")
+for _x in (2.45, 4.95):
+    box(f"Back Porch Rail {_x}", _x - 0.045, 0.0, BP_Z0, _x + 0.045, 0.86, BP_Z1, [0.42, 0.40, 0.37, 1], "planks")
+    box(f"Back Porch Rail Cap {_x}", _x - 0.07, 0.86, BP_Z0, _x + 0.07, 0.9, BP_Z1, [0.42, 0.40, 0.37, 1], "planks")
+for _a, _b in ((2.4, 3.15), (4.45, 5.0)):
+    box(f"Back Porch Rail N {_a}", _a, 0.0, BP_Z1 - 0.09, _b, 0.86, BP_Z1, [0.42, 0.40, 0.37, 1], "planks")
+    box(f"Back Porch Rail Cap N {_a}", _a, 0.86, BP_Z1 - 0.11, _b, 0.9, BP_Z1 + 0.02, [0.42, 0.40, 0.37, 1], "planks")
+trigger("Zone Back Porch", 2.4, -0.6, BP_Z0, 5.0, 2.4, BP_Z1 + 0.6, "outside")
 # The yard is cut around the foundation walls' outer faces (0.4 m beyond the house): a single
 # slab ran through the cellar at -0.6 m and left 1.54 m of headroom (tools/validate_scene.py).
 FOUND = 0.4
@@ -848,6 +863,14 @@ entities[[e["name"] for e in entities].index("Fallen Elm")]["components"]["MeshR
 box("Utility Pole", 16.2, -0.6, -9.0, 16.5, 9.6, -8.7, [0.22, 0.17, 0.12, 1], "bark", rough=0.25)
 box("Utility Pole Crossarm", 15.1, 8.9, -8.92, 17.6, 9.05, -8.78, [0.24, 0.19, 0.13, 1], "bark", solid=False, rough=0.25)
 clutter("Downed Service Drop", "models/exterior/downed_line.glb", (16.35, -0.6, -8.85), 0)
+
+box("Marlboro Pack", 2.42, 0.9, D + 1.2, 2.48, 0.93, D + 1.3, [0.7, 0.1, 0.1, 1], solid=False,
+    tags=["interactable", "cigarettes"])
+entities[-1]["components"]["MeshRenderer"]["visible"] = False
+entities[-1]["components"]["Script"] = {"script": "scripts/cigarette.luau", "enabled": True, "properties": {}}
+ent("Cigarette Ember", {"Light": {"type": "point", "color": [1.0, 0.32, 0.06, 1], "intensity": 0, "range": 1.5,
+                                  "shadows": False, "radius": 0.005, "inner_angle_degrees": 20, "outer_angle_degrees": 30}},
+    (2.6, 1.5, D + 1.0))
 
 # --- room zones (for Nerve, the Director, audio and endings)
 trigger("Zone Mary's Room", 0, UP, 0, 3.0, UP + CEIL, 4.2, "marys_room")
@@ -1937,6 +1960,9 @@ def clutter_pass():
     # as the interact volumes (the machine's LED is its child) and stop drawing.
     clutter("Answering Machine Body", C + "answering_machine.glb", (2.325, 0.914, 9.6))
     clutter("Dressing Supplies Stack", C + "dressing_supplies.glb", (2.75, UP + 1.02, 5.625))
+    # Paul's Marlboros and Walter's coffee can on the west rail cap of the back porch.
+    clutter("Cigarette Pack", C + "cigarette_pack.glb", (2.45, 0.9, D + 1.25), 8)
+    clutter("Coffee Can Ashtray", C + "coffee_can.glb", (2.45, 0.9, D + 0.85))
     for _n in ("Answering Machine", "Dressing Supplies"):
         find(_n)["components"]["MeshRenderer"]["visible"] = False
     clutter("Parish Calendar Card", C + "parish_calendar.glb", (2.07, 1.25, 10.0), 90)
