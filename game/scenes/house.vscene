@@ -32608,7 +32608,6 @@
    "name": "Towel (a back)",
    "components": {
     "MeshRenderer": {
-     "primitive": "cube",
      "material": null,
      "base_color": [
       0.74,
@@ -32619,7 +32618,9 @@
      "roughness": 0.95,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": false,
+     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh_index": 0
     },
     "Script": {
      "script": "scripts/towel.luau",
@@ -32658,7 +32659,6 @@
    "name": "Towel (a cellar stair)",
    "components": {
     "MeshRenderer": {
-     "primitive": "cube",
      "material": null,
      "base_color": [
       0.74,
@@ -32669,7 +32669,9 @@
      "roughness": 0.95,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": false,
+     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh_index": 0
     },
     "Script": {
      "script": "scripts/towel.luau",
@@ -32708,7 +32710,6 @@
    "name": "Towel (a face)",
    "components": {
     "MeshRenderer": {
-     "primitive": "cube",
      "material": null,
      "base_color": [
       0.74,
@@ -32719,7 +32720,9 @@
      "roughness": 0.95,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": false,
+     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh_index": 0
     },
     "Script": {
      "script": "scripts/towel.luau",
@@ -32758,7 +32761,6 @@
    "name": "Towel (a window)",
    "components": {
     "MeshRenderer": {
-     "primitive": "cube",
      "material": null,
      "base_color": [
       0.74,
@@ -32769,7 +32771,9 @@
      "roughness": 0.95,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": false,
+     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh_index": 0
     },
     "Script": {
      "script": "scripts/towel.luau",
@@ -32808,7 +32812,6 @@
    "name": "Towel (a mouth)",
    "components": {
     "MeshRenderer": {
-     "primitive": "cube",
      "material": null,
      "base_color": [
       0.74,
@@ -32819,7 +32822,9 @@
      "roughness": 0.95,
      "cast_shadows": true,
      "visible": true,
-     "lightmapped": false
+     "lightmapped": false,
+     "mesh": "f9c3cdf1-15b8-41b5-8407-806481e5d9b9",
+     "mesh_index": 0
     },
     "Script": {
      "script": "scripts/towel.luau",
@@ -66761,15 +66766,15 @@
     },
     "Transform": {
      "position": [
-      5.93,
+      5.72,
       0.76,
-      2.08
+      2.1
      ],
      "rotation": [
       0,
-      0.21643961393810288,
+      0.0,
       0,
-      0.9762960071199334
+      1.0
      ],
      "scale": [
       1,
@@ -66801,15 +66806,15 @@
     },
     "Transform": {
      "position": [
-      5.93,
+      5.72,
       0.76,
-      2.08
+      2.1
      ],
      "rotation": [
       0,
-      0.21643961393810288,
+      0.0,
       0,
-      0.9762960071199334
+      1.0
      ],
      "scale": [
       1,
@@ -66841,15 +66846,15 @@
     },
     "Transform": {
      "position": [
-      5.93,
+      5.72,
       0.76,
-      2.08
+      2.1
      ],
      "rotation": [
       0,
-      0.21643961393810288,
+      0.0,
       0,
-      0.9762960071199334
+      1.0
      ],
      "scale": [
       1,
@@ -77381,6 +77386,201 @@
    }
   },
   {
+   "uuid": "43cae5d1-ea6f-5fa7-a181-f395c46aff84",
+   "name": "Trim Storm Frame Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0910000000000002,
+      1.4249999999999998,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3699999999999999,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f9d70568-3ac8-5b2d-ac47-5fcef4dad618",
+   "name": "Trim Storm Frame Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.9090000000000003,
+      1.4249999999999998,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3699999999999999,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fabd78e6-b9ca-5aa0-aa0a-77fd7ad1849d",
+   "name": "Trim Storm Frame Head Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      2.089,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.041999999999999815,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "314c7cb2-cb07-52aa-8caa-f6aa9ed0ef49",
+   "name": "Trim Storm Frame Sill Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      0.756,
+      -0.184
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.03200000000000003,
+      0.04400000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "599aabac-ccb0-5d7b-b1e8-98f316c7c938",
+   "name": "Trim Storm Meeting Rail Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      1.46,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.040000000000000036,
+      0.023999999999999994
+     ]
+    }
+   }
+  },
+  {
    "uuid": "435e36a8-aed5-59a8-b5fe-9b968809d187",
    "name": "Trim Sash Lock Front Wall G +",
    "components": {
@@ -78156,6 +78356,201 @@
       0.019999999999999574,
       0.5830000000000004,
       0.018000000000000002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6d8ce363-daf1-588d-a6bf-b303969913c7",
+   "name": "Trim Storm Frame Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.191,
+      1.4249999999999998,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3699999999999999,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "34823041-2829-5959-8d50-1941ef9d277d",
+   "name": "Trim Storm Frame Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.009,
+      1.4249999999999998,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3699999999999999,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fe68eab1-503c-5b0d-a88b-32a125ba97db",
+   "name": "Trim Storm Frame Head Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      2.089,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.041999999999999815,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "e04a4101-219b-5be8-92fc-e3abc3727e9b",
+   "name": "Trim Storm Frame Sill Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      0.756,
+      -0.184
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.03200000000000003,
+      0.04400000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "85f5903b-9ff2-5e9a-b06c-86bc9f24a3c9",
+   "name": "Trim Storm Meeting Rail Front Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      1.46,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.040000000000000036,
+      0.023999999999999994
      ]
     }
    }
@@ -79721,6 +80116,201 @@
    }
   },
   {
+   "uuid": "ee899215-3a49-58c9-be97-9db7a6498394",
+   "name": "Trim Storm Frame Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.991,
+      1.4249999999999998,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3699999999999999,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f3cc4a39-35bd-5189-a581-0a015a5d33c4",
+   "name": "Trim Storm Frame Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.8090000000000002,
+      1.4249999999999998,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3699999999999999,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "74887a2f-8a40-556a-86a8-8e99232478c5",
+   "name": "Trim Storm Frame Head Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      2.089,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.041999999999999815,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b8c18feb-bf7f-5b7e-8fd2-0889b6b4086a",
+   "name": "Trim Storm Frame Sill Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      0.756,
+      10.184000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.03200000000000003,
+      0.04399999999999871
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4e50523b-3f9c-5c6f-a6d6-2c61e8494eb0",
+   "name": "Trim Storm Meeting Rail Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.4,
+      1.46,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.040000000000000036,
+      0.023999999999999133
+     ]
+    }
+   }
+  },
+  {
    "uuid": "cc5fc769-7daa-53db-8dac-b3434ec74ac1",
    "name": "Trim Sash Lock Back Wall G -",
    "components": {
@@ -80496,6 +81086,201 @@
       0.019999999999999574,
       0.5830000000000004,
       0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "9d7d8553-0e90-54b1-9457-349181ad8ea7",
+   "name": "Trim Storm Frame Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.491,
+      1.4249999999999998,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3699999999999999,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ce7cb7ee-140c-52a3-a151-ace6da24a14c",
+   "name": "Trim Storm Frame Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.309,
+      1.4249999999999998,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3699999999999999,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5175c330-b292-5670-b466-370cffbb05c0",
+   "name": "Trim Storm Frame Head Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      2.089,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.041999999999999815,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "97c12e94-cf7c-576e-86cc-4fac01fc3548",
+   "name": "Trim Storm Frame Sill Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      0.756,
+      10.184000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.03200000000000003,
+      0.04399999999999871
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0bc9556f-e497-5781-86c3-e458454b96da",
+   "name": "Trim Storm Meeting Rail Back Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      1.46,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.040000000000000036,
+      0.023999999999999133
      ]
     }
    }
@@ -81788,6 +82573,201 @@
    }
   },
   {
+   "uuid": "6128007e-fb0d-53aa-9b15-ab13a2b3dc02",
+   "name": "Trim Storm Frame West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.4249999999999998,
+      1.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3699999999999999,
+      0.04200000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1eaa2f5b-aa05-5035-8608-ae97fca42cae",
+   "name": "Trim Storm Frame West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.4249999999999998,
+      2.8089999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3699999999999999,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "aeef113f-16bd-5dfa-8050-dac61c7b10bd",
+   "name": "Trim Storm Frame Head West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      2.089,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      0.041999999999999815,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3ce94f64-ec8a-5eb6-80ba-80a5c0522fb3",
+   "name": "Trim Storm Frame Sill West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.184,
+      0.756,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000001,
+      0.03200000000000003,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f03a4b8a-d4d5-5b33-90ef-3fc32867e610",
+   "name": "Trim Storm Meeting Rail West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.46,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.023999999999999994,
+      0.040000000000000036,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
    "uuid": "6b2ecaea-5c14-56f7-8b78-78907b750b34",
    "name": "Trim Sash Lock West Wall G +",
    "components": {
@@ -82563,6 +83543,201 @@
       0.018000000000000002,
       0.5830000000000004,
       0.019999999999999574
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3d584bd6-0c4c-5d6c-bfce-fc1dd144e85e",
+   "name": "Trim Storm Frame West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.4249999999999998,
+      6.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3699999999999999,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "54251e15-9f1b-5dcd-b719-0c7253a34192",
+   "name": "Trim Storm Frame West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.4249999999999998,
+      7.809
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3699999999999999,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "97b2f392-197d-55e9-9743-8ca153c3d863",
+   "name": "Trim Storm Frame Head West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      2.089,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      0.041999999999999815,
+      0.7760000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5cc4614e-90e8-5bd8-8772-654970af20d2",
+   "name": "Trim Storm Frame Sill West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.184,
+      0.756,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000001,
+      0.03200000000000003,
+      0.7760000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3e816841-85f8-5920-af52-f69f96f77575",
+   "name": "Trim Storm Meeting Rail West Wall G +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      1.46,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.023999999999999994,
+      0.040000000000000036,
+      0.7760000000000007
      ]
     }
    }
@@ -83733,6 +84908,201 @@
       0.017999999999999794,
       0.5830000000000004,
       0.019999999999999574
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "1c4c9d7c-5671-5050-a933-d87cac7a3d78",
+   "name": "Trim Storm Frame East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      1.4249999999999998,
+      1.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      1.3699999999999999,
+      0.04200000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "86c7c9d8-6c7b-5668-ac69-478b69300bff",
+   "name": "Trim Storm Frame East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      1.4249999999999998,
+      2.8089999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      1.3699999999999999,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "98914430-7b0d-5b6e-aed0-cc0f0c445aef",
+   "name": "Trim Storm Frame Head East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      2.089,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      0.041999999999999815,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7760116e-0122-56f6-a82f-ea41589d56db",
+   "name": "Trim Storm Frame Sill East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.484,
+      0.756,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000048,
+      0.03200000000000003,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "26a472d1-6e53-521d-a46b-fe9e088169e2",
+   "name": "Trim Storm Meeting Rail East Wall G -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      1.46,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.040000000000000036,
+      0.7759999999999998
      ]
     }
    }
@@ -85025,6 +86395,201 @@
    }
   },
   {
+   "uuid": "b3042c27-92fa-5761-9a7d-40b6dd7f5530",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0910000000000002,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5e0b3adb-37d6-5943-9624-1580a719f13e",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.9090000000000003,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "592f5cd3-e729-5bfd-96fe-21127391a72a",
+   "name": "Trim Storm Frame Head Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.847,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.041999999999999815,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cb03a4bf-cf51-57bf-938a-9d22e4ba2dd1",
+   "name": "Trim Storm Frame Sill Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      3.514,
+      -0.184
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.03200000000000003,
+      0.04400000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "5c26b13b-9517-5c98-99a1-0b97f8cf6781",
+   "name": "Trim Storm Meeting Rail Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.5,
+      4.218,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.040000000000000036,
+      0.023999999999999994
+     ]
+    }
+   }
+  },
+  {
    "uuid": "b1f5d67e-370c-5b07-b344-429b92b064b0",
    "name": "Trim Sash Lock Front Wall U +",
    "components": {
@@ -85805,6 +87370,201 @@
    }
   },
   {
+   "uuid": "a1dabf73-2928-5c24-9d66-7bc0da212b75",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.191,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c0c71e32-93f3-57ae-b5fe-7322f742286d",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.009,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a46b97f2-70a4-57d1-858d-dad9a864c9cd",
+   "name": "Trim Storm Frame Head Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      4.847,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.041999999999999815,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "16014a4b-83ff-50e4-8376-426ea82c0245",
+   "name": "Trim Storm Frame Sill Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      3.514,
+      -0.184
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.03200000000000003,
+      0.04400000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8b87ee37-d1d6-5da7-be1a-4fde7ed71c4e",
+   "name": "Trim Storm Meeting Rail Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.6,
+      4.218,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.040000000000000036,
+      0.023999999999999994
+     ]
+    }
+   }
+  },
+  {
    "uuid": "e345ef7d-1533-5607-8d58-d9d657e728d7",
    "name": "Trim Sash Lock Front Wall U +",
    "components": {
@@ -86580,6 +88340,201 @@
       0.019999999999999574,
       0.5830000000000002,
       0.018000000000000002
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b59d4cb2-4e23-5301-b995-773de2dab859",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.091,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "8c9af15e-935b-56bb-9842-a571721b2fd7",
+   "name": "Trim Storm Frame Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.9090000000000003,
+      4.183,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "a7145a3a-0865-504e-be93-fc474063752f",
+   "name": "Trim Storm Frame Head Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      4.847,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000002,
+      0.041999999999999815,
+      0.032
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "ca2b8382-7992-5ba4-814a-164ceb5a9519",
+   "name": "Trim Storm Frame Sill Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      3.514,
+      -0.184
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000002,
+      0.03200000000000003,
+      0.04400000000000001
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "759d070f-9d2e-5d1d-bb7f-7bf89a7e3ee7",
+   "name": "Trim Storm Meeting Rail Front Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      3.5,
+      4.218,
+      -0.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000002,
+      0.040000000000000036,
+      0.023999999999999994
      ]
     }
    }
@@ -87950,6 +89905,201 @@
    }
   },
   {
+   "uuid": "ef0c4d79-a8e7-5c5b-9728-79e348c8f816",
+   "name": "Trim Storm Frame Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.241,
+      4.183,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000001,
+      1.3700000000000006,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "3db21586-7638-56f8-b5d3-5ab29378e817",
+   "name": "Trim Storm Frame Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      1.0590000000000002,
+      4.183,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04200000000000004,
+      1.3700000000000006,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "733bb110-af94-5d1c-8431-c59f9315be4d",
+   "name": "Trim Storm Frame Head Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.65,
+      4.847,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.041999999999999815,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c114f32a-332a-5ee8-a11b-6b971146f965",
+   "name": "Trim Storm Frame Sill Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.65,
+      3.514,
+      10.184000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.03200000000000003,
+      0.04399999999999871
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "b6ea6781-3a2f-575e-ac60-66b8b0545745",
+   "name": "Trim Storm Meeting Rail Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      0.65,
+      4.218,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.776,
+      0.040000000000000036,
+      0.023999999999999133
+     ]
+    }
+   }
+  },
+  {
    "uuid": "57e5b0a5-51fd-5b80-aa23-0aa9dfbd5f7d",
    "name": "Trim Sash Lock Back Wall U -",
    "components": {
@@ -88725,6 +90875,201 @@
       0.019999999999999574,
       0.5830000000000002,
       0.018000000000000682
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d44a7df3-58b4-52a1-8d6b-bb72aa6dde43",
+   "name": "Trim Storm Frame Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.491,
+      4.183,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "f870bb44-1617-576a-a8bd-e0ab0096d1db",
+   "name": "Trim Storm Frame Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      6.309,
+      4.183,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.041999999999999815,
+      1.3700000000000006,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c7b0ed33-1581-5487-8a5c-151b20927e52",
+   "name": "Trim Storm Frame Head Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      4.847,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.041999999999999815,
+      0.03200000000000003
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4d344a80-8f0b-5224-8ae5-3971a8ccb479",
+   "name": "Trim Storm Frame Sill Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      3.514,
+      10.184000000000001
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.03200000000000003,
+      0.04399999999999871
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "28e3f2ce-f2dc-5fbe-9c28-e1923c8c1fc8",
+   "name": "Trim Storm Meeting Rail Back Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      5.9,
+      4.218,
+      10.178
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.7760000000000007,
+      0.040000000000000036,
+      0.023999999999999133
      ]
     }
    }
@@ -89939,6 +92284,201 @@
    }
   },
   {
+   "uuid": "da8b3bf6-42ef-5b78-9bd3-f7f57e8d89ee",
+   "name": "Trim Storm Frame West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.183,
+      1.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3700000000000006,
+      0.04200000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "74d0718c-f7f2-5105-9ad3-b5cf64c62e52",
+   "name": "Trim Storm Frame West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.183,
+      2.8089999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3700000000000006,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "fa22dee2-9d72-5b9b-bf17-5f94126a406c",
+   "name": "Trim Storm Frame Head West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.847,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      0.041999999999999815,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cccfae01-fa0e-5f58-b5fc-13f90e935ff4",
+   "name": "Trim Storm Frame Sill West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.184,
+      3.514,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000001,
+      0.03200000000000003,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c83f538c-a291-57a2-b5f2-fb003bfefac8",
+   "name": "Trim Storm Meeting Rail West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.218,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.023999999999999994,
+      0.040000000000000036,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
    "uuid": "e75755bf-04ed-5139-b263-4e882b168a92",
    "name": "Trim Sash Lock West Wall U +",
    "components": {
@@ -90714,6 +93254,201 @@
       0.018000000000000002,
       0.5830000000000002,
       0.019999999999999574
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "af84fcb0-f491-5b85-ba08-40a1e9ee5016",
+   "name": "Trim Storm Frame West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.183,
+      6.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3700000000000006,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "c1b7e246-7a0c-5f63-be10-69ad453a2f53",
+   "name": "Trim Storm Frame West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.183,
+      7.809
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      1.3700000000000006,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cb162b4f-6a01-5be3-b7c8-d1f6595c5366",
+   "name": "Trim Storm Frame Head West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.847,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.032,
+      0.041999999999999815,
+      0.7760000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "4f247b89-fec1-5a1b-b18d-ad25b460b45b",
+   "name": "Trim Storm Frame Sill West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.184,
+      3.514,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000001,
+      0.03200000000000003,
+      0.7760000000000007
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d32d813c-a31f-5e8f-9122-87c7f1b61d3b",
+   "name": "Trim Storm Meeting Rail West Wall U +",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      -0.178,
+      4.218,
+      7.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.023999999999999994,
+      0.040000000000000036,
+      0.7760000000000007
      ]
     }
    }
@@ -92118,6 +94853,201 @@
       0.017999999999999794,
       0.5830000000000002,
       0.019999999999999574
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "cd71ceef-ed9e-5646-b97e-a906b20f9831",
+   "name": "Trim Storm Frame East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      4.183,
+      1.991
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      1.3700000000000006,
+      0.04200000000000004
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "d6412a43-d970-5001-9fd7-2480f3b904fc",
+   "name": "Trim Storm Frame East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      4.183,
+      2.8089999999999997
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      1.3700000000000006,
+      0.041999999999999815
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "6e40ddc8-03a2-5230-95d8-46f565cb677b",
+   "name": "Trim Storm Frame Head East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      4.847,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.03200000000000003,
+      0.041999999999999815,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "7cca419c-dc76-5586-addb-5d42db3722d0",
+   "name": "Trim Storm Frame Sill East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.5,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.484,
+      3.514,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.04400000000000048,
+      0.03200000000000003,
+      0.7759999999999998
+     ]
+    }
+   }
+  },
+  {
+   "uuid": "0ebac097-ac96-5d19-8729-627517db512a",
+   "name": "Trim Storm Meeting Rail East Wall U -",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": "9dd94911-8f3c-4fb8-87e3-c255a5b46baf",
+     "base_color": [
+      0.6,
+      0.61,
+      0.6,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.45,
+     "cast_shadows": false,
+     "visible": true,
+     "lightmapped": false
+    },
+    "Transform": {
+     "position": [
+      7.478,
+      4.218,
+      2.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.02400000000000002,
+      0.040000000000000036,
+      0.7759999999999998
      ]
     }
    }

@@ -89,6 +89,11 @@ def collider(trigger=False, friction=0.6):
             "mask": 65535, "mesh_asset": None, "mesh_index": 0}
 
 
+def asset_uuid(rel):
+    with open(os.path.join(ROOT, "game", "assets", rel + ".meta")) as f:
+        return json.load(f)["uuid"]
+
+
 def renderer(color=PLASTER, mat=None, rough=0.85, metal=0.0, shadows=True, lightmapped=True):
     return {"primitive": "cube", "material": MAT.get(mat), "base_color": color, "metallic": metal,
             "roughness": rough, "cast_shadows": shadows, "visible": True, "lightmapped": lightmapped}
@@ -606,6 +611,9 @@ memory = ent("House Memory", {"Script": {"script": "scripts/house_memory.luau", 
 # towel). The other three are folded on the linen-closet shelves.
 def towel(name, rule, pos, glass="", forced_stage=0):
     r = renderer([0.74, 0.70, 0.62], None, 0.95, shadows=True, lightmapped=False)   # old linen
+    # Folded cloth, not a slab (R16-4): the soft cushion mesh, scaled by the towel's transform.
+    r.pop("primitive", None)
+    r["mesh"], r["mesh_index"] = asset_uuid("models/clutter/soft_block.glb"), 0
     return ent(name, {"MeshRenderer": r,
                       "Script": {"script": "scripts/towel.luau", "enabled": True,
                                  "properties": {"rule": rule, "glass": glass, "forced_stage": forced_stage}}},
@@ -903,9 +911,6 @@ def figure_part(name, prim, pos, scale):
     r["layer"] = "reflection_only"
     return ent(name, {"MeshRenderer": r}, pos, scale=scale, parent=sweet, tags=["sweetheart_body"])
 # The body is tools/make_sweetheart.py's mesh (2.06 m, a long coat, no face). Origin at the feet.
-def asset_uuid(rel):
-    with open(os.path.join(ROOT, "game", "assets", rel + ".meta")) as f:
-        return json.load(f)["uuid"]
 body = figure_part("Sweetheart Body", "cube", (0, 0, 0), (1, 1, 1))
 for e in entities:
     if e["uuid"] == body:
@@ -1830,7 +1835,7 @@ def clutter_pass():
     clutter("Sink Soap", C + "soap_dish.glb", (2.17, UP + 0.842, 9.725), 90)
     # The dining table, which nobody eats at now: the hospice binder and its pen, open to the
     # medication sheet the nurse fills in, at the place nearest the kitchen.
-    clutter("Hospice Binder", C + "binder.glb", (5.93, 0.76, 2.08), 25)
+    clutter("Hospice Binder", C + "binder.glb", (5.72, 0.76, 2.10), 0)   # corners inside the 0.53 m top
     # The baby monitor receiver is a modelled case (the box stays for its scripts, hidden).
     find("Monitor Receiver Body")["components"]["MeshRenderer"]["visible"] = False
     clutter("Monitor Receiver", C + "monitor_receiver.glb", (5.80, UP + 0.6, 0.4995))
@@ -2231,6 +2236,17 @@ def architectural_trim():
                 for k in (1, 2):
                     um = i0 + 0.05 + k * span
                     piece("Muntin", um - 0.01, um + 0.01, mid + 0.015, y0 + top - 0.062, gd + 0.012, gd + 0.030, col, mat, rough)
+                if ext:
+                    # The 1998 layer (research/17 §5 item 6): a triple-track aluminium storm
+                    # window screwed over the outside casing, mill finish gone chalky, its two
+                    # sashes meeting a little above the wood sash's meeting rail.
+                    AL = [0.60, 0.61, 0.60, 1]
+                    so, si = -t - 0.044, -t - 0.012   # its depth, out from the 1 cm siding skin
+                    piece("Storm Frame", e0 - 0.03, e0 + 0.012, y0 + sill - 0.02, y0 + top + 0.03, so, si, AL, "metal", 0.5)
+                    piece("Storm Frame", e1 - 0.012, e1 + 0.03, y0 + sill - 0.02, y0 + top + 0.03, so, si, AL, "metal", 0.5)
+                    piece("Storm Frame Head", e0 + 0.012, e1 - 0.012, y0 + top - 0.012, y0 + top + 0.03, so, si, AL, "metal", 0.5)
+                    piece("Storm Frame Sill", e0 + 0.012, e1 - 0.012, y0 + sill - 0.02, y0 + sill + 0.012, so - 0.012, si, AL, "metal", 0.5)
+                    piece("Storm Meeting Rail", e0 + 0.012, e1 - 0.012, mid + 0.02, mid + 0.06, so + 0.004, si - 0.004, AL, "metal", 0.45)
                 um = (i0 + i1) / 2
                 piece("Sash Lock", um - 0.03, um + 0.03, mid + 0.015, mid + 0.03, gd + 0.045, gd + 0.075,
                       [0.55, 0.42, 0.20, 1], "metal", 0.35)
