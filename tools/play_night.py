@@ -206,11 +206,14 @@ def main():
         r = run(a.victus, name, sc, a.scale, f)
         # Her face must be alive in the engine: at least her blinks, breath and jaw (R16-6).
         ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0 and r.get("face_shapes", 0) >= 3
+        # Last offices (G-29): the bedside after her death in every ending but ALONE (and VOID).
+        offices = "last_offices" in r.get("fired", [])
+        ok = ok and offices == (name not in ("ALONE", "VOID"))
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
               f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('posture_beats')} grips={r.get('grips')} "
-              f"face={r.get('face_shapes')} jaw={r.get('max_jaw')} "
+              f"face={r.get('face_shapes')} jaw={r.get('max_jaw')} offices={'last_offices' in r.get('fired', [])} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))

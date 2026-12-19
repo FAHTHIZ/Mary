@@ -43,7 +43,7 @@ end
 
 function T.every_ending_has_a_whole_script()
     local kinds = { lock = true, wait = true, line = true, sound = true, fade = true, card = true, note = true,
-        mary_dies = true, free = true, credits = true }
+        mary_dies = true, free = true, credits = true, offices = true }
     for _, name in E.ALL do
         local s = E.script(name)
         assert(s and #s > 3, name .. " has a script")
@@ -54,6 +54,15 @@ function T.every_ending_has_a_whole_script()
             if step.kind == "credits" then credits = (i == #s) end
         end
         assert(credits, name .. " ends in the credits")
+        -- Last offices (G-29): every ending but ALONE gives him the bedside after she dies.
+        local offices, died_at, offices_at = false, nil, nil
+        for i, step in s do
+            if step.kind == "mary_dies" then died_at = i end
+            if step.kind == "offices" then offices, offices_at = true, i end
+        end
+        assert(offices == (name ~= "ALONE"), name .. " last offices")
+        if offices and died_at then assert(offices_at > died_at, name .. ": offices after her death") end
+        if offices then assert(s[offices_at + 1].kind == "lock", name .. ": the body taken again after") end
         assert(died or name == "ENOUGH", name .. ": she dies on screen (ENOUGH: she already has)")
         local len = E.length(s)
         assert(len > 15 and len < 240, name .. " length " .. len)

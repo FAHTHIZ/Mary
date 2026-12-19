@@ -40,6 +40,8 @@ end
 --   card       { text, sub, t }          centred title card, held t seconds (fades in and out)
 --   note       { text, t }               a note in someone's hand, shown as read text
 --   mary_dies  {}                        her last breath; breathing stops
+--   offices    {}                        last offices (last_offices.luau): the body back at her
+--                                        bedside until he sits down or 3:25. Every ending but ALONE.
 --   free       { t, until_room, after }  give the body back for t seconds, or until he enters
 --                                        until_room, plus `after` seconds (ALONE: walk back to her)
 --   credits    {}
@@ -53,6 +55,8 @@ local SCRIPTS = {
         { kind = "wait", t = 4.0 },
         { kind = "mary_dies" },
         { kind = "wait", t = 9.0 },     -- the length of a held breath that does not come back
+        { kind = "offices" },
+        { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 6 },
         { kind = "card", text = "9:04 AM", sub = "Lorraine's car in the ice. The door, unlocked.", t = 5 },
         lorraine("She waited for you. They do that."),
@@ -67,6 +71,8 @@ local SCRIPTS = {
         { kind = "wait", t = 4.0 },
         { kind = "mary_dies" },
         { kind = "wait", t = 9.0 },
+        { kind = "offices" },
+        { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 6 },
         { kind = "card", text = "October 31, 1943", sub = "The cellar stairs. A candle. Her mother's mirror.", t = 5 },
         { kind = "line", id = "young_mary_palko", volume = 0.8 },
@@ -83,6 +89,8 @@ local SCRIPTS = {
         { kind = "wait", t = 5.0 },
         { kind = "mary_dies" },
         { kind = "wait", t = 8.0 },
+        { kind = "offices" },
+        { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 6 },
         { kind = "card", text = "9:04 AM", sub = "", t = 4 },
         lorraine("Hearing is the last thing to go. Whatever you said, she heard it."),
@@ -106,6 +114,8 @@ local SCRIPTS = {
         -- She has been dead for minutes; the monitor still plays her breathing, the concentrator sighs.
         { kind = "lock", look = true },
         { kind = "wait", t = 4 },
+        { kind = "offices" },
+        { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 4 },
         { kind = "card", text = "2006", sub = "Chicago. A bathroom light left on.", t = 5 },
         { kind = "sound", clip = "audio/sfx/tap_running.wav", volume = 0.5 },
@@ -119,6 +129,8 @@ local SCRIPTS = {
         { kind = "wait", t = 3 },
         { kind = "mary_dies" },
         { kind = "wait", t = 7 },       -- it leans in; the glass is all face
+        { kind = "offices" },
+        { kind = "lock", look = true },
         { kind = "fade", to = 1, t = 3 },
         { kind = "card", text = "October 31, 2019", sub = "Another town. Another cellar. A phone torch and a hand mirror, for a dare.", t = 6 },
         { kind = "line", id = "young_mary_q", volume = 0.8 },

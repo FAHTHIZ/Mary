@@ -18,6 +18,7 @@ local S = require("scripts/state")
 local Voice = require("scripts/voice")
 local Dropper = require("scripts/dropper")
 local MaryEyes = require("scripts/mary_eyes")
+local LO = require("scripts/last_offices")
 local Grip = require("scripts/grip")
 local Look = require("scripts/the_look")
 local MaryFace = require("scripts/mary_face")
@@ -92,6 +93,7 @@ function Mary:face(dt)
         speak = speak, tracks = MOUTH, fear = spoke and spoke.fear,
         lucid = Look.eyes_on_him(self.lucid.phase),
         dead_t = if self.dead_at then now - self.dead_at else 0, jaw_supported = S.mary.jaw_supported,
+        dead_lids = if S.offices then LO.lids(S.offices) else nil,
     })
     -- Only what moved is written; face_w keeps what the skin really shows, so slow drifts still land.
     self.face_w = self.face_w or {}
@@ -150,6 +152,8 @@ function Mary:look(dt)
     if Look.eyes_on_him(self.lucid.phase) and S.mary.alive then what = "paul" end
     -- Her hand closes (grip.luau): for those seconds she looks past him.
     if self.grip_until and time.now() < self.grip_until and S.mary.alive then what = "past" end
+    -- Last offices: after death her eyes are half open, past his shoulder, until he closes them.
+    if not S.mary.alive and S.offices then what = LO.looking(S.offices) end
     S.mary_looking_at = what
     local closed = what == "closed"
     if closed ~= self.closed then

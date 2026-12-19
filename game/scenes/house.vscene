@@ -64229,6 +64229,53 @@
    }
   },
   {
+   "uuid": "52b619ad-6d46-581d-832e-59439078ecb4",
+   "name": "Rice Bag",
+   "components": {
+    "MeshRenderer": {
+     "primitive": "cube",
+     "material": null,
+     "base_color": [
+      0.86,
+      0.83,
+      0.74,
+      1
+     ],
+     "metallic": 0.0,
+     "roughness": 0.95,
+     "cast_shadows": true,
+     "visible": true,
+     "lightmapped": true
+    },
+    "Transform": {
+     "position": [
+      2.255,
+      0.9390000000000001,
+      9.84
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      0.10999999999999988,
+      0.04999999999999993,
+      0.08000000000000007
+     ]
+    },
+    "Tags": {
+     "tags": "interactable rice"
+    },
+    "Script": {
+     "script": "scripts/rice_bag.luau",
+     "enabled": true,
+     "properties": {}
+    }
+   }
+  },
+  {
    "uuid": "c2d0a6b0-9ee0-5747-ba2c-bfdb6b8b2f4a",
    "name": "Kelvinator Model",
    "components": {

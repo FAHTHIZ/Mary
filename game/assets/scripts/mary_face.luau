@@ -82,13 +82,15 @@ end
 --   alive, breathing, pain, breath_u (0..1 through the current breath, or nil),
 --   blink (seconds since a blink began, or nil), closed (her eyes shut),
 --   speak = { id, t } or nil, tracks (data/mary_mouth.luau), lucid (the Look is open),
---   dead_t (seconds since she died), jaw_supported (last offices), fear (her whisper) }
+--   dead_t (seconds since she died), jaw_supported (last offices), dead_lids (last offices: how closed, default 1),
+--   fear (her whisper) }
 -- -> { [shape] = weight } with every shape in MaryFace.SHAPES present.
 function MaryFace.weights(s)
     local w = {}
     for _, n in MaryFace.SHAPES do w[n] = 0 end
     if not s.alive then
-        local shut = 1
+        -- Last offices (last_offices.luau): until he closes them they rest half open.
+        local shut = s.dead_lids or 1
         w.eyeBlink_L, w.eyeBlink_R = shut, shut
         if not s.jaw_supported then
             local u = math.clamp((s.dead_t or 0) / MaryFace.JAW_FALL_SECONDS, 0, 1)

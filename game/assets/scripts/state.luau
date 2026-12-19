@@ -54,6 +54,7 @@ State.paralysis = false       -- the Hag: the figure stands at the edge of his v
 State.body_control = "free"   -- "free", "look" (paralysed: eyes only) or "none" (asleep)
 State.cigarette_used = false
 State.carrying = nil          -- name of the towel in Paul's hand (towel.luau), at most one
+State.offices = nil           -- last offices after her death (last_offices.luau, epilogue.luau)
 State.ritual = nil            -- the VOID ritual (salt.luau): nil, "wait" or "dark"; not saved
 State.house_light = 1         -- multiplier on every lamp and the torch (1 except the darkening)
 State.void = false            -- the VOID ritual completed (night.luau writes the ending)

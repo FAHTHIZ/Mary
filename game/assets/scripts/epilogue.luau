@@ -5,6 +5,8 @@ local S = require("scripts/state")
 local Endings = require("scripts/endings")
 local Voice = require("scripts/voice")
 local Ui = require("scripts/ui_fx")
+local LO = require("scripts/last_offices")
+local Controls = require("scripts/controls")
 
 local Epi = {}
 
@@ -69,6 +71,16 @@ function Epi:run(step)
         end
     elseif k == "mary_dies" then
         if S.mary.alive then events.emit("mary_died", { how = "end", clock = S.clock }) end
+        -- Her eyes rest half open from here on, until he closes them (last_offices.luau).
+        if LO.applies(self.ending) and not S.offices then S.offices = LO.new() end
+    elseif k == "offices" then
+        -- Last offices (last_offices.luau): the body back, at her bedside, for as long as he wants.
+        S.cinematic = nil
+        S.offices = S.offices or LO.new()
+        self.offices_on = true
+        self.offices_hit = false
+        Voice.show(LO.OPEN, 5)
+        self.wait = 1e9
     elseif k == "free" then
         S.cinematic = nil
         self.wait = step.t
@@ -90,6 +102,7 @@ function Epi:update(dt)
     Ui.update(dt)
     if not self.steps then return end
     self.wait -= dt
+    if self.offices_on and S.offices and not S.offices.done then self:offices(dt) end
     if self.free_room and S.room == self.free_room then
         self.wait = math.min(self.wait, self.free_after)
         self.free_room = nil
@@ -103,9 +116,52 @@ function Epi:update(dt)
     end
 end
 
+-- One frame of the last offices.
+function Epi:offices(dt)
+    local st = S.offices
+    local in_room = S.room == "marys_room"
+    local c = S.carrying
+    local what = nil
+    if c then
+        local e = scene.find(c)
+        if e and e.valid and e:has_tag("rice") then what = "rice"
+        elseif e and e.valid and e:has_tag("towel") then what = "towel" end
+    end
+    local hit = self.offices_hit
+    self.offices_hit = false
+    -- The night's clock stopped at 3:10 (night.luau); the room's keeps going, and at 3:25 it is time.
+    S.clock += dt * (require("scripts/night").time_scale or 1)
+    local ev = LO.step(st, { dt = dt, clock = S.clock, at_face = in_room and S.looking_at_face,
+        hold = Controls.action("hold"), interact = hit, carrying = what,
+        sit = in_room and Controls.pressed("crouch"), r = math.random() })
+    for _, e in ev do
+        local cap = LO.CAPTION[e]
+        if cap then Voice.show(cap, 3.5) end
+        if e == "jaw" then
+            S.mary.jaw_supported = true
+            events.emit("offices_placed", { name = c, what = "towel" })
+        elseif e == "rice" then
+            events.emit("offices_placed", { name = c, what = "rice" })
+        elseif e == "end" then
+            table.insert(S.events_log, { id = "last_offices", t = S.clock, why = st.why, jaw = st.jaw,
+                rice = st.rice, washed = st.washed, eyes = st.eyes, reopens = st.reopens })
+            S.fired["last_offices"] = true
+            self.wait = 0
+            self.offices_on = false
+        end
+    end
+end
+
 function Epi:on_event(name, p)
+    if name == "interact" and p and p.name == "Mary" and S.offices and not S.offices.done then
+        self.offices_hit = true
+        return
+    end
     if name == "ending" and p and not self.steps then
         self.steps = Endings.script(p.ending)
+        self.ending = p.ending
+        -- ENOUGH: she has been dead for minutes already, eyes as they were left.
+        if not S.mary.alive and LO.applies(p.ending) and not S.offices then S.offices = LO.new() end
         self.i = 0
         self.wait = 0
         log.info("epilogue: " .. tostring(p.ending))

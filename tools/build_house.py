@@ -728,6 +728,10 @@ def kitchen_1979():
                                                      "lightmapped": False}}, (SX, 0.914, SZ))
     box("Counter Edge Band", 0.0, 0.874, F - 0.041, 2.6, 0.916, F - 0.035, CHROME, "metal", solid=False, rough=0.3)
     box("Counter Backsplash", 0.0, 0.914, 9.98, 2.6, 1.02, 10.0, GOLD, solid=False, rough=0.35)
+    # A small bag of rice against the backsplash (last offices, scripts/rice_bag.luau).
+    rb = box("Rice Bag", 2.20, 0.914, 9.80, 2.31, 0.964, 9.88, [0.86, 0.83, 0.74, 1], solid=False, rough=0.95,
+             tags=["interactable", "rice"])
+    find("Rice Bag")["components"]["Script"] = {"script": "scripts/rice_bag.luau", "enabled": True, "properties": {}}
 
     # The Kelvinator: the lofted cabinet (tools/make_props.py), then the top freezer's door seam,
     # chrome handles, the kick grille, the badge.

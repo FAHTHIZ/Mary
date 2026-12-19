@@ -132,7 +132,7 @@ function Towel:on_event(name, p)
     end
     if name == "interact" and p then
         if p.name == self.entity.name then
-            if self.state ~= "carried" and self.state ~= "covering" and not S.carrying then self:take() end
+            if self.state ~= "carried" and self.state ~= "covering" and self.state ~= "placed" and not S.carrying then self:take() end
             return
         end
         if self.state == "carried" then
@@ -143,6 +143,17 @@ function Towel:on_event(name, p)
                 self.progress = 0
             end
         end
+    elseif name == "offices_placed" and p and p.name == self.entity.name and self.state == "carried" then
+        -- Last offices (last_offices.luau): rolled, under her chin. It stays there.
+        local f = S.mary_face
+        if f and f.valid then
+            self.state = "placed"
+            self.entity.position = f.world_position + vector.create(0, -0.07, 0.11)
+            self.entity.rotation = vector.create(0, 0, 0)
+            self.entity.scale = vector.create(0.20, 0.045, 0.055)
+        end
+        S.carrying = nil
+        audio.play("audio/sfx/cloth_take.wav", { volume = 0.25, bus = "Sfx", position = self.entity.world_position })
     elseif name == "drop_carried" and self.state == "carried" then
         local eye, fwd = self:eyes()
         if not eye then return end
@@ -227,7 +238,7 @@ function Towel:fall()
 end
 
 function Towel:save_state()
-    return { state = if self.state == "covering" then "carried" else self.state, glass = self.glass,
+    return { state = if self.state == "covering" then "carried" elseif self.state == "placed" then "loose" else self.state, glass = self.glass,
              pos = { self.entity.position.x, self.entity.position.y, self.entity.position.z },
              forced_done = self.forced_done }
 end
