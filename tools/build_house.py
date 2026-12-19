@@ -1328,8 +1328,15 @@ TORCH_IK = {"Hand.R": {"IKConstraint": {
     "pole": elbow_pole, "match_rotation": True, "chain_length": 2, "iterations": 10, "tolerance": 0.001,
     "max_extension": 0.995, "aim_axis": [0, 0, 1], "max_angle": 90, "max_bend": 180}}}
 pbody = ent("Paul Body", {}, (0, 0, 0), parent=player, tags=["paul_body"])
-skinned_rig("Paul Rig", PAUL_GLB, pbody, (0, 0, 0), quat_y(PAUL_FACING), range(6), "reflection_only",
-            tags=["paul_rig"], joints=TORCH_IK)
+# The Strange Face (scripts/reflection_face.luau): at the end the reflection's head turns to look behind
+# itself. Only this copy has the constraint, off until the script gives it a target.
+HEAD_TURN = {"Head": {"IKConstraint": {
+    "solver": "look_at", "enabled": False, "weight": 0, "target": None, "target_position": [0, 0, 0],
+    "pole": None, "match_rotation": False, "chain_length": 1, "iterations": 1, "tolerance": 0.001,
+    "max_extension": 0.995, "aim_axis": [0, 0, 1], "max_angle": 75, "max_bend": 180}}}
+prig = skinned_rig("Paul Rig", PAUL_GLB, pbody, (0, 0, 0), quat_y(PAUL_FACING), range(6), "reflection_only",
+                   tags=["paul_rig"], joints={**TORCH_IK, **HEAD_TURN})
+scripted(prig, "scripts/reflection_face.luau")
 fpbody = ent("Paul FP Body", {}, (0, 0, PAUL_FP_BACK), parent=player, tags=["paul_fp_body"])
 skinned_rig("Paul FP Rig", PAUL_GLB, fpbody, (0, 0, 0), quat_y(PAUL_FACING), range(2, 7), "main_only",
             tags=["paul_rig"], joints=TORCH_IK)

@@ -51818,6 +51818,11 @@
     },
     "Tags": {
      "tags": "paul_rig"
+    },
+    "Script": {
+     "script": "scripts/reflection_face.luau",
+     "enabled": true,
+     "properties": {}
     }
    },
    "parent": "98b55fc0-c922-5475-b7d0-ff57919dfb59"
@@ -52296,6 +52301,30 @@
    "uuid": "c04cf2b7-3539-59ee-b7a3-cb05cff7b413",
    "name": "Head",
    "components": {
+    "IKConstraint": {
+     "solver": "look_at",
+     "enabled": false,
+     "weight": 0,
+     "target": null,
+     "target_position": [
+      0,
+      0,
+      0
+     ],
+     "pole": null,
+     "match_rotation": false,
+     "chain_length": 1,
+     "iterations": 1,
+     "tolerance": 0.001,
+     "max_extension": 0.995,
+     "aim_axis": [
+      0,
+      0,
+      1
+     ],
+     "max_angle": 75,
+     "max_bend": 180
+    },
     "Transform": {
      "position": [
       2.9778502051908996e-23,

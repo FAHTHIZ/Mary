@@ -190,6 +190,8 @@ The Strange-Face-in-the-Mirror illusion: in dim light (about 0.4 lux), most obse
 - **Before Stage III** the sequence is capped at the 40–60 s stage unless Gaze exceeds 50. From Stage III on (the medicine-cabinet swabs), it runs to the end for anyone who stays.
 - **It costs Nerve:** −1 per second after 40 s.
 
+Implemented (D-90): rules in `scripts/strange_face.luau`, driven on the mirror-only rig by `scripts/reflection_face.luau`. `tools/make_paul.py` bakes three extra morph targets into Paul's head from MakeHuman variants of his own model (`strangeWalter`: aged 72 and heavier; `strangeMother`: female, aged 80; `strangeNoEyes`: the shut lids sunk flat), so every face is his skeleton wearing someone else. The drift and swim use his ARKit eye-look and mouth shapes, the grey is a cold tint on the head mesh, the eyeballs are hidden once the eyes are gone, and the turn is a `look_at` IK constraint on the reflection's Head joint, aimed over its left shoulder (75° at most). After a break, the timer is halved once and then leaks away at 1 s/s. Regard steers the faces (C3): `him` gets Walter whole instead of the mother; `her` gets the mother from 60 s instead of Walter. The Nerve drain stays in `eyes.luau` (`S.mirror_time`).
+
 ### 6.3 Peripheral rendering
 
 The Sweetheart in peripheral vision (the Hag sequence in Stage III, and the hallway from Stage IV on) uses VICTUS peripheral visibility (ADR-0284): its coverage is `smoothstep(10°, 25°, angle_from_view_centre)`, a screen-door dither, so it is solid at the edge of the screen and absent at the centre. It stands 32° off Paul's line of sight and moves only while it is not visible: turn to it and it is already on the other side. It is fully visible at the edge of the screen and invisible at the centre. This mirrors how sleep-paralysis intruders are reported: seen, but not looked at ([University of Galway](https://www.universityofgalway.ie/about-us/news-and-events/news-archive/2016/november2016/demons-silent-screaming-and-multiple-attackers--researchers-explore-the-nightmare-that-is-sleep-paralysis.html)).
@@ -394,7 +396,7 @@ Replaces the smoothed target in §3.3 (C2). States BUILD → PEAK (3–5 s) → 
 
 C3. Seconds of gaze (object within 12° of view centre, under 4 m, not occluded) accumulate on tagged objects in four channels: `her`, `him`, `glass`, `away`. The dominant channel (if it leads the next by 30%) changes presentation only: Strange Face targets, anchor distance (−0.3 m for `glass`), monitor crosstalk order (`away`). Nothing is ever gated by it, and it is never shown.
 
-Implemented in `scripts/regard.luau` (sampled by `scripts/eyes.luau`, which already tests occlusion). A pattern needs at least 60 s of regard in total. `glass` moves the Sweetheart's anchor 0.3 m closer; `away` raises Earl's crosstalk on the monitor (×1.35). `her` and `him` are accumulated and saved but change nothing yet, because the Strange Face and Walter's reflection they would steer are not built.
+Implemented in `scripts/regard.luau` (sampled by `scripts/eyes.luau`, which already tests occlusion). A pattern needs at least 60 s of regard in total. `glass` moves the Sweetheart's anchor 0.3 m closer; `away` raises Earl's crosstalk on the monitor (×1.35). `her` and `him` steer the Strange Face (D-90, §6.2): `him` turns the reflection into Walter, `her` into Mary's mother.
 
 ## 25. Locked spaces
 

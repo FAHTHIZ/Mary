@@ -73,6 +73,76 @@ COLLAR_CURVE = lambda F: ([F.mid[2] - 0.20, F.mid[2] - 0.11, F.mid[2] - 0.05], [
 TILE_M = {"shirt": 0.16, "jeans": 0.09, "boots": 0.12, "hands": 0.05, "head": 0.05}
 
 
+# The Strange Face (GAME_DESIGN 6.2, scripts/strange_face.luau): two more faces in his, as blend
+# shapes on the head. Each is the same MakeHuman base mesh with other macro sliders, so the
+# vertices correspond one to one; the shape is the difference of the two heads, measured from
+# the eyes (so a shorter skull does not move his whole head) and faded out down the neck.
+#   strangeWalter  his father at 68: Age 0.85, heavier, softer (seen at 30 % from 60 s)
+#   strangeMother  an old woman, Mary's mother in the 1943 photograph: female, Age 0.92
+STRANGE = {
+    "strangeWalter": {"macrodetails/Age": 0.85, "macrodetails-universal/Weight": 0.75,
+                      "macrodetails-universal/Muscle": 0.45},
+    "strangeMother": {"macrodetails/Gender": 0.0, "macrodetails/Age": 0.92,
+                      "macrodetails-universal/Weight": 0.45, "macrodetails-universal/Muscle": 0.30},
+}
+
+
+def strange_heads(victus, tmp):
+    """{name: (body positions, eye positions)} for each STRANGE variant of tools/paul.mhm."""
+    out = {}
+    base = open(MHM).read().splitlines()
+    for name, mods in STRANGE.items():
+        lines = []
+        for ln in base:
+            parts = ln.split()
+            if len(parts) == 3 and parts[0] == "modifier" and parts[1] in mods:
+                ln = f"modifier {parts[1]} {mods[parts[1]]:.6f}"
+            lines.append(ln)
+        mhm = os.path.join(tmp, name + ".mhm")
+        open(mhm, "w").write("\n".join(lines) + "\n")
+        src = os.path.join(tmp, name + ".gltf")
+        subprocess.run([victus, "human", mhm, "--out", src, "--name", "Paul", "--height", "1.80", "--no-clips"],
+                       check=True, stdout=subprocess.DEVNULL)
+        g, raw = load_gltf(src)
+        prims = g["meshes"][0]["primitives"]
+        out[name] = (accessor(g, raw, prims[0]["attributes"]["POSITION"]),
+                     accessor(g, raw, prims[1]["attributes"]["POSITION"]))
+    return out
+
+
+def strange_delta(P, F, alt):
+    """The difference of one STRANGE head from his, eye-anchored, fading out below the jaw."""
+    Pa, Ea = alt
+    Fa = Face(Ea)
+    d = (Pa - Fa.mid) - (P - F.mid)
+    # Full above the chin, nothing at the collar (the neck and the shirt stay his).
+    y0 = F.mid[1] - 0.20
+    k = np.clip((P[:, 1] - y0) / 0.08, 0, 1)
+    k = k * k * (3 - 2 * k)
+    return (d * k[:, None]).astype(np.float32)
+
+
+def no_eyes_delta(P, F, body, names_t, A):
+    """90 s and more: no eyes, smooth skin where they were. Worn with eyeBlink on both sides; this
+    sinks the closed lids into one surface with the brow and the cheek (the lid crease and the
+    bulge of the eyeball go), so the eyeballs can be hidden behind it."""
+    tg = body.get("targets", [])
+    blink = np.zeros_like(P)
+    for side in ("eyeBlinkLeft", "eyeBlinkRight"):
+        if side in names_t:
+            blink += A(tg[names_t.index(side)]["POSITION"])
+    Q = P + blink
+    d = np.zeros_like(P)
+    for c in (F.eL, F.eR):
+        rho = np.hypot((Q[:, 0] - c[0]) / 1.25, Q[:, 1] - c[1])
+        w = np.clip(1 - rho / (1.7 * F.r), 0, 1)
+        w = w * w * (3 - 2 * w)
+        front = Q[:, 2] > c[2] - 2.0 * F.r
+        plane = c[2] - 0.25 * F.r - 0.6 * F.r * (rho / (1.7 * F.r)) ** 2
+        d[:, 2] += np.where(front, (plane - Q[:, 2]) * w, 0)
+    return d.astype(np.float32)
+
+
 # ------------------------------------------------------------------ glTF in
 def load_gltf(path):
     g = json.load(open(path))
@@ -587,6 +657,7 @@ def main():
         subprocess.run([args.victus, "human", MHM, "--out", src, "--name", "Paul", "--height", "1.80"],
                        check=True)
         g, raw = load_gltf(src)
+        alts = strange_heads(args.victus, tmp)
 
     A = lambda i: accessor(g, raw, i)
     mesh = g["meshes"][0]
@@ -749,6 +820,15 @@ def main():
             for t in body.get("targets", []):
                 tg.append({k: add(A(v)[vid].astype(np.float32), 5126, "VEC3", 34962, minmax=(k == "POSITION"))
                            for k, v in t.items()})
+            # The Strange Face shapes, after the ARKit ones (their normals left to the engine: zero).
+            names_t = g["meshes"][0].get("extras", {}).get("targetNames", [])
+            for nm in list(STRANGE) + ["strangeNoEyes"]:
+                if nm == "strangeNoEyes":
+                    dP = no_eyes_delta(P2, F, body, names_t, A)
+                else:
+                    dP = strange_delta(P2, F, alts[nm])
+                tg.append({"POSITION": add(dP[vid], 5126, "VEC3", 34962, minmax=True),
+                           "NORMAL": add(np.zeros((len(vid), 3), np.float32), 5126, "VEC3", 34962)})
             prim["targets"] = tg
         prims.append((r, prim))
         print(f"{r:6s} {len(vid):6d} vertices {len(tris):6d} triangles")
@@ -767,6 +847,22 @@ def main():
     # 3 shirt, 4 jeans, 5 boots.
     mesh["primitives"] = [prims[0][1]]
     mesh["name"] = "Paul_Body"
+    tn = mesh.setdefault("extras", {}).setdefault("targetNames", [])
+    tn += [nm for nm in list(STRANGE) + ["strangeNoEyes"] if nm not in tn]
+    if "weights" in mesh:
+        mesh["weights"] = list(mesh["weights"]) + [0.0] * (len(tn) - len(mesh["weights"]))
+    # The Face_* clips key every target's weight per frame: widen them with zeros for the new ones
+    # (glTF: sampler output = keys x targets).
+    n_old = len(body.get("targets", []))
+    for an in g.get("animations", []):
+        for ch in an["channels"]:
+            if ch["target"]["path"] != "weights":
+                continue
+            s = an["samplers"][ch["sampler"]]
+            keys = g["accessors"][s["input"]]["count"]
+            w = np.asarray(A(s["output"]), np.float32).reshape(keys, n_old)
+            w = np.concatenate([w, np.zeros((keys, len(tn) - n_old), np.float32)], axis=1)
+            s["output"] = add(w.reshape(-1), 5126, "SCALAR", None)
     g["meshes"].append({"name": "Paul_Clothes", "primitives": [eyes] + [p for _, p in prims[1:]] + [cap_prim]})
     body_node = next(i for i, n in enumerate(g["nodes"]) if n.get("mesh") == 0)
     g["nodes"].append({"name": "Paul_Clothes", "mesh": len(g["meshes"]) - 1, "skin": g["nodes"][body_node]["skin"]})

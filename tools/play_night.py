@@ -51,7 +51,9 @@ VOID_TICK = r'''
 
 SCENARIOS = {
     "ENOUGH":     {"early": "S.mary.enough = true; S.mary.enough_t = S.clock", "late": "S.room = 'marys_room'"},
-    "SWEETHEART": {"late": "S.room = 'hall'; S.looking_at_mirror = true; S.gaze = 80"},
+    # From Stage III he holds the glass in the dark (the Strange Face, reflection_face.luau).
+    "SWEETHEART": {"late": "S.room = 'hall'; S.looking_at_mirror = true; S.gaze = 80",
+                   "tick": "S.__probe_mirror = (S.stage or 0) >= 3"},
     "ALONE":      {"late": "S.room = 'kitchen'; S.holding_hand = false; S.lost_seconds = 0"},
     "VIGIL":      {"late": "S.room = 'marys_room'; S.holding_hand = true; S.looking_at_face = true; S.__probe_face = true; S.looking_at_mirror = false; "
                            "S.tenderness = 70; S.gaze = 10; S.lost_seconds = 0; S.mic = true; S.answer = 'SPOKE_NAME'; S.hummed_stage5 = 30"},
@@ -96,6 +98,16 @@ function Probe:update(dt)
     -- In Stage IV he sits holding her hand between tasks, so her hand can close (X03).
     S.__probe_hold = (not S.over and S.stage == 4) or (S.offices ~= nil and not S.offices.done)
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
+    -- The Strange Face as the engine shows it: the mirror head's shapes and the head's turn.
+    self.phead = self.phead or scene.find("Paul_Body[0]")
+    if self.phead and self.phead.valid then
+        local w = self.phead:morph_weight("strangeNoEyes")
+        if w and w > 0.9 then S.fired.probe_no_eyes = S.clock end
+        local m = self.phead:morph_weight("strangeMother")
+        if m and m > 0.9 then S.fired.probe_mother = S.clock end
+    end
+    local turn = S.strange_turn
+    if turn and turn.enabled and (turn.weight or 0) > 0.9 then S.fired.probe_turn = S.clock end
     -- Her face (mary_face.luau, R16-6): which blend shapes the engine really shows, and how far
     -- her jaw has opened.
     self.skin = self.skin or scene.find("Mary Skin")
@@ -173,6 +185,14 @@ def run(victus, name, sc, scale, frames):
         old = "at_face = in_room and S.looking_at_face"
         assert old in esrc, "offices at_face not found"
         epi.write_text(esrc.replace(old, "at_face = S.__probe_face or (in_room and S.looking_at_face)", 1))
+        rf = proj / "assets/scripts/reflection_face.luau"
+        rsrc = rf.read_text()
+        for a, b in (("looking = S.looking_at_mirror == true,", "looking = S.__probe_mirror or S.looking_at_mirror == true,"),
+                     ("lux = S.lux or 99,", "lux = if S.__probe_mirror then 0.3 else (S.lux or 99),"),
+                     ("torch = (S.torch_lux or 0) > 0,", "torch = not S.__probe_mirror and (S.torch_lux or 0) > 0,")):
+            assert a in rsrc, a
+            rsrc = rsrc.replace(a, b, 1)
+        rf.write_text(rsrc)
         lo = proj / "assets/scripts/last_offices.luau"
         lsrc, n = re.subn(r"LO\.CLOSE_SECONDS = 30\b", "LO.CLOSE_SECONDS = 4", lo.read_text())
         assert n == 1, "CLOSE_SECONDS line not found"
@@ -225,6 +245,10 @@ def main():
         offices = "last_offices" in r.get("fired", [])
         ok = ok and offices == (name not in ("ALONE", "VOID"))
         # With her hand held and his eyes on her face (PALKO, VIGIL), the probe's Hold closes her eyes.
+        # Held in the dark from Stage III, the reflection becomes her mother, loses its eyes and
+        # pays the Gaze bonus (GAME_DESIGN 6.2).
+        if name == "SWEETHEART":
+            ok = ok and all(x in r.get("fired", []) for x in ("strange_face", "probe_mother", "probe_no_eyes", "probe_turn"))
         if name in ("PALKO", "VIGIL"):
             ok = ok and "offices_closed" in r.get("fired", [])
         bad += not ok
