@@ -20,6 +20,8 @@ local Dropper = require("scripts/dropper")
 local MaryEyes = require("scripts/mary_eyes")
 local Grip = require("scripts/grip")
 local Look = require("scripts/the_look")
+local MaryFace = require("scripts/mary_face")
+local MOUTH = require("scripts/data/mary_mouth")
 local Regard = require("scripts/regard")
 
 local Mary = {}
@@ -66,6 +68,37 @@ function Mary:start()
     self.lucid = Look.new()   -- the Look (the_look.luau)
     self.face_t = 0
     self.pull = 0             -- metres the covers are drawn towards her chin
+    -- Her face (mary_face.luau): blend shapes on the skin.
+    self.skin = scene.find("Mary Skin")
+    self.face_w = nil
+    self.blink_at, self.blink_next = nil, time.now() + MaryFace.next_blink(math.random(), S.mary.pain)
+end
+
+function Mary:face(dt)
+    if not (self.skin and self.skin.valid) then return end
+    local now = time.now()
+    if not S.mary.alive and not self.dead_at then self.dead_at = now end
+    -- Blinks, but not while her eyes are on it: she does not look away from it.
+    if S.mary.alive and not self.closed and now >= self.blink_next and S.mary_looking_at ~= "sweetheart" then
+        self.blink_at = now
+        self.blink_next = now + MaryFace.next_blink(math.random(), S.mary.pain)
+    end
+    local spoke = Voice.mary_spoke
+    local speak = if spoke then { id = spoke.id, t = now - spoke.t0 } else nil
+    local w = MaryFace.weights({
+        alive = S.mary.alive, breathing = S.mary.breathing, pain = S.mary.pain,
+        breath_u = if self.rise_len and self.rise_len > 0 then self.rise_t / self.rise_len else nil,
+        blink = if self.blink_at then now - self.blink_at else nil, closed = self.closed,
+        speak = speak, tracks = MOUTH, fear = spoke and spoke.fear,
+        lucid = Look.eyes_on_him(self.lucid.phase),
+        dead_t = if self.dead_at then now - self.dead_at else 0, jaw_supported = S.mary.jaw_supported,
+    })
+    -- Only what moved is written; face_w keeps what the skin really shows, so slow drifts still land.
+    self.face_w = self.face_w or {}
+    -- The model resolves a few frames after start; until then writes fail and are retried.
+    for _, n in MaryFace.changed(self.face_w, w) do
+        if self.skin:set_morph_weight(n, w[n]) then self.face_w[n] = w[n] end
+    end
 end
 
 -- The Look (research/08 C12): once, late, her eyes clear for twenty seconds.
@@ -411,6 +444,7 @@ function Mary:update(dt)
     self:lucid_step(dt)
     self:look(dt)
     self:chest_motion(dt)
+    self:face(dt)
     if not S.mary.alive then return end
     if S.mary.enough and S.clock - S.mary.enough_t >= 240 then
         -- Respiratory depression. The room goes quiet. The concentrator keeps sighing.

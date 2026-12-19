@@ -59,6 +59,7 @@ MATTRESS = dict(x0=0.280, x1=1.130, z0=0.670, z1=2.560)
 HEIGHT = 1.58
 HAIR_SHELLS = 6
 VCOL = {}   # part name -> (V, 4) linear vertex colour, written as COLOR_0
+MORPH_OUT = {}  # blend shape name -> (position deltas, normal deltas) on the Skin part
 AGE = 67
 
 
@@ -117,6 +118,31 @@ FACE = {  # pose unit -> weight, baked into her resting face
     "MouthLeftPullDown": 0.12, "LeftInnerBrowUp": 0.15, "RightInnerBrowUp": 0.10,
 }
 CLOSED = {"RightUpperLidClosed": 1.0 - FACE["RightUpperLidClosed"], "LeftUpperLidClosed": 1.0 - FACE["LeftUpperLidClosed"]}
+
+# Her face rig (R16-6): blend shapes on the skin, ARKit names (VICTUS Expression, Eyes and lip sync
+# read these), each one MakeHuman face units on top of the resting face above, skinned into the
+# bedded pose. MakeHuman's Left is her left, as ARKit's is. A stroke of the left hemisphere (her
+# aphasia) leaves the lower right face weak and the forehead spared (a central facial palsy), so
+# the lower-face shapes on her right are not built: mary_face.luau moves her right mouth corner
+# only through the shapes that cross the midline (jawOpen, mouthPucker, cheekPuff), and the
+# right cheek puffs more than the left on each breath out, as a paralysed cheek does.
+MORPHS = {
+    "eyeBlink_L": {"LeftUpperLidClosed": CLOSED["LeftUpperLidClosed"]},
+    "eyeBlink_R": {"RightUpperLidClosed": CLOSED["RightUpperLidClosed"]},
+    "eyeSquint_L": {"LeftLowerLidUp": 0.8},
+    "eyeSquint_R": {"RightLowerLidUp": 0.5},
+    "eyeWide": {"LeftUpperLidOpen": 0.9, "RightUpperLidOpen": 0.9 + FACE["RightUpperLidClosed"] - FACE["LeftUpperLidClosed"]},
+    "browInnerUp": {"LeftInnerBrowUp": 0.85, "RightInnerBrowUp": 0.9},
+    "browDown_L": {"LeftBrowDown": 1.0},
+    "browDown_R": {"RightBrowDown": 1.0},
+    "noseSneer": {"NoseWrinkler": 0.8},
+    "jawOpen": {"JawDrop": 1.0 - FACE["JawDrop"]},
+    "mouthFrown_L": {"MouthLeftPullDown": 1.0 - FACE["MouthLeftPullDown"]},
+    "mouthStretch_L": {"MouthLeftPullSide": 0.8},
+    "mouthPucker": {"LipsKiss": 0.8},
+    "mouthPress": {"lowerLipUp": 0.6},
+    "cheekPuff_R": {"CheeksPump": 0.7},
+}
 
 
 def unit_deltas(v0, rig, names):
@@ -216,7 +242,7 @@ def build_body():
     used = np.unique(bf)
     stand_h = v0[used, 1].max() - v0[used, 1].min()
     scale = HEIGHT / stand_h  # MakeHuman decimetres -> metres at her height
-    D = unit_deltas(v0, rig, sorted(set(FACE) | set(CLOSED)))
+    D = unit_deltas(v0, rig, sorted(set(FACE) | set(CLOSED) | {u for m in MORPHS.values() for u in m}))
     vface = v0 + sum(w * D[n] for n, w in FACE.items())
     vclosed = vface + sum(w * D[n] for n, w in CLOSED.items())
 
@@ -279,6 +305,15 @@ def build_body():
     B.head_rigid = head_rigid
     B.eyes = {t: (head_rigid((c * scale)[None])[0], r * scale) for t, (c, r) in B.eye_rest.items()}
     B.used = used
+    # Each blend shape as a displacement of the bedded body (the arm lift in assemble() adds to it).
+    B.morph = {}
+    for name, units in MORPHS.items():
+        vm = mh.skin(vface + sum(w * D[n] for n, w in units.items()), rig, rots)
+        B.morph[name] = to_house(vm) + shift - B.H
+    if "cheekPuff_R" in B.morph:
+        # One-sided: her right cheek only (the paralysed side billows on each breath out).
+        side = np.clip((ORIGIN[0] - B.H[:, 0]) / 0.03 + 0.5, 0, 1)   # her right is -X in the house
+        B.morph["cheekPuff_R"] *= side[:, None]
     return B
 
 
@@ -861,6 +896,30 @@ def write_glb(path, meshes):
         accs.append(a)
         return len(accs) - 1
 
+    def sparse(count, idx, vals, minmax=False):
+        """A sparse VEC3 accessor (glTF 2.0 3.6.2.3) with no base view: zero except at idx."""
+        nonlocal bin_
+        vals = np.asarray(vals[idx], np.float32)
+        while len(bin_) % 4:
+            bin_.append(0)
+        ib = np.asarray(idx, np.uint32).tobytes()
+        views.append({"buffer": 0, "byteOffset": len(bin_), "byteLength": len(ib)})
+        bin_ += ib
+        iv = len(views) - 1
+        while len(bin_) % 4:
+            bin_.append(0)
+        vb = vals.tobytes()
+        views.append({"buffer": 0, "byteOffset": len(bin_), "byteLength": len(vb)})
+        bin_ += vb
+        a = {"componentType": 5126, "count": count, "type": "VEC3",
+             "sparse": {"count": len(idx), "indices": {"bufferView": iv, "componentType": 5125},
+                        "values": {"bufferView": len(views) - 1}}}
+        if minmax:
+            a["min"] = np.minimum(vals.min(0), 0).tolist() if len(idx) else [0, 0, 0]
+            a["max"] = np.maximum(vals.max(0), 0).tolist() if len(idx) else [0, 0, 0]
+        accs.append(a)
+        return len(accs) - 1
+
     for k, (name, pos, nrm, tan, uv, tri) in enumerate(meshes):
         attrs = {"POSITION": add(np.asarray(pos, np.float32), 5126, "VEC3", 34962, True),
                  "NORMAL": add(np.asarray(nrm, np.float32), 5126, "VEC3", 34962),
@@ -869,7 +928,17 @@ def write_glb(path, meshes):
         if name in VCOL:
             attrs["COLOR_0"] = add(np.asarray(VCOL[name], np.float32), 5126, "VEC4", 34962)
         ind = add(np.asarray(tri, np.uint32).reshape(-1), 5125, "SCALAR", 34963)
-        jm.append({"name": name, "primitives": [{"attributes": attrs, "indices": ind}]})
+        prim = {"attributes": attrs, "indices": ind}
+        mesh = {"name": name, "primitives": [prim]}
+        if name == "Skin" and MORPH_OUT:
+            prim["targets"] = []
+            for tname, (dp, dn) in MORPH_OUT.items():
+                moved = np.flatnonzero((np.abs(dp).max(1) > 1e-6) | (np.abs(dn).max(1) > 1e-4))
+                prim["targets"].append({"POSITION": sparse(len(pos), moved, dp, True),
+                                        "NORMAL": sparse(len(pos), moved, dn)})
+            mesh["extras"] = {"targetNames": list(MORPH_OUT)}
+            mesh["weights"] = [0.0] * len(MORPH_OUT)
+        jm.append(mesh)
         nodes.append({"mesh": k, "name": name})
     gl = {"asset": {"version": "2.0", "generator": "Mary tools/make_mary.py"}, "scene": 0,
           "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": jm,
@@ -956,6 +1025,16 @@ def assemble(B, size):
               sss=((0.72, 0.32, 0.22), 0.45))   # blood under thin old skin: the shadow edge softens and reddens
     # (R16-6: less saturated and thinner than D-48's 0.80/0.24/0.16 at 0.55, which read orange under 2700 K)
     parts["Skin"] = r_h
+    # Blend shapes on the skin: the same subdivision and vertex split as the base, so every
+    # renderable vertex has its delta; normals are taken from the morphed surface.
+    MORPH_OUT.clear()
+    for name, d in B.morph.items():
+        dv = S @ d[used]
+        rm = meshops.renderable(meshops.Quads(qd.v + dv, qd.f, qd.uv, qd.fuv))
+        assert len(rm.pos) == len(r_h.pos) and (rm.src == r_h.src).all()
+        MORPH_OUT[name] = (rm.pos - r_h.pos, rm.nrm - r_h.nrm)
+    info_morphs = {n: float(np.abs(MORPH_OUT[n][0]).max()) for n in MORPH_OUT}
+    print("blend shapes (max displacement, mm):", {n: round(v * 1000, 1) for n, v in info_morphs.items()})
     # Lids: the faces the closing moves, at their closed positions, over the open ones.
     moved = np.linalg.norm(closed_d - qd.v, axis=1) > 0.0004
     near_eye = np.minimum(np.linalg.norm(qd.v - B.eyes["L"][0], axis=1), np.linalg.norm(qd.v - B.eyes["R"][0], axis=1)) < 0.03
@@ -1160,11 +1239,56 @@ def preview(path, parts, eye, target, w=640, h=480, fov=35):
     Image.fromarray((np.clip(img, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(path)
 
 
+FACE_POSES = {  # what mary_face.luau asks of the face, for the contact sheet
+    "rest": {},
+    "pain": {"browInnerUp": 0.8, "browDown_L": 0.35, "browDown_R": 0.35, "noseSneer": 0.5, "eyeSquint_L": 0.7,
+             "eyeSquint_R": 0.5, "mouthStretch_L": 0.5, "mouthFrown_L": 0.4},
+    "whos": {"jawOpen": 0.25, "mouthPucker": 0.7, "browInnerUp": 0.4},
+    "that": {"jawOpen": 0.45, "browInnerUp": 0.5, "eyeWide": 0.4},
+    "agonal gasp": {"jawOpen": 0.8, "browInnerUp": 0.3, "cheekPuff_R": 0.0},
+    "breath out": {"cheekPuff_R": 0.9, "mouthPress": 0.2},
+    "blink": {"eyeBlink_L": 1.0, "eyeBlink_R": 1.0},
+    "dead": {"jawOpen": 0.55, "eyeBlink_L": 0.6, "eyeBlink_R": 0.7},
+}
+
+
+def face_sheet(path, parts, info):
+    from PIL import Image, ImageDraw
+    import tempfile
+    eye, target = (0.98, BED_TOP + 0.62, 1.30), (0.705, BED_TOP + 0.2, 0.84)
+    names = list(MORPH_OUT)
+    sk = parts["Skin"]
+    near = np.linalg.norm(sk.pos - np.asarray(info["eyes"]["L"]["centre"]) - ORIGIN * 0, axis=1) < 0.16 \
+        if "eyes" in info and "L" in info["eyes"] else np.ones(len(sk.pos), bool)
+    keep = near[sk.tri].all(1)
+    tiles = []
+    with tempfile.TemporaryDirectory() as td:
+        for label, ws in FACE_POSES.items():
+            P = sk.pos.copy()
+            for n, w in ws.items():
+                if n in MORPH_OUT:
+                    P = P + w * MORPH_OUT[n][0]
+            pl = [(P, sk.tri[keep], (0.8, 0.62, 0.52)), (parts["Mouth"].pos, parts["Mouth"].tri, (0.05, 0.02, 0.02)),
+                  (parts["Cannula"].pos, parts["Cannula"].tri, (0.6, 0.8, 0.7))]
+            f = os.path.join(td, label + ".png")
+            preview(f, pl, eye=eye, target=target, w=320, h=240, fov=16)
+            im = Image.open(f).convert("RGB")
+            ImageDraw.Draw(im).text((6, 6), label, fill=(255, 255, 255))
+            tiles.append(im)
+    cols = 4
+    sheet = Image.new("RGB", (320 * cols, 240 * ((len(tiles) + cols - 1) // cols)))
+    for i, t in enumerate(tiles):
+        sheet.paste(t, (320 * (i % cols), 240 * (i // cols)))
+    sheet.save(path)
+    print("face sheet", path, "shapes", names)
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--victus", default=os.path.join(ROOT, "..", "VICTUS"))
     ap.add_argument("--size", type=int, default=1024)
     ap.add_argument("--preview")
+    ap.add_argument("--face-sheet", help="PNG contact sheet of her face under the blend-shape poses")
     a = ap.parse_args(argv)
     vic(os.path.abspath(a.victus))
     B = build_body()
@@ -1193,6 +1317,8 @@ def main(argv):
         preview(root + "_face" + ext, pl, eye=(0.98, BED_TOP + 0.62, 1.30), target=(0.705, BED_TOP + 0.2, 0.84), fov=20)
         preview(root + "_chest" + ext, pl, eye=(0.72, BED_TOP + 0.75, 1.25), target=(0.705, BED_TOP + 0.1, 1.05), fov=30)
         preview(root + "_door" + ext, pl, eye=(2.6, BED_TOP + 0.95, 2.9), target=(0.7, BED_TOP + 0.15, 1.2), fov=40)
+    if a.face_sheet:
+        face_sheet(a.face_sheet, parts, info)
     if False:
         tri = meshops.triangulate(B.f)
         head = B.H[B.used]

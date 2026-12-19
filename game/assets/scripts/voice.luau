@@ -78,6 +78,8 @@ function Voice.say(id, opts)
     if opts.monitor then Voice.through_monitor(play) end
     if Voice.binaural(line, opts) then play.binaural = true end
     audio.play(clip, play)
+    -- Her mouth follows the recording (mary_face.luau, data/mary_mouth.luau).
+    if line.speaker == "mary" then Voice.mary_spoke = { id = id, t0 = time.now(), fear = id == "mary_fear" } end
     local hold = math.max(1.5, #text / 14)   -- reading speed about 14 characters a second
     if Voice.subtitles and Voice.audible(opts.position) then
         local sub = scene.find("Subtitle")

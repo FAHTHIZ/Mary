@@ -96,6 +96,17 @@ function Probe:update(dt)
     -- In Stage IV he sits holding her hand between tasks, so her hand can close (X03).
     S.__probe_hold = not S.over and S.stage == 4
     if S.over and self.credits_at < 0 then self.credits_at = self.t end
+    -- Her face (mary_face.luau, R16-6): which blend shapes the engine really shows, and how far
+    -- her jaw has opened.
+    self.skin = self.skin or scene.find("Mary Skin")
+    if self.skin and self.skin.valid then
+        self.face_moved = self.face_moved or {}
+        for _, n in require("scripts/mary_face").SHAPES do
+            local w = self.skin:morph_weight(n)
+            if w and w > 0.01 then self.face_moved[n] = true end
+            if n == "jawOpen" and w then self.max_jaw = math.max(self.max_jaw or 0, w) end
+        end
+    end
     local fired = {}
     for k, v in S.fired do if v then table.insert(fired, k) end end
     table.sort(fired)
@@ -110,7 +121,10 @@ function Probe:backstage()
         if e.id == "act_done" then acts += 1 elseif e.id == "consequence" then cons += 1
         elseif e.id == "posture_beat" then beats += 1 elseif e.id == "grip" then grips += 1 end
     end
+    local moved = 0
+    for _ in self.face_moved or {} do moved += 1 end
     return acts .. "," .. cons .. "," .. #require("scripts/acts").verify(S.events_log) .. "," .. beats .. "," .. grips
+        .. "," .. moved .. "," .. math.floor((self.max_jaw or 0) * 100 + 0.5)
 end
 return Probe
 '''
@@ -170,10 +184,10 @@ def run(victus, name, sc, scale, frames):
         if not probe:
             return {"ending": "?", "credits": False, "errors": errors, "wall": wall, "log": r.stdout + r.stderr}
         _, ending, over, cat, clock, alive, fired, backstage, dbg = probe.split("|", 8)
-        acts, cons, missing, beats, grips = (int(x) for x in backstage.split(","))
+        acts, cons, missing, beats, grips, face, jaw = (int(x) for x in backstage.split(","))
         return {"ending": ending, "credits": over == "true", "credits_at": float(cat), "clock": clock,
                 "acts": acts, "consequences": cons, "unacted": missing, "posture_beats": beats, "grips": grips,
-                "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": (r.stdout + r.stderr).strip() + "\n" + dbg.replace(";", "\n")}
+                "face_shapes": face, "max_jaw": jaw / 100, "mary_alive": alive, "fired": fired.split(","), "errors": errors, "wall": wall, "log": (r.stdout + r.stderr).strip() + "\n" + dbg.replace(";", "\n")}
 
 
 def main():
@@ -190,11 +204,13 @@ def main():
         if a.k and a.k not in name: continue
         f = a.frames or sc.get("frames", frames)
         r = run(a.victus, name, sc, a.scale, f)
-        ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0
+        # Her face must be alive in the engine: at least her blinks, breath and jaw (R16-6).
+        ok = r["ending"] == name and r["credits"] and r["errors"] == 0 and r.get("unacted", 1) == 0 and r.get("face_shapes", 0) >= 3
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name:10s} -> {r['ending']:10s} credits={r['credits']} "
               f"at {r.get('credits_at', -1):.0f}s clock={r.get('clock')} mary_alive={r.get('mary_alive')} "
               f"acts={r.get('acts')} changes={r.get('consequences')} unacted={r.get('unacted')} beats={r.get('posture_beats')} grips={r.get('grips')} "
+              f"face={r.get('face_shapes')} jaw={r.get('max_jaw')} "
               f"errors={r['errors']} wall={r['wall']:.0f}s")
         if not ok or os.environ.get("VERBOSE"):
             print("   fired:", ",".join(r.get("fired", [])))
